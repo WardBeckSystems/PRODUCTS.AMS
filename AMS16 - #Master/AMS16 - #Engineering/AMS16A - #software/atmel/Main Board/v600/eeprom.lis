@@ -1,0 +1,49 @@
+                        .module eeprom.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\eeprom.c
+ 0000                   .dbfunc e SAVE_DATA _SAVE_DATA fV
+ 0000           ;          data1 -> R10
+ 0000           ;       address1 -> R12
+                        .even
+ 0000           _SAVE_DATA::
+ 0000 AA92              st -y,R10
+ 0002 CA92              st -y,R12
+ 0004 A22E              mov R10,R18
+ 0006 C02E              mov R12,R16
+ 0008                   .dbline -1
+ 0008                   .dbline 9
+ 0008           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0008           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0008           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0008           ; 
+ 0008           ; #include "common.h"
+ 0008           ; #include "eeprom.h"
+ 0008           ; 
+ 0008           ; void SAVE_DATA(unsigned char address1, unsigned char data1)
+ 0008           ; {
+ 0008 01C0              xjmp L3
+ 000A           L2:
+ 000A                   .dbline 11
+ 000A           ;    while (EEPROMwrite(address1, data1))
+ 000A           ;       WDR();
+ 000A A895              wdr
+ 000C           L3:
+ 000C                   .dbline 10
+ 000C 2A2D              mov R18,R10
+ 000E 0C2D              mov R16,R12
+ 0010 1127              clr R17
+ 0012 0E940000          xcall _EEPROMwrite
+ 0016 0030              cpi R16,0
+ 0018 0107              cpc R16,R17
+ 001A B9F7              brne L2
+ 001C           X0:
+ 001C                   .dbline -2
+ 001C           L1:
+ 001C                   .dbline 0 ; func end
+ 001C C990              ld R12,y+
+ 001E A990              ld R10,y+
+ 0020 0895              ret
+ 0022                   .dbsym r data1 10 c
+ 0022                   .dbsym r address1 12 c
+ 0022                   .dbend
+ 0022           ; }

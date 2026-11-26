@@ -1,0 +1,656 @@
+__start:
+__text_start:
+      73 EFCF      LDI	R28,0xFF
+      74 E2D1      LDI	R29,0x21
+      75 BFCD      OUT	0x3D,R28
+      76 BFDE      OUT	0x3E,R29
+      77 51CE      SUBI	R28,0x1E
+      78 40D0      SBCI	R29,0
+      79 EA0A      LDI	R16,0xAA
+      7A 8308      STD	Y+0,R16
+      7B 2400      CLR	R0
+      7C E0E1      LDI	R30,1
+      7D E0F2      LDI	R31,2
+      7E E012      LDI	R17,2
+      7F 3BE4      CPI	R30,0xB4
+      80 07F1      CPC	R31,R17
+      81 F011      BEQ	0x0084
+      82 9201      ST	R0,Z+
+      83 CFFB      RJMP	0x007F
+      84 8300      STD	Z+0,R16
+      85 EEE4      LDI	R30,0xE4
+      86 E0F0      LDI	R31,0
+      87 E0A0      LDI	R26,0
+      88 E0B2      LDI	R27,2
+      89 E010      LDI	R17,0
+      8A E000      LDI	R16,0
+      8B BF0B      OUT	0x3B,R16
+      8C 3EE5      CPI	R30,0xE5
+      8D 07F1      CPC	R31,R17
+      8E F021      BEQ	0x0093
+      8F 95C8      LPM
+      90 9631      ADIW	R30,1
+      91 920D      ST	R0,X+
+      92 CFF9      RJMP	0x008C
+      93 940E 00C4 CALL	_main
+_exit:
+      95 CFFF      RJMP	_exit
+FILE: H:\AMS16\software\ams16-9\ams16-9test.c
+(0001) //ICC-AVR application builder : 04/09/2008 2:23:10 PM
+(0002) // Target : M128
+(0003) // Crystal: 8.0000Mhz
+(0004) 
+(0005) #include <iom128v.h>
+(0006) #include <macros.h>
+(0007) #include "common.h"
+(0008) 
+(0009) /*******************************************************************/
+(0010) void port_init(void)
+(0011) {
+(0012)  PORTA = 0x00;
+_port_init:
+      96 2422      CLR	R2
+      97 BA2B      OUT	0x1B,R2
+(0013)  DDRA  = 0x00;
+      98 BA2A      OUT	0x1A,R2
+(0014)  PORTB = 0x00;
+      99 BA28      OUT	0x18,R2
+(0015)  DDRB  = 0x00;
+      9A BA27      OUT	0x17,R2
+(0016)  PORTC = 0x00; //m103 output only
+      9B BA25      OUT	0x15,R2
+(0017)  DDRC  = 0x00;
+      9C BA24      OUT	0x14,R2
+(0018)  PORTD = 0x00;
+      9D BA22      OUT	0x12,R2
+(0019)  DDRD  = 0x00;
+      9E BA21      OUT	0x11,R2
+(0020)  PORTE = 0x00;
+      9F B823      OUT	0x03,R2
+(0021)  DDRE  = 0x00;
+      A0 B822      OUT	0x02,R2
+(0022)  PORTF = 0x00;
+      A1 9220 0062 STS	0x0062,R2
+(0023)  DDRF  = 0x00;
+      A3 9220 0061 STS	0x0061,R2
+(0024)  PORTG = 0x00;
+      A5 9220 0065 STS	0x0065,R2
+(0025)  DDRG  = 0x04;
+      A7 E084      LDI	R24,4
+      A8 9380 0064 STS	0x0064,R24
+      AA 9508      RET
+(0026) }
+(0027) /*******************************************************************/
+(0028) //Watchdog initialize
+(0029) // prescale: 16K 
+(0030) void watchdog_init(void)
+(0031) {
+(0032)  WDR (); //this prevents a timeout on enabling
+_watchdog_init:
+      AB 95A8      WDR
+(0033)  WDTCR |= (1<<WDCE) | (1<<WDE);/* 30-Oct-2006 Umesh*/  
+      AC B581      IN	R24,0x21
+      AD 6188      ORI	R24,0x18
+      AE BD81      OUT	0x21,R24
+(0034)  WDTCR = 0x00; //WATCHDOG ENABLED - dont forget to issue WDRs
+      AF 2422      CLR	R2
+      B0 BC21      OUT	0x21,R2
+      B1 9508      RET
+(0035) }
+(0036) 
+(0037) /********************************************************************/
+(0038) //call this routine to initialize all peripherals
+(0039) void init_devices(void)
+(0040) {
+(0041)  //stop errant interrupts until set up
+(0042)  CLI(); //disable all interrupts
+_init_devices:
+      B2 94F8      BCLR	7
+(0043)  XDIV  = 0x00; //xtal divider
+      B3 2422      CLR	R2
+      B4 BE2C      OUT	0x3C,R2
+(0044)  XMCRA = 0x00; //external memory
+      B5 9220 006D STS	0x006D,R2
+(0045)  port_init();
+      B7 DFDE      RCALL	_port_init
+(0046)  watchdog_init();
+      B8 DFF2      RCALL	_watchdog_init
+(0047) 
+(0048)  MCUCR = 0x00;
+      B9 2422      CLR	R2
+      BA BE25      OUT	0x35,R2
+(0049)  EICRA = 0x00; //extended ext ints
+      BB 9220 006A STS	0x006A,R2
+(0050)  EICRB = 0x00; //extended ext ints
+      BD BE2A      OUT	0x3A,R2
+(0051)  EIMSK = 0x00;
+      BE BE29      OUT	0x39,R2
+(0052)  TIMSK = 0x00; //timer interrupt sources
+      BF BE27      OUT	0x37,R2
+(0053)  ETIMSK = 0x00; //extended timer interrupt sources
+      C0 9220 007D STS	0x007D,R2
+(0054)  SEI(); //re-enable interrupts
+      C2 9478      BSET	7
+      C3 9508      RET
+(0055)  //all peripherals are now initialized
+(0056) }
+(0057) 
+(0058) /*********************************************************************/
+(0059) //
+(0060) void main(void)
+(0061) {
+(0062)  init_devices();
+_main:
+      C4 DFED      RCALL	_init_devices
+(0063)  ALTERA_RESET(1000);
+      C5 EE08      LDI	R16,0xE8
+      C6 E013      LDI	R17,3
+      C7 940E 00CD CALL	_ALTERA_RESET
+      C9 C001      RJMP	0x00CB
+(0064)  
+(0065)  while(1){
+(0066)  	WDR();
+      CA 95A8      WDR
+      CB CFFE      RJMP	0x00CA
+      CC 9508      RET
+FILE: H:\AMS16\software\ams16-9\altera.c
+(0001) #include "common.h"
+(0002) #include "altera.h"
+(0003) 
+(0004) unsigned char read_data(void);//read byte from altera , used by altera read
+(0005) unsigned char read_data1(void);//read byte from altera , used by altera read
+(0006) unsigned char read_data2(void);//read byte from altera , used by altera read
+(0007) void write_data(unsigned char data_out);
+(0008) void ALTERA_RESET(unsigned int delay);
+(0009) void ALTERA_read_write(void);
+(0010) unsigned char ALTERA_read_write_data(unsigned char data_out);
+(0011) 
+(0012) unsigned char ALTERA_BUFFER_out[ALTERA_BUFFER], ALTERA_BUFFER_in[ALTERA_BUFFER];
+(0013) //unsigned int error_checker = 0;
+(0014) //unsigned char error0 = 1;
+(0015) unsigned char ALTERA1, ALTERA2, ALTERA3, ALTERA4, ALTERA5, ALTERA6;
+(0016) unsigned char ALTERA7, ALTERA8, ALTERA9, ALTERA10, ALTERA11, ALTERA12;
+(0017) unsigned char ALTERA13, ALTERA14, ALTERA15, ALTERA16, ALTERA17, ALTERA18, ALTERA19;
+(0018) 
+(0019) unsigned char pALTERA13 = 0x00;
+(0020) 
+(0021) /**************************************************************/
+(0022) void ALTERA_RESET(unsigned int delay)
+(0023) {
+(0024)  
+(0025)  (ALTERA_RESET_PORT) |= (altera_reset);	   	 // altera in reset
+_ALTERA_RESET:
+  delay                --> R16
+      CD 9180 0065 LDS	R24,0x0065
+      CF 6084      ORI	R24,4
+      D0 9380 0065 STS	0x0065,R24
+      D2 C003      RJMP	0x00D6
+(0026)  
+(0027)  while (delay != 0){
+(0028)   WDR();
+      D3 95A8      WDR
+(0029)   delay--;
+      D4 5001      SUBI	R16,1
+      D5 4010      SBCI	R17,0
+      D6 3000      CPI	R16,0
+      D7 0701      CPC	R16,R17
+      D8 F7D1      BNE	0x00D3
+(0030)   }
+(0031)  
+(0032)   (ALTERA_RESET_PORT) &= ~(altera_reset);	// altera out of reset
+      D9 9180 0065 LDS	R24,0x0065
+      DB 7F8B      ANDI	R24,0xFB
+      DC 9380 0065 STS	0x0065,R24
+      DE 9508      RET
+_write_data:
+  i                    --> R20
+  data_out             --> R16
+      DF 934A      ST	R20,-Y
+(0033) }
+(0034) 
+(0035) /*****************************************************************/
+(0036) // call this routine to write data  
+(0037) void write_data(unsigned char data_out)
+(0038) {
+(0039)  unsigned char i;
+(0040)  
+(0041)  ALTERA_CLOCK_LOW;		  	  	  // have clock low
+      E0 98DA      CBI	0x1B,2
+(0042)  
+(0043)  for (i=0;i<BIT_COUNTER;i++) 	  			  //BIT COUNTER = 8
+      E1 2744      CLR	R20
+      E2 C009      RJMP	0x00EC
+(0044)  {
+(0045)   if ((data_out & BIT7) == 0)
+      E3 FD07      SBRC	R16,7
+      E4 C002      RJMP	0x00E7
+(0046)   	 ALTERA_DATA_WRITE_LOW;		   	      // send 0 for data
+      E5 98DF      CBI	0x1B,7
+      E6 C001      RJMP	0x00E8
+(0047)   else
+(0048)   	 ALTERA_DATA_WRITE_HIGH;			  // send 1 for data
+      E7 9ADF      SBI	0x1B,7
+(0049)   
+(0050)   data_out = data_out << 1;	 	  // left shift 1 place
+      E8 0F00      LSL	R16
+(0051) 
+(0052)   ALTERA_CLOCK_HIGH;
+      E9 9ADA      SBI	0x1B,2
+(0053)   ALTERA_CLOCK_LOW;
+      EA 98DA      CBI	0x1B,2
+      EB 9543      INC	R20
+      EC 3048      CPI	R20,0x8
+      ED F3A8      BCS	0x00E3
+      EE 9149      LD	R20,Y+
+      EF 9508      RET
+(0054)  }
+(0055) }
+(0056) /*****************************************************************/
+(0057) // call this routine to read data  
+(0058) unsigned char read_data(void)
+(0059) {
+(0060)  unsigned char i,data_in;
+(0061) 
+(0062)  ALTERA_CLOCK_LOW;		  	 // have clock low
+_read_data:
+  i                    --> R18
+  data_in              --> R16
+      F0 98DA      CBI	0x1B,2
+(0063)  data_in = 0;			  	 // reset the data register
+      F1 2700      CLR	R16
+(0064)  
+(0065)  for (i=0;i<BIT_COUNTER;i++) 			 // BIT_COUNTER = 8 
+      F2 2722      CLR	R18
+      F3 C009      RJMP	0x00FD
+(0066)  {
+(0067)   ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+      F4 9ADA      SBI	0x1B,2
+(0068)   ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+      F5 98DA      CBI	0x1B,2
+(0069)   
+(0070)   data_in = data_in << 1;	 // left shift 1 place
+      F6 0F00      LSL	R16
+(0071)   
+(0072)   if ((DATA_READ) == 0) 
+      F7 99CE      SBIC	0x19,6
+      F8 C002      RJMP	0x00FB
+(0073)   	 data_in &= ~BIT0;	  	 // read 0 for data
+      F9 7F0E      ANDI	R16,0xFE
+      FA C001      RJMP	0x00FC
+(0074)   else
+(0075)   	 data_in |= BIT0;	  	 // read 1 for data
+      FB 6001      ORI	R16,1
+      FC 9523      INC	R18
+      FD 3028      CPI	R18,0x8
+      FE F3A8      BCS	0x00F4
+(0076)  }
+(0077)  return data_in;
+      FF 9508      RET
+(0078) }
+(0079) /*****************************************************************/
+(0080) // call this routine to read data  
+(0081) unsigned char read_data1(void)
+(0082) {
+(0083)  unsigned char i,data_in;
+(0084) 
+(0085)  ALTERA_CLOCK_LOW;		  	 // have clock low
+_read_data1:
+  i                    --> R18
+  data_in              --> R16
+     100 98DA      CBI	0x1B,2
+(0086)  data_in = 0;			  	 // reset the data register
+     101 2700      CLR	R16
+(0087)  
+(0088)  for (i=0;i<BIT_COUNTER;i++) 			 // BIT_COUNTER = 8 
+     102 2722      CLR	R18
+     103 C009      RJMP	0x010D
+(0089)  {
+(0090)   ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+     104 9ADA      SBI	0x1B,2
+(0091)   ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+     105 98DA      CBI	0x1B,2
+(0092)   
+(0093)   data_in = data_in << 1;	 // left shift 1 place
+     106 0F00      LSL	R16
+(0094)   
+(0095)   if ((DATA_READ1) == 0) 
+     107 99CC      SBIC	0x19,4
+     108 C002      RJMP	0x010B
+(0096)   	 data_in &= ~BIT0;	  	 // read 0 for data
+     109 7F0E      ANDI	R16,0xFE
+     10A C001      RJMP	0x010C
+(0097)   else
+(0098)   	 data_in |= BIT0;	  	 // read 1 for data
+     10B 6001      ORI	R16,1
+     10C 9523      INC	R18
+     10D 3028      CPI	R18,0x8
+     10E F3A8      BCS	0x0104
+(0099)  }
+(0100)  return data_in;
+     10F 9508      RET
+(0101) }
+(0102) /*****************************************************************/
+(0103) // call this routine to read data  
+(0104) unsigned char read_data2(void)
+(0105) {
+(0106)  unsigned char i,data_in;
+(0107) 
+(0108)  ALTERA_CLOCK_LOW;		  	 // have clock low
+_read_data2:
+  i                    --> R18
+  data_in              --> R16
+     110 98DA      CBI	0x1B,2
+(0109)  data_in = 0;			  	 // reset the data register
+     111 2700      CLR	R16
+(0110)  
+(0111)  for (i=0;i<BIT_COUNTER;i++) 			 // BIT_COUNTER = 8 
+     112 2722      CLR	R18
+     113 C009      RJMP	0x011D
+(0112)  {
+(0113)   ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+     114 9ADA      SBI	0x1B,2
+(0114)   ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+     115 98DA      CBI	0x1B,2
+(0115)   
+(0116)   data_in = data_in << 1;	 // left shift 1 place
+     116 0F00      LSL	R16
+(0117)   
+(0118)   if ((DATA_READ2) == 0) 
+     117 99CB      SBIC	0x19,3
+     118 C002      RJMP	0x011B
+(0119)   	 data_in &= ~BIT0;	  	 // read 0 for data
+     119 7F0E      ANDI	R16,0xFE
+     11A C001      RJMP	0x011C
+(0120)   else
+(0121)   	 data_in |= BIT0;	  	 // read 1 for data
+     11B 6001      ORI	R16,1
+     11C 9523      INC	R18
+     11D 3028      CPI	R18,0x8
+     11E F3A8      BCS	0x0114
+(0122)  }
+(0123)  return data_in;
+     11F 9508      RET
+_ALTERA_read_write:
+  index                --> R20
+     120 934A      ST	R20,-Y
+(0124) }
+(0125) /*****************************************************************/
+(0126) // This is a multi byte write routine to the ALTERA that also reads
+(0127) // data at the same time from the ALTERA.
+(0128) 
+(0129) void ALTERA_read_write(void)
+(0130) {
+(0131)  unsigned char index = 0;
+     121 2744      CLR	R20
+     122 C010      RJMP	0x0133
+(0132)  
+(0133)  //ALTERA_CLOCK_HIGH;		  	  	  // have clock high
+(0134)  //ALTERA_FSYNCH_LOW;
+(0135)  //ALTERA_CLOCK_LOW;		  	  	  // have clock high
+(0136)  //ALTERA_CLOCK_HIGH;		  	  	  // have clock high
+(0137)  
+(0138)  while (index < ALTERA_BUFFER){
+(0139)  	   ALTERA_BUFFER_in[index] = ALTERA_read_write_data(ALTERA_BUFFER_out[index]);
+     123 E684      LDI	R24,0x64
+     124 E092      LDI	R25,2
+     125 2FE4      MOV	R30,R20
+     126 27FF      CLR	R31
+     127 0FE8      ADD	R30,R24
+     128 1FF9      ADC	R31,R25
+     129 8100      LDD	R16,Z+0
+     12A D078      RCALL	_ALTERA_read_write_data
+     12B E184      LDI	R24,0x14
+     12C E092      LDI	R25,2
+     12D 2FE4      MOV	R30,R20
+     12E 27FF      CLR	R31
+     12F 0FE8      ADD	R30,R24
+     130 1FF9      ADC	R31,R25
+     131 8300      STD	Z+0,R16
+(0140)  	   index++;
+     132 9543      INC	R20
+     133 3540      CPI	R20,0x50
+     134 F370      BCS	0x0123
+(0141) 	   }
+(0142) 
+(0143)  ALTERA_FSYNCH_HIGH;
+     135 9AD8      SBI	0x1B,0
+(0144)  index = 0;
+     136 2744      CLR	R20
+(0145)  ALTERA_FSYNCH_LOW;
+     137 98D8      CBI	0x1B,0
+     138 C010      RJMP	0x0149
+(0146) 
+(0147)  while (index < ALTERA_BUFFER){
+(0148)  	   ALTERA_BUFFER_in[index] = ALTERA_read_write_data(ALTERA_BUFFER_out[index]);
+     139 E684      LDI	R24,0x64
+     13A E092      LDI	R25,2
+     13B 2FE4      MOV	R30,R20
+     13C 27FF      CLR	R31
+     13D 0FE8      ADD	R30,R24
+     13E 1FF9      ADC	R31,R25
+     13F 8100      LDD	R16,Z+0
+     140 D062      RCALL	_ALTERA_read_write_data
+     141 E184      LDI	R24,0x14
+     142 E092      LDI	R25,2
+     143 2FE4      MOV	R30,R20
+     144 27FF      CLR	R31
+     145 0FE8      ADD	R30,R24
+     146 1FF9      ADC	R31,R25
+     147 8300      STD	Z+0,R16
+(0149)  	   index++;
+     148 9543      INC	R20
+     149 3540      CPI	R20,0x50
+     14A F370      BCS	0x0139
+     14B 9149      LD	R20,Y+
+     14C 9508      RET
+_ALTERA_read:
+     14D 92AA      ST	R10,-Y
+(0150) 	   }
+(0151)  
+(0152)  //ALTERA_FSYNCH_HIGH;
+(0153)  
+(0154) }
+(0155) /******************************************************************/
+(0156)  // call this routine to reads the ALTERA data
+(0157)  // 18 BYTES of data
+(0158)  // ALTERA 1-6 are for the first group of audio
+(0159)  
+(0160)  // ALTERA 1-4 are audio sample counts
+(0161)  // ALTERA 5 
+(0162)  // ALTERA 6 is alignment check
+(0163)  
+(0164)  // ALTERA 7-12 are for the second group of audio
+(0165)  
+(0166)  // ALTERA 7-10 are audio sample counts
+(0167)  // ALTERA 11 
+(0168)  // ALTERA 12 is alignment check
+(0169)  
+(0170)  // ALTERA 13-18 aux
+(0171)  
+(0172)  // ALTERA 13 is the DIP SWITCH settings
+(0173)  // ALTERA 14-16 
+(0174)  // ALTERA 17 
+(0175)  // ALTERA 18 is alignment check
+(0176)  
+(0177)  
+(0178) void ALTERA_read(void)
+(0179) {
+(0180) #ifdef ALTERA1_read
+(0181)  
+(0182)  STROBE_READ_LOW;
+     14E 98D9      CBI	0x1B,1
+(0183)  STROBE_READ_HIGH;
+     14F 9AD9      SBI	0x1B,1
+(0184)  STROBE_READ_LOW;
+     150 98D9      CBI	0x1B,1
+(0185)  
+(0186)  ALTERA1 = read_data();
+     151 DF9E      RCALL	_read_data
+     152 9300 0213 STS	ALTERA1,R16
+(0187)  ALTERA2 = read_data();
+     154 DF9B      RCALL	_read_data
+     155 9300 0212 STS	ALTERA2,R16
+(0188)  ALTERA3 = read_data();
+     157 DF98      RCALL	_read_data
+     158 2EA0      MOV	R10,R16
+     159 92A0 0211 STS	ALTERA3,R10
+(0189)  ALTERA4 = read_data();
+     15B DF94      RCALL	_read_data
+     15C 2EA0      MOV	R10,R16
+     15D 92A0 0210 STS	ALTERA4,R10
+(0190)  ALTERA5 = read_data();
+     15F DF90      RCALL	_read_data
+     160 2EA0      MOV	R10,R16
+     161 92A0 020F STS	ALTERA5,R10
+(0191)  ALTERA6 = read_data();
+     163 DF8C      RCALL	_read_data
+     164 2EA0      MOV	R10,R16
+     165 92A0 020E STS	ALTERA6,R10
+(0192)  
+(0193) #endif
+(0194) #ifdef ALTERA2_read
+(0195)  
+(0196)  STROBE_READ_LOW;
+     167 98D9      CBI	0x1B,1
+(0197)  STROBE_READ_HIGH;
+     168 9AD9      SBI	0x1B,1
+(0198)  STROBE_READ_LOW;
+     169 98D9      CBI	0x1B,1
+(0199)  
+(0200)  ALTERA7 = read_data1();
+     16A DF95      RCALL	_read_data1
+     16B 2EA0      MOV	R10,R16
+     16C 92A0 020D STS	ALTERA7,R10
+(0201)  ALTERA8 = read_data1();
+     16E DF91      RCALL	_read_data1
+     16F 2EA0      MOV	R10,R16
+     170 92A0 020C STS	ALTERA8,R10
+(0202)  ALTERA9 = read_data1();
+     172 DF8D      RCALL	_read_data1
+     173 2EA0      MOV	R10,R16
+     174 92A0 020B STS	ALTERA9,R10
+(0203)  ALTERA10 = read_data1();
+     176 DF89      RCALL	_read_data1
+     177 2EA0      MOV	R10,R16
+     178 92A0 020A STS	ALTERA10,R10
+(0204)  ALTERA11 = read_data1();
+     17A DF85      RCALL	_read_data1
+     17B 2EA0      MOV	R10,R16
+     17C 92A0 0209 STS	ALTERA11,R10
+(0205)  ALTERA12 = read_data1();
+     17E DF81      RCALL	_read_data1
+     17F 2EA0      MOV	R10,R16
+     180 92A0 0208 STS	ALTERA12,R10
+(0206) #endif
+(0207) #ifdef ALTERA3_read
+(0208)  
+(0209)  STROBE_READ_LOW;
+     182 98D9      CBI	0x1B,1
+(0210)  STROBE_READ_HIGH;
+     183 9AD9      SBI	0x1B,1
+(0211)  STROBE_READ_LOW;
+     184 98D9      CBI	0x1B,1
+(0212)  
+(0213)  ALTERA13 = read_data2();
+     185 DF8A      RCALL	_read_data2
+     186 2EA0      MOV	R10,R16
+     187 92A0 0207 STS	ALTERA13,R10
+(0214)  ALTERA14 = read_data2();
+     189 DF86      RCALL	_read_data2
+     18A 2EA0      MOV	R10,R16
+     18B 92A0 0206 STS	ALTERA14,R10
+(0215)  ALTERA15 = read_data2();
+     18D DF82      RCALL	_read_data2
+     18E 2EA0      MOV	R10,R16
+     18F 92A0 0205 STS	ALTERA15,R10
+(0216)  ALTERA16 = read_data2();
+     191 DF7E      RCALL	_read_data2
+     192 2EA0      MOV	R10,R16
+     193 92A0 0204 STS	ALTERA16,R10
+(0217)  ALTERA17 = read_data2();
+     195 DF7A      RCALL	_read_data2
+     196 2EA0      MOV	R10,R16
+     197 92A0 0203 STS	ALTERA17,R10
+(0218)  ALTERA18 = read_data2();
+     199 DF76      RCALL	_read_data2
+     19A 2EA0      MOV	R10,R16
+     19B 92A0 0202 STS	ALTERA18,R10
+(0219)  ALTERA19 = read_data2();
+     19D DF72      RCALL	_read_data2
+     19E 2EA0      MOV	R10,R16
+     19F 92A0 0201 STS	ALTERA19,R10
+     1A1 90A9      LD	R10,Y+
+     1A2 9508      RET
+_ALTERA_read_write_data:
+  i                    --> R22
+  data_in              --> R20
+  data_out             --> R16
+     1A3 934A      ST	R20,-Y
+     1A4 936A      ST	R22,-Y
+(0220) #endif
+(0221)  
+(0222) }
+(0223) /*****************************************************************/
+(0224) // Call this routine to write data to the ALTERA one bit at a time.
+(0225) // The number of bit shifted in are limited by constant BIT_COUNTER.
+(0226) // MSB is shifted out first.
+(0227) // e.g. write_data(DIP_SWITCHES);
+(0228)  
+(0229) unsigned char ALTERA_read_write_data(unsigned char data_out)
+(0230) {
+(0231)  unsigned char i, data_in = 0;
+     1A5 2744      CLR	R20
+(0232)  
+(0233)  //ALTERA_FSYNCH_HIGH;
+(0234)  ALTERA_CLOCK_LOW;		  	  	  // have clock low
+     1A6 98DA      CBI	0x1B,2
+(0235)   
+(0236)  for (i = 0; i < BIT_COUNTER; i++) 	  //BIT COUNTER = 8
+     1A7 2766      CLR	R22
+     1A8 C00F      RJMP	0x01B8
+(0237)  {
+(0238)   if ((data_out & BIT7) == 0)
+     1A9 FD07      SBRC	R16,7
+     1AA C002      RJMP	0x01AD
+(0239)   	 ALTERA_WRITE_LOW;		   	  // send 0 for data
+     1AB 98DF      CBI	0x1B,7
+     1AC C001      RJMP	0x01AE
+(0240)   else
+(0241)   	 ALTERA_WRITE_HIGH;			  // send 1 for data
+     1AD 9ADF      SBI	0x1B,7
+(0242)   
+(0243)   data_out = data_out << 1;	 	  // left shift 1 place
+     1AE 0F00      LSL	R16
+(0244)   
+(0245)   ALTERA_CLOCK_HIGH;
+     1AF 9ADA      SBI	0x1B,2
+(0246)   //ALTERA_FSYNCH_LOW;
+(0247)    
+(0248)   data_in = data_in << 1;	 	  // left shift 1 place
+     1B0 0F44      LSL	R20
+(0249)   
+(0250)   if ((ALTERA_DATA_READ) != 0)
+     1B1 9BCD      SBIS	0x19,5
+     1B2 C002      RJMP	0x01B5
+(0251)   	 data_in |= BIT0;  	 		  // received 1 for data
+     1B3 6041      ORI	R20,1
+     1B4 C001      RJMP	0x01B6
+(0252)   else
+(0253)   	 data_in &= ~BIT0;			  // received 0 for data
+     1B5 7F4E      ANDI	R20,0xFE
+(0254)   
+(0255)   ALTERA_CLOCK_LOW;
+     1B6 98DA      CBI	0x1B,2
+     1B7 9563      INC	R22
+     1B8 3068      CPI	R22,0x8
+     1B9 F378      BCS	0x01A9
+(0256)   
+(0257)   
+(0258)    }
+(0259) 
+(0260)  return data_in;
+FILE: <library>
+     1BA 2F04      MOV	R16,R20
+     1BB 9169      LD	R22,Y+
+     1BC 9149      LD	R20,Y+
+     1BD 9508      RET

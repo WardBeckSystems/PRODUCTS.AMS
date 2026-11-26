@@ -1,0 +1,953 @@
+Fitter report for aes_demo_cvdb
+Mon Feb 14 17:58:56 2005
+Version 4.2 Build 176 01/06/2005 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Fitter Summary
+  3. Fitter Settings
+  4. Fitter Device Options
+  5. Fitter Equations
+  6. Pin-Out File
+  7. Fitter Resource Usage Summary
+  8. Input Pins
+  9. Output Pins
+ 10. I/O Bank Usage
+ 11. All Package Pins
+ 12. PLL Summary
+ 13. PLL Usage
+ 14. Output Pin Default Load For Reported TCO
+ 15. Fitter Resource Utilization by Entity
+ 16. Delay Chain Summary
+ 17. Pad To Core Delay Chain Fanout
+ 18. Control Signals
+ 19. Global & Other Fast Signals
+ 20. Non-Global High Fan-Out Signals
+ 21. Fitter RAM Summary
+ 22. Interconnect Usage Summary
+ 23. LAB Logic Elements
+ 24. LAB-wide Signals
+ 25. LAB Signals Sourced
+ 26. LAB Signals Sourced Out
+ 27. LAB Distinct Inputs
+ 28. Fitter Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2004 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++-----------------------------------------------------------------------+
+; Fitter Summary                                                        ;
++-----------------------+-----------------------------------------------+
+; Fitter Status         ; Successful - Mon Feb 14 17:58:56 2005         ;
+; Quartus II Version    ; 4.2 Build 176 01/06/2005 SP 1 SJ Full Version ;
+; Revision Name         ; aes_demo_cvdb                                 ;
+; Top-level Entity Name ; aes_demo_cvdb                                 ;
+; Family                ; Cyclone                                       ;
+; Device                ; EP1C6T144C6                                   ;
+; Timing Models         ; Final                                         ;
+; Total logic elements  ; 895 / 5,980 ( 14 % )                          ;
+; Total pins            ; 14 / 98 ( 14 % )                              ;
+; Total virtual pins    ; 0                                             ;
+; Total memory bits     ; 864 / 92,160 ( < 1 % )                        ;
+; Total PLLs            ; 1 / 2 ( 50 % )                                ;
++-----------------------+-----------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Fitter Settings                                                                                                      ;
++----------------------------------------------------+--------------------------------+--------------------------------+
+; Option                                             ; Setting                        ; Default Value                  ;
++----------------------------------------------------+--------------------------------+--------------------------------+
+; Device                                             ; EP1C6T144C6                    ;                                ;
+; Use smart compilation                              ; Normal                         ; Normal                         ;
+; Placement Effort Multiplier                        ; 1.0                            ; 1.0                            ;
+; Router Effort Multiplier                           ; 1.0                            ; 1.0                            ;
+; Optimize Hold Timing                               ; IO Paths and Minimum TPD Paths ; IO Paths and Minimum TPD Paths ;
+; Optimize Fast-Corner Timing                        ; Off                            ; Off                            ;
+; Optimize Timing                                    ; Normal compilation             ; Normal compilation             ;
+; Optimize IOC Register Placement for Timing         ; On                             ; On                             ;
+; Limit to One Fitting Attempt                       ; Off                            ; Off                            ;
+; Final Placement Optimizations                      ; Automatically                  ; Automatically                  ;
+; Fitter Initial Placement Seed                      ; 1                              ; 1                              ;
+; Slow Slew Rate                                     ; Off                            ; Off                            ;
+; PCI I/O                                            ; Off                            ; Off                            ;
+; Weak Pull-Up Resistor                              ; Off                            ; Off                            ;
+; Enable Bus-Hold Circuitry                          ; Off                            ; Off                            ;
+; Auto Global Memory Control Signals                 ; Off                            ; Off                            ;
+; Auto Packed Registers -- Cyclone                   ; Auto                           ; Auto                           ;
+; Auto Delay Chains                                  ; On                             ; On                             ;
+; Auto Merge PLLs                                    ; On                             ; On                             ;
+; Perform Physical Synthesis for Combinational Logic ; Off                            ; Off                            ;
+; Perform Register Duplication                       ; Off                            ; Off                            ;
+; Perform Register Retiming                          ; Off                            ; Off                            ;
+; Fitter Effort                                      ; Auto Fit                       ; Auto Fit                       ;
+; Physical Synthesis Effort Level                    ; Normal                         ; Normal                         ;
+; Logic Cell Insertion - Logic Duplication           ; Auto                           ; Auto                           ;
+; Auto Register Duplication                          ; Off                            ; Off                            ;
+; Auto Global Clock                                  ; On                             ; On                             ;
+; Auto Global Register Control Signals               ; On                             ; On                             ;
++----------------------------------------------------+--------------------------------+--------------------------------+
+
+
++-------------------------------------------------------------------------+
+; Fitter Device Options                                                   ;
++----------------------------------------------+--------------------------+
+; Option                                       ; Setting                  ;
++----------------------------------------------+--------------------------+
+; Enable user-supplied start-up clock (CLKUSR) ; Off                      ;
+; Enable device-wide reset (DEV_CLRn)          ; Off                      ;
+; Enable device-wide output enable (DEV_OE)    ; Off                      ;
+; Enable INIT_DONE output                      ; Off                      ;
+; Configuration scheme                         ; Active Serial            ;
+; Error detection CRC                          ; Off                      ;
+; Reserve all unused pins                      ; As output driving ground ;
+; Base pin-out file on sameframe device        ; Off                      ;
++----------------------------------------------+--------------------------+
+
+
++------------------+
+; Fitter Equations ;
++------------------+
+The equations can be found in C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/aes_demo_cvdb.fit.eqn.
+
+
++--------------+
+; Pin-Out File ;
++--------------+
+The pin-out file can be found in C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/aes_demo_cvdb.pin.
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Fitter Resource Usage Summary                                                                                      ;
++-----------------------------------------+--------------------------------------------------------------------------+
+; Resource                                ; Usage                                                                    ;
++-----------------------------------------+--------------------------------------------------------------------------+
+; Total logic elements                    ; 895 / 5,980 ( 14 % )                                                     ;
+;     -- Combinational with no register   ; 250                                                                      ;
+;     -- Register only                    ; 234                                                                      ;
+;     -- Combinational with a register    ; 411                                                                      ;
+;                                         ;                                                                          ;
+; Logic element usage by number of inputs ;                                                                          ;
+;     -- 4 input functions                ; 211                                                                      ;
+;     -- 3 input functions                ; 222                                                                      ;
+;     -- 2 input functions                ; 180                                                                      ;
+;     -- 1 input functions                ; 128                                                                      ;
+;     -- 0 input functions                ; 1                                                                        ;
+;                                         ;                                                                          ;
+; Logic elements by mode                  ;                                                                          ;
+;     -- arithmetic mode                  ; 84                                                                       ;
+;     -- qfbk mode                        ; 30                                                                       ;
+;     -- register cascade mode            ; 0                                                                        ;
+;     -- synchronous clear/load mode      ; 313                                                                      ;
+;     -- asynchronous clear/load mode     ; 564                                                                      ;
+;                                         ;                                                                          ;
+; Total LABs                              ; 129 / 598 ( 21 % )                                                       ;
+; Logic elements in carry chains          ; 96                                                                       ;
+; User inserted logic elements            ; 0                                                                        ;
+; Virtual pins                            ; 0                                                                        ;
+; I/O pins                                ; 14 / 98 ( 14 % )                                                         ;
+;     -- Clock pins                       ; 1 / 2 ( 50 % )                                                           ;
+; Global signals                          ; 5                                                                        ;
+; M4Ks                                    ; 2 / 20 ( 10 % )                                                          ;
+; Total memory bits                       ; 864 / 92,160 ( < 1 % )                                                   ;
+; Total RAM block bits                    ; 9,216 / 92,160 ( 10 % )                                                  ;
+; Global clocks                           ; 5 / 8 ( 62 % )                                                           ;
+; Maximum fan-out node                    ; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_now ;
+; Maximum fan-out                         ; 412                                                                      ;
+; Total fan-out                           ; 4180                                                                     ;
+; Average fan-out                         ; 4.57                                                                     ;
++-----------------------------------------+--------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Input Pins                                                                                                                                                                                                                                                      ;
++-----------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
+; Name      ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Combinational Fan-Out ; Registered Fan-Out ; Global ; Input Register ; Power Up High ; PCI I/O Enabled ; Bus Hold ; Weak Pull Up ; I/O Standard ; Termination ; Location assigned by ;
++-----------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
+; aes_in    ; 99    ; 3        ; 35           ; 17           ; 1           ; 2                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVDS         ; Off         ; User                 ;
+; aes_in(n) ; 98    ; 3        ; 35           ; 17           ; 2           ; 0                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVDS         ; Off         ; Fitter               ;
+; clk_in    ; 92    ; 3        ; 35           ; 12           ; 2           ; 1                     ; 0                  ; no     ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; User                 ;
+; reset_n   ; 5     ; 1        ; 0            ; 19           ; 2           ; 2                     ; 0                  ; yes    ; no             ; no            ; no              ; no       ; Off          ; LVTTL        ; Off         ; User                 ;
++-----------+-------+----------+--------------+--------------+-------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+-------------+----------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Output Pins                                                                                                                                                                                                                                                                                           ;
++------------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+----------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+
+; Name       ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Cell number ; Output Register ; Output Enable Register ; Power Up High ; Slow Slew Rate ; PCI I/O Enabled ; Open Drain ; TRI Primitive ; Bus Hold ; Weak Pull Up ; I/O Standard ; Current Strength ; Termination ; Location assigned by ;
++------------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+----------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+
+; aes_out    ; 106   ; 3        ; 35           ; 19           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVDS         ; Maximum Current  ; Off         ; User                 ;
+; aes_out(n) ; 105   ; 3        ; 35           ; 19           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVDS         ; Maximum Current  ; Off         ; Fitter               ;
+; led[0]     ; 1     ; 1        ; 0            ; 20           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; User                 ;
+; led[1]     ; 2     ; 1        ; 0            ; 20           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; User                 ;
+; led[2]     ; 3     ; 1        ; 0            ; 19           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; User                 ;
+; led[3]     ; 4     ; 1        ; 0            ; 19           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; User                 ;
+; led[4]     ; 109   ; 2        ; 34           ; 21           ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ;
+; led[5]     ; 131   ; 2        ; 14           ; 21           ; 1           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ;
+; led[6]     ; 40    ; 4        ; 4            ; 0            ; 0           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ;
+; led[7]     ; 133   ; 2        ; 8            ; 21           ; 2           ; no              ; no                     ; no            ; no             ; no              ; no         ; no            ; no       ; Off          ; LVTTL        ; 24mA             ; Off         ; Fitter               ;
++------------+-------+----------+--------------+--------------+-------------+-----------------+------------------------+---------------+----------------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+----------------------+
+
+
++-----------------------------------------------------------+
+; I/O Bank Usage                                            ;
++----------+-----------------+---------------+--------------+
+; I/O Bank ; Usage           ; VCCIO Voltage ; VREF Voltage ;
++----------+-----------------+---------------+--------------+
+; 1        ; 7 / 22 ( 31 % ) ; 3.3V          ; --           ;
+; 2        ; 3 / 26 ( 11 % ) ; 3.3V          ; --           ;
+; 3        ; 5 / 24 ( 20 % ) ; 2.5V          ; --           ;
+; 4        ; 1 / 26 ( 3 % )  ; 3.3V          ; --           ;
++----------+-----------------+---------------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; All Package Pins                                                                                                   ;
++----------+------------+----------+----------------+--------+--------------+---------+------------+-----------------+
+; Location ; Pad Number ; I/O Bank ; Pin Name/Usage ; Dir.   ; I/O Standard ; Voltage ; I/O Type   ; User Assignment ;
++----------+------------+----------+----------------+--------+--------------+---------+------------+-----------------+
+; 1        ; 0          ; 1        ; led[0]         ; output ; LVTTL        ;         ; Row I/O    ; Y               ;
+; 2        ; 1          ; 1        ; led[1]         ; output ; LVTTL        ;         ; Row I/O    ; Y               ;
+; 3        ; 2          ; 1        ; led[2]         ; output ; LVTTL        ;         ; Row I/O    ; Y               ;
+; 4        ; 3          ; 1        ; led[3]         ; output ; LVTTL        ;         ; Row I/O    ; Y               ;
+; 5        ; 4          ; 1        ; reset_n        ; input  ; LVTTL        ;         ; Row I/O    ; Y               ;
+; 6        ; 5          ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 7        ; 6          ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 8        ;            ; 1        ; VCCIO1         ; power  ;              ; 3.3V    ; --         ;                 ;
+; 9        ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 10       ; 8          ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 11       ; 19         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 12       ; 20         ; 1        ; *~nCSO~ / GND* ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 13       ; 21         ; 1        ; ^DATA0         ; input  ;              ;         ; --         ;                 ;
+; 14       ; 22         ; 1        ; ^nCONFIG       ;        ;              ;         ; --         ;                 ;
+; 15       ;            ;          ; VCCA_PLL1      ; power  ;              ; 1.5V    ; --         ;                 ;
+; 16       ; 23         ; 1        ; GND+           ;        ;              ;         ; Row I/O    ;                 ;
+; 17       ; 24         ; 1        ; GND+           ;        ;              ;         ; Row I/O    ;                 ;
+; 18       ;            ;          ; GNDA_PLL1      ; gnd    ;              ;         ; --         ;                 ;
+; 19       ;            ;          ; GNDG_PLL1      ; gnd    ;              ;         ; --         ;                 ;
+; 20       ; 25         ; 1        ; ^nCEO          ;        ;              ;         ; --         ;                 ;
+; 21       ; 26         ; 1        ; ^nCE           ;        ;              ;         ; --         ;                 ;
+; 22       ; 27         ; 1        ; ^MSEL0         ;        ;              ;         ; --         ;                 ;
+; 23       ; 28         ; 1        ; ^MSEL1         ;        ;              ;         ; --         ;                 ;
+; 24       ; 29         ; 1        ; ^DCLK          ; bidir  ;              ;         ; --         ;                 ;
+; 25       ; 30         ; 1        ; *~ASDO~ / GND* ; output ; LVTTL        ;         ; Row I/O    ; N               ;
+; 26       ; 31         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 27       ; 32         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 28       ; 42         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 29       ;            ; 1        ; VCCIO1         ; power  ;              ; 3.3V    ; --         ;                 ;
+; 30       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 31       ; 45         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 32       ; 46         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 33       ; 47         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 34       ; 48         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 35       ; 49         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 36       ; 50         ; 1        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 37       ; 51         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 38       ; 52         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 39       ; 55         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 40       ; 56         ; 4        ; led[6]         ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 41       ; 57         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 42       ; 58         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 43       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 44       ;            ; 4        ; VCCIO4         ; power  ;              ; 3.3V    ; --         ;                 ;
+; 45       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 46       ;            ;          ; VCCINT         ; power  ;              ; 1.5V    ; --         ;                 ;
+; 47       ; 59         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 48       ; 60         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 49       ; 61         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 50       ; 70         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 51       ; 71         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 52       ; 72         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 53       ; 73         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 54       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 55       ;            ;          ; VCCINT         ; power  ;              ; 1.5V    ; --         ;                 ;
+; 56       ; 75         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 57       ; 76         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 58       ; 77         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 59       ; 81         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 60       ; 88         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 61       ; 89         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 62       ; 90         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 63       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 64       ;            ;          ; VCCINT         ; power  ;              ; 1.5V    ; --         ;                 ;
+; 65       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 66       ;            ; 4        ; VCCIO4         ; power  ;              ; 3.3V    ; --         ;                 ;
+; 67       ; 91         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 68       ; 92         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 69       ; 93         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 70       ; 94         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 71       ; 97         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 72       ; 98         ; 4        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 73       ; 99         ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 74       ; 100        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 75       ; 101        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 76       ; 102        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 77       ; 103        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 78       ; 104        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 79       ; 105        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 80       ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 81       ;            ; 3        ; VCCIO3         ; power  ;              ; 2.5V    ; --         ;                 ;
+; 82       ; 107        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 83       ; 108        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 84       ; 109        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 85       ; 110        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 86       ; 120        ; 3        ; ^CONF_DONE     ;        ;              ;         ; --         ;                 ;
+; 87       ; 121        ; 3        ; ^nSTATUS       ;        ;              ;         ; --         ;                 ;
+; 88       ; 122        ; 3        ; #TCK           ; input  ;              ;         ; --         ;                 ;
+; 89       ; 123        ; 3        ; #TMS           ; input  ;              ;         ; --         ;                 ;
+; 90       ; 124        ; 3        ; #TDO           ; output ;              ;         ; --         ;                 ;
+; 91       ;            ;          ; GNDG_PLL2      ; gnd    ;              ;         ; --         ;                 ;
+; 92       ; 125        ; 3        ; clk_in         ; input  ; LVTTL        ;         ; Row I/O    ; Y               ;
+; 93       ; 126        ; 3        ; GND+           ;        ;              ;         ; Row I/O    ;                 ;
+; 94       ;            ;          ; VCCA_PLL2      ; power  ;              ; 1.5V    ; --         ;                 ;
+; 95       ; 127        ; 3        ; #TDI           ; input  ;              ;         ; --         ;                 ;
+; 96       ; 128        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 97       ; 138        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 98       ; 139        ; 3        ; aes_in(n)      ; input  ; LVDS         ;         ; Row I/O    ; N               ;
+; 99       ; 140        ; 3        ; aes_in         ; input  ; LVDS         ;         ; Row I/O    ; Y               ;
+; 100      ; 141        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 101      ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 102      ;            ; 3        ; VCCIO3         ; power  ;              ; 2.5V    ; --         ;                 ;
+; 103      ; 144        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 104      ; 145        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 105      ; 146        ; 3        ; aes_out(n)     ; output ; LVDS         ;         ; Row I/O    ; N               ;
+; 106      ; 147        ; 3        ; aes_out        ; output ; LVDS         ;         ; Row I/O    ; Y               ;
+; 107      ; 148        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 108      ; 149        ; 3        ; GND*           ;        ;              ;         ; Row I/O    ;                 ;
+; 109      ; 150        ; 2        ; led[4]         ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 110      ; 151        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 111      ; 154        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 112      ; 155        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 113      ; 156        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 114      ; 157        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 115      ;            ; 2        ; VCCIO2         ; power  ;              ; 3.3V    ; --         ;                 ;
+; 116      ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 117      ;            ;          ; VCCINT         ; power  ;              ; 1.5V    ; --         ;                 ;
+; 118      ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 119      ; 158        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 120      ; 159        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 121      ; 160        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 122      ; 167        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 123      ; 171        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 124      ; 172        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 125      ; 173        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 126      ;            ;          ; VCCINT         ; power  ;              ; 1.5V    ; --         ;                 ;
+; 127      ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 128      ; 175        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 129      ; 176        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 130      ; 177        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 131      ; 178        ; 2        ; led[5]         ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 132      ; 187        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 133      ; 188        ; 2        ; led[7]         ; output ; LVTTL        ;         ; Column I/O ; N               ;
+; 134      ; 189        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 135      ;            ;          ; VCCINT         ; power  ;              ; 1.5V    ; --         ;                 ;
+; 136      ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 137      ;            ; 2        ; VCCIO2         ; power  ;              ; 3.3V    ; --         ;                 ;
+; 138      ;            ;          ; GND            ; gnd    ;              ;         ; --         ;                 ;
+; 139      ; 190        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 140      ; 191        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 141      ; 192        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 142      ; 193        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 143      ; 196        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
+; 144      ; 197        ; 2        ; GND*           ;        ;              ;         ; Column I/O ;                 ;
++----------+------------+----------+----------------+--------+--------------+---------+------------+-----------------+
+
+
++------------------------------------------------------------------------------------------------+
+; PLL Summary                                                                                    ;
++-----------------------------+------------------------------------------------------------------+
+; Name                        ; cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|pll ;
++-----------------------------+------------------------------------------------------------------+
+; PLL type                    ; -                                                                ;
+; Scan chain                  ; None                                                             ;
+; PLL mode                    ; Normal                                                           ;
+; Feedback source             ; --                                                               ;
+; Compensate clock            ; clock0                                                           ;
+; Switchover on loss of clock ; --                                                               ;
+; Switchover counter          ; --                                                               ;
+; Primary clock               ; --                                                               ;
+; Input frequency 0           ; 27.0 MHz                                                         ;
+; Input frequency 1           ; --                                                               ;
+; Nominal VCO frequency       ; 675.2 MHz                                                        ;
+; Freq min lock               ; 19.64 MHz                                                        ;
+; Freq max lock               ; 40.0 MHz                                                         ;
+; Clock Offset                ; 0 ps                                                             ;
+; M VCO Tap                   ; 0                                                                ;
+; M Initial                   ; 1                                                                ;
+; M value                     ; 25                                                               ;
+; N value                     ; 1                                                                ;
+; M counter delay             ; --                                                               ;
+; N counter delay             ; --                                                               ;
+; M2 value                    ; --                                                               ;
+; N2 value                    ; --                                                               ;
+; SS counter                  ; --                                                               ;
+; Downspread                  ; --                                                               ;
+; Spread frequency            ; --                                                               ;
+; Charge pump current         ; --                                                               ;
+; Loop filter resistance      ; --                                                               ;
+; Loop filter capacitance     ; --                                                               ;
+; Freq zero                   ; --                                                               ;
+; Bandwidth                   ; --                                                               ;
+; Freq pole                   ; --                                                               ;
+; enable0 counter             ; --                                                               ;
+; enable1 counter             ; --                                                               ;
+; Real time reconfigurable    ; --                                                               ;
+; Scan chain MIF file         ; --                                                               ;
+; Preserve counter order      ; Off                                                              ;
+; PLL location                ; PLL_2                                                            ;
+; Inclk0 signal               ; clk_in                                                           ;
+; Inclk1 signal               ; --                                                               ;
++-----------------------------+------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; PLL Usage                                                                                                                                                                                                                       ;
++--------------------------------------------------------------------+--------------+------+-----+------------------+-------------+-------+------------+---------+---------------+---------------+------------+---------+---------+
+; Name                                                               ; Output Clock ; Mult ; Div ; Output Frequency ; Phase Shift ; Delay ; Duty Cycle ; Counter ; Counter Delay ; Counter Value ; High / Low ; Initial ; VCO Tap ;
++--------------------------------------------------------------------+--------------+------+-----+------------------+-------------+-------+------------+---------+---------------+---------------+------------+---------+---------+
+; cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0 ; clock0       ; 25   ; 22  ; 30.68 MHz        ; 0 (0 ps)    ; 0 ps  ; 50/50      ; G1      ; --            ; 22            ; 11/11 Even ; 1       ; 0       ;
++--------------------------------------------------------------------+--------------+------+-----+------------------+-------------+-------+------------+---------+---------------+---------------+------------+---------+---------+
+
+
++------------------------------------------------------------------+
+; Output Pin Default Load For Reported TCO                         ;
++---------------------+-------+------------------------------------+
+; I/O Standard        ; Load  ; Termination Resistance             ;
++---------------------+-------+------------------------------------+
+; LVTTL               ; 10 pF ; Not Available                      ;
+; LVCMOS              ; 10 pF ; Not Available                      ;
+; 2.5 V               ; 10 pF ; Not Available                      ;
+; 1.8 V               ; 10 pF ; Not Available                      ;
+; 1.5 V               ; 10 pF ; Not Available                      ;
+; SSTL-3 Class I      ; 30 pF ; 50 Ohm (Parallel), 25 Ohm (Serial) ;
+; SSTL-3 Class II     ; 30 pF ; 25 Ohm (Parallel), 25 Ohm (Serial) ;
+; SSTL-2 Class I      ; 30 pF ; 50 Ohm (Parallel), 25 Ohm (Serial) ;
+; SSTL-2 Class II     ; 30 pF ; 25 Ohm (Parallel), 25 Ohm (Serial) ;
+; Differential SSTL-2 ; 30 pF ; (See SSTL-2)                       ;
+; 3.3-V PCI           ; 10 pF ; 25 Ohm (Parallel)                  ;
+; LVDS                ; 4 pF  ; 100 Ohm (Differential)             ;
+; RSDS                ; 0 pF  ; 100 Ohm (Differential)             ;
++---------------------+-------+------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fitter Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                 ;
++--------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node                             ; Logic Cells ; LC Registers ; Memory Bits ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name                                                                                                                                                 ;
++--------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; |aes_demo_cvdb                                         ; 895 (3)     ; 645          ; 864         ; 14   ; 0            ; 250 (1)      ; 275 (1)           ; 370 (1)          ; 96 (0)          ; |aes_demo_cvdb                                                                                                                                                      ;
+;    |aes_receiver:inst_aes_receiver|                    ; 229 (0)     ; 169          ; 0           ; 0    ; 0            ; 60 (0)       ; 21 (0)            ; 148 (0)          ; 32 (0)          ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver                                                                                                                       ;
+;       |aes_formatter:inst_formater|                    ; 122 (90)    ; 97           ; 0           ; 0    ; 0            ; 25 (25)      ; 1 (1)             ; 96 (64)          ; 32 (0)          ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater                                                                                           ;
+;          |lpm_counter:cnt_rtl_0|                       ; 32 (0)      ; 32           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 32 (0)           ; 32 (0)          ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|lpm_counter:cnt_rtl_0                                                                     ;
+;             |cntr_m39:auto_generated|                  ; 32 (32)     ; 32           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 32 (32)          ; 32 (32)         ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|lpm_counter:cnt_rtl_0|cntr_m39:auto_generated                                             ;
+;       |aes_rxsample:inst_gxb_rxsample|                 ; 29 (29)     ; 28           ; 0           ; 0    ; 0            ; 1 (1)        ; 19 (19)           ; 9 (9)            ; 0 (0)           ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample                                                                                        ;
+;       |aes_word_aligner:inst_word_aligner|             ; 78 (78)     ; 44           ; 0           ; 0    ; 0            ; 34 (34)      ; 1 (1)             ; 43 (43)          ; 0 (0)           ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner                                                                                    ;
+;    |aes_reset:inst_reset|                              ; 1 (1)       ; 1            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|aes_reset:inst_reset                                                                                                                                 ;
+;    |aes_tx_phy_fifo:utx2|                              ; 196 (188)   ; 99           ; 0           ; 0    ; 0            ; 97 (97)      ; 17 (17)           ; 82 (74)          ; 15 (7)          ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2                                                                                                                                 ;
+;       |lpm_counter:frame_count_rtl_1|                  ; 8 (0)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (0)            ; 8 (0)           ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|lpm_counter:frame_count_rtl_1                                                                                                   ;
+;          |cntr_id8:auto_generated|                     ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|lpm_counter:frame_count_rtl_1|cntr_id8:auto_generated                                                                           ;
+;    |cyclone_aes_pll:inst_cyclone_aes_pll|              ; 0 (0)       ; 0            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|cyclone_aes_pll:inst_cyclone_aes_pll                                                                                                                 ;
+;       |altpll:altpll_component|                        ; 0 (0)       ; 0            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component                                                                                         ;
+;    |fifo:fifo_inst1|                                   ; 213 (0)     ; 181          ; 432         ; 0    ; 0            ; 32 (0)       ; 118 (0)           ; 63 (0)           ; 16 (0)          ; |aes_demo_cvdb|fifo:fifo_inst1                                                                                                                                      ;
+;       |dcfifo:dcfifo_component|                        ; 213 (0)     ; 181          ; 432         ; 0    ; 0            ; 32 (0)       ; 118 (0)           ; 63 (0)           ; 16 (0)          ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component                                                                                                              ;
+;          |dcfifo_e021:auto_generated|                  ; 213 (25)    ; 181          ; 432         ; 0    ; 0            ; 32 (1)       ; 118 (7)           ; 63 (17)          ; 16 (4)          ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated                                                                                   ;
+;             |a_graycounter_e06:rdptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g                                                         ;
+;             |a_graycounter_e06:wrptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g                                                         ;
+;             |a_graycounter_f06:read_counter_for_write| ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write                                          ;
+;             |add_sub_bub:rdusedw_subtractor|           ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|add_sub_bub:rdusedw_subtractor                                                    ;
+;             |add_sub_bub:wrusedw_subtractor|           ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|add_sub_bub:wrusedw_subtractor                                                    ;
+;             |alt_synch_pipe_u93:read_sync_registers|   ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 9 (0)             ; 3 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers                                            ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 9 (9)             ; 3 (3)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers|dffpipe_u93:dffpipe12                      ;
+;             |alt_synch_pipe_u93:write_sync_registers|  ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (0)            ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers                                           ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (12)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers|dffpipe_u93:dffpipe12                     ;
+;             |altsyncram_h3v:fifo_ram|                  ; 0 (0)       ; 0            ; 432         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram                                                           ;
+;             |cntr_qu7:rdptr_b|                         ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|cntr_qu7:rdptr_b                                                                  ;
+;             |cntr_qu7:wrptr_b|                         ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|cntr_qu7:wrptr_b                                                                  ;
+;             |scfifo:output_channel|                    ; 120 (0)     ; 113          ; 0           ; 0    ; 0            ; 7 (0)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel                                                             ;
+;                |a_fffifo:subfifo|                      ; 120 (3)     ; 113          ; 0           ; 0    ; 0            ; 7 (3)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo                                            ;
+;                   |a_fefifo:fifo_state|                ; 7 (7)       ; 3            ; 0           ; 0    ; 0            ; 4 (4)        ; 0 (0)             ; 3 (3)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state                        ;
+;                   |lpm_counter:rd_ptr|                 ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr                         ;
+;                      |cntr_5c7:auto_generated|         ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated ;
+;                   |lpm_ff:data_node[0][0]|             ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]                     ;
+;                   |lpm_ff:last_data_node[0]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[0]                   ;
+;                   |lpm_ff:last_data_node[1]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[1]                   ;
+;                   |lpm_ff:output_buffer|               ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 27 (27)          ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:output_buffer                       ;
+;    |fifo:fifo_inst2|                                   ; 195 (0)     ; 168          ; 432         ; 0    ; 0            ; 27 (0)       ; 117 (0)           ; 51 (0)           ; 9 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2                                                                                                                                      ;
+;       |dcfifo:dcfifo_component|                        ; 195 (0)     ; 168          ; 432         ; 0    ; 0            ; 27 (0)       ; 117 (0)           ; 51 (0)           ; 9 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component                                                                                                              ;
+;          |dcfifo_e021:auto_generated|                  ; 195 (17)    ; 168          ; 432         ; 0    ; 0            ; 27 (2)       ; 117 (6)           ; 51 (9)           ; 9 (2)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated                                                                                   ;
+;             |a_graycounter_e06:rdptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g                                                         ;
+;             |a_graycounter_e06:wrptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g                                                         ;
+;             |a_graycounter_f06:read_counter_for_write| ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write                                          ;
+;             |add_sub_bub:wrusedw_subtractor|           ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|add_sub_bub:wrusedw_subtractor                                                    ;
+;             |alt_synch_pipe_u93:read_sync_registers|   ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 9 (0)             ; 3 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers                                            ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 9 (9)             ; 3 (3)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers|dffpipe_u93:dffpipe12                      ;
+;             |alt_synch_pipe_u93:write_sync_registers|  ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (0)            ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers                                           ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (12)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers|dffpipe_u93:dffpipe12                     ;
+;             |altsyncram_h3v:fifo_ram|                  ; 0 (0)       ; 0            ; 432         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram                                                           ;
+;             |cntr_qu7:wrptr_b|                         ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|cntr_qu7:wrptr_b                                                                  ;
+;             |scfifo:output_channel|                    ; 120 (0)     ; 113          ; 0           ; 0    ; 0            ; 7 (0)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel                                                             ;
+;                |a_fffifo:subfifo|                      ; 120 (3)     ; 113          ; 0           ; 0    ; 0            ; 7 (3)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo                                            ;
+;                   |a_fefifo:fifo_state|                ; 7 (7)       ; 3            ; 0           ; 0    ; 0            ; 4 (4)        ; 0 (0)             ; 3 (3)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state                        ;
+;                   |lpm_counter:rd_ptr|                 ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr                         ;
+;                      |cntr_5c7:auto_generated|         ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated ;
+;                   |lpm_ff:data_node[0][0]|             ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]                     ;
+;                   |lpm_ff:last_data_node[0]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[0]                   ;
+;                   |lpm_ff:last_data_node[1]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[1]                   ;
+;                   |lpm_ff:output_buffer|               ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 27 (27)          ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:output_buffer                       ;
+;    |led:inst_led|                                      ; 58 (58)     ; 25           ; 0           ; 0    ; 0            ; 33 (33)      ; 1 (1)             ; 24 (24)          ; 24 (24)         ; |aes_demo_cvdb|led:inst_led                                                                                                                                         ;
++--------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------+
+; Delay Chain Summary                                                                 ;
++------------+----------+---------------+---------------+-----------------------+-----+
+; Name       ; Pin Type ; Pad to Core 0 ; Pad to Core 1 ; Pad to Input Register ; TCO ;
++------------+----------+---------------+---------------+-----------------------+-----+
+; reset_n    ; Input    ; OFF           ; ON            ; --                    ; --  ;
+; clk_in     ; Input    ; --            ; --            ; --                    ; --  ;
+; aes_in     ; Input    ; OFF           ; ON            ; --                    ; --  ;
+; aes_out    ; Output   ; --            ; --            ; --                    ; --  ;
+; led[7]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[6]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[5]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[4]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[3]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[2]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[1]     ; Output   ; --            ; --            ; --                    ; --  ;
+; led[0]     ; Output   ; --            ; --            ; --                    ; --  ;
+; aes_out(n) ; Output   ; --            ; --            ; --                    ; --  ;
+; aes_in(n)  ; Input    ; OFF           ; OFF           ; --                    ; --  ;
++------------+----------+---------------+---------------+-----------------------+-----+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Pad To Core Delay Chain Fanout                                                                                   ;
++------------------------------------------------------------------------------------+-------------------+---------+
+; Source Pin / Fanout                                                                ; Pad To Core Index ; Setting ;
++------------------------------------------------------------------------------------+-------------------+---------+
+; reset_n                                                                            ;                   ;         ;
+;      - aes_reset:inst_reset|system_reset                                           ; 0                 ; OFF     ;
+;      - cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|pll            ; 0                 ; OFF     ;
+; clk_in                                                                             ;                   ;         ;
+; aes_in                                                                             ;                   ;         ;
+;      - aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|transition[0] ; 1                 ; ON      ;
+;      - aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|din_d1[0]     ; 1                 ; ON      ;
+; aes_in(n)                                                                          ;                   ;         ;
++------------------------------------------------------------------------------------+-------------------+---------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Control Signals                                                                                                                                                                                                                                                                       ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------+---------+-----------------------------------------+--------+----------------------+------------------+
+; Name                                                                                                                                                           ; Location      ; Fan-Out ; Usage                                   ; Global ; Global Resource Used ; Global Line Name ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------+---------+-----------------------------------------+--------+----------------------+------------------+
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|Select~1884                                                                                         ; LC_X11_Y10_N8 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|channel_left[4]~197                                                                                 ; LC_X15_Y10_N2 ; 28      ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|channel_right[8]~156                                                                                ; LC_X15_Y10_N1 ; 28      ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|cnt[4]~160                                                                                          ; LC_X11_Y10_N6 ; 33      ; Sync. clear                             ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|cnt[4]~197                                                                                          ; LC_X12_Y13_N1 ; 32      ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|reset_fifo                                                                                          ; LC_X11_Y10_N9 ; 349     ; Async. clear                            ; yes    ; Global clock         ; GCLK1            ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_pos[1]~44                                                                                   ; LC_X21_Y11_N7 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_valid                                                                                       ; LC_X22_Y11_N6 ; 41      ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_valid~13                                                                                    ; LC_X22_Y11_N7 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_valid~4                                                                                     ; LC_X22_Y11_N6 ; 8       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_now                                                                                       ; LC_X8_Y10_N2  ; 411     ; Clock                                   ; yes    ; Global clock         ; GCLK2            ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_pos[3]                                                                                    ; LC_X21_Y11_N7 ; 11      ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|dout_valid                                                                                   ; LC_X11_Y10_N8 ; 11      ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|match_pos[0]                                                                                 ; LC_X22_Y9_N4  ; 9       ; Sync. load                              ; no     ; --                   ; --               ;
+; aes_reset:inst_reset|system_reset                                                                                                                              ; LC_X10_Y10_N2 ; 243     ; Async. clear, Clock enable, Sync. clear ; yes    ; Global clock         ; GCLK3            ;
+; aes_tx_phy_fifo:utx2|cnt_crcc_a[1]~425                                                                                                                         ; LC_X15_Y6_N3  ; 3       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|cnt_crcc_a~422                                                                                                                            ; LC_X13_Y6_N6  ; 5       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|cnt_crcc_b[0]~326                                                                                                                         ; LC_X15_Y6_N4  ; 3       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|crcc_a[7]~283                                                                                                                             ; LC_X13_Y6_N5  ; 8       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|crcc_b[7]~266                                                                                                                             ; LC_X15_Y6_N1  ; 8       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|csb_crcc_a[7]~42                                                                                                                          ; LC_X15_Y7_N8  ; 8       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|csb_crcc_b[7]~55                                                                                                                          ; LC_X11_Y6_N5  ; 9       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|csb_crcc_b[7]~56                                                                                                                          ; LC_X14_Y6_N1  ; 8       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|frame_count[0]~166                                                                                                                        ; LC_X14_Y6_N4  ; 8       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|frame_count[0]~60                                                                                                                         ; LC_X15_Y6_N8  ; 8       ; Sync. clear                             ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|nn[0]~928                                                                                                                                 ; LC_X13_Y6_N2  ; 7       ; Clock enable                            ; no     ; --                   ; --               ;
+; aes_tx_phy_fifo:utx2|sub_data[13]~121                                                                                                                          ; LC_X12_Y6_N0  ; 20      ; Clock enable                            ; no     ; --                   ; --               ;
+; clk_in                                                                                                                                                         ; PIN_92        ; 1       ; Clock                                   ; no     ; --                   ; --               ;
+; cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0                                                                                             ; PLL_2         ; 237     ; Clock                                   ; yes    ; Global clock         ; GCLK7            ;
+; cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_locked                                                                                           ; PLL_2         ; 1       ; Clock                                   ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|_~0                                                                                         ; LC_X14_Y11_N3 ; 4       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g|dffe9a[1]~5                                                       ; LC_X14_Y11_N1 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g|dffe9a[2]~4                                                       ; LC_X14_Y11_N9 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g|dffe9a[3]~3                                                       ; LC_X14_Y11_N0 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g|dffe9a[1]~5                                                       ; LC_X15_Y12_N2 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g|dffe9a[2]~4                                                       ; LC_X15_Y12_N0 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g|dffe9a[3]~3                                                       ; LC_X15_Y12_N8 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write|dffe10a[1]~5                                       ; LC_X20_Y12_N4 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write|dffe10a[2]~4                                       ; LC_X20_Y12_N5 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write|dffe10a[3]~3                                       ; LC_X13_Y12_N4 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|_~0                                                  ; LC_X14_Y11_N5 ; 2       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated|safe_q[1] ; LC_X13_Y11_N4 ; 30      ; Sync. load                              ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_rreq                                           ; LC_X13_Y12_N9 ; 35      ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_wreq                                           ; LC_X14_Y11_N7 ; 82      ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|stall_pipeline                                                                              ; LC_X14_Y11_N4 ; 3       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|valid_wrreq                                                                                 ; LC_X15_Y12_N5 ; 9       ; Clock enable, Write enable              ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|_~0                                                                                         ; LC_X20_Y5_N2  ; 4       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g|dffe9a[1]~5                                                       ; LC_X20_Y5_N5  ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g|dffe9a[2]~4                                                       ; LC_X20_Y5_N6  ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g|dffe9a[3]~3                                                       ; LC_X20_Y5_N7  ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g|dffe9a[1]~5                                                       ; LC_X10_Y11_N6 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g|dffe9a[2]~4                                                       ; LC_X10_Y11_N7 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g|dffe9a[3]~3                                                       ; LC_X10_Y11_N5 ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write|dffe10a[1]~5                                       ; LC_X8_Y9_N8   ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write|dffe10a[2]~4                                       ; LC_X8_Y9_N2   ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write|dffe10a[3]~3                                       ; LC_X8_Y9_N4   ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|_~0                                                  ; LC_X20_Y5_N8  ; 2       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated|safe_q[1] ; LC_X19_Y5_N2  ; 30      ; Sync. load                              ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_rreq                                           ; LC_X13_Y5_N4  ; 31      ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_wreq                                           ; LC_X20_Y5_N9  ; 82      ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|stall_pipeline                                                                              ; LC_X20_Y5_N1  ; 3       ; Clock enable                            ; no     ; --                   ; --               ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|valid_wrreq                                                                                 ; LC_X10_Y11_N4 ; 9       ; Clock enable, Write enable              ; no     ; --                   ; --               ;
+; led:inst_led|led~1                                                                                                                                             ; LC_X23_Y6_N4  ; 1       ; Clock enable                            ; no     ; --                   ; --               ;
+; oe_s2                                                                                                                                                          ; LC_X15_Y6_N5  ; 56      ; Sync. clear                             ; no     ; --                   ; --               ;
+; reset_n                                                                                                                                                        ; PIN_5         ; 2       ; Async. clear                            ; yes    ; Global clock         ; GCLK0            ;
+; rtl~46                                                                                                                                                         ; LC_X12_Y5_N1  ; 4       ; Clock enable                            ; no     ; --                   ; --               ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------+---------+-----------------------------------------+--------+----------------------+------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Global & Other Fast Signals                                                                                                                  ;
++--------------------------------------------------------------------------+---------------+---------+----------------------+------------------+
+; Name                                                                     ; Location      ; Fan-Out ; Global Resource Used ; Global Line Name ;
++--------------------------------------------------------------------------+---------------+---------+----------------------+------------------+
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|reset_fifo    ; LC_X11_Y10_N9 ; 349     ; Global clock         ; GCLK1            ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_now ; LC_X8_Y10_N2  ; 411     ; Global clock         ; GCLK2            ;
+; aes_reset:inst_reset|system_reset                                        ; LC_X10_Y10_N2 ; 243     ; Global clock         ; GCLK3            ;
+; cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0       ; PLL_2         ; 237     ; Global clock         ; GCLK7            ;
+; reset_n                                                                  ; PIN_5         ; 2       ; Global clock         ; GCLK0            ;
++--------------------------------------------------------------------------+---------------+---------+----------------------+------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Non-Global High Fan-Out Signals                                                                                                                                          ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------+
+; Name                                                                                                                                                           ; Fan-Out ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------+
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_wreq                                           ; 82      ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_wreq                                           ; 82      ;
+; oe_s2                                                                                                                                                          ; 56      ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_valid                                                                                       ; 41      ;
+; aes_tx_phy_fifo:utx2|Ch_B~reg0                                                                                                                                 ; 40      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|LessThan~537                                                                                        ; 38      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.START                                                                                         ; 37      ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_rreq                                           ; 35      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_Y                                                                                      ; 33      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|cnt[4]~160                                                                                          ; 33      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|cnt[4]~197                                                                                          ; 32      ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|valid_rreq                                           ; 31      ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated|safe_q[1] ; 30      ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated|safe_q[0] ; 30      ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated|safe_q[1] ; 30      ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated|safe_q[0] ; 30      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|channel_left[4]~197                                                                                 ; 28      ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|channel_right[8]~156                                                                                ; 28      ;
+; aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_parity                                                                                                                   ; 27      ;
+; led:inst_led|reduce_nor~0                                                                                                                                      ; 24      ;
+; aes_tx_phy_fifo:utx2|div2clk                                                                                                                                   ; 24      ;
+; aes_tx_phy_fifo:utx2|sub_data[13]~121                                                                                                                          ; 20      ;
+; aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_preamble_start                                                                                                           ; 18      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|match_pos[2]                                                                                 ; 12      ;
+; aes_tx_phy_fifo:utx2|reduce_nor~1                                                                                                                              ; 12      ;
+; aes_tx_phy_fifo:utx2|aes_out                                                                                                                                   ; 12      ;
+; aes_tx_phy_fifo:utx2|nn[2]                                                                                                                                     ; 12      ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_pos[3]                                                                                    ; 11      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[7]                                                                               ; 11      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[6]                                                                               ; 11      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|dout_valid                                                                                   ; 11      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[5]                                                                               ; 10      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[8]                                                                               ; 10      ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|match_pos[1]                                                                                 ; 10      ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|valid_wrreq                                                                                 ; 9       ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[9]                                                                               ; 9       ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|match_pos[0]                                                                                 ; 9       ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[4]                                                                               ; 9       ;
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|valid_wrreq                                                                                 ; 9       ;
+; aes_tx_phy_fifo:utx2|csb_crcc_b[7]~55                                                                                                                          ; 9       ;
+; aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_preamble                                                                                                                 ; 9       ;
+; aes_tx_phy_fifo:utx2|nn[1]                                                                                                                                     ; 9       ;
+; aes_tx_phy_fifo:utx2|nn[0]                                                                                                                                     ; 9       ;
+; aes_tx_phy_fifo:utx2|nn[3]                                                                                                                                     ; 9       ;
+; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_valid~4                                                                                     ; 8       ;
+; aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|compare_reg[10]                                                                              ; 8       ;
+; aes_tx_phy_fifo:utx2|csb_crcc_b[7]~56                                                                                                                          ; 8       ;
+; aes_tx_phy_fifo:utx2|crcc_a[7]~283                                                                                                                             ; 8       ;
+; aes_tx_phy_fifo:utx2|crcc_b[7]~266                                                                                                                             ; 8       ;
+; aes_tx_phy_fifo:utx2|csb_crcc_a[7]~42                                                                                                                          ; 8       ;
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fitter RAM Summary                                                                                                                                                                                                                                                                                                                                         ;
++-------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+------+---------------------+------+------+-------------+
+; Name                                                                                                  ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Port A Input Registers ; Port A Output Registers ; Port B Input Registers ; Port B Output Registers ; Size ; Implementation Bits ; M4Ks ; MIF  ; Location    ;
++-------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+------+---------------------+------+------+-------------+
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 16           ; 28           ; 16           ; 28           ; yes                    ; yes                     ; yes                    ; yes                     ; 448  ; 432                 ; 1    ; None ; M4K_X17_Y10 ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 16           ; 28           ; 16           ; 28           ; yes                    ; yes                     ; yes                    ; yes                     ; 448  ; 432                 ; 1    ; None ; M4K_X17_Y8  ;
++-------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+------+---------------------+------+------+-------------+
+
+
++-----------------------------------------------------+
+; Interconnect Usage Summary                          ;
++----------------------------+------------------------+
+; Interconnect Resource Type ; Usage                  ;
++----------------------------+------------------------+
+; C4s                        ; 681 / 16,320 ( 4 % )   ;
+; Direct links               ; 182 / 21,944 ( < 1 % ) ;
+; Global clocks              ; 5 / 8 ( 62 % )         ;
+; LAB clocks                 ; 69 / 240 ( 28 % )      ;
+; LUT chains                 ; 14 / 5,382 ( < 1 % )   ;
+; Local interconnects        ; 1,202 / 21,944 ( 5 % ) ;
+; M4K buffers                ; 54 / 720 ( 7 % )       ;
+; R4s                        ; 575 / 14,640 ( 3 % )   ;
++----------------------------+------------------------+
+
+
++----------------------------------------------------------------------------+
+; LAB Logic Elements                                                         ;
++--------------------------------------------+-------------------------------+
+; Number of Logic Elements  (Average = 6.94) ; Number of LABs  (Total = 129) ;
++--------------------------------------------+-------------------------------+
+; 1                                          ; 13                            ;
+; 2                                          ; 17                            ;
+; 3                                          ; 7                             ;
+; 4                                          ; 1                             ;
+; 5                                          ; 13                            ;
+; 6                                          ; 2                             ;
+; 7                                          ; 0                             ;
+; 8                                          ; 6                             ;
+; 9                                          ; 2                             ;
+; 10                                         ; 68                            ;
++--------------------------------------------+-------------------------------+
+
+
++--------------------------------------------------------------------+
+; LAB-wide Signals                                                   ;
++------------------------------------+-------------------------------+
+; LAB-wide Signals  (Average = 2.71) ; Number of LABs  (Total = 129) ;
++------------------------------------+-------------------------------+
+; 1 Async. clear                     ; 111                           ;
+; 1 Clock                            ; 122                           ;
+; 1 Clock enable                     ; 71                            ;
+; 1 Sync. clear                      ; 11                            ;
+; 1 Sync. load                       ; 14                            ;
+; 2 Async. clears                    ; 2                             ;
+; 2 Clock enables                    ; 16                            ;
+; 2 Clocks                           ; 3                             ;
++------------------------------------+-------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; LAB Signals Sourced                                                         ;
++---------------------------------------------+-------------------------------+
+; Number of Signals Sourced  (Average = 7.18) ; Number of LABs  (Total = 129) ;
++---------------------------------------------+-------------------------------+
+; 0                                           ; 0                             ;
+; 1                                           ; 12                            ;
+; 2                                           ; 18                            ;
+; 3                                           ; 7                             ;
+; 4                                           ; 1                             ;
+; 5                                           ; 13                            ;
+; 6                                           ; 2                             ;
+; 7                                           ; 0                             ;
+; 8                                           ; 6                             ;
+; 9                                           ; 1                             ;
+; 10                                          ; 59                            ;
+; 11                                          ; 4                             ;
+; 12                                          ; 2                             ;
+; 13                                          ; 1                             ;
+; 14                                          ; 1                             ;
+; 15                                          ; 0                             ;
+; 16                                          ; 0                             ;
+; 17                                          ; 2                             ;
++---------------------------------------------+-------------------------------+
+
+
++---------------------------------------------------------------------------------+
+; LAB Signals Sourced Out                                                         ;
++-------------------------------------------------+-------------------------------+
+; Number of Signals Sourced Out  (Average = 5.49) ; Number of LABs  (Total = 129) ;
++-------------------------------------------------+-------------------------------+
+; 0                                               ; 0                             ;
+; 1                                               ; 22                            ;
+; 2                                               ; 18                            ;
+; 3                                               ; 5                             ;
+; 4                                               ; 6                             ;
+; 5                                               ; 21                            ;
+; 6                                               ; 8                             ;
+; 7                                               ; 4                             ;
+; 8                                               ; 9                             ;
+; 9                                               ; 9                             ;
+; 10                                              ; 24                            ;
+; 11                                              ; 2                             ;
+; 12                                              ; 0                             ;
+; 13                                              ; 0                             ;
+; 14                                              ; 0                             ;
+; 15                                              ; 1                             ;
++-------------------------------------------------+-------------------------------+
+
+
++------------------------------------------------------------------------------+
+; LAB Distinct Inputs                                                          ;
++----------------------------------------------+-------------------------------+
+; Number of Distinct Inputs  (Average = 10.18) ; Number of LABs  (Total = 129) ;
++----------------------------------------------+-------------------------------+
+; 0                                            ; 0                             ;
+; 1                                            ; 0                             ;
+; 2                                            ; 3                             ;
+; 3                                            ; 15                            ;
+; 4                                            ; 11                            ;
+; 5                                            ; 6                             ;
+; 6                                            ; 11                            ;
+; 7                                            ; 15                            ;
+; 8                                            ; 11                            ;
+; 9                                            ; 3                             ;
+; 10                                           ; 3                             ;
+; 11                                           ; 6                             ;
+; 12                                           ; 4                             ;
+; 13                                           ; 5                             ;
+; 14                                           ; 2                             ;
+; 15                                           ; 2                             ;
+; 16                                           ; 1                             ;
+; 17                                           ; 3                             ;
+; 18                                           ; 2                             ;
+; 19                                           ; 2                             ;
+; 20                                           ; 14                            ;
+; 21                                           ; 6                             ;
+; 22                                           ; 4                             ;
++----------------------------------------------+-------------------------------+
+
+
++-----------------+
+; Fitter Messages ;
++-----------------+
+Info: *******************************************************************
+Info: Running Quartus II Fitter
+    Info: Version 4.2 Build 176 01/06/2005 Service Pack 1 SJ Full Version
+    Info: Processing started: Mon Feb 14 17:58:10 2005
+Info: Command: quartus_fit --import_settings_files=off --export_settings_files=off aes_demo_cvdb -c aes_demo_cvdb
+Info: Selected device EP1C6T144C6 for design "aes_demo_cvdb"
+Info: Implementing parameter values for PLL "cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|pll"
+    Info: Implementing clock multiplication of 25, clock division of 22, and phase shift of 0 degrees (0 ps) for cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0 port
+    Warning: Can't achieve requested value multiplication of 3071  for clock output cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0 of parameter multiplication factor -- achieved value of multiplication of 25 
+    Warning: Can't achieve requested value division of 2700  for clock output cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0 of parameter division factor -- achieved value of division of 22 
+Info: Fitter is performing an Auto Fit compilation, which may decrease Fitter effort to reduce compilation time
+Info: Device migration not selected. If you intend to use device migration later, you may need to change the pin assignments as they may be incompatible with other devices. 
+    Info: Device EP1C3T144C6 is compatible
+Info: Completed LVDS Placement Operation Initializations
+Info: No exact pin location assignment(s) for 4 pins of 12 total pins
+    Info: Pin led[7] not assigned to an exact location on the device
+    Info: Pin led[6] not assigned to an exact location on the device
+    Info: Pin led[5] not assigned to an exact location on the device
+    Info: Pin led[4] not assigned to an exact location on the device
+Info: Detected fmax, tsu, tco, and/or tpd requirements -- optimizing circuit to achieve only the specified requirements
+Info: Performing register packing on registers with non-logic cell location assignments
+Info: Completed register packing on registers with non-logic cell location assignments
+Info: Completed User Assigned Global Signals Promotion Operation
+Info: Completed Regular LVDS Placement Operation
+Info: Promoted PLL clock signals
+    Info: Promoted signal "cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component|_clk0" to use global clock
+Info: Completed PLL Placement Operation
+Info: Automatically promoted signal "aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_now" to use Global clock
+Info: Automatically promoted signal "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|reset_fifo" to use Global clock
+Info: Automatically promoted some destinations of signal "aes_reset:inst_reset|system_reset" to use Global clock
+    Info: Destination "aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_now" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[22]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[21]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[20]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[19]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[18]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[17]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[16]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[15]" may be non-global or may not use global clock
+    Info: Destination "led:inst_led|count[14]" may be non-global or may not use global clock
+    Info: Limited to 10 non-global destinations
+Info: Automatically promoted signal "reset_n" to use Global clock
+Info: Pin "reset_n" drives global clock, but is not placed in a dedicated clock pin position
+Info: Completed Auto Global Promotion Operation
+Info: Completed Flexible LVDS Placement Operation
+Info: Starting register packing
+Info: Started Fast Input/Output/OE register processing
+Info: Finished Fast Input/Output/OE register processing
+Info: Fitter is using Normal packing mode for logic elements with Auto setting for Auto Packed Registers logic option
+Info: Moving registers into I/O cells, LUTs, and RAM blocks to improve timing and density
+Info: Finished moving registers into I/O cells, LUTs, and RAM blocks
+Info: Finished register packing
+Info: Statistics of I/O pins that use the same VCCIO and VREF, before I/O pin placement
+    Info: Number of I/O pins in group: 4 (unused VREF, 3.30 VCCIO, 0 input, 4 output, 0 bidirectional)
+        Info: I/O standards used: LVTTL.
+Info: I/O bank details before I/O pin placement
+    Info: Statistics of I/O banks
+        Info: I/O bank number 1 does not use VREF pins and has 3.30V VCCIO pins. 7 total pin(s) used --  15 pins available
+        Info: I/O bank number 2 does not use VREF pins and has unused VCCIO pins. 0 total pin(s) used --  26 pins available
+        Info: I/O bank number 3 does not use VREF pins and has 2.50V VCCIO pins. 5 total pin(s) used --  19 pins available
+        Info: I/O bank number 4 does not use VREF pins and has unused VCCIO pins. 0 total pin(s) used --  26 pins available
+Info: Fitter placement preparation operations beginning
+Info: Fitter placement preparation operations ending: elapsed time = 0 seconds
+Info: Fitter placement operations beginning
+Info: Fitter placement was successful
+Info: Estimated most critical path is register to register delay of 5.041 ns
+    Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LAB_X13_Y7; Fanout = 1; REG Node = 'aes_tx_phy_fifo:utx2|sub_data[4]'
+    Info: 2: + IC(0.983 ns) + CELL(0.340 ns) = 1.323 ns; Loc. = LAB_X11_Y6; Fanout = 1; COMB Node = 'aes_tx_phy_fifo:utx2|Mux~324'
+    Info: 3: + IC(0.285 ns) + CELL(0.225 ns) = 1.833 ns; Loc. = LAB_X11_Y6; Fanout = 1; COMB Node = 'aes_tx_phy_fifo:utx2|Mux~325'
+    Info: 4: + IC(0.925 ns) + CELL(0.088 ns) = 2.846 ns; Loc. = LAB_X10_Y7; Fanout = 1; COMB Node = 'aes_tx_phy_fifo:utx2|Mux~322'
+    Info: 5: + IC(0.285 ns) + CELL(0.225 ns) = 3.356 ns; Loc. = LAB_X10_Y7; Fanout = 1; COMB Node = 'aes_tx_phy_fifo:utx2|Mux~323'
+    Info: 6: + IC(0.056 ns) + CELL(0.454 ns) = 3.866 ns; Loc. = LAB_X10_Y7; Fanout = 2; COMB Node = 'aes_tx_phy_fifo:utx2|Mux~444'
+    Info: 7: + IC(0.422 ns) + CELL(0.088 ns) = 4.376 ns; Loc. = LAB_X10_Y7; Fanout = 1; COMB Node = 'aes_tx_phy_fifo:utx2|Select~2447'
+    Info: 8: + IC(0.097 ns) + CELL(0.568 ns) = 5.041 ns; Loc. = LAB_X10_Y7; Fanout = 7; REG Node = 'aes_tx_phy_fifo:utx2|parity'
+    Info: Total cell delay = 1.988 ns ( 39.44 % )
+    Info: Total interconnect delay = 3.053 ns ( 60.56 % )
+Info: Estimated interconnect usage is 5% of the available device resources
+Info: Fitter placement operations ending: elapsed time = 5 seconds
+Info: Fitter routing operations beginning
+Info: Fitter routing operations ending: elapsed time = 5 seconds
+Info: Fitter performed an Auto Fit compilation. Optimizations were skipped to reduce compilation time.
+Info: Completed Fixed Delay Chain Operation
+Info: Started post-fitting delay annotation
+Info: Delay annotation completed successfully
+Info: Completed Auto Delay Chain Operation
+Info: Node aes_reset:inst_reset|system_reset uses non-global routing resources to route signals to global destination nodes
+    Info: Port clear -- assigned as a global for destination node aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|oe -- routed using non-global resources
+Info: Node aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|reset_fifo uses non-global routing resources to route signals to global destination nodes
+    Info: Port clear -- assigned as a global for destination node fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty -- routed using non-global resources
+Warning: Following 4 pins have nothing, GND, or VCC driving datain port -- changes to this connectivity may change fitting results
+    Info: Pin led[7] has GND driving its datain port
+    Info: Pin led[6] has GND driving its datain port
+    Info: Pin led[5] has GND driving its datain port
+    Info: Pin led[4] has GND driving its datain port
+Info: Quartus II Fitter was successful. 0 errors, 3 warnings
+    Info: Processing ended: Mon Feb 14 17:58:56 2005
+    Info: Elapsed time: 00:00:52
+
+

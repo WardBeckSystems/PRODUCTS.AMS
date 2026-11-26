@@ -1,0 +1,161 @@
+# Copyright (C) 1991-2004 Altera Corporation
+# Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+# support information,  device programming or simulation file,  and any other
+# associated  documentation or information  provided by  Altera  or a partner
+# under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+# to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+# other  use  of such  megafunction  design,  netlist,  support  information,
+# device programming or simulation file,  or any other  related documentation
+# or information  is prohibited  for  any  other purpose,  including, but not
+# limited to  modification,  reverse engineering,  de-compiling, or use  with
+# any other  silicon devices,  unless such use is  explicitly  licensed under
+# a separate agreement with  Altera  or a megafunction partner.  Title to the
+# intellectual property,  including patents,  copyrights,  trademarks,  trade
+# secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+# support  information,  device programming or simulation file,  or any other
+# related documentation or information provided by  Altera  or a megafunction
+# partner, remains with Altera, the megafunction partner, or their respective
+# licensors. No other licenses, including any licenses needed under any third
+# party's intellectual property, are provided herein.
+
+
+# The default values for assignments are stored in the file
+#		aes_demo_svdb_assignment_defaults.qdf
+# If this file doesn't exist, and for assignments not listed, see file
+#		assignment_defaults.qdf
+
+# Altera recommends that you do not modify this file. This
+# file is updated automatically by the Quartus II software
+# and any changes you make may be lost or overwritten.
+
+
+# Project-Wide Assignments
+# ========================
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 4.1
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "17:52:36  JULY 26, 2004"
+set_global_assignment -name LAST_QUARTUS_VERSION "4.2 SP1"
+set_global_assignment -name VERILOG_FILE ../../source/aes_receiver.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_reset.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_word_aligner.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_pll.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_tx_phy_fifo.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_channel_status_block.v
+set_global_assignment -name VERILOG_FILE ../../source/fifo.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_formatter.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_rxsample.v
+set_global_assignment -name VERILOG_FILE ../../source/led.v
+set_global_assignment -name VERILOG_FILE ../../source/pll_tx.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_vcxo_control.v
+set_global_assignment -name VERILOG_FILE ../../source/aes_demo_svdb.v
+
+# Pin & Location Assignments
+# ==========================
+set_location_assignment PIN_T31 -to vcxo_out
+set_location_assignment PIN_V27 -to rxclk_out
+set_location_assignment PIN_B18 -to clk_in
+set_location_assignment PIN_G14 -to reset_n
+set_location_assignment PIN_AC24 -to aes_out
+set_location_assignment PIN_K8 -to pwm_out
+set_location_assignment PIN_AB31 -to aes_in
+set_location_assignment PIN_H21 -to txd_from_the_uart_0
+set_location_assignment PIN_E24 -to rxd_to_the_uart_0
+set_location_assignment PIN_D27 -to in_port_to_the_pio_pb[0]
+set_location_assignment PIN_F25 -to in_port_to_the_pio_pb[1]
+set_location_assignment PIN_H23 -to in_port_to_the_pio_pb[2]
+set_location_assignment PIN_F23 -to in_port_to_the_pio_pb[3]
+set_location_assignment PIN_E28 -to in_port_to_the_pio_pb[4]
+set_location_assignment PIN_E29 -to in_port_to_the_pio_pb[5]
+set_location_assignment PIN_C31 -to in_port_to_the_pio_pb[6]
+set_location_assignment PIN_D30 -to in_port_to_the_pio_pb[7]
+set_location_assignment PIN_E27 -to in_port_to_the_pio_sw[0]
+set_location_assignment PIN_F26 -to in_port_to_the_pio_sw[1]
+set_location_assignment PIN_J23 -to in_port_to_the_pio_sw[2]
+set_location_assignment PIN_K23 -to in_port_to_the_pio_sw[3]
+set_location_assignment PIN_B30 -to in_port_to_the_pio_sw[4]
+set_location_assignment PIN_M23 -to in_port_to_the_pio_sw[5]
+set_location_assignment PIN_C30 -to in_port_to_the_pio_sw[6]
+set_location_assignment PIN_F27 -to in_port_to_the_pio_sw[7]
+set_location_assignment PIN_G25 -to mk2069_clrn
+set_location_assignment PIN_H25 -to ics660_sel[0]
+set_location_assignment PIN_H24 -to ics660_sel[1]
+set_location_assignment PIN_H27 -to ics660_sel[2]
+set_location_assignment PIN_H26 -to ics660_sel[3]
+set_location_assignment PIN_AG18 -to ddr_clk_fb_out
+set_location_assignment PIN_AK19 -to ddr_clk_fb_in
+set_location_assignment PIN_G23 -to led[0]
+set_location_assignment PIN_D28 -to led[1]
+set_location_assignment PIN_E26 -to led[2]
+set_location_assignment PIN_G24 -to led[3]
+set_location_assignment PIN_D29 -to led[4]
+set_location_assignment PIN_J22 -to led[5]
+set_location_assignment PIN_G25 -to mk2064_clrn
+set_location_assignment PIN_L23 -to led[6]
+set_location_assignment PIN_B31 -to led[7]
+set_location_assignment PIN_A21 -to clk_rx
+set_location_assignment PIN_D21 -to clk_tx
+set_location_assignment PIN_M28 -to mk2069_fv[0]
+set_location_assignment PIN_M27 -to mk2069_fv[1]
+set_location_assignment PIN_M26 -to mk2069_fv[2]
+set_location_assignment PIN_M25 -to mk2069_fv[3]
+set_location_assignment PIN_L27 -to mk2069_fv[4]
+set_location_assignment PIN_L26 -to mk2069_fv[5]
+set_location_assignment PIN_L25 -to mk2069_fv[6]
+set_location_assignment PIN_L24 -to mk2069_fv[7]
+set_location_assignment PIN_K25 -to mk2069_fv[8]
+set_location_assignment PIN_K24 -to mk2069_fv[9]
+set_location_assignment PIN_J25 -to mk2069_fv[10]
+set_location_assignment PIN_J24 -to mk2069_fv[11]
+set_location_assignment PIN_G26 -to mk2069_ld
+set_location_assignment PIN_R28 -to mk2069_rv[0]
+set_location_assignment PIN_R27 -to mk2069_rv[1]
+set_location_assignment PIN_P28 -to mk2069_rv[2]
+set_location_assignment PIN_P27 -to mk2069_rv[3]
+set_location_assignment PIN_R24 -to mk2069_rv[4]
+set_location_assignment PIN_P24 -to mk2069_rv[5]
+set_location_assignment PIN_P26 -to mk2069_rv[6]
+set_location_assignment PIN_P25 -to mk2069_rv[7]
+set_location_assignment PIN_N28 -to mk2069_rv[8]
+set_location_assignment PIN_N27 -to mk2069_rv[9]
+set_location_assignment PIN_N26 -to mk2069_rv[10]
+set_location_assignment PIN_N25 -to mk2069_rv[11]
+set_location_assignment PIN_K28 -to mk2069_sv[0]
+set_location_assignment PIN_L28 -to mk2069_sv[1]
+
+# Analysis & Synthesis Assignments
+# ================================
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 1020
+set_global_assignment -name DEVICE_FILTER_SPEED_GRADE 6
+set_global_assignment -name FAMILY "Stratix GX"
+set_global_assignment -name TOP_LEVEL_ENTITY aes_demo_svdb
+set_global_assignment -name AUTO_ENABLE_SMART_COMPILE off
+
+# Fitter Assignments
+# ==================
+set_global_assignment -name DEVICE EP1SGX25FF1020C6ES
+set_global_assignment -name STRATIX_CONFIGURATION_SCHEME "FAST PASSIVE PARALLEL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_NWS_NRS_NCS_CS_AFTER_CONFIGURATION "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_RDYNBUSY_AFTER_CONFIGURATION "AS OUTPUT DRIVING AN UNSPECIFIED SIGNAL"
+set_global_assignment -name RESERVE_DATA7_THROUGH_DATA1_AFTER_CONFIGURATION "AS INPUT TRI-STATED"
+set_instance_assignment -name IO_STANDARD LVDS -to aes_out
+set_instance_assignment -name IO_STANDARD LVDS -to aes_in
+
+# Assembler Assignments
+# =====================
+set_global_assignment -name ON_CHIP_BITSTREAM_DECOMPRESSION OFF
+set_global_assignment -name STRATIX_CONFIGURATION_DEVICE EPC16
+set_global_assignment -name GENERATE_TTF_FILE ON
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+
+# Simulator Assignments
+# =====================
+set_global_assignment -name GLITCH_INTERVAL 1
+
+# SignalTap II Assignments
+# ========================
+set_global_assignment -name ENABLE_SIGNALTAP off
+set_global_assignment -name USE_SIGNALTAP_FILE "C:\\temp\\temp\\auk_aes\\quartus\\stp1.stp"
+
+# LogicLock Region Assignments
+# ============================
+set_global_assignment -name LOGICLOCK_INCREMENTAL_COMPILE_ASSIGNMENT off

@@ -1,0 +1,59 @@
+                        .module sharc.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\sharc.c
+ 0000                   .dbfunc e init_SHARC _init_SHARC fV
+                        .even
+ 0000           _init_SHARC::
+ 0000                   .dbline -1
+ 0000                   .dbline 8
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; void init_SHARC(void);
+ 0000           ; void SHARC_RESET(unsigned int delay);
+ 0000           ; 
+ 0000           ; /******************************************************************/
+ 0000           ; void init_SHARC(void)
+ 0000           ; {
+ 0000                   .dbline 9
+ 0000           ;  (SHARC_RESET_PORT) |= (sharc_reset);          // take the SHARC out of reset
+ 0000 979A              sbi 0x12,7
+ 0002                   .dbline -2
+ 0002           L1:
+ 0002                   .dbline 0 ; func end
+ 0002 0895              ret
+ 0004                   .dbend
+ 0004                   .dbfunc e SHARC_RESET _SHARC_RESET fV
+ 0004           ;          delay -> R10,R11
+                        .even
+ 0004           _SHARC_RESET::
+ 0004 AA92              st -y,R10
+ 0006 BA92              st -y,R11
+ 0008 5801              movw R10,R16
+ 000A                   .dbline -1
+ 000A                   .dbline 13
+ 000A           ; }
+ 000A           ; /*****************************************************************/
+ 000A           ; void SHARC_RESET(unsigned int delay)
+ 000A           ; {
+ 000A                   .dbline 14
+ 000A           ;  (SHARC_RESET_PORT) &= ~(sharc_reset);          // reset the SHARC
+ 000A 9798              cbi 0x12,7
+ 000C                   .dbline 15
+ 000C           ;  wait(delay);
+ 000C 8501              movw R16,R10
+ 000E 0E940000          xcall _wait
+ 0012                   .dbline 16
+ 0012           ;  (SHARC_RESET_PORT) |= (sharc_reset);           // take the SHARC out of reset
+ 0012 979A              sbi 0x12,7
+ 0014                   .dbline -2
+ 0014           L2:
+ 0014                   .dbline 0 ; func end
+ 0014 B990              ld R11,y+
+ 0016 A990              ld R10,y+
+ 0018 0895              ret
+ 001A                   .dbsym r delay 10 i
+ 001A                   .dbend
+ 001A           ; }
+ 001A           ; /*****************************************************************/
+ 001A           ; 
+ 001A           ; 

@@ -1,0 +1,453 @@
+                        .module uart0.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0000           _uart_sort_data0::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0001                   .dbsym e uart_sort_data0 _uart_sort_data0 c
+ 0001           _uart_new_data_sorted0::
+ 0001                   .blkb 1
+                        .area idata
+ 0001 00                .byte 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0002                   .dbsym e uart_new_data_sorted0 _uart_new_data_sorted0 c
+ 0002           _uart_rx_index0::
+ 0002                   .blkb 1
+                        .area idata
+ 0002 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0003                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0003                   .dbsym e uart_rx_index0 _uart_rx_index0 c
+ 0003           _uart_tx_index0::
+ 0003                   .blkb 1
+                        .area idata
+ 0003 00                .byte 0
+                        .area data(ram, con, rel)
+ 0004                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0004                   .dbsym e uart_tx_index0 _uart_tx_index0 c
+ 0004           _uart_received0::
+ 0004                   .blkb 1
+                        .area idata
+ 0004 00                .byte 0
+                        .area data(ram, con, rel)
+ 0005                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0005                   .dbsym e uart_received0 _uart_received0 c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0000                   .dbfunc e uart0_init _uart0_init fV
+                        .even
+ 0000           _uart0_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 26
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; unsigned char uart_rx_data0, uart_tx_data0;
+ 0000           ; unsigned char uart_sort_data0 = NO, uart_new_data_sorted0 = NO;
+ 0000           ; unsigned char uart_rx_buffer0[UART_RECEIVE_BUFFER_SIZE];
+ 0000           ; unsigned char uart_rx_index0 = UART_RECEIVE_BUFFER, uart_tx_index0 = 0;
+ 0000           ; unsigned char uart_received0 = 0;
+ 0000           ; 
+ 0000           ; void uart0_init(void);
+ 0000           ; void UART0_disable(void);
+ 0000           ; void UART0_enable(void);
+ 0000           ; unsigned char UART0_receive(void);
+ 0000           ; void UART0_RX_RESET(void);
+ 0000           ; void UART0_transmit(unsigned char data);
+ 0000           ; void UART0_receive_buffer(unsigned char data);
+ 0000           ; 
+ 0000           ; 
+ 0000           ; /***************************************************************/
+ 0000           ; //UART0 initialisation
+ 0000           ; // desired baud rate: 9600
+ 0000           ; // actual: baud rate:9600 (0.0%)
+ 0000           ; // char size: 8 bit
+ 0000           ; // parity: Disabled
+ 0000           ; 
+ 0000           ; void uart0_init(void)
+ 0000           ; {
+ 0000                   .dbline 27
+ 0000           ;  UCSR0B = 0x00;        //disable while setting baud rate
+ 0000 2224              clr R2
+ 0002 2AB8              out 0xa,R2
+ 0004                   .dbline 28
+ 0004           ;  UCSR0A = 0x00;
+ 0004 2BB8              out 0xb,R2
+ 0006                   .dbline 29
+ 0006           ;  UCSR0C = 0x06;
+ 0006 86E0              ldi R24,6
+ 0008 80939500          sts 149,R24
+ 000C                   .dbline 30
+ 000C           ;  UBRR0L = 0x1F;        //set baud rate lo
+ 000C 8FE1              ldi R24,31
+ 000E 89B9              out 0x9,R24
+ 0010                   .dbline 31
+ 0010           ;  UBRR0H = 0x00;        //set baud rate hi
+ 0010 20929000          sts 144,R2
+ 0014                   .dbline 32
+ 0014           ;  UCSR0B = 0x98;
+ 0014 88E9              ldi R24,152
+ 0016 8AB9              out 0xa,R24
+ 0018                   .dbline 34
+ 0018           ; 
+ 0018           ;  (UART0_TX_PORT) |= (uart0_tx_pin);    //set U10 to be TX
+ 0018 80916200          lds R24,98
+ 001C 8860              ori R24,8
+ 001E 80936200          sts 98,R24
+ 0022                   .dbline 35
+ 0022           ;  (UART0_RX_PORT) &= ~(uart0_rx_pin);   //set U8 to be RX
+ 0022 80916200          lds R24,98
+ 0026 8B7F              andi R24,251
+ 0028 80936200          sts 98,R24
+ 002C                   .dbline -2
+ 002C           L1:
+ 002C                   .dbline 0 ; func end
+ 002C 0895              ret
+ 002E                   .dbend
+                        .area vector(rom, abs)
+                        .org 72
+ 0048 0C941700          jmp _uart0_rx_isr
+                        .area text(rom, con, rel)
+ 002E                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 002E                   .dbfunc e uart0_rx_isr _uart0_rx_isr fV
+                        .even
+ 002E           _uart0_rx_isr::
+ 002E 2A92              st -y,R2
+ 0030 8A93              st -y,R24
+ 0032 9A93              st -y,R25
+ 0034 EA93              st -y,R30
+ 0036 FA93              st -y,R31
+ 0038 2FB6              in R2,0x3f
+ 003A 2A92              st -y,R2
+ 003C                   .dbline -1
+ 003C                   .dbline 41
+ 003C           ;  
+ 003C           ; }
+ 003C           ; /*************************************************************/
+ 003C           ; #pragma interrupt_handler uart0_rx_isr:19
+ 003C           ; void uart0_rx_isr(void)
+ 003C           ; {
+ 003C                   .dbline 42
+ 003C           ;   uart_rx_data0 = UDR0;
+ 003C 2CB0              in R2,0xc
+ 003E 20920101          sts _uart_rx_data0,R2
+ 0042                   .dbline 44
+ 0042           ;  
+ 0042           ;   uart_new_data_sorted0++;
+ 0042 80910100          lds R24,_uart_new_data_sorted0
+ 0046 8F5F              subi R24,255    ; addi 1
+ 0048 80930100          sts _uart_new_data_sorted0,R24
+ 004C                   .dbline 45
+ 004C           ;   if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 004C 80910200          lds R24,_uart_rx_index0
+ 0050 8F3F              cpi R24,255
+ 0052 69F4              brne L3
+ 0054           X0:
+ 0054                   .dbline 45
+ 0054                   .dbline 46
+ 0054           ;          uart_rx_index0 = 0;
+ 0054 2224              clr R2
+ 0056 20920200          sts _uart_rx_index0,R2
+ 005A                   .dbline 47
+ 005A           ;          uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+ 005A 80E0              ldi R24,<_uart_rx_buffer0
+ 005C 90E0              ldi R25,>_uart_rx_buffer0
+ 005E E22D              mov R30,R2
+ 0060 FF27              clr R31
+ 0062 E80F              add R30,R24
+ 0064 F91F              adc R31,R25
+ 0066 20900101          lds R2,_uart_rx_data0
+ 006A 2082              std z+0,R2
+ 006C                   .dbline 48
+ 006C           ;          }
+ 006C 0FC0              xjmp L4
+ 006E           L3:
+ 006E                   .dbline 49
+ 006E           ;       else{
+ 006E                   .dbline 50
+ 006E           ;          uart_rx_index0++;
+ 006E 80910200          lds R24,_uart_rx_index0
+ 0072 8F5F              subi R24,255    ; addi 1
+ 0074 80930200          sts _uart_rx_index0,R24
+ 0078                   .dbline 51
+ 0078           ;          uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+ 0078 80E0              ldi R24,<_uart_rx_buffer0
+ 007A 90E0              ldi R25,>_uart_rx_buffer0
+ 007C E0910200          lds R30,_uart_rx_index0
+ 0080 FF27              clr R31
+ 0082 E80F              add R30,R24
+ 0084 F91F              adc R31,R25
+ 0086 20900101          lds R2,_uart_rx_data0
+ 008A 2082              std z+0,R2
+ 008C                   .dbline 52
+ 008C           ;          }
+ 008C           L4:
+ 008C                   .dbline -2
+ 008C           L2:
+ 008C                   .dbline 0 ; func end
+ 008C 2990              ld R2,y+
+ 008E 2FBE              out 0x3f,R2
+ 0090 F991              ld R31,y+
+ 0092 E991              ld R30,y+
+ 0094 9991              ld R25,y+
+ 0096 8991              ld R24,y+
+ 0098 2990              ld R2,y+
+ 009A 1895              reti
+ 009C                   .dbend
+ 009C                   .dbfunc e UART0_disable _UART0_disable fV
+                        .even
+ 009C           _UART0_disable::
+ 009C                   .dbline -1
+ 009C                   .dbline 56
+ 009C           ; }
+ 009C           ; /***************************************************************/
+ 009C           ; void UART0_disable(void)
+ 009C           ; {
+ 009C                   .dbline 57
+ 009C           ;   UCSR0B &= ~BIT7;
+ 009C 5798              cbi 0xa,7
+ 009E                   .dbline -2
+ 009E           L5:
+ 009E                   .dbline 0 ; func end
+ 009E 0895              ret
+ 00A0                   .dbend
+ 00A0                   .dbfunc e UART0_enable _UART0_enable fV
+                        .even
+ 00A0           _UART0_enable::
+ 00A0                   .dbline -1
+ 00A0                   .dbline 61
+ 00A0           ; }
+ 00A0           ; /***************************************************************/
+ 00A0           ; void UART0_enable(void)
+ 00A0           ; {
+ 00A0                   .dbline 62
+ 00A0           ;   UCSR0B |= BIT7;
+ 00A0 579A              sbi 0xa,7
+ 00A2                   .dbline -2
+ 00A2           L6:
+ 00A2                   .dbline 0 ; func end
+ 00A2 0895              ret
+ 00A4                   .dbend
+ 00A4                   .dbfunc e UART0_receive _UART0_receive fc
+ 00A4           ;          dummy -> R12
+ 00A4           ;              i -> R10
+                        .even
+ 00A4           _UART0_receive::
+ 00A4 AA92              st -y,R10
+ 00A6 CA92              st -y,R12
+ 00A8                   .dbline -1
+ 00A8                   .dbline 66
+ 00A8           ; }
+ 00A8           ; /****************************************************************/
+ 00A8           ; unsigned char UART0_receive(void)
+ 00A8           ; {
+ 00A8                   .dbline 71
+ 00A8           ;  unsigned char i;
+ 00A8           ;  unsigned char dummy;
+ 00A8           ;  
+ 00A8           ;       /* wait for data to be recieved */
+ 00A8           ;       if ((UCSR0A & BIT7) != 0){      //RXC0 is bit 7
+ 00A8 5F9B              sbis 0xb,7
+ 00AA 0CC0              rjmp L8
+ 00AC           X1:
+ 00AC                   .dbline 71
+ 00AC                   .dbline 73
+ 00AC           ;               /* get and return received data from buffer */
+ 00AC           ;               if ((UCSR0A & (BIT4|BIT3|BIT2)) == 0){ //Checking for Parity, Framing and Buffer Errors
+ 00AC 8BB1              in R24,0xb
+ 00AE 8C71              andi R24,28
+ 00B0 39F4              brne L10
+ 00B2           X2:
+ 00B2                   .dbline 73
+ 00B2                   .dbline 74
+ 00B2           ;                  i = UDR0;
+ 00B2 ACB0              in R10,0xc
+ 00B4                   .dbline 75
+ 00B4           ;                  uart_received0++;
+ 00B4 80910400          lds R24,_uart_received0
+ 00B8 8F5F              subi R24,255    ; addi 1
+ 00BA 80930400          sts _uart_received0,R24
+ 00BE                   .dbline 76
+ 00BE           ;                  }
+ 00BE 02C0              xjmp L11
+ 00C0           L10:
+ 00C0                   .dbline 77
+ 00C0           ;               else{
+ 00C0                   .dbline 78
+ 00C0           ;                       dummy = UDR0;
+ 00C0 CCB0              in R12,0xc
+ 00C2                   .dbline 79
+ 00C2           ;                       UART0_RX_RESET();                       //restart UART0 receiver
+ 00C2 04D0              xcall _UART0_RX_RESET
+ 00C4                   .dbline 80
+ 00C4           ;                       }
+ 00C4           L11:
+ 00C4                   .dbline 81
+ 00C4           ;       }
+ 00C4           L8:
+ 00C4                   .dbline 82
+ 00C4           ;  return i;
+ 00C4 0A2D              mov R16,R10
+ 00C6                   .dbline -2
+ 00C6           L7:
+ 00C6                   .dbline 0 ; func end
+ 00C6 C990              ld R12,y+
+ 00C8 A990              ld R10,y+
+ 00CA 0895              ret
+ 00CC                   .dbsym r dummy 12 c
+ 00CC                   .dbsym r i 10 c
+ 00CC                   .dbend
+ 00CC                   .dbfunc e UART0_RX_RESET _UART0_RX_RESET fV
+                        .even
+ 00CC           _UART0_RX_RESET::
+ 00CC                   .dbline -1
+ 00CC                   .dbline 86
+ 00CC           ; }
+ 00CC           ; /****************************************************************/
+ 00CC           ; void UART0_RX_RESET(void)
+ 00CC           ; {
+ 00CC                   .dbline 87
+ 00CC           ;  UCSR0B &= ~BIT4;                     //disable RXEN
+ 00CC 5498              cbi 0xa,4
+ 00CE                   .dbline 88
+ 00CE           ;  wait(500);
+ 00CE 04EF              ldi R16,500
+ 00D0 11E0              ldi R17,1
+ 00D2 0E940000          xcall _wait
+ 00D6                   .dbline 89
+ 00D6           ;  UCSR0B |= BIT4;                      //enable RXEN
+ 00D6 549A              sbi 0xa,4
+ 00D8                   .dbline -2
+ 00D8           L12:
+ 00D8                   .dbline 0 ; func end
+ 00D8 0895              ret
+ 00DA                   .dbend
+ 00DA                   .dbfunc e UART0_transmit _UART0_transmit fV
+ 00DA           ;           data -> R16
+                        .even
+ 00DA           _UART0_transmit::
+ 00DA                   .dbline -1
+ 00DA                   .dbline 93
+ 00DA           ; }             
+ 00DA           ; /****************************************************************/
+ 00DA           ; void UART0_transmit(unsigned char data)
+ 00DA           ; {
+ 00DA                   .dbline 94
+ 00DA           ;  if ((UCSR0A & BIT5) != 0){     // UDRE0 is bit 5, buffer is empty?
+ 00DA 5D9B              sbis 0xb,5
+ 00DC 06C0              rjmp L14
+ 00DE           X3:
+ 00DE                   .dbline 94
+ 00DE                   .dbline 95
+ 00DE           ;       UDR0 = data;
+ 00DE 0CB9              out 0xc,R16
+ 00E0                   .dbline 96
+ 00E0           ;       uart_tx_data0++;
+ 00E0 80910001          lds R24,_uart_tx_data0
+ 00E4 8F5F              subi R24,255    ; addi 1
+ 00E6 80930001          sts _uart_tx_data0,R24
+ 00EA                   .dbline 97
+ 00EA           ;       }
+ 00EA           L14:
+ 00EA                   .dbline -2
+ 00EA           L13:
+ 00EA                   .dbline 0 ; func end
+ 00EA 0895              ret
+ 00EC                   .dbsym r data 16 c
+ 00EC                   .dbend
+ 00EC                   .dbfunc e UART0_receive_buffer _UART0_receive_buffer fV
+ 00EC           ;           data -> R16
+                        .even
+ 00EC           _UART0_receive_buffer::
+ 00EC                   .dbline -1
+ 00EC                   .dbline 101
+ 00EC           ; }
+ 00EC           ; /*************************************************************/
+ 00EC           ; void UART0_receive_buffer(unsigned char data)
+ 00EC           ; {
+ 00EC                   .dbline 102
+ 00EC           ;  if (uart_received0 != 0){
+ 00EC 20900400          lds R2,_uart_received0
+ 00F0 2220              tst R2
+ 00F2 29F1              breq L17
+ 00F4           X4:
+ 00F4                   .dbline 102
+ 00F4                   .dbline 103
+ 00F4           ;       uart_received0--;
+ 00F4 822D              mov R24,R2
+ 00F6 8150              subi R24,1
+ 00F8 80930400          sts _uart_received0,R24
+ 00FC                   .dbline 104
+ 00FC           ;       uart_new_data_sorted0++;
+ 00FC 80910100          lds R24,_uart_new_data_sorted0
+ 0100 8F5F              subi R24,255    ; addi 1
+ 0102 80930100          sts _uart_new_data_sorted0,R24
+ 0106                   .dbline 105
+ 0106           ;       if (uart_rx_index0 == UART_RECEIVE_BUFFER){
+ 0106 80910200          lds R24,_uart_rx_index0
+ 010A 8F3F              cpi R24,255
+ 010C 59F4              brne L19
+ 010E           X5:
+ 010E                   .dbline 105
+ 010E                   .dbline 106
+ 010E           ;          uart_rx_index0 = 0;
+ 010E 2224              clr R2
+ 0110 20920200          sts _uart_rx_index0,R2
+ 0114                   .dbline 107
+ 0114           ;          uart_rx_buffer0[uart_rx_index0] = data;
+ 0114 80E0              ldi R24,<_uart_rx_buffer0
+ 0116 90E0              ldi R25,>_uart_rx_buffer0
+ 0118 E22D              mov R30,R2
+ 011A FF27              clr R31
+ 011C E80F              add R30,R24
+ 011E F91F              adc R31,R25
+ 0120 0083              std z+0,R16
+ 0122                   .dbline 108
+ 0122           ;          }
+ 0122 0DC0              xjmp L20
+ 0124           L19:
+ 0124                   .dbline 109
+ 0124           ;       else{
+ 0124                   .dbline 110
+ 0124           ;          uart_rx_index0++;
+ 0124 80910200          lds R24,_uart_rx_index0
+ 0128 8F5F              subi R24,255    ; addi 1
+ 012A 80930200          sts _uart_rx_index0,R24
+ 012E                   .dbline 111
+ 012E           ;          uart_rx_buffer0[uart_rx_index0] = data;
+ 012E 80E0              ldi R24,<_uart_rx_buffer0
+ 0130 90E0              ldi R25,>_uart_rx_buffer0
+ 0132 E0910200          lds R30,_uart_rx_index0
+ 0136 FF27              clr R31
+ 0138 E80F              add R30,R24
+ 013A F91F              adc R31,R25
+ 013C 0083              std z+0,R16
+ 013E                   .dbline 112
+ 013E           ;          }
+ 013E           L20:
+ 013E                   .dbline 113
+ 013E           ;       }
+ 013E           L17:
+ 013E                   .dbline -2
+ 013E           L16:
+ 013E                   .dbline 0 ; func end
+ 013E 0895              ret
+ 0140                   .dbsym r data 16 c
+ 0140                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\v105\uart0.c
+ 0000           _uart_rx_buffer0::
+ 0000                   .blkb 256
+ 0100                   .dbsym e uart_rx_buffer0 _uart_rx_buffer0 A[256:256]c
+ 0100           _uart_tx_data0::
+ 0100                   .blkb 1
+ 0101                   .dbsym e uart_tx_data0 _uart_tx_data0 c
+ 0101           _uart_rx_data0::
+ 0101                   .blkb 1
+ 0102                   .dbsym e uart_rx_data0 _uart_rx_data0 c
+ 0102           ; }

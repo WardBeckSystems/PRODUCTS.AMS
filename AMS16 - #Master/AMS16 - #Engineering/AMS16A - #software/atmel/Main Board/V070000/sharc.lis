@@ -1,0 +1,42 @@
+                        .module sharc.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\sharc.c
+ 0000                   .dbfunc e SHARC_RESET _SHARC_RESET fV
+ 0000           ;          delay -> R10,R11
+                        .even
+ 0000           _SHARC_RESET::
+ 0000 AA92              st -y,R10
+ 0002 BA92              st -y,R11
+ 0004 5801              movw R10,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 11
+ 0006           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0006           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0006           ; 
+ 0006           ; #include "common.h"
+ 0006           ; #include "sharc.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * reset SHARC for a period
+ 0006           ;  */
+ 0006           ; void SHARC_RESET(unsigned int delay)
+ 0006           ; {
+ 0006                   .dbline 12
+ 0006           ;    (SHARC_RESET_PORT) &= ~(sharc_reset);        // reset the SHARC
+ 0006 9798              cbi 0x12,7
+ 0008                   .dbline 13
+ 0008           ;    wait(delay);
+ 0008 8501              movw R16,R10
+ 000A 0E940000          xcall _wait
+ 000E                   .dbline 14
+ 000E           ;    (SHARC_RESET_PORT) |= (sharc_reset);                 // take the SHARC out of reset
+ 000E 979A              sbi 0x12,7
+ 0010                   .dbline -2
+ 0010           L1:
+ 0010                   .dbline 0 ; func end
+ 0010 B990              ld R11,y+
+ 0012 A990              ld R10,y+
+ 0014 0895              ret
+ 0016                   .dbsym r delay 10 i
+ 0016                   .dbend
+ 0016           ; }

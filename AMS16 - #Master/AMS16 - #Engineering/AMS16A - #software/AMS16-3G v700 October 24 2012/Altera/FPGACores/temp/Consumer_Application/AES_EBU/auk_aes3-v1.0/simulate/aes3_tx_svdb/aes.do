@@ -1,0 +1,54 @@
+########################################################
+# create work directory
+#######################################################
+# In verilog everything goes in the same library work
+
+
+
+
+
+
+#create library work
+vlib work
+
+#map library work
+vmap work work
+
+# Compile the test-bench and all the modules below it into the library work
+
+vlog ./../../tb/aes_tx_tb_svdb.v ./../../source/aes_tx_svdb.v ./../../source/ramp.v ./../../source/aes_tx_phy_fifo.v ./../../source/led.v
+vlog ./../../source/pll_tx.v ./../../source/aes_reset.v 
+#compile altera's lpm in work ONLY USED FOR SE version of Modelsim
+#vlog $env(QUARTUS_ROOTDIR)/eda/sim_lib/altera_mf.v
+#vlog $env(QUARTUS_ROOTDIR)/eda/sim_lib/220model.v
+
+
+##########
+# Simulate
+##########
+#command line for Modelsim SE
+#vsim -t ps work.aes_tx_tb_svdb
+vsim -t ps -L altera_mf_ver work.aes_tx_tb_svdb
+do wave_k.do
+
+
+#virtual type {{0b11101000 Z0} {0b00010111 Z1} {0b11011000 Y0} {0b00100111 Y1} {0b10111000 X0} {0b01000111 X1}} preamble_type
+#virtual function {(preamble_type)/aes_input_tb/utx2/preamble_pulses} myconvertedsignal
+
+
+#virtual type {{0b11101000 Z0} {0b00010111 Z1} {0b11011000 Y0} {0b00100111 Y1} {0b10111000 X0} {0b01000111 X1} {default data}} preamble
+#virtual function {(preamble)/aes_input_tb/inst_gxb_rxsample/dout} extracted_data
+
+#add wave /aes_input_tb/utx2/myconvertedsignal
+#add wave /aes_input_tb/inst_gxb_rxsample/extracted_data
+
+
+run 3ms
+
+
+
+
+
+
+
+

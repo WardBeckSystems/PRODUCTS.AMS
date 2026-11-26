@@ -1,0 +1,139 @@
+/*
+ * Copyright (C) 2001, 2002 Analog Devices, Inc. All Rights Reserved.
+ */
+
+/*
+ * VCSE_IName.idl defines the standard interface VCSE::IName.
+ */
+
+#ifndef __VCSE_IName_IDL__
+#define __VCSE_IName_IDL__
+
+namespace VCSE {
+   /**
+    * VCSE::IName is a standard interface that any component may choose to implement. 
+    * Its purpose is to provide a means for code holding only an interface to obtain 
+    * a meaningful name for the component that provided the interface. It also 
+    * provides the means by which a client can set a meaningful name so that 
+    * the client can, for instance, dsitinguish between multiple instances 
+    * of a component.
+    * <p>
+    * An implementation of the Error method of the VCSE::IError standard interface
+    * is an example of code holding an interface that may wish to identify the component 
+    * from which it came is.
+    */
+
+  
+   [iid("c62d56a1-452cd611-bf1400b0-d05cf7d9")]
+   interface IName extends IBase {
+    
+      /** 
+       * A component that implements the IName interface is required to have 
+       * a suitable default name associated with it (such as the fully-qualified 
+       * component name). A client can also use SetName to set the name or 
+       * other descriptive text to be associated with the component that 
+       * implements the IName interface, in order to 
+       * obtain more meaningful tracing output or to distinguish between multiple 
+       * instances of the same component, for example.
+       * <p>
+       * The name is supplied as a VIDL string whose NULL-terminated 
+       * contents SetName must use to replace the currently stored name. SetName 
+       * must return an error result if it is unable to store the complete name 
+       * but it is undefined whether it stores part of the new name, retains 
+       * the old name or follows some other course of action in this case.
+       *
+       * @param Name  Supplies the ASCII coded name that the component should return in any 
+       *              subsequent invocations of GetName or GetLength.
+       *  
+       * @return      Indicates if the supplied name could be successfully stored. 
+       *              If the supplied name could not be stored succesfully 
+       *              then the return value will be negative. The return value 
+       *              can be tested using the macros <code>MR_SUCCESS</code> and 
+       *              <code>MR_FAILURE</code>.
+       *              <p>
+       *              The MRESULT values that are returned most frequently are
+       *              <TABLE>
+       *              <tr>
+       *              <td>MR_NO_MEMORY</td>
+       *              <td>The requested action could not be completed due to 
+       *              insufficient memory</td>
+       *              </tr>
+       *              <tr>
+       *              <td>MR_NAME_TOO_LONG</td>
+       *              <td>The supplied name was too long.</td>
+       *              </tr>
+       *              </TABLE>
+       *              <p>
+       *              Other failure codes may be returned.
+       */
+      MRESULT SetName([in, string] char Name[]);
+
+      /** 
+       * GetName copies the current name and terminating NULL character into the sized 
+       * string provided by the caller. If the supplied memory area is not long enough 
+       * then GetName must return an error result and must also place a NULL-terminated 
+       * character sequence in the string (assuming it is not of zero length). 
+       * The character sequence may be empty but is otherwise undefined.
+       *
+       * @param Length  Specifies the number of bytes of memory that are available in the memory 
+       *                area pointed to by the Name parameter.
+       *  
+       * @param Name    Supplies a memory area that is to receive the NULL terminated string which 
+       *                is the name of the component. The supplied name
+       *                can be either an internally generated one or the 
+       *                name that was set by a previous call on SetName. 
+       *                The actual length of the returned name is specified 
+       *                imoplicitly by the terminating NULL. The Length 
+       *                parameter specifies the maximum number of characters 
+       *                that can be stored.
+       *  
+       * @return        Indicates if the component name was successful returned. If the name 
+       *                could not be returned succesfully then the return value 
+       *                will be negative. The return value can be tested using 
+       *                the macros <code>MR_SUCCESS</code> and <code>MR_FAILURE</code>. 
+       *                <p>
+       *                The MRESULT values that are returned most frequently are
+       *                <TABLE>
+       *                <tr>
+       *                <td>MR_NO_MEMORY</td>
+       *                <td>The requested action could not be completed due to 
+       *                    insufficient memory.</td>
+       *                </tr>
+       *                <tr>
+       *                <td>MR_NAME_TOO_LONG</td>
+       *                <td>The component name (including the terminating NULL) is longer than 
+       *                    the supplied memory area.</td>
+       *                </tr>
+       *                </TABLE>
+       *                <p>
+       *                Other failure codes may be returned.
+       */
+      MRESULT GetName(
+                [in] int Length,
+                [out, string, size_is(Length)] char Name[]);
+
+      /**
+       * GetLength returns the length (including terminating NULL character) of 
+       * the current name and is provided to allow clients to ensure that they can 
+       * provide a sufficiently large memory area to a subsequent call of GetName.
+       *
+       * @param Length  Supplies a pointer to an integer that will receive the number of bytes 
+       *                of memory that are required to hold the current 
+       *                component name. The returned length includes the space 
+       *                required for the terminating NULL.
+       *   
+       * @return        Indicates if the length of component name was successful returned. If the 
+       *                length of the name could not be returned succesfully 
+       *                then the return value will be negative. The return value 
+       *                can be tested using the macros <code>MR_SUCCESS</code> and 
+       *                <code>MR_FAILURE</code>.
+       */
+
+      MRESULT GetLength([out] int Length);
+    
+   };
+  
+};
+
+#endif
+

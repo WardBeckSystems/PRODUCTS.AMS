@@ -1,0 +1,5224 @@
+__start:
+__text_start:
+      6A EFCF      LDI	R28,0xFF
+      6B E1D0      LDI	R29,0x10
+      6C BFCD      OUT	0x3D,R28
+      6D BFDE      OUT	0x3E,R29
+      6E 51CE      SUBI	R28,0x1E
+      6F 40D0      SBCI	R29,0
+      70 EA0A      LDI	R16,0xAA
+      71 8308      STD	Y+0,R16
+      72 2400      CLR	R0
+      73 E4E8      LDI	R30,0x48
+      74 E0F1      LDI	R31,1
+      75 E012      LDI	R17,2
+      76 3FEC      CPI	R30,0xFC
+      77 07F1      CPC	R31,R17
+      78 F011      BEQ	0x007B
+      79 9201      ST	R0,Z+
+      7A CFFB      RJMP	0x0076
+      7B 8300      STD	Z+0,R16
+      7C E8EC      LDI	R30,0x8C
+      7D E0F0      LDI	R31,0
+      7E E0A0      LDI	R26,0
+      7F E0B1      LDI	R27,1
+      80 E010      LDI	R17,0
+      81 E000      LDI	R16,0
+      82 BF0B      OUT	0x3B,R16
+      83 3DE4      CPI	R30,0xD4
+      84 07F1      CPC	R31,R17
+      85 F021      BEQ	0x008A
+      86 95C8      LPM
+      87 9631      ADIW	R30,1
+      88 920D      ST	R0,X+
+      89 CFF9      RJMP	0x0083
+      8A 940E 008D CALL	_main
+_exit:
+      8C CFFF      RJMP	_exit
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\ams16.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) #include "uart0.h"
+(0006) #include "altera.h"
+(0007) #include "sharc.h"
+(0008) #include "dolby.h"
+(0009) #include "gennum.h"
+(0010) 
+(0011) #include "altspi.h"
+(0012) #include "gs2962.h"
+(0013) #include "gs2970A.h"
+(0014) 
+(0015) /*****************************************************************************/
+(0016) //#define AMS16_OLD_BOARD
+(0017) 
+(0018) /*****************************************************************************/
+(0019) /** Variables */
+(0020) 
+(0021) //Copy from Tim's Code
+(0022) unsigned char reset_enabled = NO;
+(0023) unsigned int global_reset_error_checker = 0;
+(0024) unsigned char error2 = 0;
+(0025) unsigned char error1 = 0;
+(0026) unsigned char error0 = 0;
+(0027) unsigned char pCD;
+(0028) 
+(0029) //New Variables
+(0030) VidInfo vidInfo;
+(0031) unsigned char resetHappened = YES;
+(0032) unsigned char loopAfterReset = 0;
+(0033) unsigned char fpgaReprogrammed = NO;
+(0034) 
+(0035) unsigned char oneTime = 0;
+(0036) 
+(0037) /*****************************************************************************/
+(0038) /** function prototypes */
+(0039) void initialization(void);
+(0040) void resetAndInit(void);
+(0041) void resetIfNewLock(void);
+(0042) void countLoopsAfterReset(void);
+(0043) 
+(0044) void set1001Flag(void);
+(0045) void writeVideo1Reg(VidInfo *info);
+(0046) void writeReg1213(VidInfo *info);
+(0047) /*****************************************************************************/
+(0048) /** functions */
+(0049) /***************************************************
+(0050)  * MAIN PROGRAM
+(0051)  ***************************************************/
+(0052) void main(void)
+(0053) {
+(0054)    initialization();
+_main:
+  temp                 --> R20
+      8D D0F7      RCALL	_initialization
+(0055) #ifdef AMS16_OLD_BOARD
+(0056)    GLOBAL_RESET;
+(0057) #endif   
+(0058)    ALTERA_FSYNCH_LOW;
+      8E 98AF      CBI	0x15,7
+(0059) 	
+(0060)    CAT_RESET;
+      8F 9180 0065 LDS	R24,0x0065
+      91 7F8E      ANDI	R24,0xFE
+      92 9380 0065 STS	0x0065,R24
+(0061) 	
+(0062)    wait(4500);
+      94 E904      LDI	R16,0x94
+      95 E111      LDI	R17,0x11
+      96 940E 05AE CALL	_wait
+(0063)    
+(0064)    SHARC_RESET(1000);
+      98 EE08      LDI	R16,0xE8
+      99 E013      LDI	R17,3
+      9A 940E 06AE CALL	_SHARC_RESET
+(0065) #ifdef AMS16_OLD_BOARD
+(0066)    ALTERA_RESET(1000);
+(0067) #endif
+(0068) 	
+(0069)    wait(3000);
+      9C EB08      LDI	R16,0xB8
+      9D E01B      LDI	R17,0xB
+      9E 940E 05AE CALL	_wait
+(0070) 
+(0071) #ifndef AMS16_OLD_BOARD
+(0072)    wait(50000);
+      A0 E500      LDI	R16,0x50
+      A1 EC13      LDI	R17,0xC3
+      A2 940E 05AE CALL	_wait
+(0073)    wait(50000);
+      A4 E500      LDI	R16,0x50
+      A5 EC13      LDI	R17,0xC3
+      A6 940E 05AE CALL	_wait
+(0074)    wait(50000);
+      A8 E500      LDI	R16,0x50
+      A9 EC13      LDI	R17,0xC3
+      AA 940E 05AE CALL	_wait
+(0075)    wait(50000);
+      AC E500      LDI	R16,0x50
+      AD EC13      LDI	R17,0xC3
+      AE 940E 05AE CALL	_wait
+(0076)    wait(50000);
+      B0 E500      LDI	R16,0x50
+      B1 EC13      LDI	R17,0xC3
+      B2 940E 05AE CALL	_wait
+(0077)    NORMAL_OPERATION;  //Make sure it is not reset
+      B4 9AC7      SBI	0x18,7
+(0078)    wait(50000);
+      B5 E500      LDI	R16,0x50
+      B6 EC13      LDI	R17,0xC3
+      B7 940E 05AE CALL	_wait
+(0079)    wait(50000);
+      B9 E500      LDI	R16,0x50
+      BA EC13      LDI	R17,0xC3
+      BB 940E 05AE CALL	_wait
+(0080)    GLOBAL_RESET; //pull down reset
+      BD 98C7      CBI	0x18,7
+(0081)    wait(50000);
+      BE E500      LDI	R16,0x50
+      BF EC13      LDI	R17,0xC3
+      C0 940E 05AE CALL	_wait
+(0082)    wait(50000);
+      C2 E500      LDI	R16,0x50
+      C3 EC13      LDI	R17,0xC3
+      C4 940E 05AE CALL	_wait
+(0083)    NORMAL_OPERATION;  //take it out of reset
+      C6 9AC7      SBI	0x18,7
+(0084)    wait(50000);
+      C7 E500      LDI	R16,0x50
+      C8 EC13      LDI	R17,0xC3
+      C9 940E 05AE CALL	_wait
+(0085)    wait(50000);
+      CB E500      LDI	R16,0x50
+      CC EC13      LDI	R17,0xC3
+      CD 940E 05AE CALL	_wait
+(0086)    initAlteraSpi();
+      CF 940E 0DB7 CALL	_initAlteraSpi
+(0087)    
+(0088)    // bring the serdes hardware out of reset
+(0089)    {
+(0090)       // bring the GS2970 out of reset
+(0091)       unsigned char temp = alteraSpiRead(0x16);
+      D1 E106      LDI	R16,0x16
+      D2 940E 0DF5 CALL	_alteraSpiRead
+      D4 2F40      MOV	R20,R16
+(0092)       temp |= 0x10;
+      D5 6140      ORI	R20,0x10
+(0093)       alteraSpiWrite(ALTERA_REG_DES_RESET, temp);
+      D6 2F24      MOV	R18,R20
+      D7 E106      LDI	R16,0x16
+      D8 940E 0DEA CALL	_alteraSpiWrite
+(0094)       wait(50000);
+      DA E500      LDI	R16,0x50
+      DB EC13      LDI	R17,0xC3
+      DC 940E 05AE CALL	_wait
+(0095) 	  
+(0096)       // bring the GS2962 out of reset
+(0097)       temp = alteraSpiRead(0x14);
+      DE E104      LDI	R16,0x14
+      DF 940E 0DF5 CALL	_alteraSpiRead
+      E1 2F40      MOV	R20,R16
+(0098)       temp |= 0x10;
+      E2 6140      ORI	R20,0x10
+(0099) 	  temp &= ~BIT1; //Ali-Add
+      E3 7F4D      ANDI	R20,0xFD
+(0100)       alteraSpiWrite(ALTERA_REG_SER_RESET, temp);
+      E4 2F24      MOV	R18,R20
+      E5 E104      LDI	R16,0x14
+      E6 940E 0DEA CALL	_alteraSpiWrite
+(0101)       wait(50000);
+      E8 E500      LDI	R16,0x50
+      E9 EC13      LDI	R17,0xC3
+      EA 940E 05AE CALL	_wait
+(0102) 
+(0103)       // put the fpga in loopback mode to get clock to lock up
+(0104)       alteraSpiWrite(ALTERA_REG_FPGA_MODE, 0x01);  // put in loopback mode
+      EC E021      LDI	R18,1
+      ED E00D      LDI	R16,0xD
+      EE 940E 0DEA CALL	_alteraSpiWrite
+(0105)       alteraSpiWrite(ALTERA_REG_FPGA_MODE, 0x00);  // then back to normal mode
+      F0 2722      CLR	R18
+      F1 E00D      LDI	R16,0xD
+      F2 940E 0DEA CALL	_alteraSpiWrite
+(0106)    }
+(0107) 
+(0108)    // initialize the deserializer and serializer
+(0109)    gs2970AInit();
+      F4 940E 0D02 CALL	_gs2970AInit
+(0110)    //gs2962Init();
+(0111) 
+(0112) #endif
+(0113) 
+(0114)    ALTERA_SORT();
+      F6 940E 0288 CALL	_ALTERA_SORT
+(0115)    ALTERA_read_write();
+      F8 940E 04A4 CALL	_ALTERA_read_write
+(0116) 	
+(0117)    CAT_NORMAL_OPERATION;
+      FA 9180 0065 LDS	R24,0x0065
+      FC 6081      ORI	R24,1
+      FD 9380 0065 STS	0x0065,R24
+      FF C061      RJMP	0x0161
+(0118) 
+(0119)    while(1)
+(0120)    {
+(0121)       WDR();
+     100 95A8      WDR
+(0122)   	  
+(0123)       if (isAlteraReady())
+     101 940E 05AB CALL	_isAlteraReady
+     103 2EA0      MOV	R10,R16
+     104 2300      TST	R16
+     105 F409      BNE	0x0107
+     106 C057      RJMP	0x015E
+(0124) 	  {
+(0125) 	     if (fpgaReprogrammed == YES)
+     107 9180 0108 LDS	R24,fpgaReprogrammed
+     109 3081      CPI	R24,1
+     10A F431      BNE	0x0111
+(0126) 		 {
+(0127) 		    fpgaReprogrammed = NO;
+     10B 2422      CLR	R2
+     10C 9220 0108 STS	fpgaReprogrammed,R2
+(0128) 			loopAfterReset = 0;
+     10E 9220 0107 STS	loopAfterReset,R2
+(0129) 			resetAndInit();
+     110 D07B      RCALL	_resetAndInit
+(0130) 		 }
+(0131) #ifdef AMS16_OLD_BOARD
+(0132) 	     if (input == NO2)
+(0133) 	     {
+(0134) 	        GS1559_INPUT2(PORTA, BIT2);	 //DD2
+(0135) 		    UNMUTE_GS1574(PORTA, BIT1);	 //UNMUTE 1
+(0136) 		 	MUTE_GS1574(PORTA, BIT0);	 	 //MUTE 2
+(0137) 	     }
+(0138) 	  
+(0139) 	  	 else if (input == NO1)
+(0140) 	  	 {
+(0141) 	        GS1559_INPUT1(PORTA, BIT2);	 //DD1
+(0142) 		 	UNMUTE_GS1574(PORTA, BIT0);	 //UNMUTE 2
+(0143) 		 	MUTE_GS1574(PORTA, BIT1);	 	 //MUTE 1
+(0144) 	     }
+(0145) 	
+(0146) 	  	 else
+(0147) 	  	 {
+(0148) 	        MUTE_GS1574(PORTA, BIT0);	 //MUTE 2
+(0149) 		 	MUTE_GS1574(PORTA, BIT1);	 //MUTE 1
+(0150) 	     }
+(0151) #endif
+(0152) 	
+(0153) #ifdef AMS16_OLD_BOARD
+(0154)          PROCESS_SDI_LOCK_STATUS();
+(0155) #else
+(0156) 	  	 UART0_translate(uart_rx_buffer0); // translate data from main board and return that data is valid and allow for tranmission to occur
+     111 EF0C      LDI	R16,0xFC
+     112 E011      LDI	R17,1
+     113 940E 0707 CALL	_UART0_translate
+(0157) 	  	 UART0_transmit_counter(); // transmit the data to the main board only if it is asking for a response
+     115 940E 0ACA CALL	_UART0_transmit_counter
+(0158) 
+(0159)       	 if (!resetHappened)
+     117 9020 0106 LDS	R2,resetHappened
+     119 2022      TST	R2
+     11A F421      BNE	0x011F
+(0160) 		    gs2970AReadVidInfo(&vidInfo);
+     11B E408      LDI	R16,0x48
+     11C E011      LDI	R17,1
+     11D 940E 0C87 CALL	_gs2970AReadVidInfo
+(0161) 	  
+(0162) 	  	 CD = vidInfo.cd;
+     11F 9020 0148 LDS	R2,vidInfo
+     121 9220 0135 STS	CD,R2
+(0163) 	  	 sdi_format = vidInfo.standard;
+     123 9020 0149 LDS	R2,vidInfo+1
+     125 9220 01B5 STS	sdi_format,R2
+(0164) 	  
+(0165) 	  	 resetIfNewLock();
+     127 D0A7      RCALL	_resetIfNewLock
+(0166) 	  	 countLoopsAfterReset();
+     128 D111      RCALL	_countLoopsAfterReset
+(0167) #endif
+(0168) 
+(0169) 	  	 UART0_translate(uart_rx_buffer0);			 		   // translate data from main board and return that data is valid and allow for tranmission to occur
+     129 EF0C      LDI	R16,0xFC
+     12A E011      LDI	R17,1
+     12B 940E 0707 CALL	_UART0_translate
+(0170) 	  	 UART0_transmit_counter();							   // transmit the data to the main board only if it is asking for a response
+     12D 940E 0ACA CALL	_UART0_transmit_counter
+(0171) 			
+(0172) 	  	 ALTERA_SORT();
+     12F 940E 0288 CALL	_ALTERA_SORT
+(0173) 	 	 ALTERA_read_write();
+     131 940E 04A4 CALL	_ALTERA_read_write
+(0174) 		
+(0175) 		 //(SHARC_RESET_PORT) &= ~(sharc_reset);
+(0176) 		 	
+(0177) 	  	 error0 = ALTERA_ALIGNMENT_CHECK();
+     133 940E 04BC CALL	_ALTERA_ALIGNMENT_CHECK
+     135 2EA0      MOV	R10,R16
+     136 92A0 0105 STS	error0,R10
+(0178) 			
+(0179) 	  	 if (data_sync_verified == YES)
+     138 9180 0113 LDS	R24,data_sync_verified
+     13A 3081      CPI	R24,1
+     13B F451      BNE	0x0146
+(0180) 	  	 {
+(0181) #ifdef AMS16_OLD_BOARD
+(0182) 	        NORMAL_OPERATION;
+(0183) #endif		 
+(0184) 		 	error1 = AUDIO_SYNC_CHECK();
+     13C 940E 04FF CALL	_AUDIO_SYNC_CHECK
+     13E 2EA0      MOV	R10,R16
+     13F 92A0 0104 STS	error1,R10
+(0185) 		 	error2 = SD_CLOCK_PHASE_CHECK();
+     141 940E 0531 CALL	_SD_CLOCK_PHASE_CHECK
+     143 2EA0      MOV	R10,R16
+     144 92A0 0103 STS	error2,R10
+(0186) 	     }
+(0187) 			
+(0188) 	  	 if (dolby_mode_active)
+     146 9020 0118 LDS	R2,dolby_mode_active
+     148 2022      TST	R2
+     149 F029      BEQ	0x014F
+(0189) 	  	 {
+(0190) 	        DOLBY_DECODER_STATUS();
+     14A 940E 060D CALL	_DOLBY_DECODER_STATUS
+(0191) 	   	 	DOLBY_CAT552_AUDIO_ERROR_CHECK();
+     14C 940E 061A CALL	_DOLBY_CAT552_AUDIO_ERROR_CHECK
+(0192) 	     }
+     14E C002      RJMP	0x0151
+(0193) 	  	 else
+(0194) 	        RESET_COUNTER();
+     14F 940E 0669 CALL	_RESET_COUNTER
+(0195) 			   	   
+(0196) #ifdef AMS16_OLD_BOARD
+(0197) 	     if ((reset_enabled == YES) && (global_reset_error_checker <= GLOBAL_RESET_COUNTER))
+(0198) 	        global_reset_error_checker++;
+(0199)  	     else
+(0200) 	     {
+(0201)  	        reset_enabled = NO;					 // an error has occurred
+(0202) 		 	global_reset_error_checker = 0;
+(0203) 	     }
+(0204) #endif
+(0205) 	 
+(0206) #ifdef AMS16_OLD_BOARD
+(0207) 	     if ((error2 == YES) && (sdi_format == SD_FORMAT))
+(0208) 	     {
+(0209) 	        if (reset_enabled == NO)
+(0210) 		       GLOBAL_RESET;
+(0211) 		
+(0212) 		    reset_enabled = YES;
+(0213)          }
+(0214) #endif
+(0215) 			
+(0216) 	     if ((error1 == YES) && (CD != NO_LOCK))
+     151 9180 0104 LDS	R24,error1
+     153 3081      CPI	R24,1
+     154 F461      BNE	0x0161
+     155 9020 0135 LDS	R2,CD
+     157 2022      TST	R2
+     158 F041      BEQ	0x0161
+(0217) 	     {
+(0218) 	        SHARC_RESET(1000);
+     159 EE08      LDI	R16,0xE8
+     15A E013      LDI	R17,3
+     15B 940E 06AE CALL	_SHARC_RESET
+(0219) 	     }
+(0220) 			
+(0221) #ifdef AMS16_OLD_BOARD
+(0222) 	     if (error0 == YES)
+(0223) 	     {
+(0224) 	        if (reset_enabled == NO)
+(0225) 		    GLOBAL_RESET;
+(0226) 		
+(0227) 		    reset_enabled = YES;
+(0228) 	     }
+(0229) #endif
+(0230) 			  
+(0231) #ifdef AMS16_OLD_BOARD
+(0232) 	     if (CD != pCD)
+(0233) 	     {
+(0234)             if (reset_enabled == NO)
+(0235) 		       GLOBAL_RESET;
+(0236) 		    reset_enabled = YES;
+(0237)          }
+(0238) 	     pCD = CD;
+(0239) #endif
+(0240)       }
+     15D C003      RJMP	0x0161
+(0241) 	  else
+(0242) 	  {
+(0243) 	     fpgaReprogrammed = YES;
+     15E E081      LDI	R24,1
+     15F 9380 0108 STS	fpgaReprogrammed,R24
+     161 CF9E      RJMP	0x0100
+     162 9508      RET
+(0244) 	  }	 
+(0245)    }	  
+(0246) }
+(0247) 
+(0248) /** Initialize Atmel Ports
+(0249)   * All the non used pins are set as INPUT
+(0250)   */
+(0251) void port_init(void)
+(0252) {
+(0253) #ifdef AMS16_OLD_BOARD
+(0254)    //copy from tim's
+(0255) 
+(0256)    PORTA = 0xF5;
+(0257)    DDRA  = 0x07;
+(0258)  
+(0259)    PORTB = 0xF4;
+(0260)    DDRB  = 0xFF; 
+(0261)  
+(0262)    PORTC = 0x3F; //m103 output only
+(0263)    DDRC  = 0x80;
+(0264)  
+(0265)    PORTD = 0x00;
+(0266)    DDRD  = 0xBF;
+(0267)  
+(0268)    PORTE = 0x2B;
+(0269)    DDRE  = 0x74;
+(0270)  
+(0271)    PORTF = 0xFF;
+(0272)    DDRF  = 0xF4;
+(0273)  
+(0274)    PORTG = 0x13;
+(0275)    DDRG  = 0xFF;
+(0276) #else
+(0277)    // ( -- | -- | -- | -- | ALTERA16 | ALTERA15 | ALTERA14 | ALTERA13 )
+(0278)    // (  I | I  | I  | I  | AltSpiCS | AltSpiClk|AltSpiMosi|AltSpiMiso)
+(0279)    PORTA = 0x00;
+_port_init:
+     163 2422      CLR	R2
+     164 BA2B      OUT	0x1B,R2
+(0280)    DDRA  = (BIT3 | BIT2 | BIT1); 
+     165 E08E      LDI	R24,0xE
+     166 BB8A      OUT	0x1A,R24
+(0281) 
+(0282)    // ( ALTERA12 | ALTERA11 | ALTERA10 | ALTERA9 | ALTERA8 | MSD | MSBC | MSFS )
+(0283)    // ( O        | O        | O        | O       | O       | I   | I    | I    )
+(0284)    // ( RESET    |  test    |altera_wrt|mute_spk |alteraclk|                   )
+(0285)    PORTB = BIT7;
+     167 E880      LDI	R24,0x80
+     168 BB88      OUT	0x18,R24
+(0286)    DDRB  = (BIT7 | /*BIT6 |*/ BIT5 | BIT4 | BIT3);
+     169 EB88      LDI	R24,0xB8
+     16A BB87      OUT	0x17,R24
+(0287)  
+(0288)    // ( ALTERA7 | ALTERA6 | ALTERA5 | ALTERA4 | ALTERA3 | ALTERA2 | ALTERA1 | ALTERA0 )
+(0289)    // ( O       | I       | I       | I       | I       | I       | I       | I       )
+(0290)    // ( altfsync| alt_read|			  		  			  		  			  		  )
+(0291)    PORTC = 0x00;
+     16B BA25      OUT	0x15,R2
+(0292)    DDRC  = BIT7;
+     16C E880      LDI	R24,0x80
+     16D BB84      OUT	0x14,R24
+(0293)  
+(0294)    // ( SHARC_RESET | CONF_DONE | -- | -- | -- | -- | -- | -- )
+(0295)    // ( O           | I         | I  | I  | I  | I  | I  | I  )
+(0296)    PORTD = BIT7;
+     16E BB82      OUT	0x12,R24
+(0297)    DDRD  = BIT7;
+     16F BB81      OUT	0x11,R24
+(0298)  
+(0299)    // ( ASDI | CNF_DATA | DCLK | NCS | NCE | -- | TXD0 | RXD0 )
+(0300)    // ( I    | I        | I	   | I	 | O   | I  | I	   | I	  )
+(0301)    PORTE = 0x00;
+     170 B823      OUT	0x03,R2
+(0302)    DDRE  = BIT3;
+     171 E088      LDI	R24,0x8
+     172 B982      OUT	0x02,R24
+(0303)  
+(0304)    // ( TDI | TDO | TMS | TCK | TXEN | /RXEN | -- | -- )
+(0305)    // ( I	| I	  | I	| I	  | O	 | O	 | I  | I  )
+(0306)    // (                       |U10_Tx| U8_Rx |
+(0307)    PORTF = BIT3;
+     173 9380 0062 STS	0x0062,R24
+(0308)    DDRF  = (BIT3 | BIT2);
+     175 E08C      LDI	R24,0xC
+     176 9380 0061 STS	0x0061,R24
+(0309)  
+(0310)    // ( PB1         | PB2    | ALTERA_RESET | PBLED2 | PBLED1 )
+(0311)    // ( I           | I      | O            | I      | O      )
+(0312)    // ( CATinstalled|CATerror| ALTERA_RESET |        | CATrst )
+(0313)    PORTG = (BIT4 | BIT0);
+     178 E181      LDI	R24,0x11
+     179 9380 0065 STS	0x0065,R24
+(0314)    DDRG  = (BIT2 | BIT1 | BIT0);
+     17B E087      LDI	R24,7
+     17C 9380 0064 STS	0x0064,R24
+     17E 9508      RET
+(0315) #endif   
+(0316) }
+(0317)  
+(0318) /**
+(0319)  * Initialize the watchdog
+(0320)  */
+(0321) void watchdog_init(void)
+(0322) {
+(0323)    WDR(); //this prevents a timout on enabling
+_watchdog_init:
+     17F 95A8      WDR
+(0324) #ifdef AMS16_OLD_BOARD
+(0325)    //Copy from Tim's
+(0326)    WDTCR = 0x08; //WATCHDOG ENABLED - dont forget to issue WDRs
+(0327) #else
+(0328)    WDTCR = (BIT4 | BIT3); //beginning of the timed sequence
+     180 E188      LDI	R24,0x18
+     181 BD81      OUT	0x21,R24
+(0329)    WDTCR = (BIT3 | BIT2 | BIT1); // pre-scaler = "110" - timeout = 0.9s
+     182 E08E      LDI	R24,0xE
+     183 BD81      OUT	0x21,R24
+     184 9508      RET
+(0330) #endif   
+(0331) }
+(0332) 
+(0333) /**
+(0334)  * init all the peripherals
+(0335)  */
+(0336) void initialization(void)
+(0337) {
+(0338)    CLI(); 	   			  //disable all interrupts
+_initialization:
+     185 94F8      BCLR	7
+(0339)    port_init();
+     186 DFDC      RCALL	_port_init
+(0340)    watchdog_init();
+     187 DFF7      RCALL	_watchdog_init
+(0341)    uart0_init();
+     188 940E 06F0 CALL	_uart0_init
+(0342)    SEI();   				  //re-enable interrupts
+     18A 9478      BSET	7
+     18B 9508      RET
+_resetAndInit:
+  temp                 --> R20
+     18C 934A      ST	R20,-Y
+(0343) }
+(0344) 
+(0345) /**
+(0346)  * reset the FPGA Core and SerDes for 25ms
+(0347)  * then Initialize the genum chips
+(0348)  */
+(0349) void resetAndInit(void)
+(0350) {
+(0351)    NORMAL_OPERATION;  //Make sure it is not reset
+     18D 9AC7      SBI	0x18,7
+(0352)    GLOBAL_RESET; 	  //pull down reset
+     18E 98C7      CBI	0x18,7
+(0353)    //waitMillis(25);
+(0354)    wait(50000);
+     18F E500      LDI	R16,0x50
+     190 EC13      LDI	R17,0xC3
+     191 940E 05AE CALL	_wait
+(0355)    wait(50000);
+     193 E500      LDI	R16,0x50
+     194 EC13      LDI	R17,0xC3
+     195 940E 05AE CALL	_wait
+(0356)    NORMAL_OPERATION;  //take it out of reset
+     197 9AC7      SBI	0x18,7
+(0357)    //waitMillis(25);
+(0358)    wait(50000);
+     198 E500      LDI	R16,0x50
+     199 EC13      LDI	R17,0xC3
+     19A 940E 05AE CALL	_wait
+(0359)    wait(50000);
+     19C E500      LDI	R16,0x50
+     19D EC13      LDI	R17,0xC3
+     19E 940E 05AE CALL	_wait
+(0360)    initAlteraSpi();
+     1A0 940E 0DB7 CALL	_initAlteraSpi
+(0361)    
+(0362)    // bring the serdes hardware out of reset
+(0363)    {
+(0364) 	  // bring the GS2970A out of reset
+(0365)       unsigned char temp = alteraSpiRead(0x16);
+     1A2 E106      LDI	R16,0x16
+     1A3 940E 0DF5 CALL	_alteraSpiRead
+     1A5 2F40      MOV	R20,R16
+(0366)       waitMillis(50);
+     1A6 E302      LDI	R16,0x32
+     1A7 940E 05B6 CALL	_waitMillis
+(0367)       temp |= 0x10;
+     1A9 6140      ORI	R20,0x10
+(0368)       alteraSpiWrite(ALTERA_REG_DES_RESET, temp);
+     1AA 2F24      MOV	R18,R20
+     1AB E106      LDI	R16,0x16
+     1AC 940E 0DEA CALL	_alteraSpiWrite
+(0369)    	  //waitMillis(50);
+(0370) 	  wait(50000);
+     1AE E500      LDI	R16,0x50
+     1AF EC13      LDI	R17,0xC3
+     1B0 940E 05AE CALL	_wait
+(0371) 
+(0372)       // bring the GS2962 out of reset
+(0373)       temp = alteraSpiRead(0x14);
+     1B2 E104      LDI	R16,0x14
+     1B3 940E 0DF5 CALL	_alteraSpiRead
+     1B5 2F40      MOV	R20,R16
+(0374)       temp |= 0x10;
+     1B6 6140      ORI	R20,0x10
+(0375) 	  temp &= ~BIT1; //Ali-Add
+     1B7 7F4D      ANDI	R20,0xFD
+(0376)       alteraSpiWrite(ALTERA_REG_SER_RESET, temp);
+     1B8 2F24      MOV	R18,R20
+     1B9 E104      LDI	R16,0x14
+     1BA 940E 0DEA CALL	_alteraSpiWrite
+(0377)    	  //waitMillis(50);
+(0378) 	  wait(50000);
+     1BC E500      LDI	R16,0x50
+     1BD EC13      LDI	R17,0xC3
+     1BE 940E 05AE CALL	_wait
+(0379) 
+(0380)       // put the fpga in loopback mode to get clock to lock up
+(0381)       alteraSpiWrite(ALTERA_REG_FPGA_MODE, 0x01);  // put in loopback mode
+     1C0 E021      LDI	R18,1
+     1C1 E00D      LDI	R16,0xD
+     1C2 940E 0DEA CALL	_alteraSpiWrite
+(0382)       alteraSpiWrite(ALTERA_REG_FPGA_MODE, 0x00);  // then back to normal mode
+     1C4 2722      CLR	R18
+     1C5 E00D      LDI	R16,0xD
+     1C6 940E 0DEA CALL	_alteraSpiWrite
+(0383)    }
+(0384) 
+(0385)    // initialize the deserializer and serializer
+(0386)    gs2970AInit();
+     1C8 940E 0D02 CALL	_gs2970AInit
+(0387)    //gs2962Init();
+(0388) 
+(0389)    resetHappened = YES;
+     1CA E081      LDI	R24,1
+     1CB 9380 0106 STS	resetHappened,R24
+     1CD 9149      LD	R20,Y+
+     1CE 9508      RET
+(0390) }
+(0391) 
+(0392) /**
+(0393)  * check the lock status, if aquires lock after
+(0394)  * a no lock, resets the cores
+(0395)  */
+(0396) void resetIfNewLock(void)
+(0397) {
+(0398)    if (!resetHappened) //check if it is not already in reset
+_resetIfNewLock:
+     1CF 9020 0106 LDS	R2,resetHappened
+     1D1 2022      TST	R2
+     1D2 F449      BNE	0x01DC
+(0399)       if ((pCD != CD) && (pCD == NO_LOCK))
+     1D3 9030 014D LDS	R3,pCD
+     1D5 9020 0135 LDS	R2,CD
+     1D7 1432      CP	R3,R2
+     1D8 F019      BEQ	0x01DC
+     1D9 2033      TST	R3
+     1DA F409      BNE	0x01DC
+(0400)          resetAndInit();
+     1DB DFB0      RCALL	_resetAndInit
+(0401)    
+(0402)    pCD = CD;
+     1DC 9020 0135 LDS	R2,CD
+     1DE 9220 014D STS	pCD,R2
+     1E0 9508      RET
+_set1001Flag:
+  timingReg            --> R10
+     1E1 92AA      ST	R10,-Y
+     1E2 92BA      ST	R11,-Y
+(0403) }    
+(0404) 
+(0405) /**
+(0406)  * send the 1001 flag to FPGA for non-integer formats
+(0407)  */
+(0408) void set1001Flag(void)
+(0409) {
+(0410)    unsigned int timingReg;
+(0411)     
+(0412)    timingReg = gs2970ARead(0x22);
+     1E3 E202      LDI	R16,0x22
+     1E4 E010      LDI	R17,0
+     1E5 940E 0C6C CALL	_gs2970ARead
+     1E7 0158      MOVW	R10,R16
+(0413)    if (timingReg & BIT13)
+     1E8 FF15      SBRS	R17,5
+     1E9 C005      RJMP	0x01EF
+(0414) 	  alteraSpiWrite(ALTERA_REG_FPGA_MODE, 0x00);
+     1EA 2722      CLR	R18
+     1EB E00D      LDI	R16,0xD
+     1EC 940E 0DEA CALL	_alteraSpiWrite
+     1EE C004      RJMP	0x01F3
+(0415)    else
+(0416)       alteraSpiWrite(ALTERA_REG_FPGA_MODE, 0x10);
+     1EF E120      LDI	R18,0x10
+     1F0 E00D      LDI	R16,0xD
+     1F1 940E 0DEA CALL	_alteraSpiWrite
+     1F3 90B9      LD	R11,Y+
+     1F4 90A9      LD	R10,Y+
+     1F5 9508      RET
+_writeVideo1Reg:
+  reg10                --> R20
+  info                 --> R22
+     1F6 940E 0E32 CALL	push_xgsetF000
+     1F8 01B8      MOVW	R22,R16
+(0417) }
+(0418) 
+(0419) /**
+(0420)  * send sd_hd and 3G flags to FPGA
+(0421)  */
+(0422) void writeVideo1Reg(VidInfo *info)
+(0423) {
+(0424)    unsigned char reg10 = 0;
+     1F9 2744      CLR	R20
+(0425)    
+(0426)    //set 3G Bit
+(0427)    if ((info->standard == LOCK_3GB) || (info->standard == LOCK_3GA))
+     1FA 01FB      MOVW	R30,R22
+     1FB 8021      LDD	R2,Z+1
+     1FC 2433      CLR	R3
+     1FD 2D82      MOV	R24,R2
+     1FE 3084      CPI	R24,4
+     1FF F011      BEQ	0x0202
+     200 3083      CPI	R24,3
+     201 F409      BNE	0x0203
+(0428)       reg10 |= BIT4;
+     202 6140      ORI	R20,0x10
+(0429) 
+(0430)    //set sd_hd Bit
+(0431)    if (info->standard == LOCK_SD)
+     203 01FB      MOVW	R30,R22
+     204 8181      LDD	R24,Z+1
+     205 3081      CPI	R24,1
+     206 F409      BNE	0x0208
+(0432) 	  reg10 |= BIT0;
+     207 6041      ORI	R20,1
+(0433) 	  
+(0434)    //set LOCK50 Bit
+(0435)    if ( (info->format == GEN_1080P50) || 
+     208 01FB      MOVW	R30,R22
+     209 8022      LDD	R2,Z+2
+     20A 2433      CLR	R3
+     20B 2D82      MOV	R24,R2
+     20C 328D      CPI	R24,0x2D
+     20D F041      BEQ	0x0216
+     20E 3185      CPI	R24,0x15
+     20F F031      BEQ	0x0216
+     210 308C      CPI	R24,0xC
+     211 F021      BEQ	0x0216
+     212 3084      CPI	R24,4
+     213 F011      BEQ	0x0216
+     214 3085      CPI	R24,5
+     215 F409      BNE	0x0217
+(0436)    	  	(info->format == GEN_1080I50X) || 
+(0437) 		(info->format == GEN_1080I50) || 
+(0438) 		(info->format == GEN_720P50) ||
+(0439)        	(info->format == GEN_720P50EM)
+(0440) 	  )     
+(0441)    {
+(0442)       reg10 |= BIT3;
+     216 6048      ORI	R20,0x8
+(0443)    }   
+(0444)    
+(0445)    alteraSpiWrite(ALTERA_REG_VIDEO_1, reg10);
+     217 2F24      MOV	R18,R20
+     218 E100      LDI	R16,0x10
+     219 940E 0DEA CALL	_alteraSpiWrite
+     21B 940C 0E37 JMP	pop_xgsetF000
+_writeReg1213:
+  reg13                --> R20
+  reg12                --> R22
+  info                 --> R10
+     21D 940E 0E3C CALL	push_xgsetF00C
+     21F 0158      MOVW	R10,R16
+(0446) }
+(0447) 
+(0448) /**
+(0449)  * send 10bit/20bit video flag to FPGA
+(0450)  */
+(0451) void writeReg1213(VidInfo *info)
+(0452) {
+(0453)    unsigned char reg12 = 0x0A;
+     220 E06A      LDI	R22,0xA
+(0454)    unsigned char reg13 = 0xC8;
+     221 EC48      LDI	R20,0xC8
+(0455)    
+(0456)    if ((info->standard == LOCK_HD) || (info->standard == LOCK_3GA) || (info->standard == LOCK_3GB))
+     222 01F5      MOVW	R30,R10
+     223 8021      LDD	R2,Z+1
+     224 2433      CLR	R3
+     225 2D82      MOV	R24,R2
+     226 3082      CPI	R24,2
+     227 F021      BEQ	0x022C
+     228 3083      CPI	R24,3
+     229 F011      BEQ	0x022C
+     22A 3084      CPI	R24,4
+     22B F419      BNE	0x022F
+(0457)    {
+(0458)       reg12 |= BIT4;
+     22C 6160      ORI	R22,0x10
+(0459) 	  reg13 |= BIT2;
+     22D 6044      ORI	R20,4
+(0460)    }
+     22E C001      RJMP	0x0230
+(0461)    else
+(0462)    {
+(0463)       NOP();
+     22F 0000      NOP
+(0464)    }
+(0465)    alteraSpiWrite(0x12, reg12);
+     230 2F26      MOV	R18,R22
+     231 E102      LDI	R16,0x12
+     232 940E 0DEA CALL	_alteraSpiWrite
+(0466)    alteraSpiWrite(0x13, reg13);
+     234 2F24      MOV	R18,R20
+     235 E103      LDI	R16,0x13
+     236 940E 0DEA CALL	_alteraSpiWrite
+     238 940C 0E43 JMP	pop_xgsetF00C
+(0467) }
+(0468) 
+(0469) /**
+(0470)  * send the necessary flags to fpga on the 3rd loop after each reset
+(0471)  * does'nt allow to do a new reset until the 10th loop after reset
+(0472)  */
+(0473) void countLoopsAfterReset(void)
+(0474) {
+(0475)    if (resetHappened)
+_countLoopsAfterReset:
+     23A 9020 0106 LDS	R2,resetHappened
+     23C 2022      TST	R2
+     23D F169      BEQ	0x026B
+(0476)    {
+(0477) 	  if (loopAfterReset < 2)
+     23E 9180 0107 LDS	R24,loopAfterReset
+     240 3082      CPI	R24,2
+     241 F420      BCC	0x0246
+(0478) 	  {
+(0479) 		 loopAfterReset++;
+     242 5F8F      SUBI	R24,0xFF
+     243 9380 0107 STS	loopAfterReset,R24
+(0480)       }
+     245 C025      RJMP	0x026B
+(0481) 	  else if (loopAfterReset < 3)
+     246 9180 0107 LDS	R24,loopAfterReset
+     248 3083      CPI	R24,3
+     249 F488      BCC	0x025B
+(0482) 	  {
+(0483) 	     gs2970ASetPayloadID(&vidInfo);
+     24A E408      LDI	R16,0x48
+     24B E011      LDI	R17,1
+     24C 940E 0D17 CALL	_gs2970ASetPayloadID
+(0484) 		 set1001Flag();
+     24E DF92      RCALL	_set1001Flag
+(0485) 	  	 writeVideo1Reg(&vidInfo);
+     24F E408      LDI	R16,0x48
+     250 E011      LDI	R17,1
+     251 DFA4      RCALL	_writeVideo1Reg
+(0486) 	  	 writeReg1213(&vidInfo);
+     252 E408      LDI	R16,0x48
+     253 E011      LDI	R17,1
+     254 DFC8      RCALL	_writeReg1213
+(0487) 		 loopAfterReset++;
+     255 9180 0107 LDS	R24,loopAfterReset
+     257 5F8F      SUBI	R24,0xFF
+     258 9380 0107 STS	loopAfterReset,R24
+(0488) 	  }
+     25A C010      RJMP	0x026B
+(0489) 	  else if (loopAfterReset < 10)
+     25B 9180 0107 LDS	R24,loopAfterReset
+     25D 308A      CPI	R24,0xA
+     25E F420      BCC	0x0263
+(0490) 	  {
+(0491) 	     loopAfterReset++;
+     25F 5F8F      SUBI	R24,0xFF
+     260 9380 0107 STS	loopAfterReset,R24
+(0492) 	  }	 
+     262 C008      RJMP	0x026B
+(0493) 	  else
+(0494)       {
+(0495) 		 resetHappened = NO;
+     263 2422      CLR	R2
+     264 9220 0106 STS	resetHappened,R2
+(0496) 		 loopAfterReset = 0;
+     266 9220 0107 STS	loopAfterReset,R2
+(0497) 		 oneTime = 1;
+     268 E081      LDI	R24,1
+     269 9380 0109 STS	oneTime,R24
+(0498)       }		 		 		 	
+(0499)    } 
+     26B 9508      RET
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\altera.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) #include "altera.h"
+(0006) 
+(0007) unsigned char ALTERA_BUFFER_out[ALTERA_BUFFER];
+(0008) unsigned char ALTERA_BUFFER_in[ALTERA_BUFFER];
+(0009) 
+(0010) unsigned char pdialnorm_settings = 0xFF;
+(0011) unsigned char dialnorm_settings;
+(0012) unsigned char pdownmix_settings = 0xFF;
+(0013) unsigned char downmix_settings;
+(0014) unsigned char volume_level = VOLUME_START_UP;
+(0015) unsigned char ext_volume_level = FIXED_VOLUME;
+(0016) unsigned char speaker_mute = NO;
+(0017) unsigned char volume_reset = YES;
+(0018) unsigned char inputs_selected;
+(0019) unsigned char raw_multi_mode;
+(0020) unsigned char summing_mode = NO;
+(0021) unsigned char channel_monitor = LEFT_AND_RIGHT;
+(0022) unsigned char calibration_data;
+(0023) unsigned char multi_mode = NO;
+(0024) unsigned char cat_select;
+(0025) unsigned char input_selector;
+(0026) unsigned char input_tally;
+(0027) unsigned char dolby_mode;
+(0028) unsigned char aes_bypass;
+(0029) unsigned char analog_output1_selector;
+(0030) unsigned char analog_output2_selector;
+(0031) unsigned char analog_output3_selector;
+(0032) unsigned char analog_output4_selector;
+(0033) unsigned char monitor_mode;
+(0034) unsigned char aes8_ltrt;
+(0035) unsigned char data_sync_verified = NO;
+(0036) unsigned char Audio_sync_flag;
+(0037) unsigned char SD_Astatus_clock_phase;
+(0038) unsigned char Astatus;
+(0039) unsigned char SD_ch1_sample_count = 0;
+(0040) unsigned char SD_ch2_sample_count = 0;
+(0041) unsigned char SD_ch3_sample_count = 0;
+(0042) unsigned char SD_ch4_sample_count = 0;
+(0043) unsigned char Dolby_Astatus;
+(0044) unsigned char dolby_mode_active = NO;
+(0045) unsigned char input_monitor = 0;
+(0046) unsigned char multi_mode_start_position = 1;
+(0047) 
+(0048) unsigned int error_checker = 0;
+(0049) 
+(0050) unsigned int audio_sync_error_checker = 0;
+(0051) 
+(0052) unsigned int sd_clock_phase_error_checker = 0;
+(0053) 
+(0054) unsigned char audio_status;
+(0055) unsigned char pdolby_mode = 0xFF;
+(0056) unsigned int error_counter_constant = ERROR_COUNTER;
+(0057) unsigned int audio_sync_error_counter_constant = AUDIO_SYNC_ERROR_COUNTER;
+(0058) unsigned int sd_clock_phase_error_counter_constant = SD_CLOCK_PHASE_ERROR_COUNTER;
+(0059) 
+(0060) /**
+(0061)  * Copy from Tim's
+(0062)  * Resets the FPGA Chip for a certain amount of time
+(0063)  * not used anymore
+(0064)  */
+(0065) void ALTERA_RESET(unsigned int delay)
+(0066) {
+(0067)    ALTERA_RESET_PORT |= altera_reset;	   	 // altera in reset
+_ALTERA_RESET:
+  delay                --> R16
+     26C 9180 0065 LDS	R24,0x0065
+     26E 6084      ORI	R24,4
+     26F 9380 0065 STS	0x0065,R24
+(0068)    ALTERA9_RESET_PORT |= altera9_reset;
+     271 9180 0065 LDS	R24,0x0065
+     273 6082      ORI	R24,2
+     274 9380 0065 STS	0x0065,R24
+     276 C003      RJMP	0x027A
+(0069)  
+(0070)    while (delay != 0)
+(0071)    {
+(0072)       WDR();
+     277 95A8      WDR
+(0073)   	  delay--;
+     278 5001      SUBI	R16,1
+     279 4010      SBCI	R17,0
+     27A 3000      CPI	R16,0
+     27B 0701      CPC	R16,R17
+     27C F7D1      BNE	0x0277
+(0074)    }
+(0075)  
+(0076)    ALTERA_RESET_PORT &= ~altera_reset;	// altera out of reset
+     27D 9180 0065 LDS	R24,0x0065
+     27F 7F8B      ANDI	R24,0xFB
+     280 9380 0065 STS	0x0065,R24
+(0077)    ALTERA9_RESET_PORT &= ~altera9_reset;	// altera out of reset
+     282 9180 0065 LDS	R24,0x0065
+     284 7F8D      ANDI	R24,0xFD
+     285 9380 0065 STS	0x0065,R24
+     287 9508      RET
+(0078) }
+(0079) 
+(0080) /**
+(0081)  * Copy from Tim's
+(0082)  * prepares the data to be sent to the old fpga spi core
+(0083)  * also reads back the data from the old fpga spi core
+(0084)  */
+(0085) void ALTERA_SORT(void)
+(0086) {
+(0087)    unsigned char temp;
+(0088)  
+(0089)    if ((pdialnorm_settings != dialnorm_settings) || (pdownmix_settings != downmix_settings))
+_ALTERA_SORT:
+  temp                 --> Y,+1
+     288 9020 01B2 LDS	R2,dialnorm_settings
+     28A 9030 010A LDS	R3,pdialnorm_settings
+     28C 1432      CP	R3,R2
+     28D F431      BNE	0x0294
+     28E 9020 01AD LDS	R2,downmix_settings
+     290 9030 010B LDS	R3,pdownmix_settings
+     292 1432      CP	R3,R2
+     293 F059      BEQ	0x029F
+(0090)    {
+(0091)       volume_level = 0;
+     294 2422      CLR	R2
+     295 9220 010C STS	volume_level,R2
+(0092) 	  ext_volume_level = 0;
+     297 9220 010D STS	ext_volume_level,R2
+(0093) 	  speaker_mute = YES;
+     299 E081      LDI	R24,1
+     29A 9380 010E STS	speaker_mute,R24
+(0094) 	  reset_enable = YES;
+     29C 9380 012C STS	reset_enable,R24
+(0095)    }
+     29E C001      RJMP	0x02A0
+(0096)    else
+(0097)    {
+(0098)       NOP();
+     29F 0000      NOP
+(0099)    }
+(0100) 
+(0101)    pdialnorm_settings = dialnorm_settings;
+     2A0 9020 01B2 LDS	R2,dialnorm_settings
+     2A2 9220 010A STS	pdialnorm_settings,R2
+(0102)    pdownmix_settings = downmix_settings;
+     2A4 9020 01AD LDS	R2,downmix_settings
+     2A6 9220 010B STS	pdownmix_settings,R2
+(0103)  
+(0104)  	
+(0105)    // 32 BITS (REG 1)	  		RESERVED
+(0106)    ALTERA_BUFFER_out[0] = ALIGNED_DATA0;
+     2A8 E583      LDI	R24,0x53
+     2A9 9380 017E STS	ALTERA_BUFFER_out,R24
+(0107)    ALTERA_BUFFER_out[1] = ALIGNED_DATA1;
+     2AB E589      LDI	R24,0x59
+     2AC 9380 017F STS	ALTERA_BUFFER_out+1,R24
+(0108)    ALTERA_BUFFER_out[2] = ALIGNED_DATA2;
+     2AE E48E      LDI	R24,0x4E
+     2AF 9380 0180 STS	ALTERA_BUFFER_out+2,R24
+(0109)    ALTERA_BUFFER_out[3] = ALIGNED_DATA3;
+     2B1 E483      LDI	R24,0x43
+     2B2 9380 0181 STS	ALTERA_BUFFER_out+3,R24
+(0110)  
+(0111)    // 32 BITS (REG 2)	  	  	RESERVED
+(0112)    ALTERA_BUFFER_out[4] = audio_status;
+     2B4 9020 014E LDS	R2,audio_status
+     2B6 9220 0182 STS	0x0182,R2
+(0113)    if (volume_reset == YES)
+     2B8 9180 010F LDS	R24,volume_reset
+     2BA 3081      CPI	R24,1
+     2BB F421      BNE	0x02C0
+(0114)       ALTERA_BUFFER_out[5] = 0;
+     2BC 2422      CLR	R2
+     2BD 9220 0183 STS	0x0183,R2
+     2BF C004      RJMP	0x02C4
+(0115)    else
+(0116)  	  ALTERA_BUFFER_out[5] = volume_level;
+     2C0 9020 010C LDS	R2,volume_level
+     2C2 9220 0183 STS	0x0183,R2
+(0117)    ALTERA_BUFFER_out[6] = ext_volume_level;
+     2C4 9020 010D LDS	R2,ext_volume_level
+     2C6 9220 0184 STS	0x0184,R2
+(0118)    //ALTERA_BUFFER_out[5] = VOLUME_START_UP; //Ali-Add
+(0119)    //ALTERA_BUFFER_out[6] = VOLUME_START_UP; //Ali-Add
+(0120)    ALTERA_BUFFER_out[7] = inputs_selected;
+     2C8 9020 01B1 LDS	R2,inputs_selected
+     2CA 9220 0185 STS	0x0185,R2
+(0121)  
+(0122)    // 32 BITS (REG 3)	  		RESERVED
+(0123)    ALTERA_BUFFER_out[8] = raw_multi_mode;
+     2CC 9020 01AF LDS	R2,raw_multi_mode
+     2CE 9220 0186 STS	0x0186,R2
+(0124)    ALTERA_BUFFER_out[9] = summing_mode;
+     2D0 9020 0110 LDS	R2,summing_mode
+     2D2 9220 0187 STS	0x0187,R2
+(0125)    ALTERA_BUFFER_out[10] = channel_monitor;
+     2D4 9020 0111 LDS	R2,channel_monitor
+     2D6 9220 0188 STS	0x0188,R2
+(0126)    ALTERA_BUFFER_out[11] = calibration_data;
+     2D8 9020 01B0 LDS	R2,calibration_data
+     2DA 9220 0189 STS	0x0189,R2
+(0127)  
+(0128)    // 32 BITS (REG 4)	  	  	RESERVED
+(0129)    //Ali-Rem ALTERA_BUFFER_out[12] = multi_mode;
+(0130) //Ali-Add Start 
+(0131)    if (raw_multi_mode)
+     2DC 9020 01AF LDS	R2,raw_multi_mode
+     2DE 2022      TST	R2
+     2DF F029      BEQ	0x02E5
+(0132)       ALTERA_BUFFER_out[12] = multi_mode;
+     2E0 9020 0112 LDS	R2,multi_mode
+     2E2 9220 018A STS	0x018A,R2
+     2E4 C003      RJMP	0x02E8
+(0133)    else
+(0134)       ALTERA_BUFFER_out[12] = 0;
+     2E5 2422      CLR	R2
+     2E6 9220 018A STS	0x018A,R2
+(0135) //Ali-Add End		
+(0136)    ALTERA_BUFFER_out[13] = cat_select | (downmix_settings << 3) | (dialnorm_settings << 4);
+     2E8 9020 01AD LDS	R2,downmix_settings
+     2EA 0C22      LSL	R2
+     2EB 0C22      LSL	R2
+     2EC 0C22      LSL	R2
+     2ED 9030 0155 LDS	R3,cat_select
+     2EF 2832      OR	R3,R2
+     2F0 9180 01B2 LDS	R24,dialnorm_settings
+     2F2 708F      ANDI	R24,0xF
+     2F3 9582      SWAP	R24
+     2F4 2A38      OR	R3,R24
+     2F5 9230 018B STS	0x018B,R3
+(0137)    ALTERA_BUFFER_out[14] = input_selector;
+     2F7 9020 0154 LDS	R2,input_selector
+     2F9 9220 018C STS	0x018C,R2
+(0138) //Ali-Add Start
+(0139)    if (ALTERA_BUFFER_out[14] == BIT1)
+     2FB 2D82      MOV	R24,R2
+     2FC 3082      CPI	R24,2
+     2FD F409      BNE	0x02FF
+(0140)       NOP();
+     2FE 0000      NOP
+(0141) //Ali-Add End   
+(0142)    ALTERA_BUFFER_out[15] = input_tally;
+     2FF 9020 0153 LDS	R2,input_tally
+     301 9220 018D STS	0x018D,R2
+(0143)  
+(0144)    // 32 BITS (REG 5)	  		RESERVED
+(0145)    if ((dolby_mode == NO) && (raw_multi_mode == NO))
+     303 9020 01AE LDS	R2,dolby_mode
+     305 2022      TST	R2
+     306 F541      BNE	0x032F
+     307 9020 01AF LDS	R2,raw_multi_mode
+     309 2022      TST	R2
+     30A F521      BNE	0x032F
+(0146)    {
+(0147)       ALTERA_BUFFER_out[16] = 0;
+     30B 2422      CLR	R2
+     30C 9220 018E STS	0x018E,R2
+(0148)       if (summing_mode == NO)
+     30E 9020 0110 LDS	R2,summing_mode
+     310 2022      TST	R2
+     311 F439      BNE	0x0319
+(0149) 	     ALTERA_BUFFER_out[17] = (aes_bypass << 2) | (NO << 1) | (0 << 0);
+     312 9020 01A8 LDS	R2,aes_bypass
+     314 0C22      LSL	R2
+     315 0C22      LSL	R2
+     316 9220 018F STS	0x018F,R2
+     318 C003      RJMP	0x031C
+(0150) 	  else
+(0151) 	     ALTERA_BUFFER_out[17] = (0 << 2) | (NO << 1) | (0 << 0);
+     319 2422      CLR	R2
+     31A 9220 018F STS	0x018F,R2
+(0152)  	  ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | analog_output3_selector;
+     31C 9020 01AA LDS	R2,analog_output3_selector
+     31E 9180 01A9 LDS	R24,analog_output4_selector
+     320 708F      ANDI	R24,0xF
+     321 9582      SWAP	R24
+     322 2982      OR	R24,R2
+     323 9380 0190 STS	0x0190,R24
+(0153)  	  ALTERA_BUFFER_out[19] = (analog_output2_selector << 4) | analog_output1_selector;
+     325 9020 01AC LDS	R2,analog_output1_selector
+     327 9180 01AB LDS	R24,analog_output2_selector
+     329 708F      ANDI	R24,0xF
+     32A 9582      SWAP	R24
+     32B 2982      OR	R24,R2
+     32C 9380 0191 STS	0x0191,R24
+(0154)    }
+     32E C073      RJMP	0x03A2
+(0155)    else if (monitor_mode == 1)
+     32F 9180 01A7 LDS	R24,monitor_mode
+     331 3081      CPI	R24,1
+     332 F581      BNE	0x0363
+(0156)    {	// 5.1 MODE
+(0157)       if ((dolby_mode) || (raw_multi_mode))
+     333 9020 01AE LDS	R2,dolby_mode
+     335 2022      TST	R2
+     336 F421      BNE	0x033B
+     337 9020 01AF LDS	R2,raw_multi_mode
+     339 2022      TST	R2
+     33A F0B1      BEQ	0x0351
+(0158) 	  {
+(0159) 	     ALTERA_BUFFER_out[16] = 0;
+     33B 2422      CLR	R2
+     33C 9220 018E STS	0x018E,R2
+(0160) 	   	 ALTERA_BUFFER_out[17] = (0 << 2) | (aes8_ltrt << 1) | (monitor_mode << 0);
+     33E 9020 01A7 LDS	R2,monitor_mode
+     340 9030 01A6 LDS	R3,aes8_ltrt
+     342 0C33      LSL	R3
+     343 2832      OR	R3,R2
+     344 9230 018F STS	0x018F,R3
+(0161)  	   	 ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | 2;
+     346 9180 01A9 LDS	R24,analog_output4_selector
+     348 708F      ANDI	R24,0xF
+     349 9582      SWAP	R24
+     34A 6082      ORI	R24,2
+     34B 9380 0190 STS	0x0190,R24
+(0162)  	   	 ALTERA_BUFFER_out[19] = (1 << 4) | 0;
+     34D E180      LDI	R24,0x10
+     34E 9380 0191 STS	0x0191,R24
+(0163)  	   	 //ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | analog_output3_selector; //Ali-Add
+(0164)  	   	 //ALTERA_BUFFER_out[19] = (analog_output2_selector << 4) | analog_output1_selector; //Ali-Add
+(0165) 	  }
+     350 C051      RJMP	0x03A2
+(0166) 	  else
+(0167) 	  {
+(0168) 	     ALTERA_BUFFER_out[16] = 0;
+     351 2422      CLR	R2
+     352 9220 018E STS	0x018E,R2
+(0169)  	   	 ALTERA_BUFFER_out[17] = (0 << 2) | (NO << 1) | (monitor_mode << 0);
+     354 9020 01A7 LDS	R2,monitor_mode
+     356 9220 018F STS	0x018F,R2
+(0170)  	   	 ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | 2;
+     358 9180 01A9 LDS	R24,analog_output4_selector
+     35A 708F      ANDI	R24,0xF
+     35B 9582      SWAP	R24
+     35C 6082      ORI	R24,2
+     35D 9380 0190 STS	0x0190,R24
+(0171)  	   	 ALTERA_BUFFER_out[19] = (1 << 4) | 0;
+     35F E180      LDI	R24,0x10
+     360 9380 0191 STS	0x0191,R24
+(0172)  	   	 //ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | analog_output3_selector; //Ali-Add
+(0173)  	   	 //ALTERA_BUFFER_out[19] = (analog_output2_selector << 4) | analog_output1_selector; //Ali-Add
+(0174) 	  }
+(0175)    }
+     362 C03F      RJMP	0x03A2
+(0176)    else
+(0177)    {					  // st mode
+(0178)       if ((dolby_mode) || (raw_multi_mode))
+     363 9020 01AE LDS	R2,dolby_mode
+     365 2022      TST	R2
+     366 F421      BNE	0x036B
+     367 9020 01AF LDS	R2,raw_multi_mode
+     369 2022      TST	R2
+     36A F0F1      BEQ	0x0389
+(0179)    	  {
+(0180) 	     monitor_mode = 0;
+     36B 2422      CLR	R2
+     36C 9220 01A7 STS	monitor_mode,R2
+(0181)  	   	 ALTERA_BUFFER_out[16] = 0;
+     36E 9220 018E STS	0x018E,R2
+(0182)  	   	 ALTERA_BUFFER_out[17] = (0 << 2) | (aes8_ltrt << 1) | (monitor_mode << 0);
+     370 9030 01A6 LDS	R3,aes8_ltrt
+     372 0C33      LSL	R3
+     373 2832      OR	R3,R2
+     374 9230 018F STS	0x018F,R3
+(0183)  	   	 ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | analog_output3_selector;
+     376 9020 01AA LDS	R2,analog_output3_selector
+     378 9180 01A9 LDS	R24,analog_output4_selector
+     37A 708F      ANDI	R24,0xF
+     37B 9582      SWAP	R24
+     37C 2982      OR	R24,R2
+     37D 9380 0190 STS	0x0190,R24
+(0184)  	   	 ALTERA_BUFFER_out[19] = (analog_output2_selector << 4) | analog_output1_selector;
+     37F 9020 01AC LDS	R2,analog_output1_selector
+     381 9180 01AB LDS	R24,analog_output2_selector
+     383 708F      ANDI	R24,0xF
+     384 9582      SWAP	R24
+     385 2982      OR	R24,R2
+     386 9380 0191 STS	0x0191,R24
+(0185) 	  }
+     388 C019      RJMP	0x03A2
+(0186) 	  else
+(0187) 	  {
+(0188) 	     monitor_mode = 0;
+     389 2422      CLR	R2
+     38A 9220 01A7 STS	monitor_mode,R2
+(0189)  	   	 ALTERA_BUFFER_out[16] = 0;
+     38C 9220 018E STS	0x018E,R2
+(0190)  	   	 ALTERA_BUFFER_out[17] = (0 << 2) | (NO << 1) | (monitor_mode << 0);
+     38E 9220 018F STS	0x018F,R2
+(0191)  	   	 ALTERA_BUFFER_out[18] = (analog_output4_selector << 4) | analog_output3_selector;
+     390 9020 01AA LDS	R2,analog_output3_selector
+     392 9180 01A9 LDS	R24,analog_output4_selector
+     394 708F      ANDI	R24,0xF
+     395 9582      SWAP	R24
+     396 2982      OR	R24,R2
+     397 9380 0190 STS	0x0190,R24
+(0192)  	   	 ALTERA_BUFFER_out[19] = (analog_output2_selector << 4) | analog_output1_selector;
+     399 9020 01AC LDS	R2,analog_output1_selector
+     39B 9180 01AB LDS	R24,analog_output2_selector
+     39D 708F      ANDI	R24,0xF
+     39E 9582      SWAP	R24
+     39F 2982      OR	R24,R2
+     3A0 9380 0191 STS	0x0191,R24
+(0193) 	  }
+(0194)    }
+(0195)  
+(0196)    //ALTERA_BUFFER_out[17] |= (1 << 2); //Ali-Add
+(0197)    
+(0198)    // 32 BITS (REG 6)	  	  	RESERVED
+(0199)    ALTERA_BUFFER_out[20] = 0;
+     3A2 2422      CLR	R2
+     3A3 9220 0192 STS	0x0192,R2
+(0200)    ALTERA_BUFFER_out[21] = 0;
+     3A5 9220 0193 STS	0x0193,R2
+(0201)    ALTERA_BUFFER_out[22] = 0;
+     3A7 9220 0194 STS	0x0194,R2
+(0202)    ALTERA_BUFFER_out[23] = 0;
+     3A9 9220 0195 STS	0x0195,R2
+(0203)  
+(0204)    // 32 BITS (REG 7)	  	  	RESERVED
+(0205)    ALTERA_BUFFER_out[24] = 0;
+     3AB 9220 0196 STS	0x0196,R2
+(0206)    ALTERA_BUFFER_out[25] = 0;
+     3AD 9220 0197 STS	0x0197,R2
+(0207)    ALTERA_BUFFER_out[26] = 0;
+     3AF 9220 0198 STS	0x0198,R2
+(0208)    ALTERA_BUFFER_out[27] = 0;
+     3B1 9220 0199 STS	0x0199,R2
+(0209)  
+(0210)    // 32 BITS (REG 8)	  		RESERVED
+(0211)    ALTERA_BUFFER_out[28] = 0;
+     3B3 9220 019A STS	0x019A,R2
+(0212)    ALTERA_BUFFER_out[29] = 0;
+     3B5 9220 019B STS	0x019B,R2
+(0213)    ALTERA_BUFFER_out[30] = 0;
+     3B7 9220 019C STS	0x019C,R2
+(0214)    ALTERA_BUFFER_out[31] = 0;
+     3B9 9220 019D STS	0x019D,R2
+(0215)  
+(0216)    // 32 BITS (REG 9)	  	  	RESERVED
+(0217)    ALTERA_BUFFER_out[32] = 0;
+     3BB 9220 019E STS	0x019E,R2
+(0218)    ALTERA_BUFFER_out[33] = 0;
+     3BD 9220 019F STS	0x019F,R2
+(0219)    ALTERA_BUFFER_out[34] = 0;
+     3BF 9220 01A0 STS	0x01A0,R2
+(0220)    ALTERA_BUFFER_out[35] = 0;
+     3C1 9220 01A1 STS	0x01A1,R2
+(0221)  
+(0222)    // 32 BITS (REG 10)	  	  	RESERVED
+(0223)    ALTERA_BUFFER_out[36] = 0;
+     3C3 9220 01A2 STS	0x01A2,R2
+(0224)    ALTERA_BUFFER_out[37] = 0;
+     3C5 9220 01A3 STS	0x01A3,R2
+(0225)    ALTERA_BUFFER_out[38] = 0;
+     3C7 9220 01A4 STS	0x01A4,R2
+(0226)    ALTERA_BUFFER_out[39] = 0;
+     3C9 9220 01A5 STS	0x01A5,R2
+(0227)  
+(0228)    if (data_sync_verified == YES)
+     3CB 9180 0113 LDS	R24,data_sync_verified
+     3CD 3081      CPI	R24,1
+     3CE F5E9      BNE	0x040C
+(0229)    {
+(0230)       sd_hd = (ALTERA_BUFFER_in[24] & BIT7) >> 7;
+     3CF 9180 016E LDS	R24,0x016E
+     3D1 7880      ANDI	R24,0x80
+     3D2 9586      LSR	R24
+     3D3 9586      LSR	R24
+     3D4 9586      LSR	R24
+     3D5 9586      LSR	R24
+     3D6 9586      LSR	R24
+     3D7 9586      LSR	R24
+     3D8 9586      LSR	R24
+     3D9 9380 01B4 STS	sd_hd,R24
+(0231)  	  smpte = (ALTERA_BUFFER_in[24] & BIT6) >> 6;
+     3DB 9180 016E LDS	R24,0x016E
+     3DD 7480      ANDI	R24,0x40
+     3DE 9586      LSR	R24
+     3DF 9586      LSR	R24
+     3E0 9586      LSR	R24
+     3E1 9586      LSR	R24
+     3E2 9586      LSR	R24
+     3E3 9586      LSR	R24
+     3E4 9380 01B3 STS	smpte,R24
+(0232)  	  Audio_sync_flag = (ALTERA_BUFFER_in[24] & BIT5) >> 5;
+     3E6 9180 016E LDS	R24,0x016E
+     3E8 7280      ANDI	R24,0x20
+     3E9 9586      LSR	R24
+     3EA 9586      LSR	R24
+     3EB 9586      LSR	R24
+     3EC 9586      LSR	R24
+     3ED 9586      LSR	R24
+     3EE 9380 0152 STS	Audio_sync_flag,R24
+(0233)  	  SD_Astatus_clock_phase = ALTERA_BUFFER_in[26]; 
+     3F0 9020 0170 LDS	R2,0x0170
+     3F2 9220 0151 STS	SD_Astatus_clock_phase,R2
+(0234) 	  Astatus = ALTERA_BUFFER_in[27];
+     3F4 9020 0171 LDS	R2,0x0171
+     3F6 9220 0150 STS	Astatus,R2
+(0235)  	
+(0236) 	  SD_ch4_sample_count = ALTERA_BUFFER_in[28];
+     3F8 9020 0172 LDS	R2,0x0172
+     3FA 9220 0117 STS	SD_ch4_sample_count,R2
+(0237) 	  SD_ch3_sample_count = ALTERA_BUFFER_in[29];
+     3FC 9020 0173 LDS	R2,0x0173
+     3FE 9220 0116 STS	SD_ch3_sample_count,R2
+(0238) 	  SD_ch2_sample_count = ALTERA_BUFFER_in[30];
+     400 9020 0174 LDS	R2,0x0174
+     402 9220 0115 STS	SD_ch2_sample_count,R2
+(0239) 	  SD_ch1_sample_count = ALTERA_BUFFER_in[31];
+     404 9020 0175 LDS	R2,0x0175
+     406 9220 0114 STS	SD_ch1_sample_count,R2
+(0240) 	 
+(0241) 	  Dolby_Astatus = ALTERA_BUFFER_in[35];
+     408 9020 0179 LDS	R2,0x0179
+     40A 9220 014F STS	Dolby_Astatus,R2
+(0242)    }
+(0243)  
+(0244)    if (dolby_mode)
+     40C 9020 01AE LDS	R2,dolby_mode
+     40E 2022      TST	R2
+     40F F171      BEQ	0x043E
+(0245)    {
+(0246)       if (dolby_mode_active == NO)
+     410 9020 0118 LDS	R2,dolby_mode_active
+     412 2022      TST	R2
+     413 F479      BNE	0x0423
+(0247) 	  {
+(0248)          cat_select = (inputs_selected & (0x70));
+     414 9180 01B1 LDS	R24,inputs_selected
+     416 7780      ANDI	R24,0x70
+     417 9380 0155 STS	cat_select,R24
+(0249) 		 cat_select = (cat_select >> 4);
+     419 9582      SWAP	R24
+     41A 708F      ANDI	R24,0xF
+     41B 9380 0155 STS	cat_select,R24
+(0250) 		 cat_select--;
+     41D 5081      SUBI	R24,1
+     41E 9380 0155 STS	cat_select,R24
+(0251) 		 cat_select |= BIT7;
+     420 6880      ORI	R24,0x80
+     421 9380 0155 STS	cat_select,R24
+(0252) 	  }
+(0253)     
+(0254) 	  dolby_mode_active = YES;
+     423 E081      LDI	R24,1
+     424 9380 0118 STS	dolby_mode_active,R24
+(0255) 	  reset_enable = YES;
+     426 9380 012C STS	reset_enable,R24
+(0256) 		
+(0257) 	  cat_select = (inputs_selected & (0x70));
+     428 9180 01B1 LDS	R24,inputs_selected
+     42A 7780      ANDI	R24,0x70
+     42B 9380 0155 STS	cat_select,R24
+(0258) 	  cat_select = (cat_select >> 4);
+     42D 9582      SWAP	R24
+     42E 708F      ANDI	R24,0xF
+     42F 9380 0155 STS	cat_select,R24
+(0259) 	  cat_select--;;
+     431 5081      SUBI	R24,1
+     432 9380 0155 STS	cat_select,R24
+(0260) 	  cat_select |= BIT7;
+     434 6880      ORI	R24,0x80
+     435 9380 0155 STS	cat_select,R24
+(0261) 		   
+(0262) 	  input_tally = input_monitor;
+     437 9020 0119 LDS	R2,input_monitor
+     439 9220 0153 STS	input_tally,R2
+(0263)    	  input_selector = input_monitor;
+     43B 9220 0154 STS	input_selector,R2
+(0264)    }
+     43D C00B      RJMP	0x0449
+(0265)    else
+(0266)    {
+(0267)       cat_select &= ~BIT7;
+     43E 9180 0155 LDS	R24,cat_select
+     440 778F      ANDI	R24,0x7F
+     441 9380 0155 STS	cat_select,R24
+(0268)  	  dolby_mode_active = NO;
+     443 2422      CLR	R2
+     444 9220 0118 STS	dolby_mode_active,R2
+(0269) 	  reset_enable = YES;
+     446 E081      LDI	R24,1
+     447 9380 012C STS	reset_enable,R24
+(0270)    }
+(0271) 	  
+(0272)    pdolby_mode = dolby_mode;
+     449 9020 01AE LDS	R2,dolby_mode
+     44B 9220 0121 STS	pdolby_mode,R2
+(0273)  
+(0274)   
+(0275)    if (raw_multi_mode)
+     44D 9020 01AF LDS	R2,raw_multi_mode
+     44F 2022      TST	R2
+     450 F0E1      BEQ	0x046D
+(0276)    {
+(0277)       input_tally = input_monitor;
+     451 9020 0119 LDS	R2,input_monitor
+     453 9220 0153 STS	input_tally,R2
+(0278) 	  
+(0279) 	  if (inputs_selected != 0)
+     455 9020 01B1 LDS	R2,inputs_selected
+     457 2022      TST	R2
+     458 F041      BEQ	0x0461
+(0280) 	     input_selector = (1<<(inputs_selected-0x31));
+     459 2D12      MOV	R17,R2
+     45A 5311      SUBI	R17,0x31
+     45B E001      LDI	R16,1
+     45C 940E 0E4A CALL	lsl8
+     45E 9300 0154 STS	input_selector,R16
+     460 C003      RJMP	0x0464
+(0281) 	  else 
+(0282) 	     input_selector = 0;
+     461 2422      CLR	R2
+     462 9220 0154 STS	input_selector,R2
+(0283) 	  
+(0284) 	  multi_mode = multi_mode_start_position;
+     464 9020 011A LDS	R2,multi_mode_start_position
+     466 9220 0112 STS	multi_mode,R2
+(0285) 	  multi_mode |= BIT7;
+     468 2D82      MOV	R24,R2
+     469 6880      ORI	R24,0x80
+     46A 9380 0112 STS	multi_mode,R24
+(0286)    }
+     46C C00D      RJMP	0x047A
+(0287)    else
+(0288)    {
+(0289)       input_tally = input_monitor;
+     46D 9020 0119 LDS	R2,input_monitor
+     46F 9220 0153 STS	input_tally,R2
+(0290) 	  input_selector = input_monitor;
+     471 9220 0154 STS	input_selector,R2
+(0291) 	  
+(0292) 	  if (cat_select != 0)
+     473 9020 0155 LDS	R2,cat_select
+     475 2022      TST	R2
+     476 F019      BEQ	0x047A
+(0293) 	     multi_mode = 0;
+     477 2422      CLR	R2
+     478 9220 0112 STS	multi_mode,R2
+(0294)    }
+(0295)  
+(0296)    if (speaker_mute == YES)
+     47A 9180 010E LDS	R24,speaker_mute
+     47C 3081      CPI	R24,1
+     47D F411      BNE	0x0480
+(0297)    {
+(0298)       MUTE_SPEAKERS;
+     47E 9AC4      SBI	0x18,4
+(0299)    }
+     47F C007      RJMP	0x0487
+(0300)    else if (CD == NO_LOCK) //Ali-Add
+     480 9020 0135 LDS	R2,CD
+     482 2022      TST	R2
+     483 F411      BNE	0x0486
+(0301)       MUTE_SPEAKERS; //Ali-Add
+     484 9AC4      SBI	0x18,4
+     485 C001      RJMP	0x0487
+(0302)    else
+(0303)  	  UNMUTE_SPEAKERS;
+     486 98C4      CBI	0x18,4
+     487 9508      RET
+_ALTERA_read_write_data:
+  i                    --> R22
+  data_in              --> R20
+  data_out             --> R16
+     488 934A      ST	R20,-Y
+     489 936A      ST	R22,-Y
+(0304) }
+(0305) 
+(0306) /**
+(0307)  * Copy from Tim's
+(0308)  * writes one byte of data to fpga old spi core
+(0309)  * simultanously reads one byte of data from fpga old spi core
+(0310)  */
+(0311) unsigned char ALTERA_read_write_data(unsigned char data_out)
+(0312) {
+(0313)    unsigned char i, data_in = 0;
+     48A 2744      CLR	R20
+(0314)  
+(0315)    ALTERA_FSYNCH_LOW;
+     48B 98AF      CBI	0x15,7
+(0316)    //NOP(); //Ali-Add
+(0317)    //wait(500); //Ali-Add
+(0318)    //wait(500); //Ali-Add
+(0319)    ALTERA_CLOCK_LOW;		  	  	  // have clock low
+     48C 98C3      CBI	0x18,3
+(0320)   
+(0321)    for (i = 0; i < BIT_COUNTER; i++) 	  //BIT COUNTER = 8
+     48D 2766      CLR	R22
+     48E C00F      RJMP	0x049E
+(0322)    {
+(0323)       //wait(500); //Ali-Add
+(0324)       //wait(500); //Ali-Add
+(0325)       if ((data_out & BIT7) == 0)
+     48F FD07      SBRC	R16,7
+     490 C002      RJMP	0x0493
+(0326)   	     ALTERA_WRITE_LOW;		   	  // send 0 for data
+     491 98C5      CBI	0x18,5
+     492 C001      RJMP	0x0494
+(0327)   	  else
+(0328)   	     ALTERA_WRITE_HIGH;			  // send 1 for data
+     493 9AC5      SBI	0x18,5
+(0329)   
+(0330)   	  data_out = data_out << 1;	 	  // left shift 1 place
+     494 0F00      LSL	R16
+(0331)   
+(0332)       //wait(500); //Ali-Add
+(0333)       //wait(500); //Ali-Add
+(0334)   	  ALTERA_CLOCK_HIGH;
+     495 9AC3      SBI	0x18,3
+(0335)    
+(0336)    	  data_in = data_in << 1;	 	  // left shift 1 place
+     496 0F44      LSL	R20
+(0337)   
+(0338)   	  if ((ALTERA_DATA_READ) != 0)
+     497 9B9E      SBIS	0x13,6
+     498 C002      RJMP	0x049B
+(0339)   	     data_in |= BIT0;  	 		  // received 1 for data
+     499 6041      ORI	R20,1
+     49A C001      RJMP	0x049C
+(0340)   	  else
+(0341)   	     data_in &= ~BIT0;			  // received 0 for data
+     49B 7F4E      ANDI	R20,0xFE
+(0342)   
+(0343)       //wait(500); //Ali-Add
+(0344)       //wait(500); //Ali-Add
+(0345)       ALTERA_CLOCK_LOW;
+     49C 98C3      CBI	0x18,3
+     49D 9563      INC	R22
+     49E 3068      CPI	R22,0x8
+     49F F378      BCS	0x048F
+(0346)    }
+(0347)    
+(0348)    return data_in;
+     4A0 2F04      MOV	R16,R20
+     4A1 9169      LD	R22,Y+
+     4A2 9149      LD	R20,Y+
+     4A3 9508      RET
+_ALTERA_read_write:
+  index                --> R20
+     4A4 934A      ST	R20,-Y
+(0349) }
+(0350) 
+(0351) /**
+(0352)  * Copy from Tim's
+(0353)  * writes all the registers to fpga old spi core
+(0354)  * and reads all the registers from fpga old spi core
+(0355)  */
+(0356) void ALTERA_read_write(void)
+(0357) {
+(0358)    unsigned char index = 0;
+     4A5 2744      CLR	R20
+     4A6 C010      RJMP	0x04B7
+(0359)  
+(0360)    while (index < ALTERA_BUFFER)
+(0361)    {
+(0362)       ALTERA_BUFFER_in[index] = ALTERA_read_write_data(ALTERA_BUFFER_out[index]);
+     4A7 E78E      LDI	R24,0x7E
+     4A8 E091      LDI	R25,1
+     4A9 2FE4      MOV	R30,R20
+     4AA 27FF      CLR	R31
+     4AB 0FE8      ADD	R30,R24
+     4AC 1FF9      ADC	R31,R25
+     4AD 8100      LDD	R16,Z+0
+     4AE DFD9      RCALL	_ALTERA_read_write_data
+     4AF E586      LDI	R24,0x56
+     4B0 E091      LDI	R25,1
+     4B1 2FE4      MOV	R30,R20
+     4B2 27FF      CLR	R31
+     4B3 0FE8      ADD	R30,R24
+     4B4 1FF9      ADC	R31,R25
+     4B5 8300      STD	Z+0,R16
+(0363)  	  index++;
+     4B6 9543      INC	R20
+     4B7 3248      CPI	R20,0x28
+     4B8 F370      BCS	0x04A7
+(0364)    }
+(0365)  
+(0366)    //wait(500); //Ali-Add
+(0367)    //wait(500); //Ali-Add
+(0368)    ALTERA_FSYNCH_HIGH;
+     4B9 9AAF      SBI	0x15,7
+     4BA 9149      LD	R20,Y+
+     4BB 9508      RET
+(0369) }
+(0370) 
+(0371) /**
+(0372)  * Copy from Tim's
+(0373)  * Checks if the sync words are received from fpga old spi core
+(0374)  */ 
+(0375) unsigned char ALTERA_ALIGNMENT_CHECK(void)
+(0376) {
+(0377)    unsigned char i = 0;
+_ALTERA_ALIGNMENT_CHECK:
+  i                    --> R16
+     4BC 2700      CLR	R16
+(0378)  
+(0379)    if ((ALTERA_BUFFER_in[0] == ALIGNED_DATA0) && (ALTERA_BUFFER_in[1] == ALIGNED_DATA1) && (ALTERA_BUFFER_in[2] == ALIGNED_DATA2) && (ALTERA_BUFFER_in[3] == ALIGNED_DATA3))
+     4BD 9180 0156 LDS	R24,ALTERA_BUFFER_in
+     4BF 3583      CPI	R24,0x53
+     4C0 F4E1      BNE	0x04DD
+     4C1 9180 0157 LDS	R24,ALTERA_BUFFER_in+1
+     4C3 3589      CPI	R24,0x59
+     4C4 F4C1      BNE	0x04DD
+     4C5 9180 0158 LDS	R24,ALTERA_BUFFER_in+2
+     4C7 348E      CPI	R24,0x4E
+     4C8 F4A1      BNE	0x04DD
+     4C9 9180 0159 LDS	R24,ALTERA_BUFFER_in+3
+     4CB 3483      CPI	R24,0x43
+     4CC F481      BNE	0x04DD
+(0380)    {
+(0381)       i = 0;
+(0382) 	  error_checker = 0;
+     4CD 2422      CLR	R2
+     4CE 2433      CLR	R3
+     4CF 9230 011C STS	error_checker+1,R3
+     4D1 9220 011B STS	error_checker,R2
+(0383) 	  error_counter_constant = ERROR_COUNTER1;
+     4D3 ED80      LDI	R24,0xD0
+     4D4 E097      LDI	R25,7
+     4D5 9390 0123 STS	error_counter_constant+1,R25
+     4D7 9380 0122 STS	error_counter_constant,R24
+(0384) 	  data_sync_verified = YES;
+     4D9 E081      LDI	R24,1
+     4DA 9380 0113 STS	data_sync_verified,R24
+(0385)    } 	 				 
+     4DC C021      RJMP	0x04FE
+(0386)    
+(0387)    else if (error_checker <= error_counter_constant)
+     4DD 9020 0122 LDS	R2,error_counter_constant
+     4DF 9030 0123 LDS	R3,error_counter_constant+1
+     4E1 9040 011B LDS	R4,error_checker
+     4E3 9050 011C LDS	R5,error_checker+1
+     4E5 1424      CP	R2,R4
+     4E6 0435      CPC	R3,R5
+     4E7 F038      BCS	0x04EF
+(0388)       error_checker++;
+     4E8 01C2      MOVW	R24,R4
+     4E9 9601      ADIW	R24,1
+     4EA 9390 011C STS	error_checker+1,R25
+     4EC 9380 011B STS	error_checker,R24
+     4EE C00F      RJMP	0x04FE
+(0389)  
+(0390)    else
+(0391)    {
+(0392)       i = 1;					 // an error has occurred
+     4EF E001      LDI	R16,1
+(0393) 	  error_checker = 0;
+     4F0 2422      CLR	R2
+     4F1 2433      CLR	R3
+     4F2 9230 011C STS	error_checker+1,R3
+     4F4 9220 011B STS	error_checker,R2
+(0394) 	  error_counter_constant = ERROR_COUNTER1;
+     4F6 ED80      LDI	R24,0xD0
+     4F7 E097      LDI	R25,7
+     4F8 9390 0123 STS	error_counter_constant+1,R25
+     4FA 9380 0122 STS	error_counter_constant,R24
+(0395) 	  data_sync_verified = NO;
+     4FC 9220 0113 STS	data_sync_verified,R2
+(0396)    }
+(0397)  
+(0398)    return i;
+     4FE 9508      RET
+(0399) }
+(0400) 
+(0401) /**
+(0402)  * copy from Tim's
+(0403)  * checks the audio TDM sync flags from the fpga
+(0404)  */
+(0405) unsigned char AUDIO_SYNC_CHECK(void)
+(0406) {
+(0407)    unsigned char i = 0;
+_AUDIO_SYNC_CHECK:
+  i                    --> R16
+     4FF 2700      CLR	R16
+(0408)  
+(0409)    if (Audio_sync_flag == YES)
+     500 9180 0152 LDS	R24,Audio_sync_flag
+     502 3081      CPI	R24,1
+     503 F469      BNE	0x0511
+(0410)    {
+(0411)       i = 0;
+(0412) 	  audio_sync_error_checker = 0;
+     504 2422      CLR	R2
+     505 2433      CLR	R3
+     506 9230 011E STS	audio_sync_error_checker+1,R3
+     508 9220 011D STS	audio_sync_error_checker,R2
+(0413) 	  audio_sync_error_counter_constant = AUDIO_SYNC_ERROR_COUNTER;
+     50A E08A      LDI	R24,0xA
+     50B E090      LDI	R25,0
+     50C 9390 0125 STS	audio_sync_error_counter_constant+1,R25
+     50E 9380 0124 STS	audio_sync_error_counter_constant,R24
+(0414)    } 	 				 
+     510 C01F      RJMP	0x0530
+(0415)    else if (audio_sync_error_checker <= audio_sync_error_counter_constant)
+     511 9020 0124 LDS	R2,audio_sync_error_counter_constant
+     513 9030 0125 LDS	R3,audio_sync_error_counter_constant+1
+     515 9040 011D LDS	R4,audio_sync_error_checker
+     517 9050 011E LDS	R5,audio_sync_error_checker+1
+     519 1424      CP	R2,R4
+     51A 0435      CPC	R3,R5
+     51B F038      BCS	0x0523
+(0416)       audio_sync_error_checker++;
+     51C 01C2      MOVW	R24,R4
+     51D 9601      ADIW	R24,1
+     51E 9390 011E STS	audio_sync_error_checker+1,R25
+     520 9380 011D STS	audio_sync_error_checker,R24
+     522 C00D      RJMP	0x0530
+(0417)    else
+(0418)    {
+(0419)       i = 1;					 // an error has occurred
+     523 E001      LDI	R16,1
+(0420) 	  audio_sync_error_checker = 0;
+     524 2422      CLR	R2
+     525 2433      CLR	R3
+     526 9230 011E STS	audio_sync_error_checker+1,R3
+     528 9220 011D STS	audio_sync_error_checker,R2
+(0421) 	  audio_sync_error_counter_constant = AUDIO_SYNC_ERROR_COUNTER;
+     52A E08A      LDI	R24,0xA
+     52B E090      LDI	R25,0
+     52C 9390 0125 STS	audio_sync_error_counter_constant+1,R25
+     52E 9380 0124 STS	audio_sync_error_counter_constant,R24
+(0422)    }
+(0423) 	
+(0424)    return i;
+     530 9508      RET
+(0425) }
+(0426) 
+(0427) //
+(0428) unsigned char SD_CLOCK_PHASE_CHECK(void)
+(0429) {
+(0430)    unsigned char i = 0;
+_SD_CLOCK_PHASE_CHECK:
+  i                    --> R16
+  temp                 --> R18
+     531 2700      CLR	R16
+(0431)    unsigned char temp=1;
+     532 E021      LDI	R18,1
+(0432)  
+(0433)    if (((Astatus & BIT0) != 0) && ((SD_Astatus_clock_phase & BIT0) == 0))
+     533 9020 0150 LDS	R2,Astatus
+     535 FE20      SBRS	R2,0
+     536 C005      RJMP	0x053C
+     537 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     539 FC20      SBRC	R2,0
+     53A C001      RJMP	0x053C
+(0434)       temp = 0;
+     53B 2722      CLR	R18
+(0435)    if (((Astatus & BIT1) != 0) && ((SD_Astatus_clock_phase & BIT1) == 0))
+     53C 9020 0150 LDS	R2,Astatus
+     53E FE21      SBRS	R2,1
+     53F C005      RJMP	0x0545
+     540 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     542 FC21      SBRC	R2,1
+     543 C001      RJMP	0x0545
+(0436)  	  temp = 0;
+     544 2722      CLR	R18
+(0437)    if (((Astatus & BIT2) != 0) && ((SD_Astatus_clock_phase & BIT2) == 0))
+     545 9020 0150 LDS	R2,Astatus
+     547 FE22      SBRS	R2,2
+     548 C005      RJMP	0x054E
+     549 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     54B FC22      SBRC	R2,2
+     54C C001      RJMP	0x054E
+(0438)  	  temp = 0;
+     54D 2722      CLR	R18
+(0439)    if (((Astatus & BIT3) != 0) && ((SD_Astatus_clock_phase & BIT3) == 0))
+     54E 9020 0150 LDS	R2,Astatus
+     550 FE23      SBRS	R2,3
+     551 C005      RJMP	0x0557
+     552 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     554 FC23      SBRC	R2,3
+     555 C001      RJMP	0x0557
+(0440)  	  temp = 0;
+     556 2722      CLR	R18
+(0441)    if (((Astatus & BIT4) != 0) && ((SD_Astatus_clock_phase & BIT4) == 0))
+     557 9020 0150 LDS	R2,Astatus
+     559 FE24      SBRS	R2,4
+     55A C005      RJMP	0x0560
+     55B 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     55D FC24      SBRC	R2,4
+     55E C001      RJMP	0x0560
+(0442)  	  temp = 0;
+     55F 2722      CLR	R18
+(0443)    if (((Astatus & BIT5) != 0) && ((SD_Astatus_clock_phase & BIT5) == 0))
+     560 9020 0150 LDS	R2,Astatus
+     562 FE25      SBRS	R2,5
+     563 C005      RJMP	0x0569
+     564 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     566 FC25      SBRC	R2,5
+     567 C001      RJMP	0x0569
+(0444)  	  temp = 0;
+     568 2722      CLR	R18
+(0445)    if (((Astatus & BIT6) != 0) && ((SD_Astatus_clock_phase & BIT6) == 0))
+     569 9020 0150 LDS	R2,Astatus
+     56B FE26      SBRS	R2,6
+     56C C005      RJMP	0x0572
+     56D 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     56F FC26      SBRC	R2,6
+     570 C001      RJMP	0x0572
+(0446)  	  temp = 0;
+     571 2722      CLR	R18
+(0447)    if (((Astatus & BIT7) != 0) && ((SD_Astatus_clock_phase & BIT7) == 0))
+     572 9020 0150 LDS	R2,Astatus
+     574 FE27      SBRS	R2,7
+     575 C005      RJMP	0x057B
+     576 9020 0151 LDS	R2,SD_Astatus_clock_phase
+     578 FC27      SBRC	R2,7
+     579 C001      RJMP	0x057B
+(0448)  	  temp = 0;
+     57A 2722      CLR	R18
+(0449)  
+(0450)    if (temp == 1)
+     57B 3021      CPI	R18,1
+     57C F471      BNE	0x058B
+(0451)    {
+(0452)       i = 0;
+     57D 2700      CLR	R16
+(0453) 	  sd_clock_phase_error_checker = 0;
+     57E 2422      CLR	R2
+     57F 2433      CLR	R3
+     580 9230 0120 STS	sd_clock_phase_error_checker+1,R3
+     582 9220 011F STS	sd_clock_phase_error_checker,R2
+(0454) 	  sd_clock_phase_error_counter_constant = SD_CLOCK_PHASE_ERROR_COUNTER;
+     584 E082      LDI	R24,2
+     585 E090      LDI	R25,0
+     586 9390 0127 STS	sd_clock_phase_error_counter_constant+1,R25
+     588 9380 0126 STS	sd_clock_phase_error_counter_constant,R24
+(0455)    } 	 				 
+     58A C01F      RJMP	0x05AA
+(0456)    else if (sd_clock_phase_error_checker <= sd_clock_phase_error_counter_constant)
+     58B 9020 0126 LDS	R2,sd_clock_phase_error_counter_constant
+     58D 9030 0127 LDS	R3,sd_clock_phase_error_counter_constant+1
+     58F 9040 011F LDS	R4,sd_clock_phase_error_checker
+     591 9050 0120 LDS	R5,sd_clock_phase_error_checker+1
+     593 1424      CP	R2,R4
+     594 0435      CPC	R3,R5
+     595 F038      BCS	0x059D
+(0457)       sd_clock_phase_error_checker++;
+     596 01C2      MOVW	R24,R4
+     597 9601      ADIW	R24,1
+     598 9390 0120 STS	sd_clock_phase_error_checker+1,R25
+     59A 9380 011F STS	sd_clock_phase_error_checker,R24
+     59C C00D      RJMP	0x05AA
+(0458)    else
+(0459)    {
+(0460)       i = 1;					 // an error has occurred
+     59D E001      LDI	R16,1
+(0461) 	  sd_clock_phase_error_checker = 0;
+     59E 2422      CLR	R2
+     59F 2433      CLR	R3
+     5A0 9230 0120 STS	sd_clock_phase_error_checker+1,R3
+     5A2 9220 011F STS	sd_clock_phase_error_checker,R2
+(0462) 	  sd_clock_phase_error_counter_constant = SD_CLOCK_PHASE_ERROR_COUNTER;
+     5A4 E082      LDI	R24,2
+     5A5 E090      LDI	R25,0
+     5A6 9390 0127 STS	sd_clock_phase_error_counter_constant+1,R25
+     5A8 9380 0126 STS	sd_clock_phase_error_counter_constant,R24
+(0463)    }
+(0464) 	
+(0465)    return i;
+     5AA 9508      RET
+(0466) }
+(0467) 
+(0468) /**
+(0469)  *  check if the fpga is configured
+(0470)  */
+(0471) unsigned char isAlteraReady(void)
+(0472) {
+(0473)    return PIND & BIT6;
+_isAlteraReady:
+     5AB B300      IN	R16,0x10
+     5AC 7400      ANDI	R16,0x40
+     5AD 9508      RET
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\common.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) 
+(0006) /**
+(0007)  * wait for some time
+(0008)  */
+(0009) void wait(unsigned int time)
+(0010) {
+_wait:
+  time                 --> R16
+     5AE C003      RJMP	0x05B2
+(0011)    while(time)
+(0012)    {
+(0013)       WDR();
+     5AF 95A8      WDR
+(0014) 	  time--;
+     5B0 5001      SUBI	R16,1
+     5B1 4010      SBCI	R17,0
+     5B2 3000      CPI	R16,0
+     5B3 0701      CPC	R16,R17
+     5B4 F7D1      BNE	0x05AF
+     5B5 9508      RET
+_waitMillis:
+  time                 --> R10
+  t                    --> R10
+     5B6 92AA      ST	R10,-Y
+     5B7 92BA      ST	R11,-Y
+     5B8 2EA0      MOV	R10,R16
+(0015)    }
+(0016) }	 
+(0017) 
+(0018) /**
+(0019)  * waits approximately for t milliseconds
+(0020)  * t must not be bigger than 93
+(0021)  */
+(0022) void waitMillis(unsigned char t)
+(0023) {
+(0024)    unsigned int time = t * 700;
+     5B9 2D2A      MOV	R18,R10
+     5BA 2733      CLR	R19
+     5BB EB0C      LDI	R16,0xBC
+     5BC E012      LDI	R17,2
+     5BD 940E 0DFD CALL	empy16s
+     5BF 0158      MOVW	R10,R16
+(0025)    wait(time);
+     5C0 DFED      RCALL	_wait
+     5C1 90B9      LD	R11,Y+
+     5C2 90A9      LD	R10,Y+
+     5C3 9508      RET
+_INVERT_DATA:
+  i                    --> R10
+  data                 --> R16
+     5C4 92AA      ST	R10,-Y
+     5C5 92BA      ST	R11,-Y
+(0026) }
+(0027) 
+(0028) unsigned char INVERT_DATA(unsigned char data)
+(0029) {
+(0030)    unsigned char i;
+(0031)  
+(0032)    i = data ^ 0xFF;				   //invert data
+     5C6 EF8F      LDI	R24,0xFF
+     5C7 E090      LDI	R25,0
+     5C8 2EA0      MOV	R10,R16
+     5C9 24BB      CLR	R11
+     5CA 26A8      EOR	R10,R24
+     5CB 26B9      EOR	R11,R25
+(0033) 
+(0034)    return i;
+     5CC 2D0A      MOV	R16,R10
+     5CD 90B9      LD	R11,Y+
+     5CE 90A9      LD	R10,Y+
+     5CF 9508      RET
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\dolby.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) #include "dolby.h"
+(0006) 
+(0007) unsigned char Dolby_card_status = NO;
+(0008) unsigned int dolby_counter = 0;
+(0009) unsigned char Dolby_card_installed = NO;
+(0010) unsigned char reset_enable = NO;
+(0011) unsigned char reset_counter = RESET_CONSTANT;
+(0012) unsigned char dolby_error_check_complete = NO;
+(0013) unsigned int dolby_audio_cat_not_error_counter = 0;
+(0014) unsigned int dolby_audio_cat_error_counter = 0;
+(0015) unsigned char dolby_audio_cat_error = NO;
+(0016) 
+(0017) unsigned char cat_error_counter = 0;
+(0018) 
+(0019) void RESET_DOLBY(void)
+(0020) {
+(0021)    if (Dolby_card_status == ERROR)
+_RESET_DOLBY:
+     5D0 9020 0128 LDS	R2,Dolby_card_status
+     5D2 2022      TST	R2
+     5D3 F539      BNE	0x05FB
+(0022)    { 
+(0023)       if (dolby_counter <= (DOLBY_LOCK_COUNTER))  //increment counter, the value that is important is that it is greater than LOCK_COUNTER
+     5D4 ED80      LDI	R24,0xD0
+     5D5 E097      LDI	R25,7
+     5D6 9020 0129 LDS	R2,dolby_counter
+     5D8 9030 012A LDS	R3,dolby_counter+1
+     5DA 1582      CP	R24,R2
+     5DB 0593      CPC	R25,R3
+     5DC F038      BCS	0x05E4
+(0024) 	     dolby_counter++;			  // increment counter
+     5DD 01C1      MOVW	R24,R2
+     5DE 9601      ADIW	R24,1
+     5DF 9390 012A STS	dolby_counter+1,R25
+     5E1 9380 0129 STS	dolby_counter,R24
+     5E3 C028      RJMP	0x060C
+(0025) 	  else
+(0026) 	  {
+(0027)          Dolby_card_installed = NO;	  	  // system is not locked
+     5E4 2422      CLR	R2
+     5E5 9220 012B STS	Dolby_card_installed,R2
+(0028) 	 	 dolby_counter = 0;
+     5E7 2433      CLR	R3
+     5E8 9230 012A STS	dolby_counter+1,R3
+     5EA 9220 0129 STS	dolby_counter,R2
+(0029) 		 Dolby_card_status = OK;			  //reset counters and status
+     5EC E081      LDI	R24,1
+     5ED 9380 0128 STS	Dolby_card_status,R24
+(0030) 		 CAT_RESET;
+     5EF 9180 0065 LDS	R24,0x0065
+     5F1 7F8E      ANDI	R24,0xFE
+     5F2 9380 0065 STS	0x0065,R24
+(0031) 		 //ALTERA_read_write();
+(0032) 		 reset_enable = YES;
+     5F4 E081      LDI	R24,1
+     5F5 9380 012C STS	reset_enable,R24
+(0033) 		 reset_counter = RESET_CONSTANT;
+     5F7 EC88      LDI	R24,0xC8
+     5F8 9380 012D STS	reset_counter,R24
+(0034) 	  }
+(0035)    }
+     5FA C011      RJMP	0x060C
+(0036)    else if (Dolby_card_status == OK)
+     5FB 9180 0128 LDS	R24,Dolby_card_status
+     5FD 3081      CPI	R24,1
+     5FE F421      BNE	0x0603
+(0037)    { 
+(0038)       Dolby_card_installed = YES;	  	 //system is locked
+     5FF E081      LDI	R24,1
+     600 9380 012B STS	Dolby_card_installed,R24
+(0039)    }
+     602 C009      RJMP	0x060C
+(0040)    else
+(0041)    { 
+(0042)       Dolby_card_installed = YES;	  	// system is locked
+     603 E081      LDI	R24,1
+     604 9380 012B STS	Dolby_card_installed,R24
+(0043) 	  dolby_counter = 0;	  		//restart counter
+     606 2422      CLR	R2
+     607 2433      CLR	R3
+     608 9230 012A STS	dolby_counter+1,R3
+     60A 9220 0129 STS	dolby_counter,R2
+(0044)    }	
+     60C 9508      RET
+(0045) }
+(0046) 
+(0047) 
+(0048) void DOLBY_DECODER_STATUS(void)
+(0049) {
+(0050)    if ((DOLBY_INSTALLED) != NO)
+_DOLBY_DECODER_STATUS:
+     60D 9020 0063 LDS	R2,0x0063
+     60F FE24      SBRS	R2,4
+     610 C004      RJMP	0x0615
+(0051)       Dolby_card_status = OK;
+     611 E081      LDI	R24,1
+     612 9380 0128 STS	Dolby_card_status,R24
+     614 C003      RJMP	0x0618
+(0052)    else
+(0053)       Dolby_card_status = ERROR;
+     615 2422      CLR	R2
+     616 9220 0128 STS	Dolby_card_status,R2
+(0054)  
+(0055)    RESET_DOLBY();
+     618 DFB7      RCALL	_RESET_DOLBY
+     619 9508      RET
+(0056) }
+(0057) 
+(0058) void DOLBY_CAT552_AUDIO_ERROR_CHECK(void)
+(0059) {
+(0060)    if (dolby_error_check_complete == NO)
+_DOLBY_CAT552_AUDIO_ERROR_CHECK:
+     61A 9020 012E LDS	R2,dolby_error_check_complete
+     61C 2022      TST	R2
+     61D F009      BEQ	0x061F
+     61E C049      RJMP	0x0668
+(0061)    {
+(0062)       if ((DOLBY_AUDIO_CAT_ERROR_FLAG) != NO)
+     61F 9020 0063 LDS	R2,0x0063
+     621 FE23      SBRS	R2,3
+     622 C024      RJMP	0x0647
+(0063) 	  {
+(0064) 	     dolby_audio_cat_not_error_counter = 0;
+     623 2422      CLR	R2
+     624 2433      CLR	R3
+     625 9230 0130 STS	dolby_audio_cat_not_error_counter+1,R3
+     627 9220 012F STS	dolby_audio_cat_not_error_counter,R2
+(0065) 	     if (dolby_audio_cat_error_counter <= DOLBY_CAT_AUDIO_ERROR_COUNTER)
+     629 EE88      LDI	R24,0xE8
+     62A E093      LDI	R25,3
+     62B 9020 0131 LDS	R2,dolby_audio_cat_error_counter
+     62D 9030 0132 LDS	R3,dolby_audio_cat_error_counter+1
+     62F 1582      CP	R24,R2
+     630 0593      CPC	R25,R3
+     631 F038      BCS	0x0639
+(0066) 	 	   dolby_audio_cat_error_counter++;
+     632 01C1      MOVW	R24,R2
+     633 9601      ADIW	R24,1
+     634 9390 0132 STS	dolby_audio_cat_error_counter+1,R25
+     636 9380 0131 STS	dolby_audio_cat_error_counter,R24
+     638 C02F      RJMP	0x0668
+(0067) 	     else
+(0068) 		 {
+(0069) 	 	    dolby_audio_cat_error = YES;
+     639 E081      LDI	R24,1
+     63A 9380 0133 STS	dolby_audio_cat_error,R24
+(0070) 		    dolby_audio_cat_error_counter = 0;
+     63C 2422      CLR	R2
+     63D 2433      CLR	R3
+     63E 9230 0132 STS	dolby_audio_cat_error_counter+1,R3
+     640 9220 0131 STS	dolby_audio_cat_error_counter,R2
+(0071) 		    dolby_error_check_complete = YES;
+     642 9380 012E STS	dolby_error_check_complete,R24
+(0072) 		    //ERROR_LED_ON;
+(0073) 		    cat_error_counter = YES;
+     644 9380 0134 STS	cat_error_counter,R24
+(0074) 	     }
+(0075) 	  }
+     646 C021      RJMP	0x0668
+(0076)       else
+(0077) 	  {
+(0078)  	     dolby_audio_cat_error_counter = 0;
+     647 2422      CLR	R2
+     648 2433      CLR	R3
+     649 9230 0132 STS	dolby_audio_cat_error_counter+1,R3
+     64B 9220 0131 STS	dolby_audio_cat_error_counter,R2
+(0079) 	     if (dolby_audio_cat_not_error_counter <= DOLBY_CAT_AUDIO_ERROR_COUNTER)
+     64D EE88      LDI	R24,0xE8
+     64E E093      LDI	R25,3
+     64F 9020 012F LDS	R2,dolby_audio_cat_not_error_counter
+     651 9030 0130 LDS	R3,dolby_audio_cat_not_error_counter+1
+     653 1582      CP	R24,R2
+     654 0593      CPC	R25,R3
+     655 F038      BCS	0x065D
+(0080) 	 	    dolby_audio_cat_not_error_counter++;
+     656 01C1      MOVW	R24,R2
+     657 9601      ADIW	R24,1
+     658 9390 0130 STS	dolby_audio_cat_not_error_counter+1,R25
+     65A 9380 012F STS	dolby_audio_cat_not_error_counter,R24
+     65C C00B      RJMP	0x0668
+(0081) 	     else
+(0082) 		 {
+(0083) 	 	    dolby_audio_cat_error = NO;
+     65D 2422      CLR	R2
+     65E 9220 0133 STS	dolby_audio_cat_error,R2
+(0084) 		    dolby_audio_cat_not_error_counter = 0;
+     660 2433      CLR	R3
+     661 9230 0130 STS	dolby_audio_cat_not_error_counter+1,R3
+     663 9220 012F STS	dolby_audio_cat_not_error_counter,R2
+(0085) 		    dolby_error_check_complete = YES;
+     665 E081      LDI	R24,1
+     666 9380 012E STS	dolby_error_check_complete,R24
+(0086) 		 }
+(0087) 	  }
+(0088)    }
+     668 9508      RET
+(0089) }
+(0090) 
+(0091) void RESET_COUNTER(void)
+(0092) {
+(0093)    if ((reset_enable == YES) && (reset_counter != 0))
+_RESET_COUNTER:
+     669 9180 012C LDS	R24,reset_enable
+     66B 3081      CPI	R24,1
+     66C F449      BNE	0x0676
+     66D 9020 012D LDS	R2,reset_counter
+     66F 2022      TST	R2
+     670 F029      BEQ	0x0676
+(0094)    {
+(0095)       reset_counter--;
+     671 2D82      MOV	R24,R2
+     672 5081      SUBI	R24,1
+     673 9380 012D STS	reset_counter,R24
+(0096)    }
+     675 C00E      RJMP	0x0684
+(0097)    else
+(0098)    {
+(0099)       if (reset_enable == YES)
+     676 9180 012C LDS	R24,reset_enable
+     678 3081      CPI	R24,1
+     679 F451      BNE	0x0684
+(0100) 	  {
+(0101)    	     reset_enable = NO;
+     67A 2422      CLR	R2
+     67B 9220 012C STS	reset_enable,R2
+(0102) 	     //reset_552 = 0xFF;
+(0103) 	     CAT_NORMAL_OPERATION;
+     67D 9180 0065 LDS	R24,0x0065
+     67F 6081      ORI	R24,1
+     680 9380 0065 STS	0x0065,R24
+(0104) 	     dolby_error_check_complete = NO;
+     682 9220 012E STS	dolby_error_check_complete,R2
+(0105) 	  }
+(0106)    }
+     684 9508      RET
+_SAVE_DATA:
+  data1                --> R10
+  address1             --> R12
+     685 92AA      ST	R10,-Y
+     686 92CA      ST	R12,-Y
+     687 2EA2      MOV	R10,R18
+     688 2EC0      MOV	R12,R16
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\eeprom.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) #include <eeprom.h>		//The EEPROM read and write functions
+(0004) 
+(0005) #include "common.h"
+(0006) #include "eeprom.h"
+(0007) 
+(0008) void SAVE_DATA(unsigned char address1, unsigned char data1)
+(0009) {
+     689 C001      RJMP	0x068B
+(0010)    while (EEPROMwrite(address1, data1))
+(0011)       WDR();
+     68A 95A8      WDR
+     68B 2D2A      MOV	R18,R10
+     68C 2D0C      MOV	R16,R12
+     68D 2711      CLR	R17
+     68E 940E 0E57 CALL	_EEPROMwrite
+     690 3000      CPI	R16,0
+     691 0701      CPC	R16,R17
+     692 F7B9      BNE	0x068A
+     693 90C9      LD	R12,Y+
+     694 90A9      LD	R10,Y+
+     695 9508      RET
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\gennum.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) #include "gennum.h"
+(0006) 
+(0007) unsigned char smpte;
+(0008) unsigned char CD = NO;
+(0009) unsigned char sd_hd;
+(0010) unsigned char sdi_format;
+(0011) 
+(0012) 
+(0013) void PROCESS_SDI_LOCK_STATUS(void)
+(0014) {
+(0015)    if (smpte != NO_LOCK)
+_PROCESS_SDI_LOCK_STATUS:
+     696 9020 01B3 LDS	R2,smpte
+     698 2022      TST	R2
+     699 F071      BEQ	0x06A8
+(0016)    {
+(0017)       CD = 1;
+     69A E081      LDI	R24,1
+     69B 9380 0135 STS	CD,R24
+(0018) 	  if (sd_hd != 0)
+     69D 9020 01B4 LDS	R2,sd_hd
+     69F 2022      TST	R2
+     6A0 F019      BEQ	0x06A4
+(0019) 	  {
+(0020) 	     sdi_format = SD_FORMAT;
+     6A1 9380 01B5 STS	sdi_format,R24
+(0021) 	  }
+     6A3 C009      RJMP	0x06AD
+(0022) 	  else
+(0023) 	  {
+(0024) 	     sdi_format = HD_FORMAT;
+     6A4 E082      LDI	R24,2
+     6A5 9380 01B5 STS	sdi_format,R24
+(0025) 	  }
+(0026)    }	 	  	 	   	  	  
+     6A7 C005      RJMP	0x06AD
+(0027)    else
+(0028)    {
+(0029)       CD = 0;
+     6A8 2422      CLR	R2
+     6A9 9220 0135 STS	CD,R2
+(0030) 	  sdi_format = NO_LOCK;
+     6AB 9220 01B5 STS	sdi_format,R2
+(0031)    }	 
+     6AD 9508      RET
+_SHARC_RESET:
+  delay                --> R10
+     6AE 92AA      ST	R10,-Y
+     6AF 92BA      ST	R11,-Y
+     6B0 0158      MOVW	R10,R16
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\sharc.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) #include "sharc.h"
+(0006) 
+(0007) /**
+(0008)  * reset SHARC for a period
+(0009)  */
+(0010) void SHARC_RESET(unsigned int delay)
+(0011) {
+(0012)    (SHARC_RESET_PORT) &= ~(sharc_reset);	  // reset the SHARC
+     6B1 9897      CBI	0x12,7
+(0013)    wait(delay);
+     6B2 0185      MOVW	R16,R10
+     6B3 940E 05AE CALL	_wait
+(0014)    (SHARC_RESET_PORT) |= (sharc_reset);		  // take the SHARC out of reset
+     6B5 9A97      SBI	0x12,7
+     6B6 90B9      LD	R11,Y+
+     6B7 90A9      LD	R10,Y+
+     6B8 9508      RET
+_uart0_rx_isr:
+     6B9 922A      ST	R2,-Y
+     6BA 938A      ST	R24,-Y
+     6BB 939A      ST	R25,-Y
+     6BC 93EA      ST	R30,-Y
+     6BD 93FA      ST	R31,-Y
+     6BE B62F      IN	R2,0x3F
+     6BF 922A      ST	R2,-Y
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\uart0.c
+(0001) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0002) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0003) 
+(0004) #include "common.h"
+(0005) #include "uart0.h"
+(0006) #include "eeprom.h"
+(0007) 
+(0008) 
+(0009) unsigned char uart_rx_buffer0[UART_RECEIVE_BUFFER_SIZE];
+(0010) unsigned char uart_rx_data0;
+(0011) unsigned char uart_rx_index0 = UART_RECEIVE_BUFFER;
+(0012) 
+(0013) unsigned char uart_new_data_sorted0 = NO;
+(0014) unsigned char uart_sort_data0 = NO;
+(0015) unsigned char uart_received_POUND0 = NO;
+(0016) unsigned char translate_index0 = 0;
+(0017) unsigned char rx_index_temp0 = 0;
+(0018) unsigned char uart_received_DOLLAR0 = NO;
+(0019) unsigned char rx_buffer[RX_BUFFER_SIZE];
+(0020) unsigned char input_type = AES75;
+(0021) unsigned char pinput_type = AES75;
+(0022) unsigned char input = NO1;
+(0023) unsigned char input_stable_checker = 0;
+(0024) unsigned char setup_mode = NO;
+(0025) unsigned char mode = MODE1;
+(0026) unsigned char setup_temp_mode = MODE1;
+(0027) 
+(0028) unsigned char transmit_counter0;
+(0029) unsigned char uart_tx_data0;
+(0030) unsigned char Dformat;
+(0031) unsigned char configuration;
+(0032) unsigned char ProgramNumber = NO1;
+(0033) unsigned char dialnorm;
+(0034) unsigned char mixlevel;
+(0035) unsigned char frame_rate;
+(0036) unsigned char data_rate;
+(0037) unsigned char extended_bitstream_request;
+(0038) unsigned char dolby_bitstream_mode;
+(0039) unsigned char dolby_surround_mode;
+(0040) unsigned char center_mixlevel;
+(0041) unsigned char surround_mixlevel;
+(0042) unsigned char rf_overmodulation;
+(0043) unsigned char room_type;
+(0044) unsigned char dolby_samplerate;
+(0045) unsigned char bit_depth = NOT_AVAILABLE;
+(0046) unsigned char DD_lt_rt_surround_mix;
+(0047) unsigned char DD_lt_rt_center_mix;
+(0048) unsigned char DD_stereo_downmix;
+(0049) unsigned char DD_lo_ro_center_mix;
+(0050) unsigned char DD_lo_ro_surround_mix;
+(0051) unsigned char dolby_surround_ex;
+(0052) unsigned char dolby_headphone;
+(0053) unsigned char ad_converter;
+(0054) unsigned char dynamic_range_gain;
+(0055) unsigned char compression_gain;
+(0056) unsigned char original_bitstream;
+(0057) unsigned char copyright;
+(0058) unsigned char DC_highpass_filter;
+(0059) unsigned char bandwidth_lowpass_filter;
+(0060) unsigned char LFE_lowpass_filter;
+(0061) unsigned char surround_3db_attn;
+(0062) unsigned char surround_90_phase_shift;
+(0063) unsigned char analog_available = NO;
+(0064) 
+(0065) unsigned char dolby_reset = NO;
+(0066) 
+(0067) #pragma interrupt_handler uart0_rx_isr:19
+(0068) void uart0_rx_isr(void)
+(0069) {
+(0070)    uart_rx_data0 = UDR0;
+     6C0 B02C      IN	R2,0x0C
+     6C1 9220 01FB STS	uart_rx_data0,R2
+(0071)  
+(0072)    uart_new_data_sorted0++;
+     6C3 9180 0137 LDS	R24,uart_new_data_sorted0
+     6C5 5F8F      SUBI	R24,0xFF
+     6C6 9380 0137 STS	uart_new_data_sorted0,R24
+(0073)    if (uart_rx_index0 == UART_RECEIVE_BUFFER)
+     6C8 9180 0136 LDS	R24,uart_rx_index0
+     6CA 3F8F      CPI	R24,0xFF
+     6CB F469      BNE	0x06D9
+(0074)    {
+(0075)       uart_rx_index0 = 0;
+     6CC 2422      CLR	R2
+     6CD 9220 0136 STS	uart_rx_index0,R2
+(0076) 	  uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+     6CF EF8C      LDI	R24,0xFC
+     6D0 E091      LDI	R25,1
+     6D1 2DE2      MOV	R30,R2
+     6D2 27FF      CLR	R31
+     6D3 0FE8      ADD	R30,R24
+     6D4 1FF9      ADC	R31,R25
+     6D5 9020 01FB LDS	R2,uart_rx_data0
+     6D7 8220      STD	Z+0,R2
+(0077)    }
+     6D8 C00F      RJMP	0x06E8
+(0078)    else
+(0079)    {
+(0080)       uart_rx_index0++;
+     6D9 9180 0136 LDS	R24,uart_rx_index0
+     6DB 5F8F      SUBI	R24,0xFF
+     6DC 9380 0136 STS	uart_rx_index0,R24
+(0081) 	  uart_rx_buffer0[uart_rx_index0] = uart_rx_data0;
+     6DE EF8C      LDI	R24,0xFC
+     6DF E091      LDI	R25,1
+     6E0 91E0 0136 LDS	R30,uart_rx_index0
+     6E2 27FF      CLR	R31
+     6E3 0FE8      ADD	R30,R24
+     6E4 1FF9      ADC	R31,R25
+     6E5 9020 01FB LDS	R2,uart_rx_data0
+     6E7 8220      STD	Z+0,R2
+(0082)    }
+     6E8 9029      LD	R2,Y+
+     6E9 BE2F      OUT	0x3F,R2
+     6EA 91F9      LD	R31,Y+
+     6EB 91E9      LD	R30,Y+
+     6EC 9199      LD	R25,Y+
+     6ED 9189      LD	R24,Y+
+     6EE 9029      LD	R2,Y+
+     6EF 9518      RETI
+(0083) }
+(0084) 
+(0085) void uart0_init(void)
+(0086) {
+(0087)    UCSR0B = 0x00; 	 //disable while setting baud rate
+_uart0_init:
+     6F0 2422      CLR	R2
+     6F1 B82A      OUT	0x0A,R2
+(0088)    UCSR0A = 0x00;
+     6F2 B82B      OUT	0x0B,R2
+(0089)    UCSR0C = 0x06;
+     6F3 E086      LDI	R24,6
+     6F4 9380 0095 STS	0x0095,R24
+(0090)    UBRR0L = 0x1F; 	 //set baud rate lo
+     6F6 E18F      LDI	R24,0x1F
+     6F7 B989      OUT	0x09,R24
+(0091)    UBRR0H = 0x00; 	 //set baud rate hi
+     6F8 9220 0090 STS	0x0090,R2
+(0092)    UCSR0B = 0x98;
+     6FA E988      LDI	R24,0x98
+     6FB B98A      OUT	0x0A,R24
+(0093) 
+(0094)    (UART0_TX_PORT) |= (uart0_tx_pin); 	 //set U10 to be TX
+     6FC 9180 0062 LDS	R24,0x0062
+     6FE 6088      ORI	R24,0x8
+     6FF 9380 0062 STS	0x0062,R24
+(0095)    (UART0_RX_PORT) &= ~(uart0_rx_pin); 	 //set U8 to be RX
+     701 9180 0062 LDS	R24,0x0062
+     703 7F8B      ANDI	R24,0xFB
+     704 9380 0062 STS	0x0062,R24
+     706 9508      RET
+_UART0_translate:
+  data_temp            --> Y,+1
+  index2               --> R22
+  i                    --> R20
+  data_buffer          --> R10
+     707 940E 0E3C CALL	push_xgsetF00C
+     709 0158      MOVW	R10,R16
+(0096) }
+(0097) 
+(0098) void UART0_translate(unsigned char *data_buffer)
+(0099) {
+(0100)    unsigned char index2=0;
+     70A 2766      CLR	R22
+(0101)    unsigned char i = 0;
+     70B 2744      CLR	R20
+(0102)    unsigned char data_temp;
+(0103)     
+(0104)    if ((uart_new_data_sorted0 != 0) && (uart_sort_data0 == NO))
+     70C 9020 0137 LDS	R2,uart_new_data_sorted0
+     70E 2022      TST	R2
+     70F F409      BNE	0x0711
+     710 C07D      RJMP	0x078E
+     711 9020 0138 LDS	R2,uart_sort_data0
+     713 2022      TST	R2
+     714 F009      BEQ	0x0716
+     715 C078      RJMP	0x078E
+(0105)    {
+(0106)       uart_new_data_sorted0--;
+     716 9180 0137 LDS	R24,uart_new_data_sorted0
+     718 5081      SUBI	R24,1
+     719 9380 0137 STS	uart_new_data_sorted0,R24
+(0107) 	  if ((uart_received_POUND0 == NO) && (*(data_buffer + translate_index0) == POUND))
+     71B 9020 0139 LDS	R2,uart_received_POUND0
+     71D 2022      TST	R2
+     71E F4D9      BNE	0x073A
+     71F 91E0 013A LDS	R30,translate_index0
+     721 27FF      CLR	R31
+     722 0DEA      ADD	R30,R10
+     723 1DFB      ADC	R31,R11
+     724 8180      LDD	R24,Z+0
+     725 3283      CPI	R24,0x23
+     726 F499      BNE	0x073A
+(0108) 	  {
+(0109) 	     uart_received_POUND0 = YES;
+     727 E081      LDI	R24,1
+     728 9380 0139 STS	uart_received_POUND0,R24
+(0110) 		 rx_index_temp0 = 0;
+     72A 2422      CLR	R2
+     72B 9220 013B STS	rx_index_temp0,R2
+(0111) 		 if (translate_index0 == UART_RECEIVE_BUFFER)
+     72D 9180 013A LDS	R24,translate_index0
+     72F 3F8F      CPI	R24,0xFF
+     730 F419      BNE	0x0734
+(0112) 		    translate_index0 = 0;
+     731 9220 013A STS	translate_index0,R2
+     733 C38B      RJMP	0x0ABF
+(0113) 		 else
+(0114) 		    translate_index0++;
+     734 9180 013A LDS	R24,translate_index0
+     736 5F8F      SUBI	R24,0xFF
+     737 9380 013A STS	translate_index0,R24
+(0115) 	  }
+     739 C385      RJMP	0x0ABF
+(0116) 	  else if ((uart_received_DOLLAR0 == NO) && (uart_received_POUND0 == YES))
+     73A 9020 013C LDS	R2,uart_received_DOLLAR0
+     73C 2022      TST	R2
+     73D F009      BEQ	0x073F
+     73E C041      RJMP	0x0780
+     73F 9180 0139 LDS	R24,uart_received_POUND0
+     741 3081      CPI	R24,1
+     742 F009      BEQ	0x0744
+     743 C03C      RJMP	0x0780
+(0117) 	  {
+(0118) 	     if (*(data_buffer + translate_index0) == DOLLAR)
+     744 91E0 013A LDS	R30,translate_index0
+     746 27FF      CLR	R31
+     747 0DEA      ADD	R30,R10
+     748 1DFB      ADC	R31,R11
+     749 8180      LDD	R24,Z+0
+     74A 3284      CPI	R24,0x24
+     74B F499      BNE	0x075F
+(0119) 		 {
+(0120) 		    uart_received_DOLLAR0 = YES;
+     74C E081      LDI	R24,1
+     74D 9380 013C STS	uart_received_DOLLAR0,R24
+(0121) 			uart_sort_data0 = YES;		 					   // dollar has been received sort data
+     74F 9380 0138 STS	uart_sort_data0,R24
+(0122) 			if (translate_index0 == UART_RECEIVE_BUFFER)
+     751 9180 013A LDS	R24,translate_index0
+     753 3F8F      CPI	R24,0xFF
+     754 F421      BNE	0x0759
+(0123) 			   translate_index0 = 0;
+     755 2422      CLR	R2
+     756 9220 013A STS	translate_index0,R2
+     758 C366      RJMP	0x0ABF
+(0124) 			else
+(0125) 			   translate_index0++;
+     759 9180 013A LDS	R24,translate_index0
+     75B 5F8F      SUBI	R24,0xFF
+     75C 9380 013A STS	translate_index0,R24
+(0126) 		 }
+     75E C360      RJMP	0x0ABF
+(0127) 		 else
+(0128) 		 {
+(0129) 		    rx_buffer[rx_index_temp0] = *(data_buffer + translate_index0);
+     75F 91E0 013A LDS	R30,translate_index0
+     761 27FF      CLR	R31
+     762 0DEA      ADD	R30,R10
+     763 1DFB      ADC	R31,R11
+     764 8020      LDD	R2,Z+0
+     765 ED87      LDI	R24,0xD7
+     766 E091      LDI	R25,1
+     767 91E0 013B LDS	R30,rx_index_temp0
+     769 27FF      CLR	R31
+     76A 0FE8      ADD	R30,R24
+     76B 1FF9      ADC	R31,R25
+     76C 8220      STD	Z+0,R2
+(0130) 			rx_index_temp0++;
+     76D 9180 013B LDS	R24,rx_index_temp0
+     76F 5F8F      SUBI	R24,0xFF
+     770 9380 013B STS	rx_index_temp0,R24
+(0131) 			if (translate_index0 == UART_RECEIVE_BUFFER)
+     772 9180 013A LDS	R24,translate_index0
+     774 3F8F      CPI	R24,0xFF
+     775 F421      BNE	0x077A
+(0132) 			   translate_index0 = 0;
+     776 2422      CLR	R2
+     777 9220 013A STS	translate_index0,R2
+     779 C345      RJMP	0x0ABF
+(0133) 			else
+(0134) 			   translate_index0++;
+     77A 9180 013A LDS	R24,translate_index0
+     77C 5F8F      SUBI	R24,0xFF
+     77D 9380 013A STS	translate_index0,R24
+(0135) 		 }
+(0136)       }
+     77F C33F      RJMP	0x0ABF
+(0137) 	  else
+(0138) 	  {
+(0139) 	     if (translate_index0 == UART_RECEIVE_BUFFER)
+     780 9180 013A LDS	R24,translate_index0
+     782 3F8F      CPI	R24,0xFF
+     783 F421      BNE	0x0788
+(0140) 	   	    translate_index0 = 0;
+     784 2422      CLR	R2
+     785 9220 013A STS	translate_index0,R2
+     787 C337      RJMP	0x0ABF
+(0141) 		 else
+(0142) 	   		translate_index0++;
+     788 9180 013A LDS	R24,translate_index0
+     78A 5F8F      SUBI	R24,0xFF
+     78B 9380 013A STS	translate_index0,R24
+(0143) 	  }
+(0144)    }
+     78D C331      RJMP	0x0ABF
+(0145)    else
+(0146)    {
+(0147)       if ((uart_received_POUND0 == YES) && (uart_received_DOLLAR0 == YES))
+     78E 9180 0139 LDS	R24,uart_received_POUND0
+     790 3081      CPI	R24,1
+     791 F009      BEQ	0x0793
+     792 C321      RJMP	0x0AB4
+     793 9180 013C LDS	R24,uart_received_DOLLAR0
+     795 3081      CPI	R24,1
+     796 F009      BEQ	0x0798
+     797 C31C      RJMP	0x0AB4
+(0148) 	  {
+(0149) 	     // check if F command reception
+(0150)   	     if ((rx_buffer[0] == chF) && (index2 == 0))
+     798 9180 01D7 LDS	R24,rx_buffer
+     79A 3486      CPI	R24,0x46
+     79B F419      BNE	0x079F
+     79C 2366      TST	R22
+     79D F409      BNE	0x079F
+(0151) 		 {
+(0152) 		    index2++;
+     79E 9563      INC	R22
+(0153) 		 }
+(0154)          if ((rx_buffer[0] == chF) && (index2 == 1))
+     79F 9180 01D7 LDS	R24,rx_buffer
+     7A1 3486      CPI	R24,0x46
+     7A2 F579      BNE	0x07D2
+     7A3 3061      CPI	R22,1
+     7A4 F569      BNE	0x07D2
+(0155) 		 {
+(0156) 		    index2 = 4;
+     7A5 E064      LDI	R22,4
+(0157) 		    if ((rx_buffer[1] < VOL_HUND_MAX) && (rx_buffer[2] < VOL_TENS_MAX) && (rx_buffer[3] < VOL_ONES_MAX))
+     7A6 9180 01D8 LDS	R24,rx_buffer+1
+     7A8 3081      CPI	R24,1
+     7A9 F4C8      BCC	0x07C3
+     7AA 9180 01D9 LDS	R24,rx_buffer+2
+     7AC 308A      CPI	R24,0xA
+     7AD F4A8      BCC	0x07C3
+     7AE 9180 01DA LDS	R24,rx_buffer+3
+     7B0 308A      CPI	R24,0xA
+     7B1 F488      BCC	0x07C3
+(0158) 		    {
+(0159) 		       volume_level = rx_buffer[1]*100 + rx_buffer[2]*10 + rx_buffer[3];
+     7B2 9020 01D9 LDS	R2,rx_buffer+2
+     7B4 E08A      LDI	R24,0xA
+     7B5 9D82      MUL	R24,R2
+     7B6 0110      MOVW	R2,R0
+     7B7 9040 01D8 LDS	R4,rx_buffer+1
+     7B9 E684      LDI	R24,0x64
+     7BA 9D84      MUL	R24,R4
+     7BB 2C40      MOV	R4,R0
+     7BC 0C42      ADD	R4,R2
+     7BD 9020 01DA LDS	R2,rx_buffer+3
+     7BF 0C42      ADD	R4,R2
+     7C0 9240 010C STS	volume_level,R4
+(0160) 		    }
+     7C2 C00F      RJMP	0x07D2
+(0161) 		    else if ((rx_buffer[1] == chF) && (rx_buffer[2] == chF) && (rx_buffer[3] == chF))
+     7C3 9180 01D8 LDS	R24,rx_buffer+1
+     7C5 3486      CPI	R24,0x46
+     7C6 F459      BNE	0x07D2
+     7C7 9180 01D9 LDS	R24,rx_buffer+2
+     7C9 3486      CPI	R24,0x46
+     7CA F439      BNE	0x07D2
+     7CB 9180 01DA LDS	R24,rx_buffer+3
+     7CD 3486      CPI	R24,0x46
+     7CE F419      BNE	0x07D2
+(0162) 	           volume_level = 0;
+     7CF 2422      CLR	R2
+     7D0 9220 010C STS	volume_level,R2
+(0163) 		 }
+(0164)          if ((rx_buffer[0] == chF) && (index2 = 4))
+     7D2 9180 01D7 LDS	R24,rx_buffer
+     7D4 3486      CPI	R24,0x46
+     7D5 F589      BNE	0x0807
+     7D6 E064      LDI	R22,4
+     7D7 E084      LDI	R24,4
+     7D8 2388      TST	R24
+     7D9 F169      BEQ	0x0807
+(0165) 		 {
+(0166) 		    index2 = 7;
+     7DA E067      LDI	R22,7
+(0167) 			if ((rx_buffer[4] < VOL_HUND_MAX) && (rx_buffer[5] < VOL_TENS_MAX) && (rx_buffer[6] < VOL_ONES_MAX))
+     7DB 9180 01DB LDS	R24,0x01DB
+     7DD 3081      CPI	R24,1
+     7DE F4C8      BCC	0x07F8
+     7DF 9180 01DC LDS	R24,0x01DC
+     7E1 308A      CPI	R24,0xA
+     7E2 F4A8      BCC	0x07F8
+     7E3 9180 01DD LDS	R24,0x01DD
+     7E5 308A      CPI	R24,0xA
+     7E6 F488      BCC	0x07F8
+(0168) 			{
+(0169) 			   ext_volume_level = rx_buffer[4]*100 + rx_buffer[5]*10 + rx_buffer[6];
+     7E7 9020 01DC LDS	R2,0x01DC
+     7E9 E08A      LDI	R24,0xA
+     7EA 9D82      MUL	R24,R2
+     7EB 0110      MOVW	R2,R0
+     7EC 9040 01DB LDS	R4,0x01DB
+     7EE E684      LDI	R24,0x64
+     7EF 9D84      MUL	R24,R4
+     7F0 2C40      MOV	R4,R0
+     7F1 0C42      ADD	R4,R2
+     7F2 9020 01DD LDS	R2,0x01DD
+     7F4 0C42      ADD	R4,R2
+     7F5 9240 010D STS	ext_volume_level,R4
+(0170) 			   //monitor = YES;
+(0171) 			}				
+     7F7 C00F      RJMP	0x0807
+(0172) 			else if ((rx_buffer[4] == chF) && (rx_buffer[5] == chF) && (rx_buffer[6] == chF))
+     7F8 9180 01DB LDS	R24,0x01DB
+     7FA 3486      CPI	R24,0x46
+     7FB F459      BNE	0x0807
+     7FC 9180 01DC LDS	R24,0x01DC
+     7FE 3486      CPI	R24,0x46
+     7FF F439      BNE	0x0807
+     800 9180 01DD LDS	R24,0x01DD
+     802 3486      CPI	R24,0x46
+     803 F419      BNE	0x0807
+(0173) 			   ext_volume_level = 0;
+     804 2422      CLR	R2
+     805 9220 010D STS	ext_volume_level,R2
+(0174) 		 }
+(0175) 		 // check if E command reception
+(0176)   	     if ((rx_buffer[7] == chE) && (index2 == 7))
+     807 9180 01DE LDS	R24,0x01DE
+     809 3485      CPI	R24,0x45
+     80A F419      BNE	0x080E
+     80B 3067      CPI	R22,7
+     80C F409      BNE	0x080E
+(0177) 		 {
+(0178) 		    index2++;
+     80D 9563      INC	R22
+(0179) 		 }
+(0180)     
+(0181) 	     if ((rx_buffer[7] == chE) && (index2 == 8))
+     80E 9180 01DE LDS	R24,0x01DE
+     810 3485      CPI	R24,0x45
+     811 F4B1      BNE	0x0828
+     812 3068      CPI	R22,0x8
+     813 F4A1      BNE	0x0828
+(0182) 		 {
+(0183) 		    index2++;
+     814 9563      INC	R22
+(0184) 			input_type = rx_buffer[8];
+     815 9020 01DF LDS	R2,0x01DF
+     817 9220 013D STS	input_type,R2
+(0185) 			if (input_type != pinput_type)
+     819 9020 013E LDS	R2,pinput_type
+     81B 9030 013D LDS	R3,input_type
+     81D 1432      CP	R3,R2
+     81E F049      BEQ	0x0828
+(0186) 			{
+(0187) 			   SAVE_DATA(SOURCE_ADDRESS, input_type);
+     81F 2D23      MOV	R18,R3
+     820 ED0F      LDI	R16,0xDF
+     821 940E 0685 CALL	_SAVE_DATA
+(0188) 			   WDR();
+     823 95A8      WDR
+(0189) 			   pinput_type = input_type;
+     824 9020 013D LDS	R2,input_type
+     826 9220 013E STS	pinput_type,R2
+(0190) 			}
+(0191) 		 }
+(0192)   	     if ((rx_buffer[9] == chE) && (index2 == 9))
+     828 9180 01E0 LDS	R24,0x01E0
+     82A 3485      CPI	R24,0x45
+     82B F569      BNE	0x0859
+     82C 3069      CPI	R22,0x9
+     82D F559      BNE	0x0859
+(0193) 		 {
+(0194) 		    index2++;
+     82E 9563      INC	R22
+(0195) 			if ((rx_buffer[9] > NO0) && (rx_buffer[9] < (NO_OF_INPUTS+1)))
+     82F E380      LDI	R24,0x30
+     830 9020 01E0 LDS	R2,0x01E0
+     832 1582      CP	R24,R2
+     833 F528      BCC	0x0859
+     834 2D82      MOV	R24,R2
+     835 3383      CPI	R24,0x33
+     836 F510      BCC	0x0859
+(0196) 			{
+(0197) 			   if (input != rx_buffer[9])
+     837 9030 013F LDS	R3,input
+     839 1638      CP	R3,R24
+     83A F039      BEQ	0x0842
+(0198) 			   {
+(0199) 			      volume_reset = YES;
+     83B E081      LDI	R24,1
+     83C 9380 010F STS	volume_reset,R24
+(0200) 				  input_stable_checker = 0;
+     83E 2422      CLR	R2
+     83F 9220 0140 STS	input_stable_checker,R2
+(0201) 			   }
+     841 C013      RJMP	0x0855
+(0202) 			   else
+(0203) 			   {
+(0204) 			      if (volume_reset == YES)
+     842 9180 010F LDS	R24,volume_reset
+     844 3081      CPI	R24,1
+     845 F479      BNE	0x0855
+(0205) 				  {
+(0206)  				     if (input_stable_checker <= INPUT_STABLE_COUNT)
+     846 E085      LDI	R24,5
+     847 9020 0140 LDS	R2,input_stable_checker
+     849 1582      CP	R24,R2
+     84A F028      BCS	0x0850
+(0207)  				  	    input_stable_checker++;
+     84B 2D82      MOV	R24,R2
+     84C 5F8F      SUBI	R24,0xFF
+     84D 9380 0140 STS	input_stable_checker,R24
+     84F C005      RJMP	0x0855
+(0208)  				  	 else
+(0209) 					 {
+(0210) 				  	    input_stable_checker = 0;
+     850 2422      CLR	R2
+     851 9220 0140 STS	input_stable_checker,R2
+(0211) 						volume_reset = NO;
+     853 9220 010F STS	volume_reset,R2
+(0212) 					 }
+(0213) 				  }
+(0214) 			   }
+(0215) 			   input = rx_buffer[9];
+     855 9020 01E0 LDS	R2,0x01E0
+     857 9220 013F STS	input,R2
+(0216) 			}
+(0217) 	     }
+(0218)                  
+(0219) 		 if ((rx_buffer[0] == chF) && (index2 == 10))
+     859 9180 01D7 LDS	R24,rx_buffer
+     85B 3486      CPI	R24,0x46
+     85C F491      BNE	0x086F
+     85D 306A      CPI	R22,0xA
+     85E F481      BNE	0x086F
+(0220) 		 {
+(0221) 			uart_sort_data0 = NO;
+     85F 2422      CLR	R2
+     860 9220 0138 STS	uart_sort_data0,R2
+(0222) 			index2 = 0;
+     862 2766      CLR	R22
+     863 C009      RJMP	0x086D
+(0223) 			 
+(0224) 			//SPI_disable();	   // if volume change disable metadata reads
+(0225) 			 
+(0226) 			while (i < RX_BUFFER)
+(0227) 			{
+(0228) 			   rx_buffer[i] = 0;
+     864 ED87      LDI	R24,0xD7
+     865 E091      LDI	R25,1
+     866 2FE4      MOV	R30,R20
+     867 27FF      CLR	R31
+     868 0FE8      ADD	R30,R24
+     869 1FF9      ADC	R31,R25
+     86A 2422      CLR	R2
+     86B 8220      STD	Z+0,R2
+(0229) 			   i++;
+     86C 9543      INC	R20
+     86D 3243      CPI	R20,0x23
+     86E F3A8      BCS	0x0864
+(0230) 			}
+(0231) 		 }
+(0232) 		
+(0233) 	     /************************************************************/
+(0234) 	 	 // check if general response A, B, C, E, F, G or A, B, C
+(0235) 		 if ((rx_buffer[0] == chA) && (rx_buffer[1] == chB) && (rx_buffer[2] == chD) && (rx_buffer[4] == chE) && (rx_buffer[7] == chF) && (rx_buffer[14] == chG) 
+     86F 9180 01D7 LDS	R24,rx_buffer
+     871 3481      CPI	R24,0x41
+     872 F009      BEQ	0x0874
+     873 C221      RJMP	0x0A95
+     874 9180 01D8 LDS	R24,rx_buffer+1
+     876 3482      CPI	R24,0x42
+     877 F009      BEQ	0x0879
+     878 C21C      RJMP	0x0A95
+     879 9180 01D9 LDS	R24,rx_buffer+2
+     87B 3484      CPI	R24,0x44
+     87C F009      BEQ	0x087E
+     87D C217      RJMP	0x0A95
+     87E 9180 01DB LDS	R24,0x01DB
+     880 3485      CPI	R24,0x45
+     881 F009      BEQ	0x0883
+     882 C212      RJMP	0x0A95
+     883 9180 01DE LDS	R24,0x01DE
+     885 3486      CPI	R24,0x46
+     886 F009      BEQ	0x0888
+     887 C20D      RJMP	0x0A95
+     888 9180 01E5 LDS	R24,0x01E5
+     88A 3487      CPI	R24,0x47
+     88B F009      BEQ	0x088D
+     88C C208      RJMP	0x0A95
+     88D 9180 01E8 LDS	R24,0x01E8
+     88F 3580      CPI	R24,0x50
+     890 F009      BEQ	0x0892
+     891 C203      RJMP	0x0A95
+     892 9180 01EA LDS	R24,0x01EA
+     894 3583      CPI	R24,0x53
+     895 F009      BEQ	0x0897
+     896 C1FE      RJMP	0x0A95
+     897 9180 01EC LDS	R24,0x01EC
+     899 3589      CPI	R24,0x59
+     89A F009      BEQ	0x089C
+     89B C1F9      RJMP	0x0A95
+     89C 9180 01EE LDS	R24,0x01EE
+     89E 348D      CPI	R24,0x4D
+     89F F009      BEQ	0x08A1
+     8A0 C1F4      RJMP	0x0A95
+     8A1 9180 01F4 LDS	R24,0x01F4
+     8A3 348E      CPI	R24,0x4E
+     8A4 F009      BEQ	0x08A6
+     8A5 C1EF      RJMP	0x0A95
+(0236) 		   				  && (rx_buffer[17] == chP) && (rx_buffer[19] == chS) && (rx_buffer[21] == chY) && (rx_buffer[23] == chM) && (rx_buffer[29] == chN)
+(0237) 						  )
+(0238) 	     {
+(0239) 		      // check if A command reception
+(0240)   		    if ((rx_buffer[0] == chA) && (index2 == 0))
+     8A6 9180 01D7 LDS	R24,rx_buffer
+     8A8 3481      CPI	R24,0x41
+     8A9 F419      BNE	0x08AD
+     8AA 2366      TST	R22
+     8AB F409      BNE	0x08AD
+(0241) 		    {
+(0242) 		       index2++;
+     8AC 9563      INC	R22
+(0243) 		    }
+(0244)         
+(0245) 		    // check if B command reception
+(0246)   	        if ((rx_buffer[1] == chB) && (index2 == 1))
+     8AD 9180 01D8 LDS	R24,rx_buffer+1
+     8AF 3482      CPI	R24,0x42
+     8B0 F419      BNE	0x08B4
+     8B1 3061      CPI	R22,1
+     8B2 F409      BNE	0x08B4
+(0247) 		    {
+(0248) 		  	   index2++;
+     8B3 9563      INC	R22
+(0249) 		    }
+(0250)         
+(0251) 		    // check if C command reception
+(0252)   	        if ((rx_buffer[2] == chD) && (index2 == 2))
+     8B4 9180 01D9 LDS	R24,rx_buffer+2
+     8B6 3484      CPI	R24,0x44
+     8B7 F419      BNE	0x08BB
+     8B8 3062      CPI	R22,2
+     8B9 F409      BNE	0x08BB
+(0253) 		    {
+(0254) 		  	   index2++;
+     8BA 9563      INC	R22
+(0255) 		    }
+(0256)         
+(0257) 		    if ((rx_buffer[2] == chD) && (index2 == 3))
+     8BB 9180 01D9 LDS	R24,rx_buffer+2
+     8BD 3484      CPI	R24,0x44
+     8BE F439      BNE	0x08C6
+     8BF 3063      CPI	R22,3
+     8C0 F429      BNE	0x08C6
+(0258) 		    {
+(0259) 			   index2++;
+     8C1 9563      INC	R22
+(0260) 			   dialnorm_settings = rx_buffer[3];
+     8C2 9020 01DA LDS	R2,rx_buffer+3
+     8C4 9220 01B2 STS	dialnorm_settings,R2
+(0261) 		    }		
+(0262) 		
+(0263) 		    // check if E command reception
+(0264)   	        if ((rx_buffer[4] == chE) && (index2 == 4))
+     8C6 9180 01DB LDS	R24,0x01DB
+     8C8 3485      CPI	R24,0x45
+     8C9 F419      BNE	0x08CD
+     8CA 3064      CPI	R22,4
+     8CB F409      BNE	0x08CD
+(0265) 		    {
+(0266) 		       index2++;
+     8CC 9563      INC	R22
+(0267) 		    }
+(0268)     
+(0269) 	        if ((rx_buffer[4] == chE) && (index2 == 5))
+     8CD 9180 01DB LDS	R24,0x01DB
+     8CF 3485      CPI	R24,0x45
+     8D0 F4C9      BNE	0x08EA
+     8D1 3065      CPI	R22,5
+     8D2 F4B9      BNE	0x08EA
+(0270) 		    {
+(0271) 		  	   index2++;
+     8D3 9563      INC	R22
+(0272) 			   input_type = rx_buffer[5];
+     8D4 9020 01DC LDS	R2,0x01DC
+     8D6 9220 013D STS	input_type,R2
+(0273) 			   if (input_type != pinput_type)
+     8D8 9020 013E LDS	R2,pinput_type
+     8DA 9030 013D LDS	R3,input_type
+     8DC 1432      CP	R3,R2
+     8DD F061      BEQ	0x08EA
+(0274) 			   {
+(0275) 			      SAVE_DATA(SOURCE_ADDRESS, input_type);
+     8DE 2D23      MOV	R18,R3
+     8DF ED0F      LDI	R16,0xDF
+     8E0 940E 0685 CALL	_SAVE_DATA
+(0276) 			  	  WDR();
+     8E2 95A8      WDR
+(0277) 				  pinput_type = input_type;
+     8E3 9020 013D LDS	R2,input_type
+     8E5 9220 013E STS	pinput_type,R2
+(0278) 				  dolby_reset = YES;
+     8E7 E081      LDI	R24,1
+     8E8 9380 0147 STS	dolby_reset,R24
+(0279) 			   }
+(0280) 		    }
+(0281)   	    
+(0282) 		    if ((rx_buffer[4] == chE) && (index2 == 6))
+     8EA 9180 01DB LDS	R24,0x01DB
+     8EC 3485      CPI	R24,0x45
+     8ED F569      BNE	0x091B
+     8EE 3066      CPI	R22,6
+     8EF F559      BNE	0x091B
+(0283) 		    {
+(0284) 		       index2++;
+     8F0 9563      INC	R22
+(0285) 			   if ((rx_buffer[6] > NO0) && (rx_buffer[6] < (NO_OF_INPUTS+1)))
+     8F1 E380      LDI	R24,0x30
+     8F2 9020 01DD LDS	R2,0x01DD
+     8F4 1582      CP	R24,R2
+     8F5 F528      BCC	0x091B
+     8F6 2D82      MOV	R24,R2
+     8F7 3383      CPI	R24,0x33
+     8F8 F510      BCC	0x091B
+(0286) 			   {
+(0287) 			 	  if (input != rx_buffer[6])
+     8F9 9030 013F LDS	R3,input
+     8FB 1638      CP	R3,R24
+     8FC F039      BEQ	0x0904
+(0288) 				  {
+(0289) 			 	     volume_reset = YES;
+     8FD E081      LDI	R24,1
+     8FE 9380 010F STS	volume_reset,R24
+(0290) 				     input_stable_checker = 0;
+     900 2422      CLR	R2
+     901 9220 0140 STS	input_stable_checker,R2
+(0291) 			 	  }
+     903 C013      RJMP	0x0917
+(0292) 			 	  else
+(0293) 				  {
+(0294) 			 	     if (volume_reset == YES)
+     904 9180 010F LDS	R24,volume_reset
+     906 3081      CPI	R24,1
+     907 F479      BNE	0x0917
+(0295) 					 {
+(0296)  				        if (input_stable_checker <= INPUT_STABLE_COUNT)
+     908 E085      LDI	R24,5
+     909 9020 0140 LDS	R2,input_stable_checker
+     90B 1582      CP	R24,R2
+     90C F028      BCS	0x0912
+(0297)  				  	       input_stable_checker++;
+     90D 2D82      MOV	R24,R2
+     90E 5F8F      SUBI	R24,0xFF
+     90F 9380 0140 STS	input_stable_checker,R24
+     911 C005      RJMP	0x0917
+(0298)  				  	    else
+(0299) 					    {
+(0300) 				  	 	   input_stable_checker = 0;
+     912 2422      CLR	R2
+     913 9220 0140 STS	input_stable_checker,R2
+(0301) 						   volume_reset = NO;
+     915 9220 010F STS	volume_reset,R2
+(0302) 					    }
+(0303) 				  	 }
+(0304) 				  }
+(0305) 			      input = rx_buffer[6];
+     917 9020 01DD LDS	R2,0x01DD
+     919 9220 013F STS	input,R2
+(0306) 			   }
+(0307) 		    }
+(0308)         
+(0309) 		    // check if F command reception
+(0310)   	        if ((rx_buffer[7] == chF) && (index2 == 7))
+     91B 9180 01DE LDS	R24,0x01DE
+     91D 3486      CPI	R24,0x46
+     91E F419      BNE	0x0922
+     91F 3067      CPI	R22,7
+     920 F409      BNE	0x0922
+(0311) 		    {
+(0312) 		       index2++;
+     921 9563      INC	R22
+(0313) 		    }
+(0314)   	        if ((rx_buffer[7] == chF) && (index2 == 8))
+     922 9180 01DE LDS	R24,0x01DE
+     924 3486      CPI	R24,0x46
+     925 F579      BNE	0x0955
+     926 3068      CPI	R22,0x8
+     927 F569      BNE	0x0955
+(0315) 		    {
+(0316)            	   index2 = 11;
+     928 E06B      LDI	R22,0xB
+(0317) 			   if ((rx_buffer[8] < VOL_HUND_MAX) && (rx_buffer[9] < VOL_ONES_MAX) && (rx_buffer[10] < VOL_ONES_MAX))
+     929 9180 01DF LDS	R24,0x01DF
+     92B 3081      CPI	R24,1
+     92C F4C8      BCC	0x0946
+     92D 9180 01E0 LDS	R24,0x01E0
+     92F 308A      CPI	R24,0xA
+     930 F4A8      BCC	0x0946
+     931 9180 01E1 LDS	R24,0x01E1
+     933 308A      CPI	R24,0xA
+     934 F488      BCC	0x0946
+(0318) 			   {
+(0319) 			      volume_level = rx_buffer[8]*100 + rx_buffer[9]*10 + rx_buffer[10];
+     935 9020 01E0 LDS	R2,0x01E0
+     937 E08A      LDI	R24,0xA
+     938 9D82      MUL	R24,R2
+     939 0110      MOVW	R2,R0
+     93A 9040 01DF LDS	R4,0x01DF
+     93C E684      LDI	R24,0x64
+     93D 9D84      MUL	R24,R4
+     93E 2C40      MOV	R4,R0
+     93F 0C42      ADD	R4,R2
+     940 9020 01E1 LDS	R2,0x01E1
+     942 0C42      ADD	R4,R2
+     943 9240 010C STS	volume_level,R4
+(0320) 			   }
+     945 C00F      RJMP	0x0955
+(0321) 			   else if ((rx_buffer[8] == chF) && (rx_buffer[9] == chF) && (rx_buffer[10] == chF))
+     946 9180 01DF LDS	R24,0x01DF
+     948 3486      CPI	R24,0x46
+     949 F459      BNE	0x0955
+     94A 9180 01E0 LDS	R24,0x01E0
+     94C 3486      CPI	R24,0x46
+     94D F439      BNE	0x0955
+     94E 9180 01E1 LDS	R24,0x01E1
+     950 3486      CPI	R24,0x46
+     951 F419      BNE	0x0955
+(0322) 			      volume_level = 0;
+     952 2422      CLR	R2
+     953 9220 010C STS	volume_level,R2
+(0323) 		    }
+(0324) 		    if ((rx_buffer[7] == chF) && (index2 == 11))
+     955 9180 01DE LDS	R24,0x01DE
+     957 3486      CPI	R24,0x46
+     958 F579      BNE	0x0988
+     959 306B      CPI	R22,0xB
+     95A F569      BNE	0x0988
+(0325) 		    {
+(0326) 		       index2 = 14;
+     95B E06E      LDI	R22,0xE
+(0327) 			 
+(0328) 			   if ((rx_buffer[11] < VOL_HUND_MAX) && (rx_buffer[12] < VOL_TENS_MAX) && (rx_buffer[13] < VOL_ONES_MAX))
+     95C 9180 01E2 LDS	R24,0x01E2
+     95E 3081      CPI	R24,1
+     95F F4C8      BCC	0x0979
+     960 9180 01E3 LDS	R24,0x01E3
+     962 308A      CPI	R24,0xA
+     963 F4A8      BCC	0x0979
+     964 9180 01E4 LDS	R24,0x01E4
+     966 308A      CPI	R24,0xA
+     967 F488      BCC	0x0979
+(0329) 			   {
+(0330) 			      ext_volume_level = rx_buffer[11]*100 + rx_buffer[12]*10 + rx_buffer[13];
+     968 9020 01E3 LDS	R2,0x01E3
+     96A E08A      LDI	R24,0xA
+     96B 9D82      MUL	R24,R2
+     96C 0110      MOVW	R2,R0
+     96D 9040 01E2 LDS	R4,0x01E2
+     96F E684      LDI	R24,0x64
+     970 9D84      MUL	R24,R4
+     971 2C40      MOV	R4,R0
+     972 0C42      ADD	R4,R2
+     973 9020 01E4 LDS	R2,0x01E4
+     975 0C42      ADD	R4,R2
+     976 9240 010D STS	ext_volume_level,R4
+(0331) 			   }
+     978 C00F      RJMP	0x0988
+(0332) 			   else if ((rx_buffer[11] == chF) && (rx_buffer[12] == chF) && (rx_buffer[13] == chF))
+     979 9180 01E2 LDS	R24,0x01E2
+     97B 3486      CPI	R24,0x46
+     97C F459      BNE	0x0988
+     97D 9180 01E3 LDS	R24,0x01E3
+     97F 3486      CPI	R24,0x46
+     980 F439      BNE	0x0988
+     981 9180 01E4 LDS	R24,0x01E4
+     983 3486      CPI	R24,0x46
+     984 F419      BNE	0x0988
+(0333) 			   {
+(0334) 			      ext_volume_level = 0;
+     985 2422      CLR	R2
+     986 9220 010D STS	ext_volume_level,R2
+(0335) 			   }
+(0336) 		    }
+(0337) 		
+(0338) 		    // check if G command reception
+(0339) 		    if ((rx_buffer[14] == chG) && (index2 == 14))
+     988 9180 01E5 LDS	R24,0x01E5
+     98A 3487      CPI	R24,0x47
+     98B F419      BNE	0x098F
+     98C 306E      CPI	R22,0xE
+     98D F409      BNE	0x098F
+(0340) 		    {
+(0341) 		       index2++;
+     98E 9563      INC	R22
+(0342) 		    }
+(0343) 		    if ((rx_buffer[14] == chG) && (index2 == 15))
+     98F 9180 01E5 LDS	R24,0x01E5
+     991 3487      CPI	R24,0x47
+     992 F439      BNE	0x099A
+     993 306F      CPI	R22,0xF
+     994 F429      BNE	0x099A
+(0344) 		    {
+(0345) 		  	   index2++;
+     995 9563      INC	R22
+(0346) 			   input_monitor = rx_buffer[15];
+     996 9020 01E6 LDS	R2,0x01E6
+     998 9220 0119 STS	input_monitor,R2
+(0347) 		    }
+(0348) 		
+(0349) 		    if ((rx_buffer[14] == chG) && (index2 == 16))
+     99A 9180 01E5 LDS	R24,0x01E5
+     99C 3487      CPI	R24,0x47
+     99D F439      BNE	0x09A5
+     99E 3160      CPI	R22,0x10
+     99F F429      BNE	0x09A5
+(0350) 		    {
+(0351) 		       index2++;
+     9A0 9563      INC	R22
+(0352) 			   channel_monitor = rx_buffer[16];
+     9A1 9020 01E7 LDS	R2,0x01E7
+     9A3 9220 0111 STS	channel_monitor,R2
+(0353) 		    } 	
+(0354) 		
+(0355) 		    // check if P command reception
+(0356) 		    if ((rx_buffer[17] == chP) && (index2 == 17))
+     9A5 9180 01E8 LDS	R24,0x01E8
+     9A7 3580      CPI	R24,0x50
+     9A8 F419      BNE	0x09AC
+     9A9 3161      CPI	R22,0x11
+     9AA F409      BNE	0x09AC
+(0357) 		    {
+(0358) 		       index2++;
+     9AB 9563      INC	R22
+(0359) 		    }
+(0360) 		    if ((rx_buffer[17] == chP) && (index2 == 18))
+     9AC 9180 01E8 LDS	R24,0x01E8
+     9AE 3580      CPI	R24,0x50
+     9AF F439      BNE	0x09B7
+     9B0 3162      CPI	R22,0x12
+     9B1 F429      BNE	0x09B7
+(0361) 		    {
+(0362) 		  	   index2++;
+     9B2 9563      INC	R22
+(0363) 			   inputs_selected = rx_buffer[18];
+     9B3 9020 01E9 LDS	R2,0x01E9
+     9B5 9220 01B1 STS	inputs_selected,R2
+(0364) 		    }
+(0365) 		    // check if P command reception
+(0366) 		    if ((rx_buffer[19] == chS) && (index2 == 19))
+     9B7 9180 01EA LDS	R24,0x01EA
+     9B9 3583      CPI	R24,0x53
+     9BA F419      BNE	0x09BE
+     9BB 3163      CPI	R22,0x13
+     9BC F409      BNE	0x09BE
+(0367) 		    {
+(0368) 		       index2++;
+     9BD 9563      INC	R22
+(0369) 	        }
+(0370) 		    if ((rx_buffer[19] == chS) && (index2 == 20))
+     9BE 9180 01EA LDS	R24,0x01EA
+     9C0 3583      CPI	R24,0x53
+     9C1 F459      BNE	0x09CD
+     9C2 3164      CPI	R22,0x14
+     9C3 F449      BNE	0x09CD
+(0371) 		    {
+(0372) 		   	   index2++;
+     9C4 9563      INC	R22
+(0373) 			   speaker_mute = (INVERT_DATA(rx_buffer[20]) & BIT0);
+     9C5 9100 01EB LDS	R16,0x01EB
+     9C7 940E 05C4 CALL	_INVERT_DATA
+     9C9 2F80      MOV	R24,R16
+     9CA 7081      ANDI	R24,1
+     9CB 9380 010E STS	speaker_mute,R24
+(0374) 		    }
+(0375) 		    // check if X command reception
+(0376) 		    if ((rx_buffer[21] == chY) && (index2 == 21))
+     9CD 9180 01EC LDS	R24,0x01EC
+     9CF 3589      CPI	R24,0x59
+     9D0 F419      BNE	0x09D4
+     9D1 3165      CPI	R22,0x15
+     9D2 F409      BNE	0x09D4
+(0377) 		    {
+(0378) 		 	   index2++;
+     9D3 9563      INC	R22
+(0379) 		    }
+(0380) 		    if ((rx_buffer[21] == chY) && (index2 == 22))
+     9D4 9180 01EC LDS	R24,0x01EC
+     9D6 3589      CPI	R24,0x59
+     9D7 F439      BNE	0x09DF
+     9D8 3166      CPI	R22,0x16
+     9D9 F429      BNE	0x09DF
+(0381) 		    { 
+(0382) 		  	   index2++;
+     9DA 9563      INC	R22
+(0383) 			   calibration_data = rx_buffer[22];
+     9DB 9020 01ED LDS	R2,0x01ED
+     9DD 9220 01B0 STS	calibration_data,R2
+(0384) 		    }
+(0385) 	    
+(0386) 		    // check if X command reception
+(0387) 		    if ((rx_buffer[23] == chM) && (index2 == 23))
+     9DF 9180 01EE LDS	R24,0x01EE
+     9E1 348D      CPI	R24,0x4D
+     9E2 F419      BNE	0x09E6
+     9E3 3167      CPI	R22,0x17
+     9E4 F409      BNE	0x09E6
+(0388) 		    {
+(0389) 		       index2++;
+     9E5 9563      INC	R22
+(0390) 		    }
+(0391) 		    // check if X command reception
+(0392) 		    if ((rx_buffer[23] == chM) && (index2 == 24))
+     9E6 9180 01EE LDS	R24,0x01EE
+     9E8 348D      CPI	R24,0x4D
+     9E9 F439      BNE	0x09F1
+     9EA 3168      CPI	R22,0x18
+     9EB F429      BNE	0x09F1
+(0393) 		    {
+(0394) 		  	   index2++;
+     9EC 9563      INC	R22
+(0395) 			   raw_multi_mode = rx_buffer[24];
+     9ED 9020 01EF LDS	R2,0x01EF
+     9EF 9220 01AF STS	raw_multi_mode,R2
+(0396) 		    }
+(0397) 		    // check if X command reception
+(0398) 		    if ((rx_buffer[23] == chM) && (index2 == 25))
+     9F1 9180 01EE LDS	R24,0x01EE
+     9F3 348D      CPI	R24,0x4D
+     9F4 F481      BNE	0x0A05
+     9F5 3169      CPI	R22,0x19
+     9F6 F471      BNE	0x0A05
+(0399) 		    {
+(0400) 		  	   index2++;
+     9F7 9563      INC	R22
+(0401) 			   summing_mode = rx_buffer[25] & 0x0F;
+     9F8 9180 01F0 LDS	R24,0x01F0
+     9FA 708F      ANDI	R24,0xF
+     9FB 9380 0110 STS	summing_mode,R24
+(0402) 			   input_monitor = input_monitor | rx_buffer[25] & 0xF0;
+     9FD 9180 01F0 LDS	R24,0x01F0
+     9FF 7F80      ANDI	R24,0xF0
+     A00 9020 0119 LDS	R2,input_monitor
+     A02 2A28      OR	R2,R24
+     A03 9220 0119 STS	input_monitor,R2
+(0403) 		    }
+(0404) 		    // check if X command reception
+(0405) 		    if ((rx_buffer[23] == chM) && (index2 == 26))
+     A05 9180 01EE LDS	R24,0x01EE
+     A07 348D      CPI	R24,0x4D
+     A08 F439      BNE	0x0A10
+     A09 316A      CPI	R22,0x1A
+     A0A F429      BNE	0x0A10
+(0406) 		    {
+(0407) 		  	   index2++;
+     A0B 9563      INC	R22
+(0408) 			   dolby_mode = rx_buffer[26];
+     A0C 9020 01F1 LDS	R2,0x01F1
+     A0E 9220 01AE STS	dolby_mode,R2
+(0409) 		    }
+(0410) 		    // check if X command reception
+(0411) 		    if ((rx_buffer[23] == chM) && (index2 == 27))
+     A10 9180 01EE LDS	R24,0x01EE
+     A12 348D      CPI	R24,0x4D
+     A13 F439      BNE	0x0A1B
+     A14 316B      CPI	R22,0x1B
+     A15 F429      BNE	0x0A1B
+(0412) 		    {
+(0413) 		  	   index2++;
+     A16 9563      INC	R22
+(0414) 			   multi_mode_start_position = rx_buffer[27];
+     A17 9020 01F2 LDS	R2,0x01F2
+     A19 9220 011A STS	multi_mode_start_position,R2
+(0415) 		    }
+(0416) 		    // check if X command reception
+(0417) 		    if ((rx_buffer[23] == chM) && (index2 == 28))
+     A1B 9180 01EE LDS	R24,0x01EE
+     A1D 348D      CPI	R24,0x4D
+     A1E F439      BNE	0x0A26
+     A1F 316C      CPI	R22,0x1C
+     A20 F429      BNE	0x0A26
+(0418) 		    {
+(0419) 		  	   index2++;
+     A21 9563      INC	R22
+(0420) 			   downmix_settings = rx_buffer[28];
+     A22 9020 01F3 LDS	R2,0x01F3
+     A24 9220 01AD STS	downmix_settings,R2
+(0421) 		    }
+(0422) 		
+(0423) 		    // check if X command reception
+(0424) 		    if ((rx_buffer[29] == chN) && (index2 == 29))
+     A26 9180 01F4 LDS	R24,0x01F4
+     A28 348E      CPI	R24,0x4E
+     A29 F419      BNE	0x0A2D
+     A2A 316D      CPI	R22,0x1D
+     A2B F409      BNE	0x0A2D
+(0425) 		    {
+(0426) 			   index2++;
+     A2C 9563      INC	R22
+(0427) 		    }
+(0428) 		    // check if X command reception
+(0429) 		    if ((rx_buffer[29] == chN) && (index2 == 30))
+     A2D 9180 01F4 LDS	R24,0x01F4
+     A2F 348E      CPI	R24,0x4E
+     A30 F479      BNE	0x0A40
+     A31 316E      CPI	R22,0x1E
+     A32 F469      BNE	0x0A40
+(0430) 		    {
+(0431) 		  	   index2++;
+     A33 9563      INC	R22
+(0432) 			   analog_output1_selector = rx_buffer[30] & (BIT3|BIT2|BIT1|BIT0);
+     A34 9180 01F5 LDS	R24,0x01F5
+     A36 708F      ANDI	R24,0xF
+     A37 9380 01AC STS	analog_output1_selector,R24
+(0433) 			   analog_output2_selector = (rx_buffer[30] & (BIT7|BIT6|BIT5|BIT4)) >> 4;
+     A39 9180 01F5 LDS	R24,0x01F5
+     A3B 7F80      ANDI	R24,0xF0
+     A3C 9582      SWAP	R24
+     A3D 708F      ANDI	R24,0xF
+     A3E 9380 01AB STS	analog_output2_selector,R24
+(0434) 		    }
+(0435) 		    // check if X command reception
+(0436) 		    if ((rx_buffer[29] == chN) && (index2 == 31))
+     A40 9180 01F4 LDS	R24,0x01F4
+     A42 348E      CPI	R24,0x4E
+     A43 F479      BNE	0x0A53
+     A44 316F      CPI	R22,0x1F
+     A45 F469      BNE	0x0A53
+(0437) 		    { 
+(0438)            	   index2++;
+     A46 9563      INC	R22
+(0439) 			   analog_output3_selector = rx_buffer[31] & (BIT3|BIT2|BIT1|BIT0);
+     A47 9180 01F6 LDS	R24,0x01F6
+     A49 708F      ANDI	R24,0xF
+     A4A 9380 01AA STS	analog_output3_selector,R24
+(0440) 			   analog_output4_selector = (rx_buffer[31] & (BIT7|BIT6|BIT5|BIT4)) >> 4;
+     A4C 9180 01F6 LDS	R24,0x01F6
+     A4E 7F80      ANDI	R24,0xF0
+     A4F 9582      SWAP	R24
+     A50 708F      ANDI	R24,0xF
+     A51 9380 01A9 STS	analog_output4_selector,R24
+(0441) 		    }
+(0442) 		    // check if X command reception
+(0443) 		    if ((rx_buffer[29] == chN) && (index2 == 32))
+     A53 9180 01F4 LDS	R24,0x01F4
+     A55 348E      CPI	R24,0x4E
+     A56 F439      BNE	0x0A5E
+     A57 3260      CPI	R22,0x20
+     A58 F429      BNE	0x0A5E
+(0444) 		    {
+(0445) 		  	   index2++;
+     A59 9563      INC	R22
+(0446) 			   aes_bypass = rx_buffer[32];
+     A5A 9020 01F7 LDS	R2,0x01F7
+     A5C 9220 01A8 STS	aes_bypass,R2
+(0447) 		    }  
+(0448) 		    // check if X command reception
+(0449) 		    if ((rx_buffer[29] == chN) && (index2 == 33))
+     A5E 9180 01F4 LDS	R24,0x01F4
+     A60 348E      CPI	R24,0x4E
+     A61 F479      BNE	0x0A71
+     A62 3261      CPI	R22,0x21
+     A63 F469      BNE	0x0A71
+(0450) 		    {
+(0451) 		  	   index2 = 23;
+     A64 E167      LDI	R22,0x17
+(0452) 			   monitor_mode = rx_buffer[33] & (BIT3|BIT2|BIT1|BIT0);
+     A65 9180 01F8 LDS	R24,0x01F8
+     A67 708F      ANDI	R24,0xF
+     A68 9380 01A7 STS	monitor_mode,R24
+(0453) 			   aes8_ltrt = (rx_buffer[33] & (BIT7|BIT6|BIT5|BIT4)) >> 4;
+     A6A 9180 01F8 LDS	R24,0x01F8
+     A6C 7F80      ANDI	R24,0xF0
+     A6D 9582      SWAP	R24
+     A6E 708F      ANDI	R24,0xF
+     A6F 9380 01A6 STS	aes8_ltrt,R24
+(0454) 		    }
+(0455) 		
+(0456) 		    if ((rx_buffer[21] == chY) && (index2 == 23))
+     A71 9180 01EC LDS	R24,0x01EC
+     A73 3589      CPI	R24,0x59
+     A74 F009      BEQ	0x0A76
+     A75 C049      RJMP	0x0ABF
+     A76 3167      CPI	R22,0x17
+     A77 F009      BEQ	0x0A79
+     A78 C046      RJMP	0x0ABF
+(0457) 		    {
+(0458) 		 	   uart_sort_data0 = NO;
+     A79 2422      CLR	R2
+     A7A 9220 0138 STS	uart_sort_data0,R2
+(0459) 			   index2 = 0;
+     A7C 2766      CLR	R22
+     A7D C009      RJMP	0x0A87
+(0460) 	 		 
+(0461) 			   while (i < RX_BUFFER)
+(0462) 			   { 
+(0463) 			 	  rx_buffer[i] = 0;
+     A7E ED87      LDI	R24,0xD7
+     A7F E091      LDI	R25,1
+     A80 2FE4      MOV	R30,R20
+     A81 27FF      CLR	R31
+     A82 0FE8      ADD	R30,R24
+     A83 1FF9      ADC	R31,R25
+     A84 2422      CLR	R2
+     A85 8220      STD	Z+0,R2
+(0464) 				  i++;
+     A86 9543      INC	R20
+     A87 3243      CPI	R20,0x23
+     A88 F3A8      BCS	0x0A7E
+(0465) 			   }
+(0466) 			 
+(0467) 			   if (setup_mode == YES)
+     A89 9180 0141 LDS	R24,setup_mode
+     A8B 3081      CPI	R24,1
+     A8C F591      BNE	0x0ABF
+(0468) 			   {
+(0469) 			 	  mode = setup_temp_mode;		  //change mode to mode from User
+     A8D 9020 0143 LDS	R2,setup_temp_mode
+     A8F 9220 0142 STS	mode,R2
+(0470)  			  	  setup_mode = NO;
+     A91 2422      CLR	R2
+     A92 9220 0141 STS	setup_mode,R2
+(0471) 			   }
+(0472) 		    }
+(0473) 		 }
+     A94 C02A      RJMP	0x0ABF
+(0474) 	     else
+(0475) 		 {
+(0476) 		    uart_received_POUND0 = NO;
+     A95 2422      CLR	R2
+     A96 9220 0139 STS	uart_received_POUND0,R2
+(0477) 		    uart_received_DOLLAR0 = NO;
+     A98 9220 013C STS	uart_received_DOLLAR0,R2
+(0478) 		    uart_sort_data0 = NO;
+     A9A 9220 0138 STS	uart_sort_data0,R2
+     A9C C009      RJMP	0x0AA6
+(0479) 		    while (i < RX_BUFFER)
+(0480) 		    {
+(0481) 			   rx_buffer[i] = 0;
+     A9D ED87      LDI	R24,0xD7
+     A9E E091      LDI	R25,1
+     A9F 2FE4      MOV	R30,R20
+     AA0 27FF      CLR	R31
+     AA1 0FE8      ADD	R30,R24
+     AA2 1FF9      ADC	R31,R25
+     AA3 2422      CLR	R2
+     AA4 8220      STD	Z+0,R2
+(0482) 			   i++;
+     AA5 9543      INC	R20
+     AA6 3243      CPI	R20,0x23
+     AA7 F3A8      BCS	0x0A9D
+(0483) 		    }
+(0484) 			 
+(0485) 		    if (setup_mode == YES)
+     AA8 9180 0141 LDS	R24,setup_mode
+     AAA 3081      CPI	R24,1
+     AAB F499      BNE	0x0ABF
+(0486) 		    {
+(0487) 		       mode = setup_temp_mode;		  //change mode to mode from User
+     AAC 9020 0143 LDS	R2,setup_temp_mode
+     AAE 9220 0142 STS	mode,R2
+(0488) 		  	   setup_mode = NO;
+     AB0 2422      CLR	R2
+     AB1 9220 0141 STS	setup_mode,R2
+(0489) 		    }
+(0490) 		 }
+(0491) 	  }
+     AB3 C00B      RJMP	0x0ABF
+(0492) 	  else if (uart_received_POUND0 != YES)
+     AB4 9180 0139 LDS	R24,uart_received_POUND0
+     AB6 3081      CPI	R24,1
+     AB7 F039      BEQ	0x0ABF
+(0493) 	  {
+(0494) 	     uart_received_POUND0 = NO;
+     AB8 2422      CLR	R2
+     AB9 9220 0139 STS	uart_received_POUND0,R2
+(0495) 	     uart_received_DOLLAR0 = NO;
+     ABB 9220 013C STS	uart_received_DOLLAR0,R2
+(0496) 	     uart_sort_data0 = NO;
+     ABD 9220 0138 STS	uart_sort_data0,R2
+(0497) 	  }
+(0498)    }
+     ABF 940C 0E43 JMP	pop_xgsetF00C
+(0499) }
+(0500) 
+(0501) void UART0_transmit(unsigned char data)
+(0502) {
+(0503)    if ((UCSR0A & BIT5) != 0)
+_UART0_transmit:
+  data                 --> R16
+     AC1 9B5D      SBIS	0x0B,5
+     AC2 C006      RJMP	0x0AC9
+(0504)    {	  // UDRE0 is bit 5, buffer is empty?
+(0505) 	  UDR0 = data;
+     AC3 B90C      OUT	0x0C,R16
+(0506) 	  uart_tx_data0++;
+     AC4 9180 01D5 LDS	R24,uart_tx_data0
+     AC6 5F8F      SUBI	R24,0xFF
+     AC7 9380 01D5 STS	uart_tx_data0,R24
+(0507)    }
+     AC9 9508      RET
+(0508) }
+(0509) 
+(0510)        
+(0511) void UART0_transmit_counter(void)
+(0512) {
+(0513)    if (transmit_counter0 != Transmit_Counter)
+_UART0_transmit_counter:
+     ACA 9180 01D6 LDS	R24,transmit_counter0
+     ACC 3082      CPI	R24,2
+     ACD F021      BEQ	0x0AD2
+(0514) 	  transmit_counter0++;
+     ACE 5F8F      SUBI	R24,0xFF
+     ACF 9380 01D6 STS	transmit_counter0,R24
+     AD1 C173      RJMP	0x0C45
+(0515)    else
+(0516)    {
+(0517) 	  transmit_counter0 = 0;	   //start the transmit counter
+     AD2 2422      CLR	R2
+     AD3 9220 01D6 STS	transmit_counter0,R2
+(0518) 	  if (uart_tx_data0 == 0)
+     AD5 9020 01D5 LDS	R2,uart_tx_data0
+     AD7 2022      TST	R2
+     AD8 F419      BNE	0x0ADC
+(0519) 	  {
+(0520) 	     UART0_transmit(POUND);
+     AD9 E203      LDI	R16,0x23
+     ADA DFE6      RCALL	_UART0_transmit
+(0521) 	  }
+     ADB C169      RJMP	0x0C45
+(0522) 	  else if (uart_tx_data0 == 1)
+     ADC 9180 01D5 LDS	R24,uart_tx_data0
+     ADE 3081      CPI	R24,1
+     ADF F419      BNE	0x0AE3
+(0523) 	  {
+(0524) 		 UART0_transmit(chA);
+     AE0 E401      LDI	R16,0x41
+     AE1 DFDF      RCALL	_UART0_transmit
+(0525) 	  }
+     AE2 C162      RJMP	0x0C45
+(0526) 	  else if (uart_tx_data0 == 2)
+     AE3 9180 01D5 LDS	R24,uart_tx_data0
+     AE5 3082      CPI	R24,2
+     AE6 F421      BNE	0x0AEB
+(0527) 	  {
+(0528) 		 UART0_transmit(Dformat);
+     AE7 9100 01D4 LDS	R16,Dformat
+     AE9 DFD7      RCALL	_UART0_transmit
+(0529) 	  }
+     AEA C15A      RJMP	0x0C45
+(0530) 	  else if (uart_tx_data0 == 3)
+     AEB 9180 01D5 LDS	R24,uart_tx_data0
+     AED 3083      CPI	R24,3
+     AEE F419      BNE	0x0AF2
+(0531) 	  {
+(0532) 	     UART0_transmit(chB);
+     AEF E402      LDI	R16,0x42
+     AF0 DFD0      RCALL	_UART0_transmit
+(0533) 	  }
+     AF1 C153      RJMP	0x0C45
+(0534) 	  else if (uart_tx_data0 == 4)
+     AF2 9180 01D5 LDS	R24,uart_tx_data0
+     AF4 3084      CPI	R24,4
+     AF5 F421      BNE	0x0AFA
+(0535) 	  {
+(0536) 	     UART0_transmit(configuration);
+     AF6 9100 01D3 LDS	R16,configuration
+     AF8 DFC8      RCALL	_UART0_transmit
+(0537) 	  }
+     AF9 C14B      RJMP	0x0C45
+(0538) 	  else if (uart_tx_data0 == 5)
+     AFA 9180 01D5 LDS	R24,uart_tx_data0
+     AFC 3085      CPI	R24,5
+     AFD F419      BNE	0x0B01
+(0539) 	  {
+(0540) 	     UART0_transmit(chC);	  
+     AFE E403      LDI	R16,0x43
+     AFF DFC1      RCALL	_UART0_transmit
+(0541) 	  }
+     B00 C144      RJMP	0x0C45
+(0542) 	  else if (uart_tx_data0 == 6)
+     B01 9180 01D5 LDS	R24,uart_tx_data0
+     B03 3086      CPI	R24,6
+     B04 F421      BNE	0x0B09
+(0543) 	  {
+(0544) 	     UART0_transmit(ProgramNumber);
+     B05 9100 0144 LDS	R16,ProgramNumber
+     B07 DFB9      RCALL	_UART0_transmit
+(0545) 	  }
+     B08 C13C      RJMP	0x0C45
+(0546) 	  else if (uart_tx_data0 == 7)
+     B09 9180 01D5 LDS	R24,uart_tx_data0
+     B0B 3087      CPI	R24,7
+     B0C F421      BNE	0x0B11
+(0547) 	  {
+(0548) 	     UART0_transmit(dialnorm);
+     B0D 9100 01D2 LDS	R16,dialnorm
+     B0F DFB1      RCALL	_UART0_transmit
+(0549) 	  }
+     B10 C134      RJMP	0x0C45
+(0550) 	  else if (uart_tx_data0 == 8)
+     B11 9180 01D5 LDS	R24,uart_tx_data0
+     B13 3088      CPI	R24,0x8
+     B14 F419      BNE	0x0B18
+(0551) 	  {
+(0552) 	     UART0_transmit(chD);
+     B15 E404      LDI	R16,0x44
+     B16 DFAA      RCALL	_UART0_transmit
+(0553) 	  }
+     B17 C12D      RJMP	0x0C45
+(0554) 	  else if (uart_tx_data0 == 9)
+     B18 9180 01D5 LDS	R24,uart_tx_data0
+     B1A 3089      CPI	R24,0x9
+     B1B F421      BNE	0x0B20
+(0555) 	  {
+(0556) 	     UART0_transmit(mixlevel);
+     B1C 9100 01D1 LDS	R16,mixlevel
+     B1E DFA2      RCALL	_UART0_transmit
+(0557) 	  }
+     B1F C125      RJMP	0x0C45
+(0558) 	  else if (uart_tx_data0 == 10)
+     B20 9180 01D5 LDS	R24,uart_tx_data0
+     B22 308A      CPI	R24,0xA
+     B23 F419      BNE	0x0B27
+(0559) 	  {
+(0560) 	     UART0_transmit(chR);
+     B24 E502      LDI	R16,0x52
+     B25 DF9B      RCALL	_UART0_transmit
+(0561) 	  }
+     B26 C11E      RJMP	0x0C45
+(0562) 	  else if (uart_tx_data0 == 11)
+     B27 9180 01D5 LDS	R24,uart_tx_data0
+     B29 308B      CPI	R24,0xB
+     B2A F421      BNE	0x0B2F
+(0563) 	  {
+(0564) 	     UART0_transmit(frame_rate);
+     B2B 9100 01D0 LDS	R16,frame_rate
+     B2D DF93      RCALL	_UART0_transmit
+(0565) 	  }
+     B2E C116      RJMP	0x0C45
+(0566) 	  else if (uart_tx_data0 == 12)
+     B2F 9180 01D5 LDS	R24,uart_tx_data0
+     B31 308C      CPI	R24,0xC
+     B32 F419      BNE	0x0B36
+(0567) 	  {
+(0568) 	     UART0_transmit(chT);
+     B33 E504      LDI	R16,0x54
+     B34 DF8C      RCALL	_UART0_transmit
+(0569) 	  }
+     B35 C10F      RJMP	0x0C45
+(0570) 	  else if (uart_tx_data0 == 13)
+     B36 9180 01D5 LDS	R24,uart_tx_data0
+     B38 308D      CPI	R24,0xD
+     B39 F421      BNE	0x0B3E
+(0571) 	  {
+(0572) 	     UART0_transmit(data_rate);
+     B3A 9100 01CF LDS	R16,data_rate
+     B3C DF84      RCALL	_UART0_transmit
+(0573) 	  }
+     B3D C107      RJMP	0x0C45
+(0574) 	  else if (uart_tx_data0 == 14)
+     B3E 9180 01D5 LDS	R24,uart_tx_data0
+     B40 308E      CPI	R24,0xE
+     B41 F419      BNE	0x0B45
+(0575) 	  {
+(0576) 	     UART0_transmit(chX);
+     B42 E508      LDI	R16,0x58
+     B43 DF7D      RCALL	_UART0_transmit
+(0577) 	  }
+     B44 C100      RJMP	0x0C45
+(0578) 	  else if (uart_tx_data0 == 15)
+     B45 9180 01D5 LDS	R24,uart_tx_data0
+     B47 308F      CPI	R24,0xF
+     B48 F421      BNE	0x0B4D
+(0579) 	  {
+(0580) 	     UART0_transmit(dolby_mode_active);
+     B49 9100 0118 LDS	R16,dolby_mode_active
+     B4B DF75      RCALL	_UART0_transmit
+(0581) 	  }
+     B4C C0F8      RJMP	0x0C45
+(0582) 	  else if (uart_tx_data0 == 16)
+     B4D 9180 01D5 LDS	R24,uart_tx_data0
+     B4F 3180      CPI	R24,0x10
+     B50 F009      BEQ	0x0B52
+     B51 C0DA      RJMP	0x0C2C
+(0583) 	  {
+(0584) 	     if (extended_bitstream_request == chA)
+     B52 9180 01CE LDS	R24,extended_bitstream_request
+     B54 3481      CPI	R24,0x41
+     B55 F421      BNE	0x0B5A
+(0585) 		    UART0_transmit(dolby_bitstream_mode);
+     B56 9100 01CD LDS	R16,dolby_bitstream_mode
+     B58 DF68      RCALL	_UART0_transmit
+     B59 C0EB      RJMP	0x0C45
+(0586) 		 else if (extended_bitstream_request == chB)
+     B5A 9180 01CE LDS	R24,extended_bitstream_request
+     B5C 3482      CPI	R24,0x42
+     B5D F421      BNE	0x0B62
+(0587) 		    UART0_transmit(dolby_surround_mode);
+     B5E 9100 01CC LDS	R16,dolby_surround_mode
+     B60 DF60      RCALL	_UART0_transmit
+     B61 C0E3      RJMP	0x0C45
+(0588) 		 else if (extended_bitstream_request == chC)
+     B62 9180 01CE LDS	R24,extended_bitstream_request
+     B64 3483      CPI	R24,0x43
+     B65 F421      BNE	0x0B6A
+(0589) 		    UART0_transmit(center_mixlevel);
+     B66 9100 01CB LDS	R16,center_mixlevel
+     B68 DF58      RCALL	_UART0_transmit
+     B69 C0DB      RJMP	0x0C45
+(0590) 		 else if (extended_bitstream_request == chD)
+     B6A 9180 01CE LDS	R24,extended_bitstream_request
+     B6C 3484      CPI	R24,0x44
+     B6D F421      BNE	0x0B72
+(0591) 		    UART0_transmit(surround_mixlevel);
+     B6E 9100 01CA LDS	R16,surround_mixlevel
+     B70 DF50      RCALL	_UART0_transmit
+     B71 C0D3      RJMP	0x0C45
+(0592) 		 else if (extended_bitstream_request == chE)
+     B72 9180 01CE LDS	R24,extended_bitstream_request
+     B74 3485      CPI	R24,0x45
+     B75 F421      BNE	0x0B7A
+(0593) 		    UART0_transmit(rf_overmodulation);
+     B76 9100 01C9 LDS	R16,rf_overmodulation
+     B78 DF48      RCALL	_UART0_transmit
+     B79 C0CB      RJMP	0x0C45
+(0594)   	     else if (extended_bitstream_request == chH)
+     B7A 9180 01CE LDS	R24,extended_bitstream_request
+     B7C 3488      CPI	R24,0x48
+     B7D F421      BNE	0x0B82
+(0595) 		    UART0_transmit(room_type);
+     B7E 9100 01C8 LDS	R16,room_type
+     B80 DF40      RCALL	_UART0_transmit
+     B81 C0C3      RJMP	0x0C45
+(0596) 		 else if (extended_bitstream_request == chI)
+     B82 9180 01CE LDS	R24,extended_bitstream_request
+     B84 3489      CPI	R24,0x49
+     B85 F421      BNE	0x0B8A
+(0597) 		    UART0_transmit(dolby_samplerate);
+     B86 9100 01C7 LDS	R16,dolby_samplerate
+     B88 DF38      RCALL	_UART0_transmit
+     B89 C0BB      RJMP	0x0C45
+(0598) 		 else if (extended_bitstream_request == chJ)
+     B8A 9180 01CE LDS	R24,extended_bitstream_request
+     B8C 348A      CPI	R24,0x4A
+     B8D F421      BNE	0x0B92
+(0599) 		    UART0_transmit(bit_depth);
+     B8E 9100 0145 LDS	R16,bit_depth
+     B90 DF30      RCALL	_UART0_transmit
+     B91 C0B3      RJMP	0x0C45
+(0600) 		  
+(0601) 		 else if (extended_bitstream_request == chK)
+     B92 9180 01CE LDS	R24,extended_bitstream_request
+     B94 348B      CPI	R24,0x4B
+     B95 F421      BNE	0x0B9A
+(0602) 		    UART0_transmit(DD_lt_rt_surround_mix);
+     B96 9100 01C6 LDS	R16,DD_lt_rt_surround_mix
+     B98 DF28      RCALL	_UART0_transmit
+     B99 C0AB      RJMP	0x0C45
+(0603) 		 else if (extended_bitstream_request == chL)
+     B9A 9180 01CE LDS	R24,extended_bitstream_request
+     B9C 348C      CPI	R24,0x4C
+     B9D F421      BNE	0x0BA2
+(0604) 		    UART0_transmit(DD_lt_rt_center_mix);
+     B9E 9100 01C5 LDS	R16,DD_lt_rt_center_mix
+     BA0 DF20      RCALL	_UART0_transmit
+     BA1 C0A3      RJMP	0x0C45
+(0605) 		 else if (extended_bitstream_request == chM)
+     BA2 9180 01CE LDS	R24,extended_bitstream_request
+     BA4 348D      CPI	R24,0x4D
+     BA5 F421      BNE	0x0BAA
+(0606) 		    UART0_transmit(DD_stereo_downmix);
+     BA6 9100 01C4 LDS	R16,DD_stereo_downmix
+     BA8 DF18      RCALL	_UART0_transmit
+     BA9 C09B      RJMP	0x0C45
+(0607) 		 else if (extended_bitstream_request == chN)
+     BAA 9180 01CE LDS	R24,extended_bitstream_request
+     BAC 348E      CPI	R24,0x4E
+     BAD F421      BNE	0x0BB2
+(0608) 		    UART0_transmit(DD_lo_ro_center_mix);
+     BAE 9100 01C3 LDS	R16,DD_lo_ro_center_mix
+     BB0 DF10      RCALL	_UART0_transmit
+     BB1 C093      RJMP	0x0C45
+(0609) 		 else if (extended_bitstream_request == chO)
+     BB2 9180 01CE LDS	R24,extended_bitstream_request
+     BB4 348F      CPI	R24,0x4F
+     BB5 F421      BNE	0x0BBA
+(0610) 		    UART0_transmit(DD_lo_ro_surround_mix);
+     BB6 9100 01C2 LDS	R16,DD_lo_ro_surround_mix
+     BB8 DF08      RCALL	_UART0_transmit
+     BB9 C08B      RJMP	0x0C45
+(0611) 		  
+(0612) 		 else if (extended_bitstream_request == chP)
+     BBA 9180 01CE LDS	R24,extended_bitstream_request
+     BBC 3580      CPI	R24,0x50
+     BBD F421      BNE	0x0BC2
+(0613) 		    UART0_transmit(dolby_surround_ex);
+     BBE 9100 01C1 LDS	R16,dolby_surround_ex
+     BC0 DF00      RCALL	_UART0_transmit
+     BC1 C083      RJMP	0x0C45
+(0614) 		 else if (extended_bitstream_request == chQ)
+     BC2 9180 01CE LDS	R24,extended_bitstream_request
+     BC4 3581      CPI	R24,0x51
+     BC5 F421      BNE	0x0BCA
+(0615) 		    UART0_transmit(dolby_headphone);
+     BC6 9100 01C0 LDS	R16,dolby_headphone
+     BC8 DEF8      RCALL	_UART0_transmit
+     BC9 C07B      RJMP	0x0C45
+(0616) 		 else if (extended_bitstream_request == chR)
+     BCA 9180 01CE LDS	R24,extended_bitstream_request
+     BCC 3582      CPI	R24,0x52
+     BCD F421      BNE	0x0BD2
+(0617) 		    UART0_transmit(ad_converter);
+     BCE 9100 01BF LDS	R16,ad_converter
+     BD0 DEF0      RCALL	_UART0_transmit
+     BD1 C073      RJMP	0x0C45
+(0618) 		 else if (extended_bitstream_request == chS)
+     BD2 9180 01CE LDS	R24,extended_bitstream_request
+     BD4 3583      CPI	R24,0x53
+     BD5 F421      BNE	0x0BDA
+(0619) 		    UART0_transmit(dynamic_range_gain);
+     BD6 9100 01BE LDS	R16,dynamic_range_gain
+     BD8 DEE8      RCALL	_UART0_transmit
+     BD9 C06B      RJMP	0x0C45
+(0620) 		 else if (extended_bitstream_request == chT)
+     BDA 9180 01CE LDS	R24,extended_bitstream_request
+     BDC 3584      CPI	R24,0x54
+     BDD F421      BNE	0x0BE2
+(0621) 		    UART0_transmit(compression_gain);
+     BDE 9100 01BD LDS	R16,compression_gain
+     BE0 DEE0      RCALL	_UART0_transmit
+     BE1 C063      RJMP	0x0C45
+(0622) 		 else if (extended_bitstream_request == chU)
+     BE2 9180 01CE LDS	R24,extended_bitstream_request
+     BE4 3585      CPI	R24,0x55
+     BE5 F421      BNE	0x0BEA
+(0623) 		    UART0_transmit(original_bitstream);
+     BE6 9100 01BC LDS	R16,original_bitstream
+     BE8 DED8      RCALL	_UART0_transmit
+     BE9 C05B      RJMP	0x0C45
+(0624) 		 else if (extended_bitstream_request == chV)
+     BEA 9180 01CE LDS	R24,extended_bitstream_request
+     BEC 3586      CPI	R24,0x56
+     BED F421      BNE	0x0BF2
+(0625) 		    UART0_transmit(copyright);
+     BEE 9100 01BB LDS	R16,copyright
+     BF0 DED0      RCALL	_UART0_transmit
+     BF1 C053      RJMP	0x0C45
+(0626) 		 else if (extended_bitstream_request == chW)
+     BF2 9180 01CE LDS	R24,extended_bitstream_request
+     BF4 3587      CPI	R24,0x57
+     BF5 F421      BNE	0x0BFA
+(0627) 		    UART0_transmit(DC_highpass_filter);
+     BF6 9100 01BA LDS	R16,DC_highpass_filter
+     BF8 DEC8      RCALL	_UART0_transmit
+     BF9 C04B      RJMP	0x0C45
+(0628) 		 else if (extended_bitstream_request == chX)
+     BFA 9180 01CE LDS	R24,extended_bitstream_request
+     BFC 3588      CPI	R24,0x58
+     BFD F421      BNE	0x0C02
+(0629) 		    UART0_transmit(bandwidth_lowpass_filter);
+     BFE 9100 01B9 LDS	R16,bandwidth_lowpass_filter
+     C00 DEC0      RCALL	_UART0_transmit
+     C01 C043      RJMP	0x0C45
+(0630) 		 else if (extended_bitstream_request == chY)
+     C02 9180 01CE LDS	R24,extended_bitstream_request
+     C04 3589      CPI	R24,0x59
+     C05 F421      BNE	0x0C0A
+(0631) 		    UART0_transmit(LFE_lowpass_filter);
+     C06 9100 01B8 LDS	R16,LFE_lowpass_filter
+     C08 DEB8      RCALL	_UART0_transmit
+     C09 C03B      RJMP	0x0C45
+(0632) 		 else if (extended_bitstream_request == chZ)
+     C0A 9180 01CE LDS	R24,extended_bitstream_request
+     C0C 358A      CPI	R24,0x5A
+     C0D F421      BNE	0x0C12
+(0633) 		    UART0_transmit(surround_3db_attn);
+     C0E 9100 01B7 LDS	R16,surround_3db_attn
+     C10 DEB0      RCALL	_UART0_transmit
+     C11 C033      RJMP	0x0C45
+(0634) 		 else if (extended_bitstream_request == chF)
+     C12 9180 01CE LDS	R24,extended_bitstream_request
+     C14 3486      CPI	R24,0x46
+     C15 F421      BNE	0x0C1A
+(0635) 		    UART0_transmit(surround_90_phase_shift);
+     C16 9100 01B6 LDS	R16,surround_90_phase_shift
+     C18 DEA8      RCALL	_UART0_transmit
+     C19 C02B      RJMP	0x0C45
+(0636) 	   	 
+(0637) 		 else if (uart_tx_data0 == 17)
+     C1A 9180 01D5 LDS	R24,uart_tx_data0
+     C1C 3181      CPI	R24,0x11
+     C1D F419      BNE	0x0C21
+(0638) 		 {
+(0639) 		    UART0_transmit(chK);
+     C1E E40B      LDI	R16,0x4B
+     C1F DEA1      RCALL	_UART0_transmit
+(0640) 		 }
+     C20 C024      RJMP	0x0C45
+(0641) 	     else if (uart_tx_data0 == 18)
+     C21 9180 01D5 LDS	R24,uart_tx_data0
+     C23 3182      CPI	R24,0x12
+     C24 F421      BNE	0x0C29
+(0642) 		 {
+(0643) 		    UART0_transmit(analog_available);
+     C25 9100 0146 LDS	R16,analog_available
+     C27 DE99      RCALL	_UART0_transmit
+(0644) 		 }
+     C28 C01C      RJMP	0x0C45
+(0645) 		 else
+(0646) 		    UART0_transmit(NOT_AVAILABLE);
+     C29 EF0F      LDI	R16,0xFF
+     C2A DE96      RCALL	_UART0_transmit
+(0647)       }
+     C2B C019      RJMP	0x0C45
+(0648) 	  else if (uart_tx_data0 == 17)
+     C2C 9180 01D5 LDS	R24,uart_tx_data0
+     C2E 3181      CPI	R24,0x11
+     C2F F419      BNE	0x0C33
+(0649) 	  {
+(0650) 	     UART0_transmit(chS);
+     C30 E503      LDI	R16,0x53
+     C31 DE8F      RCALL	_UART0_transmit
+(0651) 	  }
+     C32 C012      RJMP	0x0C45
+(0652) 	  else if (uart_tx_data0 == 18)
+     C33 9180 01D5 LDS	R24,uart_tx_data0
+     C35 3182      CPI	R24,0x12
+     C36 F421      BNE	0x0C3B
+(0653) 	  {
+(0654) 	     UART0_transmit(sdi_format);
+     C37 9100 01B5 LDS	R16,sdi_format
+     C39 DE87      RCALL	_UART0_transmit
+(0655) 	  }
+     C3A C00A      RJMP	0x0C45
+(0656) 	  else if (uart_tx_data0 == 19)
+     C3B 9180 01D5 LDS	R24,uart_tx_data0
+     C3D 3183      CPI	R24,0x13
+     C3E F419      BNE	0x0C42
+(0657) 	  {
+(0658) 	     UART0_transmit(DOLLAR);
+     C3F E204      LDI	R16,0x24
+     C40 DE80      RCALL	_UART0_transmit
+(0659) 	  }
+     C41 C003      RJMP	0x0C45
+(0660)       else
+(0661) 	     uart_tx_data0 = 0;
+     C42 2422      CLR	R2
+     C43 9220 01D5 STS	uart_tx_data0,R2
+(0662)    }
+     C45 9508      RET
+_gs2962Write:
+  data                 --> R12
+  addr                 --> R10
+     C46 940E 0E23 CALL	push_xgset003C
+     C48 0169      MOVW	R12,R18
+     C49 0158      MOVW	R10,R16
+     C4A 9722      SBIW	R28,2
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\gs2962.c
+(0001) #include "common.h"
+(0002) #include "gs2962.h"
+(0003) #include "gspi.h"
+(0004) 
+(0005) /**
+(0006)  *  write a 16-bit word to the gs2962.
+(0007)  *
+(0008)  *  Params:
+(0009)  *     addr   - address on device
+(0010)  *     data   - value to be written
+(0011)  */
+(0012) void gs2962Write(unsigned int addr, unsigned int data)
+(0013) {
+(0014)    gspiWrite(GS2962_SELECT, addr, data);
+     C4B 82D9      STD	Y+1,R13
+     C4C 82C8      STD	Y+0,R12
+     C4D 0195      MOVW	R18,R10
+     C4E E002      LDI	R16,2
+     C4F 940E 0D93 CALL	_gspiWrite
+     C51 9622      ADIW	R28,2
+     C52 940C 0E0D JMP	pop_xgset003C
+_gs2962Read:
+  addr                 --> R10
+     C54 92AA      ST	R10,-Y
+     C55 92BA      ST	R11,-Y
+     C56 0158      MOVW	R10,R16
+(0015) }
+(0016) 
+(0017) /**
+(0018)  *  read a 16-bit word from the gs2962.
+(0019)  *
+(0020)  *  Params:
+(0021)  *     addr   - address on device
+(0022)  *
+(0023)  *  Return:
+(0024)  *     value read from the specified address
+(0025)  */
+(0026) unsigned int gs2962Read(unsigned int addr)
+(0027) {
+(0028)    return gspiRead(GS2962_SELECT, addr);
+     C57 0195      MOVW	R18,R10
+     C58 E002      LDI	R16,2
+     C59 940E 0DA4 CALL	_gspiRead
+     C5B 90B9      LD	R11,Y+
+     C5C 90A9      LD	R10,Y+
+     C5D 9508      RET
+_gs2970AWrite:
+  data                 --> R12
+  addr                 --> R10
+     C5E 940E 0E23 CALL	push_xgset003C
+     C60 0169      MOVW	R12,R18
+     C61 0158      MOVW	R10,R16
+     C62 9722      SBIW	R28,2
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\gs2970a.c
+(0001) #include "common.h"
+(0002) #include "gs2970a.h"
+(0003) #include "gspi.h"
+(0004) 
+(0005) /**
+(0006)  *  write a 16-bit word to the gs2970A.
+(0007)  *
+(0008)  *  Params:
+(0009)  *     addr   - address on device
+(0010)  *     data   - value to be written
+(0011)  */
+(0012) void gs2970AWrite(unsigned int addr, unsigned int data)
+(0013) {
+(0014)    gspiWrite(GS2970A_SELECT, addr, data);
+     C63 82D9      STD	Y+1,R13
+     C64 82C8      STD	Y+0,R12
+     C65 0195      MOVW	R18,R10
+     C66 E001      LDI	R16,1
+     C67 940E 0D93 CALL	_gspiWrite
+     C69 9622      ADIW	R28,2
+     C6A 940C 0E0D JMP	pop_xgset003C
+_gs2970ARead:
+  addr                 --> R10
+     C6C 92AA      ST	R10,-Y
+     C6D 92BA      ST	R11,-Y
+     C6E 0158      MOVW	R10,R16
+(0015) }
+(0016) 
+(0017) /**
+(0018)  *  read a 16-bit word from the gs2970A.
+(0019)  *
+(0020)  *  Params:
+(0021)  *     addr   - address on device
+(0022)  *
+(0023)  *  Return:
+(0024)  *     value read from the specified address
+(0025)  */
+(0026) unsigned int gs2970ARead(unsigned int addr)
+(0027) {
+(0028)    return gspiRead(GS2970A_SELECT, addr);
+     C6F 0195      MOVW	R18,R10
+     C70 E001      LDI	R16,1
+     C71 940E 0DA4 CALL	_gspiRead
+     C73 90B9      LD	R11,Y+
+     C74 90A9      LD	R10,Y+
+     C75 9508      RET
+_isSdiFormat:
+  regval               --> R16
+     C76 934A      ST	R20,-Y
+     C77 935A      ST	R21,-Y
+(0029) }
+(0030) 
+(0031) /**
+(0032)  *  check video standard register to see if video is SDI
+(0033)  */
+(0034) unsigned char isSdiFormat(unsigned int regval)
+(0035) {
+(0036)    return (regval & 0xFF) == 0x66; 
+     C78 01C8      MOVW	R24,R16
+     C79 7090      ANDI	R25,0
+     C7A 3686      CPI	R24,0x66
+     C7B E0E0      LDI	R30,0
+     C7C 079E      CPC	R25,R30
+     C7D F419      BNE	0x0C81
+     C7E E041      LDI	R20,1
+     C7F E050      LDI	R21,0
+     C80 C002      RJMP	0x0C83
+     C81 2744      CLR	R20
+     C82 2755      CLR	R21
+     C83 2F04      MOV	R16,R20
+     C84 9159      LD	R21,Y+
+     C85 9149      LD	R20,Y+
+     C86 9508      RET
+_gs2970AReadVidInfo:
+  standard             --> Y,+1
+  reg07                --> R12
+  rateSel              --> R22
+  reg06                --> R10
+  locked               --> R10
+  reg22                --> R14
+  info                 --> R20
+     C87 940E 0E1D CALL	push_xgsetF0FC
+     C89 01A8      MOVW	R20,R16
+(0037) }
+(0038) 
+(0039) /**
+(0040)  *  read the video info into the structure provided.
+(0041)  *
+(0042)  *  Params:
+(0043)  *     info  - structure to store the data
+(0044)  */
+(0045) void gs2970AReadVidInfo(VidInfo *info)
+(0046) {
+(0047)    unsigned int reg06;  // register 06h: DATA_FORMAT_DS1 - format for stream 1
+(0048)    unsigned int reg07;  // register 07h: DATA_FORMAT_DS2 - format for stream 2
+(0049)    unsigned int reg22;  // register 22h: RASTER_STRUC_4 - data rate, etc.
+(0050)    unsigned char  standard;
+(0051)    unsigned char  rateSel;
+(0052)    unsigned char  locked;
+(0053) 
+(0054)    if (info == NULL)
+     C8A 3040      CPI	R20,0
+     C8B 0745      CPC	R20,R21
+     C8C F409      BNE	0x0C8E
+(0055)       return;
+     C8D C072      RJMP	0x0D00
+(0056)    
+(0057)    reg22  =  gs2970ARead(0x22);
+     C8E E202      LDI	R16,0x22
+     C8F E010      LDI	R17,0
+     C90 DFDB      RCALL	_gs2970ARead
+     C91 0178      MOVW	R14,R16
+(0058)    locked = (reg22 & BIT12 ? 1 : 0);
+     C92 FF14      SBRS	R17,4
+     C93 C003      RJMP	0x0C97
+     C94 E061      LDI	R22,1
+     C95 E070      LDI	R23,0
+     C96 C002      RJMP	0x0C99
+     C97 2766      CLR	R22
+     C98 2777      CLR	R23
+     C99 2EA6      MOV	R10,R22
+(0059)    info->cd = locked;
+     C9A 01FA      MOVW	R30,R20
+     C9B 82A0      STD	Z+0,R10
+(0060)    
+(0061)    if (locked)
+     C9C 2366      TST	R22
+     C9D F409      BNE	0x0C9F
+     C9E C05B      RJMP	0x0CFA
+(0062)    {
+(0063)       reg06 = gs2970ARead(0x06);
+     C9F E006      LDI	R16,6
+     CA0 E010      LDI	R17,0
+     CA1 DFCA      RCALL	_gs2970ARead
+     CA2 0158      MOVW	R10,R16
+(0064)       reg07 = gs2970ARead(0x07);
+     CA3 E007      LDI	R16,7
+     CA4 E010      LDI	R17,0
+     CA5 DFC6      RCALL	_gs2970ARead
+     CA6 0168      MOVW	R12,R16
+(0065)       
+(0066)       rateSel = (reg22 >> 14) & 0x03;
+     CA7 E02E      LDI	R18,0xE
+     CA8 E030      LDI	R19,0
+     CA9 0187      MOVW	R16,R14
+     CAA 940E 0E50 CALL	lsr16
+     CAC 2F60      MOV	R22,R16
+     CAD 7063      ANDI	R22,3
+     CAE 7070      ANDI	R23,0
+(0067)       
+(0068)       if (rateSel == 0)
+     CAF 2366      TST	R22
+     CB0 F421      BNE	0x0CB5
+(0069)          info->standard = LOCK_HD;  
+     CB1 E082      LDI	R24,2
+     CB2 01FA      MOVW	R30,R20
+     CB3 8381      STD	Z+1,R24
+     CB4 C009      RJMP	0x0CBE
+(0070)       else if (rateSel == 2)
+     CB5 3062      CPI	R22,2
+     CB6 F421      BNE	0x0CBB
+(0071)          info->standard = LOCK_3GA;  
+     CB7 E083      LDI	R24,3
+     CB8 01FA      MOVW	R30,R20
+     CB9 8381      STD	Z+1,R24
+     CBA C003      RJMP	0x0CBE
+(0072)       else 
+(0073)          info->standard = LOCK_SD;  
+     CBB E081      LDI	R24,1
+     CBC 01FA      MOVW	R30,R20
+     CBD 8381      STD	Z+1,R24
+(0074) 
+(0075)       info->mValue     = (reg22 & BIT13 ? M_1001 : M_1000);
+     CBE FEF5      SBRS	R15,5
+     CBF C003      RJMP	0x0CC3
+     CC0 E061      LDI	R22,1
+     CC1 E070      LDI	R23,0
+     CC2 C002      RJMP	0x0CC5
+     CC3 2766      CLR	R22
+     CC4 2777      CLR	R23
+     CC5 01FA      MOVW	R30,R20
+     CC6 8363      STD	Z+3,R22
+(0076)       info->interlaced = (reg22 & BIT11 ? INTERLACED : PROGRESSIVE);
+     CC7 FEF3      SBRS	R15,3
+     CC8 C003      RJMP	0x0CCC
+     CC9 E061      LDI	R22,1
+     CCA E070      LDI	R23,0
+     CCB C002      RJMP	0x0CCE
+     CCC 2766      CLR	R22
+     CCD 2777      CLR	R23
+     CCE 01FA      MOVW	R30,R20
+     CCF 8364      STD	Z+4,R22
+(0077) 
+(0078)       info->format = (reg06 >> 8) & 0x3F;
+     CD0 01C5      MOVW	R24,R10
+     CD1 2F89      MOV	R24,R25
+     CD2 2799      CLR	R25
+     CD3 738F      ANDI	R24,0x3F
+     CD4 7090      ANDI	R25,0
+     CD5 8382      STD	Z+2,R24
+(0079)       
+(0080)       // check for 3G level B
+(0081)       if ((info->standard == LOCK_3GA) && (reg06 == reg07) &&
+     CD6 8181      LDD	R24,Z+1
+     CD7 3083      CPI	R24,3
+     CD8 F009      BEQ	0x0CDA
+     CD9 C026      RJMP	0x0D00
+     CDA 14AC      CP	R10,R12
+     CDB 04BD      CPC	R11,R13
+     CDC F009      BEQ	0x0CDE
+     CDD C022      RJMP	0x0D00
+     CDE 0185      MOVW	R16,R10
+     CDF DF96      RCALL	_isSdiFormat
+     CE0 2EA0      MOV	R10,R16
+     CE1 2300      TST	R16
+     CE2 F409      BNE	0x0CE4
+     CE3 C01C      RJMP	0x0D00
+(0082)            isSdiFormat(reg06))
+(0083)       {
+(0084)          info->standard = LOCK_3GB;
+     CE4 E084      LDI	R24,4
+     CE5 01FA      MOVW	R30,R20
+     CE6 8381      STD	Z+1,R24
+(0085)          // if it is reported as interlaced, mark as progressive
+(0086)          if (info->interlaced == INTERLACED)
+     CE7 8184      LDD	R24,Z+4
+     CE8 3081      CPI	R24,1
+     CE9 F411      BNE	0x0CEC
+(0087)          {
+(0088)             info->interlaced = PROGRESSIVE;
+     CEA 2422      CLR	R2
+     CEB 8224      STD	Z+4,R2
+(0089)          }
+(0090)          if (info->format == GEN_1080I60)
+     CEC 01FA      MOVW	R30,R20
+     CED 8182      LDD	R24,Z+2
+     CEE 308A      CPI	R24,0xA
+     CEF F419      BNE	0x0CF3
+(0091)             info->format = GEN_1080P60;
+     CF0 E28B      LDI	R24,0x2B
+     CF1 8382      STD	Z+2,R24
+     CF2 C00D      RJMP	0x0D00
+(0092)          else if (info->format == GEN_1080I50)
+     CF3 01FA      MOVW	R30,R20
+     CF4 8182      LDD	R24,Z+2
+     CF5 308C      CPI	R24,0xC
+     CF6 F449      BNE	0x0D00
+(0093)             info->format = GEN_1080P50;
+     CF7 E28D      LDI	R24,0x2D
+     CF8 8382      STD	Z+2,R24
+(0094)       }
+(0095)    }
+     CF9 C006      RJMP	0x0D00
+(0096)    else
+(0097)    {
+(0098)       info->standard = LOCK_NONE; 
+     CFA 2422      CLR	R2
+     CFB 01FA      MOVW	R30,R20
+     CFC 8221      STD	Z+1,R2
+(0099)       info->format = 0;
+     CFD 8222      STD	Z+2,R2
+(0100)       info->mValue = 0;
+     CFE 8223      STD	Z+3,R2
+(0101)       info->interlaced = 0;    
+     CFF 8224      STD	Z+4,R2
+(0102)    }
+     D00 940C 0E12 JMP	pop_xgsetF0FC
+(0103) }
+(0104) 
+(0105) /**
+(0106)  *  Initialize the GS2970 registers on startup
+(0107)  */
+(0108) void gs2970AInit(void)
+(0109) {
+(0110)    // clear ioproc_2 bit 8 to enable conversion of level B to level A
+(0111)    // set ioproc_2 bit 10 to inhibit insertion of SMPTE 352M packets
+(0112)    gs2970AWrite(GSR_IOPROC_2, 0x0400);
+_gs2970AInit:
+     D02 E020      LDI	R18,0
+     D03 E034      LDI	R19,4
+     D04 E001      LDI	R16,1
+     D05 E010      LDI	R17,0
+     D06 DF57      RCALL	_gs2970AWrite
+(0113)    // output RATE_DET[1:0] on STAT[5:4] and LOCKED on STAT[3] 
+(0114)    gs2970AWrite(GSR_IOCONFIG_2, (RATE_DET_1 << 10) | (RATE_DET_0 << 5) | PLL_LOCKED);
+     D07 E623      LDI	R18,0x63
+     D08 E331      LDI	R19,0x31
+     D09 E009      LDI	R16,0x9
+     D0A E010      LDI	R17,0
+     D0B DF52      RCALL	_gs2970AWrite
+(0115)    
+(0116)    gs2970AWrite(GSR_RATE_SEL, 0x0004);
+     D0C E024      LDI	R18,4
+     D0D E030      LDI	R19,0
+     D0E E204      LDI	R16,0x24
+     D0F E010      LDI	R17,0
+     D10 DF4D      RCALL	_gs2970AWrite
+(0117)    
+(0118)    // drive dout[19:0] and PCLK only 4mA
+(0119)    gs2970AWrite(GSR_IO_DRIVE_STRENGTH, 0x0008);
+     D11 E028      LDI	R18,0x8
+     D12 E030      LDI	R19,0
+     D13 E60D      LDI	R16,0x6D
+     D14 E010      LDI	R17,0
+     D15 DF48      RCALL	_gs2970AWrite
+     D16 9508      RET
+_gs2970ASetPayloadID:
+  frameRate            --> R20
+  info                 --> R22
+     D17 940E 0E32 CALL	push_xgsetF000
+     D19 01B8      MOVW	R22,R16
+(0120) }
+(0121) 
+(0122) /**
+(0123)  * Set the 352m payload identifier
+(0124)  */
+(0125) void gs2970ASetPayloadID(VidInfo *info)
+(0126) {
+(0127)    unsigned int frameRate = SMPTE352_50;
+     D1A E040      LDI	R20,0
+     D1B E059      LDI	R21,0x9
+(0128) 
+(0129)    if (info->standard == LOCK_3GA)
+     D1C 01FB      MOVW	R30,R22
+     D1D 8181      LDD	R24,Z+1
+     D1E 3083      CPI	R24,3
+     D1F F4E9      BNE	0x0D3D
+(0130)    {
+(0131)       if (info->format == GEN_1080P60) 
+     D20 8182      LDD	R24,Z+2
+     D21 328B      CPI	R24,0x2B
+     D22 F449      BNE	0x0D2C
+(0132)          frameRate = (info->mValue == M_1001 ? SMPTE352_5994 : SMPTE352_60);
+     D23 8183      LDD	R24,Z+3
+     D24 3081      CPI	R24,1
+     D25 F419      BNE	0x0D29
+     D26 E060      LDI	R22,0
+     D27 E07A      LDI	R23,0xA
+     D28 C002      RJMP	0x0D2B
+     D29 E060      LDI	R22,0
+     D2A E07B      LDI	R23,0xB
+     D2B 01AB      MOVW	R20,R22
+(0133) 	  gs2970AWrite(GSR_352M_INS_21, SMPTE352_BYTE2_A | SMPTE352_BYTE1_A | frameRate);
+     D2C 019A      MOVW	R18,R20
+     D2D 6829      ORI	R18,0x89
+     D2E 6C30      ORI	R19,0xC0
+     D2F E10D      LDI	R16,0x1D
+     D30 E010      LDI	R17,0
+     D31 DF2C      RCALL	_gs2970AWrite
+(0134) 	  gs2970AWrite(GSR_352M_INS_43, SMPTE352_BYTE4_A | SMPTE352_BYTE3_A);
+     D32 E020      LDI	R18,0
+     D33 E031      LDI	R19,1
+     D34 E10E      LDI	R16,0x1E
+     D35 E010      LDI	R17,0
+     D36 DF27      RCALL	_gs2970AWrite
+(0135)       gs2970AWrite(GSR_IOPROC_2, 0x0080);
+     D37 E820      LDI	R18,0x80
+     D38 E030      LDI	R19,0
+     D39 E001      LDI	R16,1
+     D3A E010      LDI	R17,0
+     D3B DF22      RCALL	_gs2970AWrite
+(0136)    }
+     D3C C005      RJMP	0x0D42
+(0137)    else
+(0138)    {
+(0139)       // Gennum default value for this register
+(0140)       gs2970AWrite(GSR_IOPROC_2, 0x0100);
+     D3D E020      LDI	R18,0
+     D3E E031      LDI	R19,1
+     D3F E001      LDI	R16,1
+     D40 E010      LDI	R17,0
+     D41 DF1C      RCALL	_gs2970AWrite
+(0141)    }
+     D42 940C 0E37 JMP	pop_xgsetF000
+_gspiSelect:
+  device               --> R10
+     D44 92AA      ST	R10,-Y
+     D45 2EA0      MOV	R10,R16
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\gspi.c
+(0001) #include "gspi.h"
+(0002) #include "altspi.h"
+(0003) 
+(0004) #define GSPI_SCLK_HIGH     ALTERA_SCLK_HIGH
+(0005) #define GSPI_SCLK_LOW      ALTERA_SCLK_LOW
+(0006) 
+(0007) #define GSPI_MOSI_HIGH     ALTERA_MOSI_HIGH
+(0008) #define GSPI_MOSI_LOW      ALTERA_MOSI_LOW
+(0009) 
+(0010) #define GSPI_MISO_READ     ALTERA_MISO_READ
+(0011) 
+(0012) /**
+(0013)  *  chip select is done by setting a register in the Altera FPGA
+(0014)  */
+(0015) void gspiSelect(unsigned char device)
+(0016) {
+(0017)    alteraSpiWrite(ALTERA_REG_EXT_CS, device);
+     D46 2D2A      MOV	R18,R10
+     D47 E101      LDI	R16,0x11
+     D48 940E 0DEA CALL	_alteraSpiWrite
+     D4A 90A9      LD	R10,Y+
+     D4B 9508      RET
+_gspiWriteByte:
+  ix                   --> R22
+  in_data              --> R20
+  data                 --> R16
+     D4C 934A      ST	R20,-Y
+     D4D 936A      ST	R22,-Y
+(0018) }
+(0019) 
+(0020) /**
+(0021)  *  write a byte to the selected gspi device.
+(0022)  */
+(0023) unsigned char gspiWriteByte(unsigned char data)
+(0024) {
+(0025)    unsigned char ix;
+(0026)    unsigned char in_data = 0;
+     D4E 2744      CLR	R20
+(0027)    // clock in data on rising edge, MSB first
+(0028)    for (ix = 0; ix < 8; ix++)
+     D4F 2766      CLR	R22
+     D50 C00F      RJMP	0x0D60
+(0029)    {
+(0030)       if ((data & BIT7) != 0)
+     D51 FF07      SBRS	R16,7
+     D52 C002      RJMP	0x0D55
+(0031)          GSPI_MOSI_HIGH;
+     D53 9AD9      SBI	0x1B,1
+     D54 C001      RJMP	0x0D56
+(0032)       else
+(0033)          GSPI_MOSI_LOW;
+     D55 98D9      CBI	0x1B,1
+(0034) 
+(0035)       data <<= 1;
+     D56 0F00      LSL	R16
+(0036) 
+(0037)       //wait(1000); //Ali-Add
+(0038)       GSPI_SCLK_HIGH;
+     D57 9ADA      SBI	0x1B,2
+(0039)       NOP(); //Ali-Add
+     D58 0000      NOP
+(0040) 	  //wait(500); //Ali-Add
+(0041) 	  GSPI_SCLK_LOW;
+     D59 98DA      CBI	0x1B,2
+(0042) 
+(0043)       in_data <<= 1;
+     D5A 0F44      LSL	R20
+(0044)       if (GSPI_MISO_READ != 0)
+     D5B 9BC8      SBIS	0x19,0
+     D5C C002      RJMP	0x0D5F
+(0045)          in_data |= 0x01;
+     D5D 6041      ORI	R20,1
+     D5E C000      RJMP	0x0D5F
+     D5F 9563      INC	R22
+     D60 3068      CPI	R22,0x8
+     D61 F378      BCS	0x0D51
+(0046)       else
+(0047)          in_data |= 0x00;
+(0048)    }
+(0049) 
+(0050)    return in_data;
+     D62 2F04      MOV	R16,R20
+     D63 9169      LD	R22,Y+
+     D64 9149      LD	R20,Y+
+     D65 9508      RET
+(0051) }
+(0052) 
+(0053) /**
+(0054)  *  read a byte from the selected gspi device.
+(0055)  */
+(0056) unsigned char gspiReadByte(void)
+(0057) {
+(0058)    unsigned char ix;
+(0059)    unsigned char data = 0;
+_gspiReadByte:
+  ix                   --> R18
+  data                 --> R16
+     D66 2700      CLR	R16
+(0060) 
+(0061)    // MSB of output is ready following trailing edge of last write cycle
+(0062)    // Therefore, we should read before cycling the clock
+(0063)    for (ix = 0; ix < 8; ix++)
+     D67 2722      CLR	R18
+     D68 C009      RJMP	0x0D72
+(0064)    {
+(0065)       data <<= 1;
+     D69 0F00      LSL	R16
+(0066) 
+(0067)       if (GSPI_MISO_READ != 0)
+     D6A 9BC8      SBIS	0x19,0
+     D6B C002      RJMP	0x0D6E
+(0068)          data |= 0x01;
+     D6C 6001      ORI	R16,1
+     D6D C000      RJMP	0x0D6E
+(0069)       else
+(0070)          data |= 0x00;
+(0071) 
+(0072)       //wait(1000); //Ali-Add
+(0073)       GSPI_SCLK_HIGH;
+     D6E 9ADA      SBI	0x1B,2
+(0074)       NOP(); //Ali-Add
+     D6F 0000      NOP
+(0075) 	  //wait(500); //Ali-Add
+(0076)       GSPI_SCLK_LOW;
+     D70 98DA      CBI	0x1B,2
+     D71 9523      INC	R18
+     D72 3028      CPI	R18,0x8
+     D73 F3A8      BCS	0x0D69
+(0077)    }
+(0078)    return data;
+     D74 9508      RET
+_gspiWriteWord:
+  lsbin                --> R10
+  msbin                --> R12
+  lsb                  --> R10
+  msb                  --> R12
+  data                 --> R10
+     D75 940E 0E23 CALL	push_xgset003C
+     D77 0158      MOVW	R10,R16
+(0079) }
+(0080) 
+(0081) /**
+(0082)  *  write a 16-bit word to the selected gspi device.
+(0083)  */
+(0084) void gspiWriteWord(unsigned int data)
+(0085) {
+(0086)    unsigned char msb = (unsigned char) (data >> 8);
+     D78 0165      MOVW	R12,R10
+     D79 2CCD      MOV	R12,R13
+     D7A 24DD      CLR	R13
+(0087)    unsigned char lsb = (unsigned char) data;
+(0088)    unsigned char msbin = gspiWriteByte(msb);
+     D7B 2D0C      MOV	R16,R12
+     D7C DFCF      RCALL	_gspiWriteByte
+     D7D 2EC0      MOV	R12,R16
+(0089)    unsigned char lsbin = gspiWriteByte(lsb);
+     D7E 2D0A      MOV	R16,R10
+     D7F DFCC      RCALL	_gspiWriteByte
+     D80 2EA0      MOV	R10,R16
+     D81 940C 0E0D JMP	pop_xgset003C
+_gspiReadWord:
+  lsb                  --> R10
+  msb                  --> R12
+     D83 92AA      ST	R10,-Y
+     D84 92CA      ST	R12,-Y
+(0090) }
+(0091) 
+(0092) /**
+(0093)  *  write a 16-bit word to the selected gspi device.
+(0094)  */
+(0095) unsigned int gspiReadWord(void)
+(0096) {
+(0097)    unsigned char msb = gspiReadByte();
+     D85 DFE0      RCALL	_gspiReadByte
+     D86 2EC0      MOV	R12,R16
+(0098)    unsigned char lsb = gspiReadByte();
+     D87 DFDE      RCALL	_gspiReadByte
+     D88 2EA0      MOV	R10,R16
+(0099) 
+(0100)    return lsb | (((unsigned int) msb) << 8);
+     D89 2C2C      MOV	R2,R12
+     D8A 2433      CLR	R3
+     D8B 2C32      MOV	R3,R2
+     D8C 2422      CLR	R2
+     D8D 2711      CLR	R17
+     D8E 2902      OR	R16,R2
+     D8F 2913      OR	R17,R3
+     D90 90C9      LD	R12,Y+
+     D91 90A9      LD	R10,Y+
+     D92 9508      RET
+_gspiWrite:
+  data                 --> Y,+4
+  addr                 --> R20
+  device               --> R10
+     D93 940E 0E28 CALL	push_xgset300C
+     D95 01A9      MOVW	R20,R18
+     D96 2EA0      MOV	R10,R16
+(0101) }
+(0102) 
+(0103) /**
+(0104)  *  write a 16-bit word to the selected gspi device.
+(0105)  *
+(0106)  *  Params:
+(0107)  *     device - device to be selected
+(0108)  *     addr   - address on device
+(0109)  *     data   - value to be written
+(0110)  */
+(0111) void gspiWrite(unsigned char device, unsigned int addr, unsigned int data)
+(0112) {
+(0113)    // clear all control bits out of the command word
+(0114)    addr = addr & GSPI_ADDR_MASK;
+     D97 705F      ANDI	R21,0xF
+(0115) 
+(0116)    gspiSelect(device);
+     D98 2D0A      MOV	R16,R10
+     D99 DFAA      RCALL	_gspiSelect
+(0117) 
+(0118)    // clock idles low
+(0119)    GSPI_SCLK_LOW;
+     D9A 98DA      CBI	0x1B,2
+(0120) 
+(0121)    gspiWriteWord(addr);
+     D9B 018A      MOVW	R16,R20
+     D9C DFD8      RCALL	_gspiWriteWord
+(0122)    gspiWriteWord(data);
+     D9D 810C      LDD	R16,Y+4
+     D9E 811D      LDD	R17,Y+5
+     D9F DFD5      RCALL	_gspiWriteWord
+(0123) 
+(0124)    // deselect the device
+(0125)    gspiSelect(ALTERA_CS_NONE);
+     DA0 2700      CLR	R16
+     DA1 DFA2      RCALL	_gspiSelect
+     DA2 940C 0E2D JMP	pop_xgset300C
+_gspiRead:
+  data                 --> R10
+  addr                 --> R20
+  device               --> R10
+     DA4 940E 0E28 CALL	push_xgset300C
+     DA6 01A9      MOVW	R20,R18
+     DA7 2EA0      MOV	R10,R16
+(0126) }
+(0127) 
+(0128) /**
+(0129)  *  read a 16-bit word from the selected gspi device.
+(0130)  *
+(0131)  *  Params:
+(0132)  *     device - device to be selected
+(0133)  *     addr   - address on device
+(0134)  *
+(0135)  *  Return:
+(0136)  *     value read from the specified device and address
+(0137)  *
+(0138)  *  Comment:
+(0139)  *     Gennum datasheet says we must read at least 2 words
+(0140)  *     using autoincrement in order to reliably read the LSB.
+(0141)  *     So, we read 2 words and discard the second.
+(0142)  */
+(0143) unsigned int gspiRead(unsigned char device, unsigned int addr)
+(0144) {
+(0145)    unsigned int data;
+(0146) 
+(0147)    // clear all control bits out of the command word
+(0148)    addr = addr & GSPI_ADDR_MASK;
+     DA8 705F      ANDI	R21,0xF
+(0149) 
+(0150)    gspiSelect(device);
+     DA9 2D0A      MOV	R16,R10
+     DAA DF99      RCALL	_gspiSelect
+(0151) 
+(0152)    // clock idles low
+(0153)    GSPI_SCLK_LOW;
+     DAB 98DA      CBI	0x1B,2
+(0154) 
+(0155)    gspiWriteWord(addr | GSPI_READ_FLAG | GSPI_AUTO_FLAG);
+     DAC 018A      MOVW	R16,R20
+     DAD 6910      ORI	R17,0x90
+     DAE DFC6      RCALL	_gspiWriteWord
+(0156)    data = gspiReadWord();
+     DAF DFD3      RCALL	_gspiReadWord
+     DB0 0158      MOVW	R10,R16
+(0157) 
+(0158)    // read a second work to work around Gennum bug
+(0159)    gspiReadWord();
+     DB1 DFD1      RCALL	_gspiReadWord
+(0160) 
+(0161)    // deselect the device
+(0162)    gspiSelect(ALTERA_CS_NONE);
+     DB2 2700      CLR	R16
+     DB3 DF90      RCALL	_gspiSelect
+(0163) 
+(0164)    return data;
+     DB4 0185      MOVW	R16,R10
+     DB5 940C 0E2D JMP	pop_xgset300C
+FILE: C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\altspi.c
+(0001) #include "altspi.h"
+(0002) 
+(0003) /**
+(0004)  *  initialize the io pins to talk to the altera
+(0005)  */
+(0006) void  initAlteraSpi(void)
+(0007) {
+(0008)    // MOSI on PA1
+(0009)    PORTA &= ~BIT1;
+_initAlteraSpi:
+     DB7 98D9      CBI	0x1B,1
+(0010)    DDRA |= BIT1;
+     DB8 9AD1      SBI	0x1A,1
+(0011)    
+(0012)    // SCLK on PA2
+(0013)    PORTA &= ~BIT2;
+     DB9 98DA      CBI	0x1B,2
+(0014)    DDRA |= BIT2;
+     DBA 9AD2      SBI	0x1A,2
+(0015)    
+(0016)    // CS on PA3, active high 
+(0017)    PORTA &= ~BIT3;
+     DBB 98DB      CBI	0x1B,3
+(0018)    DDRA |= BIT3;
+     DBC 9AD3      SBI	0x1A,3
+(0019)    
+(0020)    // MISO on PA0
+(0021)    PORTA &= ~BIT0;
+     DBD 98D8      CBI	0x1B,0
+(0022)    DDRA &= ~BIT0;
+     DBE 98D0      CBI	0x1A,0
+     DBF 9508      RET
+_alteraSpiRWByte:
+  ix                   --> R22
+  idata                --> R20
+  odata                --> R16
+     DC0 934A      ST	R20,-Y
+     DC1 936A      ST	R22,-Y
+(0023) }
+(0024) 
+(0025) /**
+(0026)  *  single byte read/write to the fpga.
+(0027)  */
+(0028) unsigned char alteraSpiRWByte(unsigned char odata)
+(0029) {
+(0030)    unsigned char ix;
+(0031)    unsigned char idata = 0;
+     DC2 2744      CLR	R20
+(0032) 
+(0033)    for (ix = 0; ix < 8; ix++)
+     DC3 2766      CLR	R22
+     DC4 C00F      RJMP	0x0DD4
+(0034)    {
+(0035)       // clock out data on leading edge, MSB first
+(0036)       if ((odata & BIT7) != 0)
+     DC5 FF07      SBRS	R16,7
+     DC6 C002      RJMP	0x0DC9
+(0037)          ALTERA_MOSI_HIGH;
+     DC7 9AD9      SBI	0x1B,1
+     DC8 C001      RJMP	0x0DCA
+(0038)       else
+(0039)          ALTERA_MOSI_LOW;
+     DC9 98D9      CBI	0x1B,1
+(0040) 
+(0041)       odata <<= 1;
+     DCA 0F00      LSL	R16
+(0042) 
+(0043)       ALTERA_SCLK_HIGH;
+     DCB 9ADA      SBI	0x1B,2
+(0044)       NOP();
+     DCC 0000      NOP
+(0045) 	  ALTERA_SCLK_LOW;
+     DCD 98DA      CBI	0x1B,2
+(0046) 
+(0047)       // clock in data following trailing edge, MSB first
+(0048)       idata <<= 1;
+     DCE 0F44      LSL	R20
+(0049)       if ((ALTERA_MISO_READ) != 0)
+     DCF 9BC8      SBIS	0x19,0
+     DD0 C002      RJMP	0x0DD3
+(0050)          idata |= 0x01;
+     DD1 6041      ORI	R20,1
+     DD2 C000      RJMP	0x0DD3
+     DD3 9563      INC	R22
+     DD4 3068      CPI	R22,0x8
+     DD5 F378      BCS	0x0DC5
+(0051)       else
+(0052)          idata |= 0x00;
+(0053)    }
+(0054)    return idata;
+     DD6 2F04      MOV	R16,R20
+     DD7 9169      LD	R22,Y+
+     DD8 9149      LD	R20,Y+
+     DD9 9508      RET
+_alteraSpiReadWrite:
+  regval               --> R10
+  data                 --> R10
+  addr                 --> R12
+     DDA 92AA      ST	R10,-Y
+     DDB 92CA      ST	R12,-Y
+     DDC 2EA2      MOV	R10,R18
+     DDD 2EC0      MOV	R12,R16
+(0055) }
+(0056) 
+(0057) /**
+(0058)  *  single register read/write operation to the fpga.
+(0059)  */
+(0060) unsigned char alteraSpiReadWrite(unsigned char addr, unsigned char data)
+(0061) {
+(0062)    // value stored in the register
+(0063)    unsigned char regval;
+(0064) 
+(0065)    ALTERA_CS_HIGH;                     // chip select
+     DDE 9ADB      SBI	0x1B,3
+(0066)    ALTERA_SCLK_LOW;                   // clock to idle
+     DDF 98DA      CBI	0x1B,2
+(0067) 
+(0068)    alteraSpiRWByte(addr);                 // write the address
+     DE0 2D0C      MOV	R16,R12
+     DE1 DFDE      RCALL	_alteraSpiRWByte
+(0069)    regval = alteraSpiRWByte(data);        // write the data
+     DE2 2D0A      MOV	R16,R10
+     DE3 DFDC      RCALL	_alteraSpiRWByte
+     DE4 2EA0      MOV	R10,R16
+(0070) 
+(0071)    // leave output pin in consistent state
+(0072)    ALTERA_MOSI_LOW;
+     DE5 98D9      CBI	0x1B,1
+(0073)    ALTERA_CS_LOW;                      // deselect
+     DE6 98DB      CBI	0x1B,3
+(0074) 
+(0075)    return regval;
+     DE7 90C9      LD	R12,Y+
+     DE8 90A9      LD	R10,Y+
+     DE9 9508      RET
+_alteraSpiWrite:
+  regval               --> R10
+  address              --> R20
+     DEA 92AA      ST	R10,-Y
+     DEB 934A      ST	R20,-Y
+     DEC 2EA2      MOV	R10,R18
+     DED 2F40      MOV	R20,R16
+(0076) }
+(0077) 
+(0078) /**
+(0079)  *  write an 8-bit regval to the specified address
+(0080)  */
+(0081) void alteraSpiWrite(unsigned char address, unsigned char regval)
+(0082) {
+(0083)    alteraSpiReadWrite(address & ~ALTERA_READ_FLAG, regval);
+     DEE 2D2A      MOV	R18,R10
+     DEF 2F04      MOV	R16,R20
+     DF0 770F      ANDI	R16,0x7F
+     DF1 DFE8      RCALL	_alteraSpiReadWrite
+     DF2 9149      LD	R20,Y+
+     DF3 90A9      LD	R10,Y+
+     DF4 9508      RET
+_alteraSpiRead:
+  address              --> R20
+     DF5 934A      ST	R20,-Y
+     DF6 2F40      MOV	R20,R16
+(0084) }
+(0085) 
+(0086) /**
+(0087)  *  read an 8-bit register value from the specified address
+(0088)  */
+(0089) unsigned char alteraSpiRead(unsigned char address)
+(0090) {
+(0091)    return alteraSpiReadWrite(address | ALTERA_READ_FLAG, 0);
+FILE: <library>
+     DF7 2722      CLR	R18
+     DF8 2F04      MOV	R16,R20
+     DF9 6800      ORI	R16,0x80
+     DFA DFDF      RCALL	_alteraSpiReadWrite
+     DFB 9149      LD	R20,Y+
+     DFC 9508      RET
+empy16s:
+     DFD 920A      ST	R0,-Y
+     DFE 921A      ST	R1,-Y
+     DFF 938A      ST	R24,-Y
+     E00 939A      ST	R25,-Y
+     E01 9F02      MUL	R16,R18
+     E02 01C0      MOVW	R24,R0
+     E03 9F12      MUL	R17,R18
+     E04 0D90      ADD	R25,R0
+     E05 9F03      MUL	R16,R19
+     E06 0D90      ADD	R25,R0
+     E07 018C      MOVW	R16,R24
+     E08 9199      LD	R25,Y+
+     E09 9189      LD	R24,Y+
+     E0A 9019      LD	R1,Y+
+     E0B 9009      LD	R0,Y+
+     E0C 9508      RET
+pop_xgset003C:
+     E0D 90A9      LD	R10,Y+
+     E0E 90B9      LD	R11,Y+
+     E0F 90C9      LD	R12,Y+
+     E10 90D9      LD	R13,Y+
+     E11 9508      RET
+pop_xgsetF0FC:
+     E12 90A9      LD	R10,Y+
+     E13 90B9      LD	R11,Y+
+     E14 90C9      LD	R12,Y+
+     E15 90D9      LD	R13,Y+
+     E16 90E9      LD	R14,Y+
+     E17 90F9      LD	R15,Y+
+     E18 9149      LD	R20,Y+
+     E19 9159      LD	R21,Y+
+     E1A 9169      LD	R22,Y+
+     E1B 9179      LD	R23,Y+
+     E1C 9508      RET
+push_xgsetF0FC:
+     E1D 937A      ST	R23,-Y
+     E1E 936A      ST	R22,-Y
+push_xgset30FC:
+     E1F 935A      ST	R21,-Y
+     E20 934A      ST	R20,-Y
+push_xgset00FC:
+     E21 92FA      ST	R15,-Y
+     E22 92EA      ST	R14,-Y
+push_xgset003C:
+     E23 92DA      ST	R13,-Y
+     E24 92CA      ST	R12,-Y
+     E25 92BA      ST	R11,-Y
+     E26 92AA      ST	R10,-Y
+     E27 9508      RET
+push_xgset300C:
+     E28 935A      ST	R21,-Y
+     E29 934A      ST	R20,-Y
+     E2A 92BA      ST	R11,-Y
+     E2B 92AA      ST	R10,-Y
+     E2C 9508      RET
+pop_xgset300C:
+     E2D 90A9      LD	R10,Y+
+     E2E 90B9      LD	R11,Y+
+     E2F 9149      LD	R20,Y+
+     E30 9159      LD	R21,Y+
+     E31 9508      RET
+push_xgsetF000:
+     E32 937A      ST	R23,-Y
+     E33 936A      ST	R22,-Y
+     E34 935A      ST	R21,-Y
+     E35 934A      ST	R20,-Y
+     E36 9508      RET
+pop_xgsetF000:
+     E37 9149      LD	R20,Y+
+     E38 9159      LD	R21,Y+
+     E39 9169      LD	R22,Y+
+     E3A 9179      LD	R23,Y+
+     E3B 9508      RET
+push_xgsetF00C:
+     E3C 937A      ST	R23,-Y
+     E3D 936A      ST	R22,-Y
+     E3E 935A      ST	R21,-Y
+     E3F 934A      ST	R20,-Y
+     E40 92BA      ST	R11,-Y
+     E41 92AA      ST	R10,-Y
+     E42 9508      RET
+pop_xgsetF00C:
+     E43 90A9      LD	R10,Y+
+     E44 90B9      LD	R11,Y+
+     E45 9149      LD	R20,Y+
+     E46 9159      LD	R21,Y+
+     E47 9169      LD	R22,Y+
+     E48 9179      LD	R23,Y+
+     E49 9508      RET
+lsl8:
+     E4A 2311      TST	R17
+     E4B F019      BEQ	0x0E4F
+     E4C 0F00      LSL	R16
+     E4D 951A      DEC	R17
+     E4E CFFB      RJMP	lsl8
+     E4F 9508      RET
+lsr16:
+     E50 2322      TST	R18
+     E51 F021      BEQ	0x0E56
+     E52 9516      LSR	R17
+     E53 9507      ROR	R16
+     E54 952A      DEC	R18
+     E55 CFFA      RJMP	lsr16
+     E56 9508      RET
+_EEPROMwrite:
+     E57 92AA      ST	R10,-Y
+     E58 99E1      SBIC	0x1C,1
+     E59 CFFE      RJMP	0x0E58
+     E5A BB1F      OUT	0x1F,R17
+     E5B BB0E      OUT	0x1E,R16
+     E5C BB2D      OUT	0x1D,R18
+     E5D B6AF      IN	R10,0x3F
+     E5E 94F8      BCLR	7
+     E5F 9AE2      SBI	0x1C,2
+     E60 9AE1      SBI	0x1C,1
+     E61 BEAF      OUT	0x3F,R10
+     E62 2700      CLR	R16
+     E63 2711      CLR	R17
+     E64 90A9      LD	R10,Y+
+     E65 9508      RET

@@ -1,0 +1,206 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 15.799 ns
+From           : SMPTE_BYPASS59
+To             : cntrl_tdm_if:inst31|shifter[103]~7796
+From Clock     : --
+To Clock       : altera7
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 32.228 ns
+From           : dolby_detector:inst35|non_audio_detector:inst1|count1[6]
+To             : AES_OUT3
+From Clock     : lock_59
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.709 ns
+From           : SMPTE_BYPASS59
+To             : AES_OUT3
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 8.279 ns
+From           : SMPTE_BYPASS59
+To             : aes_outputs:inst57|i2sx4_aes:inst4|parity1
+From Clock     : --
+To Clock       : lock_59
+Failed Paths   : 0
+
+Type           : Clock Setup: 'pclk_in'
+Slack          : -1.048 ns
+Required Time  : 74.25 MHz ( period = 13.468 ns )
+Actual Time    : 64.25 MHz ( period = 15.564 ns )
+From           : hd_demux16:inst6|group_detectorHD4:inst|x21[4]
+To             : hd_demux16:inst6|group_detectorHD4:inst|pulsecount4[9]
+From Clock     : pclk_in
+To Clock       : pclk_in
+Failed Paths   : 5460
+
+Type           : Clock Setup: 'SMPTE_BYPASS59'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 21.29 MHz ( period = 46.962 ns )
+From           : dolby_detector:inst35|non_audio_detector:inst1|x26[1]
+To             : dolby_detector:inst35|non_audio_detector:inst1|detect2
+From Clock     : SMPTE_BYPASS59
+To Clock       : SMPTE_BYPASS59
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RC_BYP_59'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 21.29 MHz ( period = 46.962 ns )
+From           : dolby_detector:inst35|non_audio_detector:inst1|x26[1]
+To             : dolby_detector:inst35|non_audio_detector:inst1|detect2
+From Clock     : RC_BYP_59
+To Clock       : RC_BYP_59
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SD/HD_059'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 21.29 MHz ( period = 46.962 ns )
+From           : dolby_detector:inst35|non_audio_detector:inst1|x26[1]
+To             : dolby_detector:inst35|non_audio_detector:inst1|detect2
+From Clock     : SD/HD_059
+To Clock       : SD/HD_059
+Failed Paths   : 0
+
+Type           : Clock Setup: 'lock_59'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 21.29 MHz ( period = 46.962 ns )
+From           : dolby_detector:inst35|non_audio_detector:inst1|x26[1]
+To             : dolby_detector:inst35|non_audio_detector:inst1|detect2
+From Clock     : lock_59
+To Clock       : lock_59
+Failed Paths   : 0
+
+Type           : Clock Setup: 'vco1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 27.63 MHz ( period = 36.188 ns )
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[178]~1215
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[179]~64636
+From Clock     : vco1
+To Clock       : vco1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'clk1705'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 27.63 MHz ( period = 36.188 ns )
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[178]~1215
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[179]~64636
+From Clock     : clk1705
+To Clock       : clk1705
+Failed Paths   : 0
+
+Type           : Clock Setup: 'altera8'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 143.37 MHz ( period = 6.975 ns )
+From           : cntrl_tdm_if:inst31|counter[4]
+To             : cntrl_tdm_if:inst31|shifter[99]~18356
+From Clock     : altera8
+To Clock       : altera8
+Failed Paths   : 0
+
+Type           : Clock Hold: 'pclk_in'
+Slack          : -2.847 ns
+Required Time  : 74.25 MHz ( period = 13.468 ns )
+Actual Time    : N/A
+From           : demux16:inst13|SDdemux:inst|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_vl41:auto_generated|delayed_wrptr_g[6]
+To             : demux16:inst13|SDdemux:inst|latch7:inst7|output[6]
+From Clock     : pclk_in
+To Clock       : pclk_in
+Failed Paths   : 619
+
+Type           : Clock Hold: 'lock_59'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|inreg5[19]
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[19]~3123
+From Clock     : lock_59
+To Clock       : lock_59
+Failed Paths   : 10000
+
+Type           : Clock Hold: 'SD/HD_059'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|inreg5[19]
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[19]~3123
+From Clock     : SD/HD_059
+To Clock       : SD/HD_059
+Failed Paths   : 10000
+
+Type           : Clock Hold: 'RC_BYP_59'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|inreg5[19]
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[19]~3123
+From Clock     : RC_BYP_59
+To Clock       : RC_BYP_59
+Failed Paths   : 10000
+
+Type           : Clock Hold: 'SMPTE_BYPASS59'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|inreg5[19]
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[19]~3123
+From Clock     : SMPTE_BYPASS59
+To Clock       : SMPTE_BYPASS59
+Failed Paths   : 10000
+
+Type           : Clock Hold: 'clk1705'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst38|aes1_pt_t
+To             : i2sx4_aes:inst38|aes1_pt_t
+From Clock     : clk1705
+To Clock       : clk1705
+Failed Paths   : 10000
+
+Type           : Clock Hold: 'vco1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst38|aes1_pt_t
+To             : i2sx4_aes:inst38|aes1_pt_t
+From Clock     : vco1
+To Clock       : vco1
+Failed Paths   : 10000
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 66079
+
+--------------------------------------------------------------------------------------
+

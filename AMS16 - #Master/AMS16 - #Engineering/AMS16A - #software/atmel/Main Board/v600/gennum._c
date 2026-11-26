@@ -1,0 +1,40 @@
+#include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+#include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+
+#include "common.h"
+#include "gennum.h"
+
+unsigned char smpte;
+unsigned char CD = NO;
+unsigned char sd_hd;
+unsigned char sdi_format;
+
+
+void PROCESS_SDI_LOCK_STATUS(void)
+{
+ //if ((rc_byp != 0) && (lock59 != 0) && (smpte != 0)){
+ if (smpte != NO_LOCK){
+	//PORTA |= LED_Y_mask;	 //the signal is valid yellow is on
+	//PORTA &= ~LED_R_mask;	 //red is off
+	//ERROR_LED_OFF;
+	CD = 1;
+	//SD_LED_ON;
+	if (sd_hd != 0){
+	 	//HD_LED_OFF;
+		sdi_format = SD_FORMAT;
+		}
+	else{
+	 	//HD_LED_ON;
+		sdi_format = HD_FORMAT;
+		}
+	}	 	  	 	   	  	  
+ else{
+	//PORTA |= LED_R_mask;	 //the signal is not valid red is on
+	//PORTA &= ~LED_Y_mask;	 //yellow is off
+	//ERROR_LED_ON;
+	//SD_LED_OFF;
+	//HD_LED_OFF;
+	CD = 0;
+	sdi_format = NO_LOCK;
+	}	 
+}

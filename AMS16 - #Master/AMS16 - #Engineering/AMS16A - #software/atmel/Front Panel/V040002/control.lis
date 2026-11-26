@@ -1,0 +1,465 @@
+                        .module control.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\Adam\AMS16A~1\V040001\control.c
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; #define AES75                                         1
+ 0000           ; #define AES110                                                2
+ 0000           ; #define ANALOG                                                3
+ 0000           ; #define SDI12                                         4
+ 0000           ; #define SDI34                                         5
+ 0000           ; #define ASSIGNS                                               0
+ 0000           ; #define INTERNAL                                      0
+ 0000           ; 
+ 0000           ; #define NO                                                    0
+ 0000           ; #define YES                                                   1
+ 0000           ; 
+ 0000           ; #define SET1_ANALOG                                   0
+ 0000           ; #define SET1_AES75                                    1
+ 0000           ; #define SET1_AES110                                   2
+ 0000           ; #define SET1_SDI12                                    3
+ 0000           ; #define SET1_SDI34                                    4
+ 0000           ; #define SET2_ANALOG                                   5
+ 0000           ; #define SET2_AES75                                    6
+ 0000           ; #define SET2_AES110                                   7
+ 0000           ; #define SET2_SDI12                                    8
+ 0000           ; #define SET2_SDI34                                    9
+ 0000           ; #define SET3_ANALOG                                   10
+ 0000           ; #define SET3_AES75                                    11
+ 0000           ; #define SET3_AES110                                   12
+ 0000           ; #define SET3_SDI12                                    13
+ 0000           ; #define SET3_SDI34                                    14
+ 0000           ; 
+ 0000           ; #define SOURCE_SCREEN                         1
+ 0000           ; 
+ 0000           ; #define MODE1                          1
+ 0000           ; #define MODE2                          2
+ 0000           ; #define MODE3                          3
+ 0000           ; #define MODE4                          4
+ 0000           ; #define MODE5                          5
+ 0000           ; 
+ 0000           ; #define SET1                                          1
+ 0000           ; #define SET2                                          2
+ 0000           ; #define SET3                                          3
+ 0000           ; #define SET4                                          4
+ 0000           ; 
+ 0000           ; extern unsigned char source;
+ 0000           ; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled;
+ 0000           ; extern unsigned char sdi12_enabled, sdi34_enabled;
+ 0000           ; extern unsigned char inputs_enabled;
+ 0000           ; extern unsigned char refresh;
+ 0000           ; extern unsigned char screen, screen_display;
+ 0000           ; extern unsigned char audio_source_max, audio_source_min;
+ 0000           ; extern unsigned char analog_available;
+ 0000           ; extern unsigned char mode;
+ 0000           ; extern unsigned char mode5_setup;
+ 0000           ; extern unsigned char prologic;
+ 0000           ; 
+ 0000           ; void RETURN_FROM_INPUT_SCREEN(void);
+ 0000           ; void PROCESS_SOURCE_INCREMENT(void);
+ 0000           ; void PROCESS_SOURCE_DECREMENT(void);
+ 0000           ; extern void MODE5_SOURCE_INCREMENT(void);
+ 0000           ; extern void MODE5_SOURCE_DECREMENT(void);
+ 0000           ; 
+ 0000           ; /*************************************************************
+ 0000           ; void RETURN_FROM_INPUT_SCREEN(void)
+ 0000           ; {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - ASSIGNS - ANALOG
+ 0000           ;  switch(source){
+ 0000           ;       case ANALOG:
+ 0000           ;                if (analog_enabled == NO){
+ 0000           ;                       refresh = YES;
+ 0000           ;                       screen_display = SOURCE_SCREEN;
+ 0000           ;                       screen = SOURCE_SCREEN;
+ 0000           ;                       if (aes75_enabled == YES){
+ 0000           ;                          source = AES75;
+ 0000           ;                          }
+ 0000           ;                   else if (aes110_enabled == YES){
+ 0000           ;                                source = AES110;
+ 0000           ;                                }
+ 0000           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                            source = SDI12;
+ 0000           ;                                }
+ 0000           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                                source = SDI34;
+ 0000           ;                                }
+ 0000           ;                   else if (audio_source_min == ASSIGNS){
+ 0000           ;                                source = ASSIGNS;
+ 0000           ;                                }
+ 0000           ;                       }
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case AES75:
+ 0000           ;                if (aes75_enabled == NO){
+ 0000           ;                       refresh = YES;
+ 0000           ;                       screen_display = SOURCE_SCREEN;
+ 0000           ;                       screen = SOURCE_SCREEN;
+ 0000           ;                       if (aes110_enabled == YES){
+ 0000           ;                          source = AES110;
+ 0000           ;                          }
+ 0000           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                                source = SDI12;
+ 0000           ;                                }
+ 0000           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                                source = SDI34;
+ 0000           ;                                }
+ 0000           ;                   else if (audio_source_min == ASSIGNS){
+ 0000           ;                                source = ASSIGNS;
+ 0000           ;                                }
+ 0000           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                                source = ANALOG;
+ 0000           ;                                }
+ 0000           ;                   }
+ 0000           ;                break;
+ 0000           ;       
+ 0000           ;       case AES110:
+ 0000           ;                if (aes110_enabled == NO){
+ 0000           ;                       refresh = YES;
+ 0000           ;                       screen_display = SOURCE_SCREEN;
+ 0000           ;                       screen = SOURCE_SCREEN;
+ 0000           ;                       if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                          source = SDI12;
+ 0000           ;                          }
+ 0000           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                                source = SDI34;
+ 0000           ;                                }
+ 0000           ;                   else if (audio_source_min == ASSIGNS){
+ 0000           ;                                source = ASSIGNS;
+ 0000           ;                                }
+ 0000           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                                source = ANALOG;
+ 0000           ;                                }
+ 0000           ;                   else if (aes75_enabled == YES){
+ 0000           ;                                source = AES75;
+ 0000           ;                                }
+ 0000           ;                       }
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case SDI12:
+ 0000           ;                if (sdi12_enabled == NO){
+ 0000           ;                       refresh = YES;
+ 0000           ;                       screen_display = SOURCE_SCREEN;
+ 0000           ;                       screen = SOURCE_SCREEN;
+ 0000           ;                       if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                          source = SDI34;
+ 0000           ;                          }
+ 0000           ;                   else if (audio_source_min == ASSIGNS){
+ 0000           ;                                source = ASSIGNS;
+ 0000           ;                                }
+ 0000           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                                source = ANALOG;
+ 0000           ;                                }
+ 0000           ;                   else if (aes75_enabled == YES){
+ 0000           ;                                source = AES75;
+ 0000           ;                                }
+ 0000           ;                   else if (aes110_enabled == YES){
+ 0000           ;                                source = AES110;
+ 0000           ;                                }
+ 0000           ;                   }
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case SDI34:
+ 0000           ;                if (sdi34_enabled == NO){
+ 0000           ;                       refresh = YES;
+ 0000           ;                       screen_display = SOURCE_SCREEN;
+ 0000           ;                       screen = SOURCE_SCREEN;
+ 0000           ;                       if (audio_source_min == ASSIGNS){
+ 0000           ;                          source = ASSIGNS;
+ 0000           ;                          }
+ 0000           ;                       else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                                source = ANALOG;
+ 0000           ;                                }
+ 0000           ;                   else if (aes75_enabled == YES){
+ 0000           ;                                source = AES75;
+ 0000           ;                                }
+ 0000           ;                   else if (aes110_enabled == YES){
+ 0000           ;                                source = AES110;
+ 0000           ;                                }
+ 0000           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                                source = SDI12;
+ 0000           ;                                }
+ 0000           ;                       }
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       default:
+ 0000           ;                       NOP();
+ 0000           ;                       }
+ 0000           ; }
+ 0000           ; 
+ 0000           ; /***************************************************************
+ 0000           ; void PROCESS_SOURCE_INCREMENT(void)
+ 0000           ; {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - ASSIGNS - ANALOG
+ 0000           ;  if (mode != MODE5){
+ 0000           ;       switch(source){
+ 0000           ;        case ANALOG:
+ 0000           ;                if (aes75_enabled == YES){
+ 0000           ;                       source = AES75;
+ 0000           ;                       }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else
+ 0000           ;                        source = ANALOG;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;        case AES75:
+ 0000           ;                if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else
+ 0000           ;                        source = AES75;
+ 0000           ;                break;
+ 0000           ;       
+ 0000           ;        case AES110:
+ 0000           ;                if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else
+ 0000           ;                       source = AES110;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;        case SDI12:
+ 0000           ;                if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else
+ 0000           ;                       source = SDI12;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;        case SDI34:
+ 0000           ;                if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else
+ 0000           ;                       source = SDI34;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;        case ASSIGNS:
+ 0000           ;                if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else 
+ 0000           ;                       source = ASSIGNS;
+ 0000           ;                break;
+ 0000           ;                
+ 0000           ;        default:
+ 0000           ;                       NOP();
+ 0000           ;                       }
+ 0000           ;        }
+ 0000           ;   else if (mode == MODE5){
+ 0000           ;        MODE5_SOURCE_INCREMENT();
+ 0000           ;        if (mode5_setup == SET3)
+ 0000           ;               prologic = NO;           // IN SETUP 3 PROLOGIC DISABLE IS NO
+ 0000           ;        else 
+ 0000           ;               prologic = YES;          
+ 0000           ;        }
+ 0000           ; }
+ 0000           ; /*************************************************************
+ 0000           ; void PROCESS_SOURCE_DECREMENT(void)
+ 0000           ; {  // ANALOG - ASSIGNS - SDI3/4 - SDI1/2 - AES110 - AES75 - ANALOG
+ 0000           ;  if (mode != MODE5){
+ 0000           ;   switch(source){
+ 0000           ;       case ANALOG:
+ 0000           ;                if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                       source = AES75;
+ 0000           ;                       }
+ 0000           ;                else
+ 0000           ;                        source = ANALOG;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case AES75:
+ 0000           ;                if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else
+ 0000           ;                        source = AES75;
+ 0000           ;                break;
+ 0000           ;       
+ 0000           ;       case AES110:
+ 0000           ;                if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else
+ 0000           ;                       source = AES110;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case SDI12:
+ 0000           ;                if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else
+ 0000           ;                       source = SDI12;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case SDI34:
+ 0000           ;                if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else if (audio_source_min == ASSIGNS){
+ 0000           ;                         source = ASSIGNS;
+ 0000           ;                         }
+ 0000           ;                else
+ 0000           ;                       source = SDI34;
+ 0000           ;                break;
+ 0000           ; 
+ 0000           ;       case ASSIGNS:
+ 0000           ;                if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI34;
+ 0000           ;                         }
+ 0000           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0000           ;                         source = SDI12;
+ 0000           ;                         }
+ 0000           ;                else if (aes110_enabled == YES){
+ 0000           ;                       source = AES110;
+ 0000           ;                       }
+ 0000           ;                else if (aes75_enabled == YES){
+ 0000           ;                        source = AES75;
+ 0000           ;                        }
+ 0000           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0000           ;                         source = ANALOG;
+ 0000           ;                         }
+ 0000           ;                else 
+ 0000           ;                       source = ASSIGNS;
+ 0000           ;                break;
+ 0000           ;                
+ 0000           ;       default:
+ 0000           ;                       NOP();
+ 0000           ;                       }
+ 0000           ;       }
+ 0000           ; 
+ 0000           ;   else if (mode == MODE5){
+ 0000           ;        MODE5_SOURCE_DECREMENT();
+ 0000           ;        if (mode5_setup == SET3)
+ 0000           ;               prologic = NO;           // IN SETUP 3 PROLOGIC DISABLE IS NO
+ 0000           ;        else 
+ 0000           ;               prologic = YES;          
+ 0000           ;        }
+ 0000           ; }
+ 0000           ; */

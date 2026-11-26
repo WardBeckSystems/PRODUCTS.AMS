@@ -1,0 +1,237 @@
+                        .module common.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\working\rlm216\common.c
+ 0000                   .dbfunc e wait _wait fV
+ 0000           ;           time -> R16,R17
+                        .even
+ 0000           _wait::
+ 0000                   .dbline -1
+ 0000                   .dbline 11
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; void wait(int time);
+ 0000           ; unsigned char INVERT_DATA(unsigned char data);
+ 0000           ; unsigned char MIRROR(unsigned char data);
+ 0000           ; 
+ 0000           ; /****************************************************************/
+ 0000           ; /*    This section for initialization and useful subroutines          */
+ 0000           ; /****************************************************************/
+ 0000           ; void wait(int time)
+ 0000           ; {
+ 0000 03C0              xjmp L3
+ 0002           L2:
+ 0002                   .dbline 12
+ 0002           ;       while(time){
+ 0002                   .dbline 13
+ 0002           ;               WDR();
+ 0002 A895              wdr
+ 0004                   .dbline 14
+ 0004           ;               time--;
+ 0004 0150              subi R16,1
+ 0006 1040              sbci R17,0
+ 0008                   .dbline 15
+ 0008           ;               }
+ 0008           L3:
+ 0008                   .dbline 12
+ 0008 0030              cpi R16,0
+ 000A 0107              cpc R16,R17
+ 000C D1F7              brne L2
+ 000E           X0:
+ 000E                   .dbline -2
+ 000E           L1:
+ 000E                   .dbline 0 ; func end
+ 000E 0895              ret
+ 0010                   .dbsym r time 16 I
+ 0010                   .dbend
+ 0010                   .dbfunc e INVERT_DATA _INVERT_DATA fc
+ 0010           ;              i -> R10
+ 0010           ;           data -> R16
+                        .even
+ 0010           _INVERT_DATA::
+ 0010 AA92              st -y,R10
+ 0012 BA92              st -y,R11
+ 0014                   .dbline -1
+ 0014                   .dbline 20
+ 0014           ;                         
+ 0014           ; }      
+ 0014           ; /**************************************************************/
+ 0014           ; unsigned char INVERT_DATA(unsigned char data)
+ 0014           ; {
+ 0014                   .dbline 23
+ 0014           ;  unsigned char i;
+ 0014           ;  
+ 0014           ;  i = data ^ 0xFF;                                //invert data
+ 0014 8FEF              ldi R24,255
+ 0016 90E0              ldi R25,0
+ 0018 A02E              mov R10,R16
+ 001A BB24              clr R11
+ 001C A826              eor R10,R24
+ 001E B926              eor R11,R25
+ 0020                   .dbline 25
+ 0020           ; 
+ 0020           ;  return i;
+ 0020 0A2D              mov R16,R10
+ 0022                   .dbline -2
+ 0022           L5:
+ 0022                   .dbline 0 ; func end
+ 0022 B990              ld R11,y+
+ 0024 A990              ld R10,y+
+ 0026 0895              ret
+ 0028                   .dbsym r i 10 c
+ 0028                   .dbsym r data 16 c
+ 0028                   .dbend
+ 0028                   .dbfunc e MIRROR _MIRROR fc
+ 0028           ;          data1 -> R20
+ 0028           ;           data -> R16
+                        .even
+ 0028           _MIRROR::
+ 0028 4A93              st -y,R20
+ 002A                   .dbline -1
+ 002A                   .dbline 29
+ 002A           ; }  
+ 002A           ; /*****************************************************************/
+ 002A           ; unsigned char MIRROR(unsigned char data)
+ 002A           ; {
+ 002A                   .dbline 32
+ 002A           ;  unsigned char data1;
+ 002A           ;  
+ 002A           ;  if ((data & BIT0) == 0)        // moving bit 0
+ 002A 00FD              sbrc R16,0
+ 002C 02C0              rjmp L7
+ 002E           X1:
+ 002E                   .dbline 33
+ 002E           ;       data1 &= ~BIT7;
+ 002E 4F77              andi R20,127
+ 0030 01C0              xjmp L8
+ 0032           L7:
+ 0032                   .dbline 35
+ 0032           ;  else
+ 0032           ;       data1 |= BIT7;
+ 0032 4068              ori R20,128
+ 0034           L8:
+ 0034                   .dbline 37
+ 0034           ; 
+ 0034           ;  if ((data & BIT1) == 0)        // moving bit 1
+ 0034 01FD              sbrc R16,1
+ 0036 02C0              rjmp L9
+ 0038           X2:
+ 0038                   .dbline 38
+ 0038           ;       data1 &= ~BIT6;
+ 0038 4F7B              andi R20,191
+ 003A 01C0              xjmp L10
+ 003C           L9:
+ 003C                   .dbline 40
+ 003C           ;  else
+ 003C           ;       data1 |= BIT6;
+ 003C 4064              ori R20,64
+ 003E           L10:
+ 003E                   .dbline 42
+ 003E           ;       
+ 003E           ;  if ((data & BIT2) == 0)        // moving bit 2
+ 003E 02FD              sbrc R16,2
+ 0040 02C0              rjmp L11
+ 0042           X3:
+ 0042                   .dbline 43
+ 0042           ;       data1 &= ~BIT5;
+ 0042 4F7D              andi R20,223
+ 0044 01C0              xjmp L12
+ 0046           L11:
+ 0046                   .dbline 45
+ 0046           ;  else
+ 0046           ;       data1 |= BIT5;
+ 0046 4062              ori R20,32
+ 0048           L12:
+ 0048                   .dbline 47
+ 0048           ;       
+ 0048           ;  if ((data & BIT3) == 0)        // moving bit 3
+ 0048 03FD              sbrc R16,3
+ 004A 02C0              rjmp L13
+ 004C           X4:
+ 004C                   .dbline 48
+ 004C           ;       data1 &= ~BIT4;
+ 004C 4F7E              andi R20,239
+ 004E 01C0              xjmp L14
+ 0050           L13:
+ 0050                   .dbline 50
+ 0050           ;  else
+ 0050           ;       data1 |= BIT4;
+ 0050 4061              ori R20,16
+ 0052           L14:
+ 0052                   .dbline 52
+ 0052           ; 
+ 0052           ;  if ((data & BIT4) == 0)        // moving bit 4
+ 0052 04FD              sbrc R16,4
+ 0054 02C0              rjmp L15
+ 0056           X5:
+ 0056                   .dbline 53
+ 0056           ;       data1 &= ~BIT3;
+ 0056 477F              andi R20,247
+ 0058 01C0              xjmp L16
+ 005A           L15:
+ 005A                   .dbline 55
+ 005A           ;  else
+ 005A           ;       data1 |= BIT3;
+ 005A 4860              ori R20,8
+ 005C           L16:
+ 005C                   .dbline 57
+ 005C           ;       
+ 005C           ;  if ((data & BIT5) == 0)        // moving bit 5
+ 005C 05FD              sbrc R16,5
+ 005E 02C0              rjmp L17
+ 0060           X6:
+ 0060                   .dbline 58
+ 0060           ;       data1 &= ~BIT2;
+ 0060 4B7F              andi R20,251
+ 0062 01C0              xjmp L18
+ 0064           L17:
+ 0064                   .dbline 60
+ 0064           ;  else
+ 0064           ;       data1 |= BIT2;
+ 0064 4460              ori R20,4
+ 0066           L18:
+ 0066                   .dbline 62
+ 0066           ; 
+ 0066           ; if ((data & BIT6) == 0)                 // moving bit 6
+ 0066 06FD              sbrc R16,6
+ 0068 02C0              rjmp L19
+ 006A           X7:
+ 006A                   .dbline 63
+ 006A           ;       data1 &= ~BIT1;
+ 006A 4D7F              andi R20,253
+ 006C 01C0              xjmp L20
+ 006E           L19:
+ 006E                   .dbline 65
+ 006E           ;  else
+ 006E           ;       data1 |= BIT1;
+ 006E 4260              ori R20,2
+ 0070           L20:
+ 0070                   .dbline 67
+ 0070           ; 
+ 0070           ;  if ((data & BIT7) == 0)        // moving bit 7
+ 0070 07FD              sbrc R16,7
+ 0072 02C0              rjmp L21
+ 0074           X8:
+ 0074                   .dbline 68
+ 0074           ;       data1 &= ~BIT0;
+ 0074 4E7F              andi R20,254
+ 0076 01C0              xjmp L22
+ 0078           L21:
+ 0078                   .dbline 70
+ 0078           ;  else
+ 0078           ;       data1 |= BIT0;
+ 0078 4160              ori R20,1
+ 007A           L22:
+ 007A                   .dbline 72
+ 007A           ;       
+ 007A           ;  return data1;
+ 007A 042F              mov R16,R20
+ 007C                   .dbline -2
+ 007C           L6:
+ 007C                   .dbline 0 ; func end
+ 007C 4991              ld R20,y+
+ 007E 0895              ret
+ 0080                   .dbsym r data1 20 c
+ 0080                   .dbsym r data 16 c
+ 0080                   .dbend
+ 0080           ; }
+ 0080           ; /**************************************************************/

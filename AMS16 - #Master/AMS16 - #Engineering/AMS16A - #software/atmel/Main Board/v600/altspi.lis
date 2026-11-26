@@ -1,0 +1,274 @@
+                        .module altspi.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\TIMCLA~1\Desktop\NEWFOL~1\v600\altspi.c
+ 0000                   .dbfunc e initAlteraSpi _initAlteraSpi fV
+                        .even
+ 0000           _initAlteraSpi::
+ 0000                   .dbline -1
+ 0000                   .dbline 7
+ 0000           ; #include "altspi.h"
+ 0000           ; 
+ 0000           ; /**
+ 0000           ;  *  initialize the io pins to talk to the altera
+ 0000           ;  */
+ 0000           ; void  initAlteraSpi(void)
+ 0000           ; {
+ 0000                   .dbline 9
+ 0000           ;    // MOSI on PA1
+ 0000           ;    PORTA &= ~BIT1;
+ 0000 D998              cbi 0x1b,1
+ 0002                   .dbline 10
+ 0002           ;    DDRA |= BIT1;
+ 0002 D19A              sbi 0x1a,1
+ 0004                   .dbline 13
+ 0004           ;    
+ 0004           ;    // SCLK on PA2
+ 0004           ;    PORTA &= ~BIT2;
+ 0004 DA98              cbi 0x1b,2
+ 0006                   .dbline 14
+ 0006           ;    DDRA |= BIT2;
+ 0006 D29A              sbi 0x1a,2
+ 0008                   .dbline 17
+ 0008           ;    
+ 0008           ;    // CS on PA3, active high 
+ 0008           ;    PORTA &= ~BIT3;
+ 0008 DB98              cbi 0x1b,3
+ 000A                   .dbline 18
+ 000A           ;    DDRA |= BIT3;
+ 000A D39A              sbi 0x1a,3
+ 000C                   .dbline 21
+ 000C           ;    
+ 000C           ;    // MISO on PA0
+ 000C           ;    PORTA &= ~BIT0;
+ 000C D898              cbi 0x1b,0
+ 000E                   .dbline 22
+ 000E           ;    DDRA &= ~BIT0;
+ 000E D098              cbi 0x1a,0
+ 0010                   .dbline -2
+ 0010           L1:
+ 0010                   .dbline 0 ; func end
+ 0010 0895              ret
+ 0012                   .dbend
+ 0012                   .dbfunc e alteraSpiRWByte _alteraSpiRWByte fc
+ 0012           ;             ix -> R22
+ 0012           ;          idata -> R20
+ 0012           ;          odata -> R16
+                        .even
+ 0012           _alteraSpiRWByte::
+ 0012 4A93              st -y,R20
+ 0014 6A93              st -y,R22
+ 0016                   .dbline -1
+ 0016                   .dbline 29
+ 0016           ; }
+ 0016           ; 
+ 0016           ; /**
+ 0016           ;  *  single byte read/write to the fpga.
+ 0016           ;  */
+ 0016           ; unsigned char alteraSpiRWByte(unsigned char odata)
+ 0016           ; {
+ 0016                   .dbline 31
+ 0016           ;    unsigned char ix;
+ 0016           ;    unsigned char idata = 0;
+ 0016 4427              clr R20
+ 0018                   .dbline 33
+ 0018           ; 
+ 0018           ;    for (ix = 0; ix < 8; ix++)
+ 0018 6627              clr R22
+ 001A 0FC0              xjmp L6
+ 001C           L3:
+ 001C                   .dbline 34
+ 001C           ;    {
+ 001C                   .dbline 36
+ 001C           ;       // clock out data on leading edge, MSB first
+ 001C           ;       if ((odata & BIT7) != 0)
+ 001C 07FF              sbrs R16,7
+ 001E 02C0              rjmp L7
+ 0020           X0:
+ 0020                   .dbline 37
+ 0020           ;          ALTERA_MOSI_HIGH;
+ 0020 D99A              sbi 0x1b,1
+ 0022 01C0              xjmp L8
+ 0024           L7:
+ 0024                   .dbline 39
+ 0024           ;       else
+ 0024           ;          ALTERA_MOSI_LOW;
+ 0024 D998              cbi 0x1b,1
+ 0026           L8:
+ 0026                   .dbline 41
+ 0026           ; 
+ 0026           ;       odata <<= 1;
+ 0026 000F              lsl R16
+ 0028                   .dbline 43
+ 0028           ; 
+ 0028           ;       ALTERA_SCLK_HIGH;
+ 0028 DA9A              sbi 0x1b,2
+ 002A                   .dbline 44
+ 002A           ;       NOP();
+ 002A 0000              nop
+ 002C                   .dbline 45
+ 002C           ;         ALTERA_SCLK_LOW;
+ 002C DA98              cbi 0x1b,2
+ 002E                   .dbline 48
+ 002E           ; 
+ 002E           ;       // clock in data following trailing edge, MSB first
+ 002E           ;       idata <<= 1;
+ 002E 440F              lsl R20
+ 0030                   .dbline 49
+ 0030           ;       if ((ALTERA_MISO_READ) != 0)
+ 0030 C89B              sbis 0x19,0
+ 0032 02C0              rjmp L9
+ 0034           X1:
+ 0034                   .dbline 50
+ 0034           ;          idata |= 0x01;
+ 0034 4160              ori R20,1
+ 0036 00C0              xjmp L10
+ 0038           L9:
+ 0038                   .dbline 52
+ 0038           ;       else
+ 0038           ;          idata |= 0x00;
+ 0038           L10:
+ 0038                   .dbline 53
+ 0038           ;    }
+ 0038           L4:
+ 0038                   .dbline 33
+ 0038 6395              inc R22
+ 003A           L6:
+ 003A                   .dbline 33
+ 003A 6830              cpi R22,8
+ 003C 78F3              brlo L3
+ 003E           X2:
+ 003E                   .dbline 54
+ 003E           ;    return idata;
+ 003E 042F              mov R16,R20
+ 0040                   .dbline -2
+ 0040           L2:
+ 0040                   .dbline 0 ; func end
+ 0040 6991              ld R22,y+
+ 0042 4991              ld R20,y+
+ 0044 0895              ret
+ 0046                   .dbsym r ix 22 c
+ 0046                   .dbsym r idata 20 c
+ 0046                   .dbsym r odata 16 c
+ 0046                   .dbend
+ 0046                   .dbfunc e alteraSpiReadWrite _alteraSpiReadWrite fc
+ 0046           ;         regval -> R10
+ 0046           ;           data -> R10
+ 0046           ;           addr -> R12
+                        .even
+ 0046           _alteraSpiReadWrite::
+ 0046 AA92              st -y,R10
+ 0048 CA92              st -y,R12
+ 004A A22E              mov R10,R18
+ 004C C02E              mov R12,R16
+ 004E                   .dbline -1
+ 004E                   .dbline 61
+ 004E           ; }
+ 004E           ; 
+ 004E           ; /**
+ 004E           ;  *  single register read/write operation to the fpga.
+ 004E           ;  */
+ 004E           ; unsigned char alteraSpiReadWrite(unsigned char addr, unsigned char data)
+ 004E           ; {
+ 004E                   .dbline 65
+ 004E           ;    // value stored in the register
+ 004E           ;    unsigned char regval;
+ 004E           ; 
+ 004E           ;    ALTERA_CS_HIGH;                     // chip select
+ 004E DB9A              sbi 0x1b,3
+ 0050                   .dbline 66
+ 0050           ;    ALTERA_SCLK_LOW;                   // clock to idle
+ 0050 DA98              cbi 0x1b,2
+ 0052                   .dbline 68
+ 0052           ; 
+ 0052           ;    alteraSpiRWByte(addr);                 // write the address
+ 0052 0C2D              mov R16,R12
+ 0054 DEDF              xcall _alteraSpiRWByte
+ 0056                   .dbline 69
+ 0056           ;    regval = alteraSpiRWByte(data);        // write the data
+ 0056 0A2D              mov R16,R10
+ 0058 DCDF              xcall _alteraSpiRWByte
+ 005A A02E              mov R10,R16
+ 005C                   .dbline 72
+ 005C           ; 
+ 005C           ;    // leave output pin in consistent state
+ 005C           ;    ALTERA_MOSI_LOW;
+ 005C D998              cbi 0x1b,1
+ 005E                   .dbline 73
+ 005E           ;    ALTERA_CS_LOW;                      // deselect
+ 005E DB98              cbi 0x1b,3
+ 0060                   .dbline 75
+ 0060           ; 
+ 0060           ;    return regval;
+ 0060                   .dbline -2
+ 0060           L11:
+ 0060                   .dbline 0 ; func end
+ 0060 C990              ld R12,y+
+ 0062 A990              ld R10,y+
+ 0064 0895              ret
+ 0066                   .dbsym r regval 10 c
+ 0066                   .dbsym r data 10 c
+ 0066                   .dbsym r addr 12 c
+ 0066                   .dbend
+ 0066                   .dbfunc e alteraSpiWrite _alteraSpiWrite fV
+ 0066           ;         regval -> R10
+ 0066           ;        address -> R20
+                        .even
+ 0066           _alteraSpiWrite::
+ 0066 AA92              st -y,R10
+ 0068 4A93              st -y,R20
+ 006A A22E              mov R10,R18
+ 006C 402F              mov R20,R16
+ 006E                   .dbline -1
+ 006E                   .dbline 82
+ 006E           ; }
+ 006E           ; 
+ 006E           ; /**
+ 006E           ;  *  write an 8-bit regval to the specified address
+ 006E           ;  */
+ 006E           ; void alteraSpiWrite(unsigned char address, unsigned char regval)
+ 006E           ; {
+ 006E                   .dbline 83
+ 006E           ;    alteraSpiReadWrite(address & ~ALTERA_READ_FLAG, regval);
+ 006E 2A2D              mov R18,R10
+ 0070 042F              mov R16,R20
+ 0072 0F77              andi R16,127
+ 0074 E8DF              xcall _alteraSpiReadWrite
+ 0076                   .dbline -2
+ 0076           L12:
+ 0076                   .dbline 0 ; func end
+ 0076 4991              ld R20,y+
+ 0078 A990              ld R10,y+
+ 007A 0895              ret
+ 007C                   .dbsym r regval 10 c
+ 007C                   .dbsym r address 20 c
+ 007C                   .dbend
+ 007C                   .dbfunc e alteraSpiRead _alteraSpiRead fc
+ 007C           ;        address -> R20
+                        .even
+ 007C           _alteraSpiRead::
+ 007C 4A93              st -y,R20
+ 007E 402F              mov R20,R16
+ 0080                   .dbline -1
+ 0080                   .dbline 90
+ 0080           ; }
+ 0080           ; 
+ 0080           ; /**
+ 0080           ;  *  read an 8-bit register value from the specified address
+ 0080           ;  */
+ 0080           ; unsigned char alteraSpiRead(unsigned char address)
+ 0080           ; {
+ 0080                   .dbline 91
+ 0080           ;    return alteraSpiReadWrite(address | ALTERA_READ_FLAG, 0);
+ 0080 2227              clr R18
+ 0082 042F              mov R16,R20
+ 0084 0068              ori R16,128
+ 0086 DFDF              xcall _alteraSpiReadWrite
+ 0088                   .dbline -2
+ 0088           L13:
+ 0088                   .dbline 0 ; func end
+ 0088 4991              ld R20,y+
+ 008A 0895              ret
+ 008C                   .dbsym r address 20 c
+ 008C                   .dbend
+ 008C           ; }
+ 008C           ; 

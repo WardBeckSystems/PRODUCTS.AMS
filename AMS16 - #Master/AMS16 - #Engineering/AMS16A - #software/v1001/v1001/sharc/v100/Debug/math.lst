@@ -1,0 +1,474 @@
+Page 1  .\math.asm
+ADI ADSP-211xx Family Elf Assembler (2.4.3.4) 21 Feb 2005 07:02:54
+
+offset           opcode  line
+======           ======  ====
+                            1 // ------------------------------------------------------------------------
+                            2 // This module contains general-purpose math routines. 
+                            3 // Each routine can be called from 'C' or from assembly and has two
+                            4 // calling conventions. The "_func" version follows the 'C' calling 
+                            5 // convention while the "func" (non-underscore) version does not. This 
+                            6 // allows for calling these functions using delayed branches, etc.
+                            7 //
+                            8 // Examples:
+                            9 //      y = MathTan(2.3);   // Called from 'C'
+                           10 //
+                           11 //      call MathTan (DB);  // Called from assembly.
+                           12 //      f4 = 2.3;
+                           13 //      nop;
+                           14 //
+                           15 //      f4 = 2.3;           // Called from assembly using 'C' calling conv.
+                           16 //      ccall(_MathTan);     
+                           17 // ------------------------------------------------------------------------
+                           18 
+                           19 #include    "math.h"
+                           20 #include    "sysdef.h"
+                           21 #include    "stddef.h"
+                           22 
+                           23 #define     PI              3.14159265358979323846
+                           24 
+                           25 // ------------------------------------------------------------------------
+                           26 // Math Constants Table
+                           27 //
+                           28 // ------------------------------------------------------------------------
+     0                     29 .section/pm seg_pmda;
+                           30 .global _math_tab;
+                           31 .var    _math_tab[50] = 
+                           32      PI*0.0,                                /*  0*pi    atan            */
+                           33      PI/6.0,                                /*  pi/6    atan            */
+                           34      PI/2.0,                                /*  pi/2    atan            */
+                           35      PI/3.0,                                /*  pi/3    atan            */
+                           36      PI,                                    /*  pi      atan            */
+                           37      PI*2.0,                                /*  pi*2                    */
+                           38      2.0/PI,                                /*  2/pi                    */
+                           39      9.536743164e-7,                        /*  eps,    tan(eps) = eps  */
+                           40      1.57080078125,                         /*  C1,     almost pi/2     */
+                           41     -4.454455103380768678308e-6,            /*  C2,     pi/2 = C1 + C2  */
+                           42     -0.7483634966612065149e-5,              /*  P3      tan             */
+                           43      0.2805918241169988906e-2,              /*  P2      tan             */
+                           44     -0.1282834704095743847,                 /*  P1      tan             */
+                           45     -0.2084480442203870948e-3,              /*  Q3      tan             */
+                           46      0.2334485282206872802e-1,              /*  Q2      tan             */
+                           47     -0.4616168037429048840,                 /*  Q1      tan             */
+                           48     -5.578873750242,                        /*  B0      log             */
+                           49      0.1360095468621e-1,                    /*  A1      log             */
+                           50     -0.4649062303464,                       /*  A0      log             */
+                           51     -2.121944400546905827679e-4,            /*  C2      log             */
+                           52      0.693359375,                           /*  C1      log             */
+                           53      0.59504254977591e-2,                   /*  P1      exp             */
+                           54      0.24999999999992,                      /*  P0      exp             */
+                           55      0.29729363682238e-3,                   /*  Q2      exp             */
+                           56      0.53567517645222e-1,                   /*  Q1      exp             */
+                           57      0.000000001,                           /*  eps,    exp(eps) = 1.0  */
+                           58      87.0,                                  /*  BIGP    exp(max)        */
+                           59      6.07603022506e37,                      /*  MAXP    exp(BIGP)       */
+                           60     -87.0,                                  /*  BIGN    exp(min)        */
+                           61      1.64581143108e-38,                     /*  MAXP    exp(BIGP)       */
+                           62      0.5,                                   /*  0.5         constant    */
+                           63      1.0,                                   /*  1.0         constant    */
+                           64      2.0,                                   /*  2.0         constant    */
+                           65      20.0,                                  /*  20.0        constant    */
+                           66      0.70710678118654752440,                /*  sqrt(0.5)   constant    */
+                           67      1.4426950408889634074,                 /*  1/ln(2)                 */
+                           68      0.43429448190325182765,                /*  1/ln(10)                */
+                           69      0.693147180560,                        /*  ln(2)                   */
+                           70      2.30258509299,                         /*  ln(10)                  */
+                           71      0.115129254650,                        /*  ln(10)/20               */
+                           72      8.68588963808,                         /*  20/ln(10)               */
+                           73      0.26794919243112270647,                /*  2-sqrt(3)               */
+                           74      1.73205080756887729353,                /*  sqrt(3)                 */
+                           75      0.000244140625,                        /*  eps,    atan(eps)       */
+                           76     -0.720026848898,                        /*  P1      atan            */
+                           77     -0.14408344874e1,                       /*  P0      atan            */
+                           78      0.475222584599e1,                      /*  Q1      atan            */
+                           79      0.432025038919e1,                      /*  Q0      atan            */
+                           80      PI/SAMPLE_RATE,                        /*  pi/Fs - for wc calc     */
+                           81      1.41421356237310;                      // sqrt(2)      constant
+                           82      
+    32                     83 _math_tab.end:
+                           84 .endseg;
+                           85 
+     0                     86 .segment/pm seg_pmco;
+                           87 
+                           88 // ----------------------------------------------------------------
+                           89 // 0:ROUTINE - float MathTan(float x)
+                           90 //
+                           91 //  Returns the tagent of 'x' to 40-bits.
+                           92 //
+                           93 // Cycles: 40
+                           94 // ----------------------------------------------------------------
+                           95 .global _MathTan,MathTan;
+     0                     96 _MathTan:
+                           97     leaf_entry;
+     0     06be00000000    98     call MathTan;
+     1     4dfe0e000000    99     leaf_exit;
+     2     083f34000000    99 
+     3     000000000000    99 
+     4     190000000000    99 
+     5                    100 _MathTan.end:
+                          101 
+     5                    102 MathTan:
+     5     707e00000000   103     f0  = f4;
+     6     0f1c00000000   104     i12 = MATH_TABLE;
+     7     693f310a1800   105     f8  = pass f0,  f2  = pm(TWO_DIV_PI,i12);
+                          106 
+     8                    107 n0_compute_modulo:
+     8     703e00930482   108     f4  = f8 * f2,  f1  = f0;
+     9     693f460c9240   109     r2  = fix f4,   f12 = pm(TAN_C1,i12);
+     a     703f000ca420   110     f4  = float r2, r0  = r2;
+                          111 
+     b                    112 n0_compute_f:
+     b     693f49130cc4   113     f12 = f12 * f4, f2  = pm(TAN_C2,i12);
+     c     013e00592c80   114     f2  = f2  * f4, f12 = f8 - f12;
+     d     693f388828c2   115     f8  = f12 - f2, f1  = pm(TAN_EPS,i12);
+     e     70be020b0c80   116     f12 = abs f8,   f4  = f8;
+     f     693ffe08a0c1   117     comp(f12,f1),   f12 = pm(ONE,i12);
+    10     060400000000   118     if le jump n0_compute_quot;
+                          119     
+    11                    120 n0_compute_P:
+    11     693f52130c88   121     f12 = f8  * f8, f4  = pm(TAN_P3,i12);
+    12     693f591304c4   122     f4  = f12 * f4, f2  = pm(TAN_P2,i12);
+    13     013e00081424   123     f4  = f2  + f4;
+    14     693f611304c4   124     f4  = f12 * f4, f2  = pm(TAN_P1,i12);
+    15     013e00081424   125     f4  = f2  + f4;
+    16     013e001304c4   126     f4  = f12 * f4;
+    17     013e00130448   127     f4  = f4  * f8;
+    18     693f6a081848   128     f8  = f4  + f8, f4  = pm(TAN_Q3,i12);
+                          129     
+    19                    130 n0_compute_Q:
+    19     693f711304c4   131     f4  = f12 * f4, f2  = pm(TAN_Q2,i12);
+    1a     013e00081424   132     f4  = f2  + f4;
+    1b     693f791304c4   133     f4  = f12 * f4, f2  = pm(TAN_Q1,i12);
+    1c     013e00081424   134     f4  = f2  + f4;
+    1d     693ff91304c4   135     f4  = f12 * f4, f2  = pm(TAN_Q0,i12);
+    1e     70be02081c24   136     f12 = f2  + f4, f4  = f8;
+                          137     
+    1f                    138 n0_compute_quot:
+    1f     023e00330000   139     btst r0 by 0;
+    20     063e04000000   140     jump    MathDiv (db);
+    21     70f0020a2c40   141     if not sz f12 = -f4, f4 = f12;
+    22     70fe04000000   142     f8 = f12;
+    23                    143 MathTan.end:
+                          144 
+                          145 // -----------------------------------------------------------
+                          146 // 1:ROUTINE - float MathDiv(float num,float den);
+                          147 //
+                          148 // Returns: num/den to 40-bit precision.
+                          149 //
+                          150 // Cycles: 14
+                          151 // -----------------------------------------------------------
+                          152 .global _MathDiv, MathDiv;
+    23                    153 _MathDiv:
+                          154     leaf_entry;
+    23     06be00000000   155     call MathDiv;
+    24     4dfe0e000000   156     leaf_exit;
+    25     083f34000000   156 
+    26     000000000000   156 
+    27     190000000000   156 
+    28                    157 _MathDiv.end:
+                          158 
+    28                    159 MathDiv:
+    28     70be06000000   160     f12 = f8;
+    29     0f0840000000   161     f8 = 2.0;
+    2a     013e000c40c0   162     f0  = recips f12;                   /*  get 4 bit seed  R0 = 1/D            */
+    2b     013e00130c0c   163     f12 = f0 * f12;                     /*  D' = D*R0                           */
+    2c     013e00594000   164     f4  = f0 * f4,  f0  = f8 - f12;     /*  f0 = R1 = 2-D'  f7 = N*R0           */
+    2d     013e00130c0c   165     f12 = f0 * f12;                     /*  D' = D'*R1                          */
+    2e     013e00594000   166     f4  = f0 * f4,  f0  = f8 - f12;     /*  f0 = R2 = 2-D'  f7 = N*R0*R1        */
+    2f     0a3e04130c0c   167     rts (db), f12 = f0 * f12;           /*  D' = D'*R2                          */
+    30     013e00594000   168     f4  = f0 * f4,  f0  = f8 - f12;     /*  f0 = R3 = 2-D'  f7 = N*R0*R1*R2     */
+    31     013e00130004   169     f0  = f0 * f4;                      /*                  f0 = N*R0*R1*R2*R3  */
+    32                    170 MathDiv.end:
+                          171     
+                          172 // ---------------------------------------------------------------------
+                          173 // 2:ROUTINE - float MathSqrt(float x);
+                          174 //
+                          175 // Returns: sqrt(x) to 40-bits
+                          176 //
+                          177 // Note: F1 contains 1/sqrt(x) when finished, although this value is 
+                          178 // not currently returned to the 'C' environment.
+                          179 //
+                          180 // Cycles: 20
+                          181 // ---------------------------------------------------------------------
+                          182 .global _MathSqrt, MathSqrt;
+    32                    183 _MathSqrt:
+                          184     leaf_entry;
+    32     06be00000000   185     call MathSqrt;
+    33     4dfe0e000000   186     leaf_exit;
+    34     083f34000000   186 
+    35     000000000000   186 
+    36     190000000000   186 
+    37                    187 _MathSqrt.end:
+                          188 
+    37                    189 MathSqrt:
+    37     0f0840400000   190     f8  =   3.0;
+    38     0f013f000000   191     f1  =   0.5;
+    39     707e000c5440   192     f4  = rsqrts f4,f0  = f4;       /*  fetch seed                                  */
+                          193 
+    3a     013e00130c44   194     f12 = f4  * f4;                 /*  f12 =           X0^2                        */
+    3b     013e00130cc0   195     f12 = f12 * f0;                 /*  f12 =       C * X0^2                        */
+    3c     013e00594c40   196     f4  = f1  * f4, f12 = f8 - f12; /*  f12 = 3.0 - C * X0^2        f4 = 0.5 * X0   */
+    3d     013e001304c4   197     f4  = f12 * f4;                 /*  f12 = (0.5 * X0)*(3.0 - C * X0^2)           */
+                          198 
+    3e     013e00130c44   199     f12 = f4  * f4;                 /*  f12 =           X1^2                        */
+    3f     013e00130cc0   200     f12 = f12 * f0;                 /*  f12 =       C * X1^2                        */
+    40     013e00594c40   201     f4  = f1  * f4, f12 = f8 - f12; /*  f12 = 3.0 - C * X1^2        f4 = 0.5 * X1   */
+    41     013e001304c4   202     f4  = f12 * f4;                 /*  f12 = (0.5 * X1)*(3.0 - C * X1^2)           */
+                          203 
+    42     013e00130c44   204     f12 = f4  * f4;                 /*  f12 =           X2^2                        */
+    43     013e00130cc0   205     f12 = f12 * f0;                 /*  f12 =       C * X2^2                        */
+    44     0a3e04594c40   206     rts (db),   f4  = f1  * f4, f12 = f8 - f12; /*  f12 = 3.0 - C * X2^2        f4 = 0.5 * X2   */
+    45     013e001304c4   207     f4  = f12 * f4;                 /*  f12 = (0.5 * X2)*(3.0 - C * X2^2)           */
+    46     707e00930004   208     f0  = f0  * f4, f1  = f4;       /*  f0  = sqrt(f4), f1 = 1/sqrt(f4)             */
+    47                    209 MathSqrt.end:
+                          210     
+                          211 // -----------------------------------------------------------------
+                          212 // 3:ROUTINE - float MathDBtoLinear(float db_val);
+                          213 //
+                          214 // Returns: linear_val = 10^(db_val/20)
+                          215 //
+                          216 // -----------------------------------------------------------------
+                          217 .global _MathDBtoLinear,MathDBtoLinear;
+    47                    218 _MathDBtoLinear:
+                          219     leaf_entry;
+    47     06be00000000   220     call MathDBtoLinear;
+    48     4dfe0e000000   221     leaf_exit;
+    49     083f34000000   221 
+    4a     000000000000   221 
+    4b     190000000000   221 
+    4c                    222 _MathDBtoLinear.end:
+                          223 
+    4c                    224 MathDBtoLinear:
+    4c     063e04000000   225     jump MathExp (DB);
+    4d     120000000000   226     f0 = pm(MATH_TABLE + LN10_DIV_20);
+    4e     013e00130404   227     f4 = f0 * f4;
+    4f                    228 MathDBtoLinear.end:
+                          229 
+                          230 // ---------------------------------------------------------------
+                          231 // 4:ROUTINE - float MathExp(float x);
+                          232 //
+                          233 // Returns: y = e^x
+                          234 // ---------------------------------------------------------------
+                          235 .global _MathExp,MathExp;
+    4f                    236 _MathExp:
+                          237     leaf_entry;
+    4f     06be00000000   238     call MathExp;
+    50     4dfe0e000000   239     leaf_exit;
+    51     083f34000000   239 
+    52     000000000000   239 
+    53     190000000000   239 
+    54                    240 _MathExp.end:
+                          241 
+    54                    242 MathExp:
+    54     0f1c00000000   243     i12 =   MATH_TABLE;
+    55     693fd40b0c40   244     f12 =   abs f4,     f8  =   pm(EXP_BIGP,i12);
+    56     693fd808a048   245     comp(f4,f8),        f0  =   pm(EXP_MAXP,i12);
+    57     0a2400000000   246     if gt rts;                                      /*  return MAXY if too big +ve  */
+    58     b808fffffffc   247                         f8  =   pm(EXP_BIGN,i12);       
+    59     693fe808a048   248     comp(f4,f8),        f0  =   pm(EXP_MAXN,i12);
+    5a     0a0200000000   249     if lt rts;                                      /*  return MINY if too big -ve  */
+    5b     b808fffffff9   250                         f8  =   pm(EXP_EPS,i12);        
+    5c     693ff808a0c8   251     comp(f12,f8),       f0  =   pm(ONE,i12);
+    5d     0a0200000000   252     if lt rts;                                      /*  return 1.0 if too small     */
+    5e     b80800000003   253                         f8  =   pm(LN2_INV,i12);
+    5f     707e04130c48   254     f12 =   f4  * f8,   f8  =   f4;                 /*  N = X/ln(2)                 */
+    60     013e000c91c0   255     r1  =   fix f12;                                /*  round to nearest            */
+    61     693fa00ca410   256     f4  =   float r1,   f0  =   pm(EXP_C1,i12);     /*  back to float               */
+    62                    257 n4__compute_exp_g:
+    62     693f98130c04   258     f12 =   f0  * f4,   f0  =   pm(EXP_C2,i12);     /*  XN*C1                       */
+    63     013e00590c00   259     f0  =   f0  * f4,   f12 =   f8  - f12;          /*  XN*C2,  |X| - XN*C1         */
+    64     013e000822c0   260     f2  =   f12 - f0;                               /*  g = (|X| - XN*C1) - XN*C2   */
+    65                    261 n4__compute_exp_R:
+    65     693fa8130822   262     f8  =   f2  * f2,   f0  =   pm(EXP_P1,i12);     /*  z = g*g                     */
+    66     693fb0130480   263     f4  =   f8  * f0,   f0  =   pm(EXP_P0,i12);     /*            p1*z              */
+    67     013e00081440   264     f4  =   f4  + f0;                               /*    P(z) = (p1*z) + p0        */
+    68     693fb8130424   265     f4  =   f2  * f4,   f0  =   pm(EXP_Q2,i12);     /*  g*P(z) =((p1*z) + p0) * g   */
+    69     693fc0130c08   266     f12 =   f0  * f8,   f0  =   pm(EXP_Q1,i12);     /*           q2*z               */
+    6a     693ff1081c0c   267     f12 =   f0  + f12,  f2  =   pm(EXP_Q0,i12);     /*           q2*z + q1          */
+    6b     013e00130c8c   268     f12 =   f8  * f12;                              /*          (q2*z + q1)*z       */
+    6c     693ff1081c2c   269     f12 =   f2  + f12,  f2  =   pm(HALF,i12);       /*  Q(z) = ((q2*z + q1)*z) + q0 */
+    6d     06be04000000   270     call    MathDiv (db);                           /*  g*P(z) / (Q(z) - g*P(z))    */
+    6e     013e00082cc4   271     f12 =   f12 - f4;                               /*  Q(z) - g*P(z)               */
+    6f     70fe04000000   272     f8 = f12;
+                          273 
+    70     0a3e04081402   274     rts (db),           f4  =   f0  + f2;           /*  R(g) = 0.5 + (g*P(z) / (Q(z) - g*P(z))) */
+    71     013e00029110   275     r1  =   r1  + 1;
+    72     013e000bd041   276     f0  =   scalb f4 by r1;                         /*  R(g) * 2^(N+1)              */
+    73                    277 MathExp.end:
+                          278 
+                          279 // -----------------------------------------------------------------
+                          280 // 5:ROUTINE - float MathLineartoDB(float linear_val);
+                          281 //
+                          282 // Returns: db_val = 20*log10(linear_val)
+                          283 //
+                          284 // -----------------------------------------------------------------
+                          285 .global _MathLineartoDB, MathLineartoDB;
+    73                    286 _MathLineartoDB:
+                          287     entry;
+    73     06be00000000   288     call    MathLineartoDB;
+    74     4dfe0e000000   289     exit;
+    75     083f34000000   289 
+    76     000000000000   289 
+    77     190000000000   289 
+    78                    290 _MathLineartoDB.end:
+                          291 
+    78                    292 MathLineartoDB:
+    78     06be00000000   293     call    MathLn;
+    79     0a3e04000000   294     rts (DB);
+    7a     120100000000   295     f1  =   pm(MATH_TABLE + TWENTY_DIV_LN10);
+    7b     013e00130001   296     f0  =   f0 * f1;                            /*  convert ln to dB    */
+    7c                    297 MathLineartoDB.end:
+                          298 
+                          299 // -----------------------------------------------------------------
+                          300 // 6:ROUTINE - float MathLn(float x);
+                          301 //
+                          302 //  Returns the natural log of x (y = ln(x))
+                          303 // -----------------------------------------------------------------
+                          304 .global _MathLn, MathLn;
+    7c                    305 _MathLn:
+                          306     entry;
+    7c     06be00000000   307     call MathLn;
+    7d     4dfe0e000000   308     exit;
+    7e     083f34000000   308 
+    7f     000000000000   308 
+    80     190000000000   308 
+    81                    309 _MathLn.end:
+                          310 
+    81                    311 MathLn:
+    81     5ffe81800000   312     push(r3);
+    82     0f1c00000000   313     i12 =   MATH_TABLE;
+    83     013e000b0c40   314     f12 =   abs  f4;                                /*  get absolute value      */
+    84     013e000c1340   315     r3  =   logb f4;                                /*  extract the exponent    */
+    85     013e00029330   316     r3  =   r3 + 1;                                 /*  increment exponent      */
+    86     693e14022430   317     r4  =   -r3,        f8  = pm(SQRT_HALF,i12);    /*  N = negate exponent     */
+    87     013e000bdcc4   318     f12 =   scalb f12 by r4;                        /*  0.5 <= f < 1            */
+    88     693ff408a0c8   319     comp(f12,f8),       f8  = pm(HALF,i12);
+    89     062404000000   320     if gt jump n6_adjust_ln_z (db);
+    8a     013e000824c8   321     f4  =   f12 - f8;                               /*  znum = f - 0.5          */
+    8b     013e00130248   322     f2  =   f4  * f8;                               /*  znum * 0.5              */
+    8c     063e04000000   323     jump    n6_compute_ln_r (db);
+    8d     013e0002a330   324     r3  =   r3  - 1;                                /*  N = N - 1               */
+    8e     013e00081c28   325     f12 =   f2  + f8;                               /*  zden = znum * 0.5 + 0.5 */
+                          326     
+    8f                    327 n6_adjust_ln_z:
+    8f     013e00082448   328     f4  =   f4  - f8;                               /*  znum = f - 0.5 - 0.5    */
+    90     013e001302c8   329     f2  =   f12 * f8;                               /*  f * 0.5                 */
+    91     013e00081c28   330     f12 =   f2  + f8;                               /*  zden = f * 0.5 + 0.5    */
+                          331     
+    92                    332 n6_compute_ln_r:    
+    92     06be04000000   333     call    MathDiv (db);
+    93     70fe04000000   334     f8  =   f12;
+    94     000000000000   335     nop;
+                          336     
+    95     703e00800000   337     f1  =   f0;                                     /*  save z                  */
+    96     693f81130000   338     f0  =   f0  * f0,   f2  = pm(LOG_B0,i12);       /*  w = z^2                 */
+    97     693f89081c20   339     f12 =   f2  + f0,   f2  = pm(LOG_A1,i12);       /*  B(W) = w + b0           */
+    98     06be04000000   340     call    MathDiv (db);
+    99     693f91130420   341     f4  =   f2  * f0,   f2  = pm(LOG_A0,i12);       /*  w * a1                  */
+    9a     703e01081442   342     f4  =   f4  + f2,   f2  = f0;                   /*  A(W) = w * a1 + a0      */
+                          343     
+    9b     013e00130402   344     f4  =   f0  * f2;                               /*  r(z^2)  =   w*A(w)/B(w) */
+                          345     
+    9c     013e00130414   346     f4  =   f1  * f4;                               /*  z*r(z^2)                */
+    9d     013e00081c14   347     f12 =   f1  + f4;                               /*  R(z) = z + z*r(z^2)     */
+    9e     693f9a0ca030   348     f0  =   float r3,   f4  = pm(LOG_C2,i12);       /*  XN                      */
+    9f     693fa2130804   349     f8  =   f0  * f4,   f4  = pm(LOG_C1,i12);       /*  XN*C2                   */
+    a0     013e00584000   350     f4  =   f0  * f4,   f0  = f8 + f12;             /*  XN*C2 + R(z),   XN*C1   */
+    a1     013e00081004   351     f0  =   f0  + f4;                               /*  ln(x)                   */
+    a2     0a3e04000000   352     rts (db);
+    a3     ae0300000001   353     pop(r3);                                        /*  restore r3 and stack    */
+    a4     160700000001   353 
+    a5                    354 MathLn.end:
+                          355 
+                          356 // -----------------------------------------------------------------
+                          357 // 7:ROUTINE - float MathLog2(float x);
+                          358 //
+                          359 //  Returns the log-base2 of x (y = log2(x))
+                          360 // -----------------------------------------------------------------
+                          361 .global _MathLog2,MathLog2;
+    a5                    362 _MathLog2:
+                          363     entry;
+    a5     06be00000000   364     call    MathLog2;
+    a6     4dfe0e000000   365     exit;
+    a7     083f34000000   365 
+    a8     000000000000   365 
+    a9     190000000000   365 
+    aa                    366 _MathLog2.end:
+                          367 
+    aa                    368 MathLog2:
+    aa     06be00000000   369     call    MathLn;
+    ab     0a3e04000000   370     rts (DB);
+    ac     b80100000003   371     f1  =   pm(LN2_INV,i12);
+    ad     013e00130001   372     f0  =   f0 * f1;
+    ae                    373 MathLog2.end:
+                          374     
+                          375 // -----------------------------------------------------------------
+                          376 // 8:ROUTINE - float MathLog10(float x);
+                          377 //
+                          378 //  Returns the log-base10 of x (y = log10(x))
+                          379 // -----------------------------------------------------------------
+                          380 .global _MathLog10,MathLog10;
+    ae                    381 _MathLog10:
+                          382     entry;
+    ae     06be00000000   383     call    MathLog10;
+    af     4dfe0e000000   384     exit;
+    b0     083f34000000   384 
+    b1     000000000000   384 
+    b2     190000000000   384 
+    b3                    385 _MathLog10.end:
+                          386 
+    b3                    387 MathLog10:
+    b3     06be00000000   388     call    MathLn;
+    b4     0a3e04000000   389     rts (DB);
+    b5     b80100000004   390     f1  =   pm(LN10_INV,i12);
+    b6     013e00130001   391     f0  =   f0 * f1;
+    b7                    392 MathLog10.end:
+                          393 
+                          394 // -----------------------------------------------------------------
+                          395 // 9:ROUTINE - float MathExp10(float x);
+                          396 //
+                          397 //  Returns: y = 10^x
+                          398 // -----------------------------------------------------------------
+                          399 .global _MathExp10,MathExp10;
+    b7                    400 _MathExp10:
+                          401     entry;
+    b7     06be00000000   402     call    MathExp10;
+    b8     4dfe0e000000   403     exit;
+    b9     083f34000000   403 
+    ba     000000000000   403 
+    bb     190000000000   403 
+    bc                    404 _MathExp10.end:
+                          405 
+    bc                    406 MathExp10:
+    bc     06be04000000   407     call    MathExp (db);
+    bd     120000000000   408     f0  =   pm(MATH_TABLE + LN10);
+    be     013e00130404   409     f4  =   f0  * f4;
+    bf     0a3e00000000   410     rts;
+    c0                    411 MathExp10.end:
+                          412 
+                          413 // -----------------------------------------------------------------
+                          414 // 10:ROUTINE - float MathExp2(float x);
+                          415 //
+                          416 //  Returns: y = 2^x
+                          417 // -----------------------------------------------------------------
+                          418 .global _MathExp2,MathExp2;
+    c0                    419 _MathExp2:
+                          420     entry;
+    c0     06be00000000   421     call    MathExp2;
+    c1     4dfe0e000000   422     exit;
+    c2     083f34000000   422 
+    c3     000000000000   422 
+    c4     190000000000   422 
+    c5                    423 _MathExp2.end:
+                          424 
+    c5                    425 MathExp2:
+    c5     06be04000000   426     call    MathExp (db);
+    c6     120000000000   427     f0  =   pm(MATH_TABLE + LN2);
+    c7     013e00130404   428     f4  =   f0  * f4;
+    c8     0a3e00000000   429     rts;
+    c9                    430 MathExp2.end:
+                          431 
+                          432 
+                          433 
+                          434 
+                          435 

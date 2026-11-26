@@ -1,0 +1,806 @@
+Analysis & Synthesis report for aes_demo_cvdb
+Mon Feb 14 17:58:02 2005
+Version 4.2 Build 176 01/06/2005 Service Pack 1 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Multiplexer Restructuring Statistics (Restructuring Performed)
+  5. WYSIWYG Cells
+  6. General Register Statistics
+  7. Inverted Register Statistics
+  8. State Machine - |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+  9. State Machine - |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+ 10. State Machine - |aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx
+ 11. State Machine - |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE
+ 12. Hierarchy
+ 13. Analysis & Synthesis Resource Utilization by Entity
+ 14. Analysis & Synthesis Equations
+ 15. Analysis & Synthesis Source Files Read
+ 16. Analysis & Synthesis Resource Usage Summary
+ 17. Analysis & Synthesis RAM Summary
+ 18. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2004 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++-----------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                ;
++-----------------------------+-----------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Mon Feb 14 17:58:02 2005         ;
+; Quartus II Version          ; 4.2 Build 176 01/06/2005 SP 1 SJ Full Version ;
+; Revision Name               ; aes_demo_cvdb                                 ;
+; Top-level Entity Name       ; aes_demo_cvdb                                 ;
+; Family                      ; Cyclone                                       ;
+; Total logic elements        ; 928                                           ;
+; Total pins                  ; 12                                            ;
+; Total virtual pins          ; 0                                             ;
+; Total memory bits           ; 864                                           ;
+; Total PLLs                  ; 1                                             ;
++-----------------------------+-----------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                      ;
++--------------------------------------------------------------------+---------------+---------------+
+; Option                                                             ; Setting       ; Default Value ;
++--------------------------------------------------------------------+---------------+---------------+
+; Device                                                             ; EP1C6T144C6   ;               ;
+; Family name                                                        ; Cyclone       ; Stratix       ;
+; Use smart compilation                                              ; Normal        ; Normal        ;
+; Restructure Multiplexers                                           ; Auto          ; Auto          ;
+; Create Debugging Nodes for IP Cores                                ; off           ; off           ;
+; Preserve fewer node names                                          ; On            ; On            ;
+; Disable OpenCore Plus hardware evaluation                          ; Off           ; Off           ;
+; Verilog Version                                                    ; Verilog_2001  ; Verilog_2001  ;
+; VHDL Version                                                       ; VHDL93        ; VHDL93        ;
+; Top-level entity name                                              ; aes_demo_cvdb ; aes_demo_cvdb ;
+; State Machine Processing                                           ; Auto          ; Auto          ;
+; Extract Verilog State Machines                                     ; On            ; On            ;
+; Extract VHDL State Machines                                        ; On            ; On            ;
+; NOT Gate Push-Back                                                 ; On            ; On            ;
+; Power-Up Don't Care                                                ; On            ; On            ;
+; Remove Redundant Logic Cells                                       ; Off           ; Off           ;
+; Remove Duplicate Registers                                         ; On            ; On            ;
+; Ignore CARRY Buffers                                               ; Off           ; Off           ;
+; Ignore CASCADE Buffers                                             ; Off           ; Off           ;
+; Ignore GLOBAL Buffers                                              ; Off           ; Off           ;
+; Ignore ROW GLOBAL Buffers                                          ; Off           ; Off           ;
+; Ignore LCELL Buffers                                               ; Off           ; Off           ;
+; Ignore SOFT Buffers                                                ; On            ; On            ;
+; Limit AHDL Integers to 32 Bits                                     ; Off           ; Off           ;
+; Optimization Technique -- Cyclone                                  ; Balanced      ; Balanced      ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70            ; 70            ;
+; Auto Carry Chains                                                  ; On            ; On            ;
+; Auto Open-Drain Pins                                               ; On            ; On            ;
+; Remove Duplicate Logic                                             ; On            ; On            ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off           ; Off           ;
+; Perform gate-level register retiming                               ; Off           ; Off           ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On            ; On            ;
+; Auto ROM Replacement                                               ; On            ; On            ;
+; Auto RAM Replacement                                               ; On            ; On            ;
+; Auto Shift Register Replacement                                    ; On            ; On            ;
+; Auto Clock Enable Replacement                                      ; On            ; On            ;
+; Allows Synchronous Control Signal Usage in Normal Mode Logic Cells ; On            ; On            ;
+; Auto RAM Block Balancing                                           ; On            ; On            ;
+; Auto Resource Sharing                                              ; Off           ; Off           ;
+; Allow Any RAM Size For Recognition                                 ; Off           ; Off           ;
+; Allow Any ROM Size For Recognition                                 ; Off           ; Off           ;
+; Allow Any Shift Register Size For Recognition                      ; Off           ; Off           ;
+; Enable M512 Memory Blocks                                          ; On            ; On            ;
++--------------------------------------------------------------------+---------------+---------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; 2:1                ; 2 bits    ; 2 LEs         ; 0 LEs                ; 2 LEs                  ; Yes        ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|fifo_wreq_pipe[1]                                                    ;
+; 2:1                ; 2 bits    ; 2 LEs         ; 0 LEs                ; 2 LEs                  ; Yes        ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|fifo_wreq_pipe[0]                                                    ;
+; 2:1                ; 6 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|dout[1]                                                               ;
+; 2:1                ; 2 bits    ; 2 LEs         ; 2 LEs                ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|dout_pos[2]                                                               ;
+; 2:1                ; 6 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|aux_data[0]                                                                                                        ;
+; 2:1                ; 3 bits    ; 3 LEs         ; 3 LEs                ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_pos[0]                                                             ;
+; 3:1                ; 27 bits   ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:output_buffer|dffs[19] ;
+; 3:1                ; 27 bits   ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:output_buffer|dffs[22] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|rd_req_a                                                                                                           ;
+; 3:1                ; 23 bits   ; 46 LEs        ; 46 LEs               ; 0 LEs                  ; Yes        ; |aes_demo_cvdb|led:inst_led|count[13]                                                                                                                  ;
+; 5:1                ; 20 bits   ; 60 LEs        ; 40 LEs               ; 20 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|sub_data[13]                                                                                                       ;
+; 5:1                ; 28 bits   ; 84 LEs        ; 28 LEs               ; 56 LEs                 ; Yes        ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|channel_right[8]                                                             ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|frame_count[0]                                                                                                     ;
+; 5:1                ; 28 bits   ; 84 LEs        ; 28 LEs               ; 56 LEs                 ; Yes        ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|channel_left[4]                                                              ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|cnt[4]                                                                       ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 8 LEs                ; 32 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|crcc_a[3]                                                                                                          ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 8 LEs                ; 32 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|crcc_b[6]                                                                                                          ;
+; 11:1               ; 3 bits    ; 21 LEs        ; 6 LEs                ; 15 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|cnt_crcc_a[1]                                                                                                      ;
+; 11:1               ; 3 bits    ; 21 LEs        ; 6 LEs                ; 15 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|cnt_crcc_b[0]                                                                                                      ;
+; 13:1               ; 7 bits    ; 56 LEs        ; 14 LEs               ; 42 LEs                 ; Yes        ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|nn[0]                                                                                                              ;
+; 2:1                ; 7 bits    ; 7 LEs         ; 7 LEs                ; 0 LEs                  ; No         ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|shifted~8                                                             ;
+; 2:1                ; 5 bits    ; 5 LEs         ; 5 LEs                ; 0 LEs                  ; No         ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|shifted~17                                                            ;
+; 2:1                ; 2 bits    ; 2 LEs         ; 2 LEs                ; 0 LEs                  ; No         ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_pos~2                                                              ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|Select~36                                                                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------+
+; WYSIWYG Cells                                                  ;
++--------------------------------------------------------+-------+
+; Statistic                                              ; Value ;
++--------------------------------------------------------+-------+
+; Number of WYSIWYG cells                                ; 180   ;
+; Number of synthesis-generated cells                    ; 748   ;
+; Number of WYSIWYG LUTs                                 ; 176   ;
+; Number of synthesis-generated LUTs                     ; 444   ;
+; Number of WYSIWYG registers                            ; 149   ;
+; Number of synthesis-generated registers                ; 496   ;
+; Number of cells with combinational logic only          ; 283   ;
+; Number of cells with registers only                    ; 308   ;
+; Number of cells with combinational logic and registers ; 337   ;
++--------------------------------------------------------+-------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 645   ;
+; Number of registers using Synchronous Clear  ; 71    ;
+; Number of registers using Synchronous Load   ; 62    ;
+; Number of registers using Asynchronous Clear ; 564   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 498   ;
+; Number of registers using Output Enable      ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------+
+; Inverted Register Statistics                                                    ;
++-----------------------------------------------------------------------+---------+
+; Inverted Register                                                     ; Fan out ;
++-----------------------------------------------------------------------+---------+
+; aes_tx_phy_fifo:utx2|preamble_pulses[5]                               ; 3       ;
+; aes_tx_phy_fifo:utx2|preamble_pulses[6]                               ; 3       ;
+; aes_tx_phy_fifo:utx2|preamble_pulses[7]                               ; 4       ;
+; aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|reset_fifo ; 349     ;
+; aes_tx_phy_fifo:utx2|crcc_b[7]                                        ; 6       ;
+; aes_tx_phy_fifo:utx2|crcc_a[7]                                        ; 6       ;
+; aes_tx_phy_fifo:utx2|crcc_a[5]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_a[6]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_a[4]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_a[2]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_a[1]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_a[0]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_a[3]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[6]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[5]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[4]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[2]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[1]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[0]                                        ; 2       ;
+; aes_tx_phy_fifo:utx2|crcc_b[3]                                        ; 2       ;
+; Total number of inverted registers = 20                               ;         ;
++-----------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull ;
++--------------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+; Name         ; state_middle ; state_full ; state_empty                                                                                                                    ;
++--------------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+; state_empty  ; 0            ; 0          ; 0                                                                                                                              ;
+; state_middle ; 1            ; 0          ; 1                                                                                                                              ;
+; state_full   ; 0            ; 1          ; 1                                                                                                                              ;
++--------------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull ;
++--------------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+; Name         ; state_middle ; state_full ; state_empty                                                                                                                    ;
++--------------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+; state_empty  ; 0            ; 0          ; 0                                                                                                                              ;
+; state_middle ; 1            ; 0          ; 1                                                                                                                              ;
+; state_full   ; 0            ; 1          ; 1                                                                                                                              ;
++--------------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx                                                                                                                                                                                                          ;
++---------------------------------+-------------------------+---------------------------+----------------------+------------------------+-------------------------------+--------------------------------+-----------------------------+---------------------------------+
+; Name                            ; sm_aes_tx.st_aes_parity ; sm_aes_tx.st_aes_preamble ; sm_aes_tx.st_aes_aux ; sm_aes_tx.st_aes_audio ; sm_aes_tx.st_aes_validity_bit ; sm_aes_tx.st_aes_user_data_bit ; sm_aes_tx.st_aes_status_bit ; sm_aes_tx.st_aes_preamble_start ;
++---------------------------------+-------------------------+---------------------------+----------------------+------------------------+-------------------------------+--------------------------------+-----------------------------+---------------------------------+
+; sm_aes_tx.st_aes_preamble_start ; 0                       ; 0                         ; 0                    ; 0                      ; 0                             ; 0                              ; 0                           ; 0                               ;
+; sm_aes_tx.st_aes_status_bit     ; 0                       ; 0                         ; 0                    ; 0                      ; 0                             ; 0                              ; 1                           ; 1                               ;
+; sm_aes_tx.st_aes_user_data_bit  ; 0                       ; 0                         ; 0                    ; 0                      ; 0                             ; 1                              ; 0                           ; 1                               ;
+; sm_aes_tx.st_aes_validity_bit   ; 0                       ; 0                         ; 0                    ; 0                      ; 1                             ; 0                              ; 0                           ; 1                               ;
+; sm_aes_tx.st_aes_audio          ; 0                       ; 0                         ; 0                    ; 1                      ; 0                             ; 0                              ; 0                           ; 1                               ;
+; sm_aes_tx.st_aes_aux            ; 0                       ; 0                         ; 1                    ; 0                      ; 0                             ; 0                              ; 0                           ; 1                               ;
+; sm_aes_tx.st_aes_preamble       ; 0                       ; 1                         ; 0                    ; 0                      ; 0                             ; 0                              ; 0                           ; 1                               ;
+; sm_aes_tx.st_aes_parity         ; 1                       ; 0                         ; 0                    ; 0                      ; 0                             ; 0                              ; 0                           ; 1                               ;
++---------------------------------+-------------------------+---------------------------+----------------------+------------------------+-------------------------------+--------------------------------+-----------------------------+---------------------------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; State Machine - |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE ;
++----------------+----------------+----------------+------------+----------------+----------------+
+; Name           ; STATE.STATUS_X ; STATE.STATUS_Z ; STATE.IDLE ; STATE.STATUS_Y ; STATE.START    ;
++----------------+----------------+----------------+------------+----------------+----------------+
+; STATE.START    ; 0              ; 0              ; 0          ; 0              ; 0              ;
+; STATE.STATUS_Y ; 0              ; 0              ; 0          ; 1              ; 1              ;
+; STATE.IDLE     ; 0              ; 0              ; 1          ; 0              ; 1              ;
+; STATE.STATUS_Z ; 0              ; 1              ; 0          ; 0              ; 1              ;
+; STATE.STATUS_X ; 1              ; 0              ; 0          ; 0              ; 1              ;
++----------------+----------------+----------------+------------+----------------+----------------+
+
+
++-----------+
+; Hierarchy ;
++-----------+
+aes_demo_cvdb
+ |-- fifo:fifo_inst1
+      |-- dcfifo:dcfifo_component
+           |-- dcfifo_e021:auto_generated
+                |-- altsyncram_h3v:fifo_ram
+                |-- scfifo:output_channel
+                     |-- a_fffifo:subfifo
+                          |-- lpm_mux:col_data_out_mux
+                               |-- mux_sgc:auto_generated
+                          |-- lpm_ff:data_node
+                          |-- lpm_ff:data_node[0]
+                          |-- lpm_ff:data_node[0][0]
+                          |-- lpm_ff:data_node[0][1]
+                          |-- a_fefifo:fifo_state
+                               |-- lpm_compare:is_almost_empty_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                               |-- lpm_compare:is_almost_full_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                          |-- lpm_ff:last_data_node
+                          |-- lpm_ff:last_data_node[0]
+                          |-- lpm_ff:last_data_node[1]
+                          |-- lpm_mux:last_row_data_out_mux
+                               |-- mux_sgc:auto_generated
+                          |-- lpm_ff:output_buffer
+                          |-- lpm_counter:rd_ptr
+                               |-- cntr_5c7:auto_generated
+                          |-- lpm_mux:row_data_out_mux
+                          |-- lpm_mux:row_data_out_mux[0]
+                               |-- mux_sgc:auto_generated
+                |-- cntr_qu7:rdptr_b
+                |-- a_graycounter_e06:rdptr_g
+                |-- add_sub_bub:rdusedw_subtractor
+                |-- a_graycounter_f06:read_counter_for_write
+                |-- a_gray2bin_l4b:read_side_gray_converter
+                |-- alt_synch_pipe_u93:read_sync_registers
+                     |-- dffpipe_u93:dffpipe12
+                |-- a_gray2bin_l4b:write_side_gray_converter
+                |-- alt_synch_pipe_u93:write_sync_registers
+                     |-- dffpipe_u93:dffpipe12
+                |-- cntr_qu7:wrptr_b
+                |-- a_graycounter_e06:wrptr_g
+                |-- add_sub_bub:wrusedw_subtractor
+ |-- fifo:fifo_inst2
+      |-- dcfifo:dcfifo_component
+           |-- dcfifo_e021:auto_generated
+                |-- altsyncram_h3v:fifo_ram
+                |-- scfifo:output_channel
+                     |-- a_fffifo:subfifo
+                          |-- lpm_mux:col_data_out_mux
+                               |-- mux_sgc:auto_generated
+                          |-- lpm_ff:data_node
+                          |-- lpm_ff:data_node[0]
+                          |-- lpm_ff:data_node[0][0]
+                          |-- lpm_ff:data_node[0][1]
+                          |-- a_fefifo:fifo_state
+                               |-- lpm_compare:is_almost_empty_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                               |-- lpm_compare:is_almost_full_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                          |-- lpm_ff:last_data_node
+                          |-- lpm_ff:last_data_node[0]
+                          |-- lpm_ff:last_data_node[1]
+                          |-- lpm_mux:last_row_data_out_mux
+                               |-- mux_sgc:auto_generated
+                          |-- lpm_ff:output_buffer
+                          |-- lpm_counter:rd_ptr
+                               |-- cntr_5c7:auto_generated
+                          |-- lpm_mux:row_data_out_mux
+                          |-- lpm_mux:row_data_out_mux[0]
+                               |-- mux_sgc:auto_generated
+                |-- cntr_qu7:rdptr_b
+                |-- a_graycounter_e06:rdptr_g
+                |-- add_sub_bub:rdusedw_subtractor
+                |-- a_graycounter_f06:read_counter_for_write
+                |-- a_gray2bin_l4b:read_side_gray_converter
+                |-- alt_synch_pipe_u93:read_sync_registers
+                     |-- dffpipe_u93:dffpipe12
+                |-- a_gray2bin_l4b:write_side_gray_converter
+                |-- alt_synch_pipe_u93:write_sync_registers
+                     |-- dffpipe_u93:dffpipe12
+                |-- cntr_qu7:wrptr_b
+                |-- a_graycounter_e06:wrptr_g
+                |-- add_sub_bub:wrusedw_subtractor
+ |-- aes_receiver:inst_aes_receiver
+      |-- aes_channel_status_block:inst_channel_status_block
+      |-- aes_formatter:inst_formater
+           |-- lpm_counter:cnt_rtl_0
+                |-- cntr_m39:auto_generated
+      |-- aes_rxsample:inst_gxb_rxsample
+      |-- aes_word_aligner:inst_word_aligner
+ |-- cyclone_aes_pll:inst_cyclone_aes_pll
+      |-- altpll:altpll_component
+ |-- led:inst_led
+ |-- aes_reset:inst_reset
+ |-- aes_tx_phy_fifo:utx2
+      |-- lpm_counter:frame_count_rtl_1
+           |-- cntr_id8:auto_generated
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                   ;
++--------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node                             ; Logic Cells ; LC Registers ; Memory Bits ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name                                                                                                                                                 ;
++--------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; |aes_demo_cvdb                                         ; 928 (3)     ; 645          ; 864         ; 12   ; 0            ; 283 (1)      ; 308 (2)           ; 337 (0)          ; 96 (0)          ; |aes_demo_cvdb                                                                                                                                                      ;
+;    |aes_receiver:inst_aes_receiver|                    ; 248 (0)     ; 169          ; 0           ; 0    ; 0            ; 79 (0)       ; 41 (0)            ; 128 (0)          ; 32 (0)          ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver                                                                                                                       ;
+;       |aes_formatter:inst_formater|                    ; 123 (91)    ; 97           ; 0           ; 0    ; 0            ; 26 (26)      ; 2 (2)             ; 95 (63)          ; 32 (0)          ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater                                                                                           ;
+;          |lpm_counter:cnt_rtl_0|                       ; 32 (0)      ; 32           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 32 (0)           ; 32 (0)          ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|lpm_counter:cnt_rtl_0                                                                     ;
+;             |cntr_m39:auto_generated|                  ; 32 (32)     ; 32           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 32 (32)          ; 32 (32)         ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|lpm_counter:cnt_rtl_0|cntr_m39:auto_generated                                             ;
+;       |aes_rxsample:inst_gxb_rxsample|                 ; 32 (32)     ; 28           ; 0           ; 0    ; 0            ; 4 (4)        ; 22 (22)           ; 6 (6)            ; 0 (0)           ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample                                                                                        ;
+;       |aes_word_aligner:inst_word_aligner|             ; 93 (93)     ; 44           ; 0           ; 0    ; 0            ; 49 (49)      ; 17 (17)           ; 27 (27)          ; 0 (0)           ; |aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner                                                                                    ;
+;    |aes_reset:inst_reset|                              ; 1 (1)       ; 1            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|aes_reset:inst_reset                                                                                                                                 ;
+;    |aes_tx_phy_fifo:utx2|                              ; 201 (193)   ; 99           ; 0           ; 0    ; 0            ; 102 (102)    ; 21 (21)           ; 78 (70)          ; 15 (7)          ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2                                                                                                                                 ;
+;       |lpm_counter:frame_count_rtl_1|                  ; 8 (0)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (0)            ; 8 (0)           ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|lpm_counter:frame_count_rtl_1                                                                                                   ;
+;          |cntr_id8:auto_generated|                     ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |aes_demo_cvdb|aes_tx_phy_fifo:utx2|lpm_counter:frame_count_rtl_1|cntr_id8:auto_generated                                                                           ;
+;    |cyclone_aes_pll:inst_cyclone_aes_pll|              ; 0 (0)       ; 0            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|cyclone_aes_pll:inst_cyclone_aes_pll                                                                                                                 ;
+;       |altpll:altpll_component|                        ; 0 (0)       ; 0            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|cyclone_aes_pll:inst_cyclone_aes_pll|altpll:altpll_component                                                                                         ;
+;    |fifo:fifo_inst1|                                   ; 218 (0)     ; 181          ; 432         ; 0    ; 0            ; 37 (0)       ; 122 (0)           ; 59 (0)           ; 16 (0)          ; |aes_demo_cvdb|fifo:fifo_inst1                                                                                                                                      ;
+;       |dcfifo:dcfifo_component|                        ; 218 (0)     ; 181          ; 432         ; 0    ; 0            ; 37 (0)       ; 122 (0)           ; 59 (0)           ; 16 (0)          ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component                                                                                                              ;
+;          |dcfifo_e021:auto_generated|                  ; 218 (30)    ; 181          ; 432         ; 0    ; 0            ; 37 (6)       ; 122 (8)           ; 59 (16)          ; 16 (4)          ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated                                                                                   ;
+;             |a_graycounter_e06:rdptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g                                                         ;
+;             |a_graycounter_e06:wrptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g                                                         ;
+;             |a_graycounter_f06:read_counter_for_write| ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write                                          ;
+;             |add_sub_bub:rdusedw_subtractor|           ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|add_sub_bub:rdusedw_subtractor                                                    ;
+;             |add_sub_bub:wrusedw_subtractor|           ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|add_sub_bub:wrusedw_subtractor                                                    ;
+;             |alt_synch_pipe_u93:read_sync_registers|   ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (0)            ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers                                            ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (12)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers|dffpipe_u93:dffpipe12                      ;
+;             |alt_synch_pipe_u93:write_sync_registers|  ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (0)            ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers                                           ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (12)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers|dffpipe_u93:dffpipe12                     ;
+;             |altsyncram_h3v:fifo_ram|                  ; 0 (0)       ; 0            ; 432         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram                                                           ;
+;             |cntr_qu7:rdptr_b|                         ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|cntr_qu7:rdptr_b                                                                  ;
+;             |cntr_qu7:wrptr_b|                         ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|cntr_qu7:wrptr_b                                                                  ;
+;             |scfifo:output_channel|                    ; 120 (0)     ; 113          ; 0           ; 0    ; 0            ; 7 (0)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel                                                             ;
+;                |a_fffifo:subfifo|                      ; 120 (3)     ; 113          ; 0           ; 0    ; 0            ; 7 (3)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo                                            ;
+;                   |a_fefifo:fifo_state|                ; 7 (7)       ; 3            ; 0           ; 0    ; 0            ; 4 (4)        ; 0 (0)             ; 3 (3)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state                        ;
+;                   |lpm_counter:rd_ptr|                 ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr                         ;
+;                      |cntr_5c7:auto_generated|         ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated ;
+;                   |lpm_ff:data_node[0][0]|             ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]                     ;
+;                   |lpm_ff:last_data_node[0]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[0]                   ;
+;                   |lpm_ff:last_data_node[1]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[1]                   ;
+;                   |lpm_ff:output_buffer|               ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 27 (27)          ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:output_buffer                       ;
+;    |fifo:fifo_inst2|                                   ; 199 (0)     ; 168          ; 432         ; 0    ; 0            ; 31 (0)       ; 121 (0)           ; 47 (0)           ; 9 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2                                                                                                                                      ;
+;       |dcfifo:dcfifo_component|                        ; 199 (0)     ; 168          ; 432         ; 0    ; 0            ; 31 (0)       ; 121 (0)           ; 47 (0)           ; 9 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component                                                                                                              ;
+;          |dcfifo_e021:auto_generated|                  ; 199 (21)    ; 168          ; 432         ; 0    ; 0            ; 31 (6)       ; 121 (7)           ; 47 (8)           ; 9 (2)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated                                                                                   ;
+;             |a_graycounter_e06:rdptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:rdptr_g                                                         ;
+;             |a_graycounter_e06:wrptr_g|                ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_e06:wrptr_g                                                         ;
+;             |a_graycounter_f06:read_counter_for_write| ; 8 (8)       ; 4            ; 0           ; 0    ; 0            ; 4 (4)        ; 3 (3)             ; 1 (1)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|a_graycounter_f06:read_counter_for_write                                          ;
+;             |add_sub_bub:wrusedw_subtractor|           ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|add_sub_bub:wrusedw_subtractor                                                    ;
+;             |alt_synch_pipe_u93:read_sync_registers|   ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (0)            ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers                                            ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (12)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:read_sync_registers|dffpipe_u93:dffpipe12                      ;
+;             |alt_synch_pipe_u93:write_sync_registers|  ; 12 (0)      ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (0)            ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers                                           ;
+;                |dffpipe_u93:dffpipe12|                 ; 12 (12)     ; 12           ; 0           ; 0    ; 0            ; 0 (0)        ; 12 (12)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|alt_synch_pipe_u93:write_sync_registers|dffpipe_u93:dffpipe12                     ;
+;             |altsyncram_h3v:fifo_ram|                  ; 0 (0)       ; 0            ; 432         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram                                                           ;
+;             |cntr_qu7:wrptr_b|                         ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|cntr_qu7:wrptr_b                                                                  ;
+;             |scfifo:output_channel|                    ; 120 (0)     ; 113          ; 0           ; 0    ; 0            ; 7 (0)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel                                                             ;
+;                |a_fffifo:subfifo|                      ; 120 (3)     ; 113          ; 0           ; 0    ; 0            ; 7 (3)        ; 81 (0)            ; 32 (0)           ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo                                            ;
+;                   |a_fefifo:fifo_state|                ; 7 (7)       ; 3            ; 0           ; 0    ; 0            ; 4 (4)        ; 0 (0)             ; 3 (3)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state                        ;
+;                   |lpm_counter:rd_ptr|                 ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr                         ;
+;                      |cntr_5c7:auto_generated|         ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_counter:rd_ptr|cntr_5c7:auto_generated ;
+;                   |lpm_ff:data_node[0][0]|             ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]                     ;
+;                   |lpm_ff:last_data_node[0]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[0]                   ;
+;                   |lpm_ff:last_data_node[1]|           ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 27 (27)           ; 0 (0)            ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:last_data_node[1]                   ;
+;                   |lpm_ff:output_buffer|               ; 27 (27)     ; 27           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 27 (27)          ; 0 (0)           ; |aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:output_buffer                       ;
+;    |led:inst_led|                                      ; 58 (58)     ; 25           ; 0           ; 0    ; 0            ; 33 (33)      ; 1 (1)             ; 24 (24)          ; 24 (24)         ; |aes_demo_cvdb|led:inst_led                                                                                                                                         ;
++--------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/aes_demo_cvdb.map.eqn.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                          ;
++-----------------------------------------+-----------------+-----------------------------------------------------------------------------------------------------+
+; File Name with User-Entered Path        ; Used in Netlist ; File Name with Absolute Path                                                                        ;
++-----------------------------------------+-----------------+-----------------------------------------------------------------------------------------------------+
+; ../../source/aes_receiver.v             ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_receiver.v                                 ;
+; ../../source/aes_reset.v                ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_reset.v                                    ;
+; ../../source/cyclone_aes_pll.v          ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/cyclone_aes_pll.v                              ;
+; ../../source/fifo.v                     ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/fifo.v                                         ;
+; ../../source/aes_rxsample.v             ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_rxsample.v                                 ;
+; ../../source/led.v                      ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/led.v                                          ;
+; ../../source/aes_word_aligner.v         ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_word_aligner.v                             ;
+; ../../source/aes_tx_phy_fifo.v          ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_tx_phy_fifo.v                              ;
+; ../../source/aes_channel_status_block.v ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_channel_status_block.v                     ;
+; ../../source/aes_formatter.v            ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_formatter.v                                ;
+; ../../source/aes_demo_cvdb.v            ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_demo_cvdb.v                                ;
+; dcfifo.tdf                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/dcfifo.tdf                                           ;
+; lpm_counter.inc                         ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_counter.inc                                      ;
+; lpm_add_sub.inc                         ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_add_sub.inc                                      ;
+; altdpram.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/altdpram.inc                                         ;
+; a_graycounter.inc                       ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_graycounter.inc                                    ;
+; a_fefifo.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_fefifo.inc                                         ;
+; a_gray2bin.inc                          ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_gray2bin.inc                                       ;
+; dffpipe.inc                             ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/dffpipe.inc                                          ;
+; alt_sync_fifo.inc                       ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/alt_sync_fifo.inc                                    ;
+; lpm_compare.inc                         ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_compare.inc                                      ;
+; altsyncram_fifo.inc                     ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/altsyncram_fifo.inc                                  ;
+; aglobal42.inc                           ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/aglobal42.inc                                        ;
+; db/dcfifo_e021.tdf                      ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/dcfifo_e021.tdf        ;
+; db/a_gray2bin_l4b.tdf                   ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/a_gray2bin_l4b.tdf     ;
+; db/a_graycounter_e06.tdf                ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/a_graycounter_e06.tdf  ;
+; db/a_graycounter_f06.tdf                ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/a_graycounter_f06.tdf  ;
+; db/altsyncram_h3v.tdf                   ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/altsyncram_h3v.tdf     ;
+; db/alt_synch_pipe_u93.tdf               ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/alt_synch_pipe_u93.tdf ;
+; db/dffpipe_u93.tdf                      ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/dffpipe_u93.tdf        ;
+; db/add_sub_bub.tdf                      ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/add_sub_bub.tdf        ;
+; db/cntr_qu7.tdf                         ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/cntr_qu7.tdf           ;
+; scfifo.tdf                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/scfifo.tdf                                           ;
+; a_regfifo.inc                           ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_regfifo.inc                                        ;
+; a_dpfifo.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_dpfifo.inc                                         ;
+; a_i2fifo.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_i2fifo.inc                                         ;
+; a_fffifo.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_fffifo.inc                                         ;
+; a_f2fifo.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_f2fifo.inc                                         ;
+; a_fffifo.tdf                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_fffifo.tdf                                         ;
+; lpm_mux.inc                             ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_mux.inc                                          ;
+; lpm_ff.inc                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_ff.inc                                           ;
+; lpm_ff.tdf                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_ff.tdf                                           ;
+; lpm_constant.inc                        ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_constant.inc                                     ;
+; lpm_mux.tdf                             ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_mux.tdf                                          ;
+; muxlut.inc                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/muxlut.inc                                           ;
+; bypassff.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/bypassff.inc                                         ;
+; altshift.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/altshift.inc                                         ;
+; db/mux_sgc.tdf                          ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/mux_sgc.tdf            ;
+; lpm_counter.tdf                         ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_counter.tdf                                      ;
+; lpm_decode.inc                          ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_decode.inc                                       ;
+; cmpconst.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/cmpconst.inc                                         ;
+; dffeea.inc                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/dffeea.inc                                           ;
+; alt_synch_counter.inc                   ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/alt_synch_counter.inc                                ;
+; alt_synch_counter_f.inc                 ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/alt_synch_counter_f.inc                              ;
+; alt_counter_f10ke.inc                   ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/alt_counter_f10ke.inc                                ;
+; alt_counter_stratix.inc                 ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/alt_counter_stratix.inc                              ;
+; db/cntr_5c7.tdf                         ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/cntr_5c7.tdf           ;
+; a_fefifo.tdf                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/a_fefifo.tdf                                         ;
+; lpm_compare.tdf                         ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/lpm_compare.tdf                                      ;
+; comptree.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/comptree.inc                                         ;
+; comptree.tdf                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/comptree.tdf                                         ;
+; cmpchain.inc                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/cmpchain.inc                                         ;
+; cmpchain.tdf                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/cmpchain.tdf                                         ;
+; altshift.tdf                            ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/altshift.tdf                                         ;
+; altpll.tdf                              ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/altpll.tdf                                           ;
+; stratix_pll.inc                         ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/stratix_pll.inc                                      ;
+; stratixii_pll.inc                       ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/stratixii_pll.inc                                    ;
+; cycloneii_pll.inc                       ; yes             ; c:/altera/quartus42sp1/libraries/megafunctions/cycloneii_pll.inc                                    ;
+; db/cntr_m39.tdf                         ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/cntr_m39.tdf           ;
+; db/cntr_id8.tdf                         ; yes             ; C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/quartus/aes3_rxtx_cvdb_demo/db/cntr_id8.tdf           ;
++-----------------------------------------+-----------------+-----------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                                                  ;
++-----------------------------------+--------------------------------------------------------------------------+
+; Resource                          ; Usage                                                                    ;
++-----------------------------------+--------------------------------------------------------------------------+
+; Logic cells                       ; 928                                                                      ;
+; Total combinational functions     ; 620                                                                      ;
+; Total 4-input functions           ; 211                                                                      ;
+; Total 3-input functions           ; 185                                                                      ;
+; Total 2-input functions           ; 170                                                                      ;
+; Total 1-input functions           ; 53                                                                       ;
+; Total 0-input functions           ; 1                                                                        ;
+; Combinational cells for routing   ; 0                                                                        ;
+; Total registers                   ; 645                                                                      ;
+; Total logic cells in carry chains ; 96                                                                       ;
+; I/O pins                          ; 12                                                                       ;
+; Total memory bits                 ; 864                                                                      ;
+; Total PLLs                        ; 1                                                                        ;
+; Maximum fan-out node              ; aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_now ;
+; Maximum fan-out                   ; 463                                                                      ;
+; Total fan-out                     ; 4795                                                                     ;
+; Average fan-out                   ; 4.82                                                                     ;
++-----------------------------------+--------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                          ;
++-------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                                  ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++-------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 16           ; 28           ; 16           ; 28           ; 448  ; None ;
+; fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 16           ; 28           ; 16           ; 28           ; 448  ; None ;
++-------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 4.2 Build 176 01/06/2005 Service Pack 1 SJ Full Version
+    Info: Processing started: Mon Feb 14 17:57:11 2005
+Info: Command: quartus_map --import_settings_files=on --export_settings_files=off aes_demo_cvdb -c aes_demo_cvdb
+Warning: Verilog HDL net warning at aes_receiver.v(35): created undeclared net "sample_error"
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_receiver.v
+    Info: Found entity 1: aes_receiver
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_reset.v
+    Info: Found entity 1: aes_reset
+Info: Found 1 design units, including 1 entities, in source file ../../source/cyclone_aes_pll.v
+    Info: Found entity 1: cyclone_aes_pll
+Info: Found 1 design units, including 1 entities, in source file ../../source/fifo.v
+    Info: Found entity 1: fifo
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_rxsample.v
+    Info: Found entity 1: aes_rxsample
+Info: Found 1 design units, including 1 entities, in source file ../../source/led.v
+    Info: Found entity 1: led
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_word_aligner.v
+    Info: Found entity 1: aes_word_aligner
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_tx_phy_fifo.v
+    Info: Found entity 1: aes_tx_phy_fifo
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_channel_status_block.v
+    Info: Found entity 1: aes_channel_status_block
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_formatter.v
+    Info: Found entity 1: aes_formatter
+Warning: Verilog HDL net warning at aes_demo_cvdb.v(74): created undeclared net "system_reset"
+Warning: Verilog HDL net warning at aes_demo_cvdb.v(154): created undeclared net "pll_lock"
+Info: Found 1 design units, including 1 entities, in source file ../../source/aes_demo_cvdb.v
+    Info: Found entity 1: aes_demo_cvdb
+Warning: Can't analyze file -- file C:/Consumer_Application/AES_EBU/auk_aes3-v1.0/source/aes_tx_cvdb.v is missing
+Warning: Verilog HDL assignment warning at aes_rxsample.v(223): truncated value with size 4 to match size of target (3)
+Warning: Verilog HDL assignment warning at aes_channel_status_block.v(91): truncated value with size 8 to match size of target (7)
+Warning: Verilog HDL assignment warning at aes_channel_status_block.v(118): truncated value with size 8 to match size of target (7)
+Warning: Verilog HDL Always Construct warning at aes_channel_status_block.v(59): variable crcc_flag_a may not be assigned a new value in every possible path through the Always Construct.  Variable crcc_flag_a holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: Verilog HDL Always Construct warning at aes_channel_status_block.v(59): variable crcc_flag_b may not be assigned a new value in every possible path through the Always Construct.  Variable crcc_flag_b holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: Verilog HDL assignment warning at aes_tx_phy_fifo.v(193): truncated value with size 32 to match size of target (3)
+Warning: Verilog HDL assignment warning at aes_tx_phy_fifo.v(228): truncated value with size 32 to match size of target (3)
+Warning: Verilog HDL assignment warning at aes_tx_phy_fifo.v(241): truncated value with size 8 to match size of target (7)
+Warning: Verilog HDL assignment warning at aes_tx_phy_fifo.v(266): truncated value with size 8 to match size of target (7)
+Warning: Verilog HDL assignment warning at aes_tx_phy_fifo.v(291): truncated value with size 8 to match size of target (7)
+Warning: Verilog HDL assignment warning at aes_tx_phy_fifo.v(388): truncated value with size 9 to match size of target (8)
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/dcfifo.tdf
+    Info: Found entity 1: dcfifo
+Info: Found 1 design units, including 1 entities, in source file db/dcfifo_e021.tdf
+    Info: Found entity 1: dcfifo_e021
+Info: Found 1 design units, including 1 entities, in source file db/a_gray2bin_l4b.tdf
+    Info: Found entity 1: a_gray2bin_l4b
+Info: Found 1 design units, including 1 entities, in source file db/a_graycounter_e06.tdf
+    Info: Found entity 1: a_graycounter_e06
+Info: Found 1 design units, including 1 entities, in source file db/a_graycounter_f06.tdf
+    Info: Found entity 1: a_graycounter_f06
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_h3v.tdf
+    Info: Found entity 1: altsyncram_h3v
+Info: Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_u93.tdf
+    Info: Found entity 1: alt_synch_pipe_u93
+Info: Found 1 design units, including 1 entities, in source file db/dffpipe_u93.tdf
+    Info: Found entity 1: dffpipe_u93
+Info: Found 1 design units, including 1 entities, in source file db/add_sub_bub.tdf
+    Info: Found entity 1: add_sub_bub
+Info: Found 1 design units, including 1 entities, in source file db/cntr_qu7.tdf
+    Info: Found entity 1: cntr_qu7
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/scfifo.tdf
+    Info: Found entity 1: scfifo
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/a_fffifo.tdf
+    Info: Found entity 1: a_fffifo
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/lpm_ff.tdf
+    Info: Found entity 1: lpm_ff
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/lpm_mux.tdf
+    Info: Found entity 1: lpm_mux
+Info: Found 1 design units, including 1 entities, in source file db/mux_sgc.tdf
+    Info: Found entity 1: mux_sgc
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/lpm_counter.tdf
+    Info: Found entity 1: lpm_counter
+Info: Found 1 design units, including 1 entities, in source file db/cntr_5c7.tdf
+    Info: Found entity 1: cntr_5c7
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/a_fefifo.tdf
+    Info: Found entity 1: a_fefifo
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/lpm_compare.tdf
+    Info: Found entity 1: lpm_compare
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/comptree.tdf
+    Info: Found entity 1: comptree
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/cmpchain.tdf
+    Info: Found entity 1: cmpchain
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/altshift.tdf
+    Info: Found entity 1: altshift
+Warning: Verilog HDL assignment warning at led.v(24): truncated value with size 32 to match size of target (24)
+Info: Found 1 design units, including 1 entities, in source file ../../../../../altera/quartus42sp1/libraries/megafunctions/altpll.tdf
+    Info: Found entity 1: altpll
+Warning: Synthesized away the following node(s):
+    Warning: Synthesized away the following RAM node(s):
+        Warning: Synthesized away node "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram|ram_block11a27"
+        Warning: Synthesized away node "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|altsyncram_h3v:fifo_ram|ram_block11a27"
+Info: Ignored 4 buffer(s)
+    Info: Ignored 4 SOFT buffer(s)
+Warning: Reduced register "aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|slip" with stuck data_in port to stuck value GND
+Info: Duplicate registers merged to single register
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[26]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[26]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[25]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[25]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[24]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[24]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[23]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[23]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[22]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[22]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[21]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[21]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[20]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[20]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[19]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[19]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[18]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[18]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[17]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[17]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[16]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[16]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[15]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[15]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[14]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[14]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[13]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[13]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[12]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[12]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[11]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[11]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[10]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[10]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[9]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[9]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[8]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[8]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[7]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[7]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[6]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[6]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[5]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[5]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[4]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[4]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[3]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[3]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[2]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[2]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[1]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[1]"
+    Info: Duplicate register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[0]" merged to single register "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[0]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|dffe4a[3]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|dffe3a[3]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[26]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[26]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[25]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[25]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[24]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[24]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[23]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[23]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[22]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[22]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[21]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[21]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[20]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[20]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[19]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[19]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[18]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[18]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[17]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[17]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[16]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[16]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[15]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[15]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[14]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[14]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[13]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[13]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[12]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[12]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[11]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[11]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[10]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[10]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[9]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[9]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[8]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[8]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[7]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[7]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[6]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[6]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[5]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[5]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[4]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[4]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[3]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[3]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[2]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[2]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[1]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[1]"
+    Info: Duplicate register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[0]" merged to single register "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[0]"
+    Info: Duplicate register "aes_tx_phy_fifo:utx2|preamble_pulses[0]" merged to single register "aes_tx_phy_fifo:utx2|preamble_pulses[2]"
+    Info: Duplicate register "aes_tx_phy_fifo:utx2|preamble_pulses[1]" merged to single register "aes_tx_phy_fifo:utx2|preamble_pulses[2]"
+    Info: Duplicate register "aes_tx_phy_fifo:utx2|preamble_pulses[3]" merged to single register "aes_tx_phy_fifo:utx2|preamble_pulses[7]"
+    Info: Duplicate register "aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|samples_valid[0]" merged to single register "aes_receiver:inst_aes_receiver|aes_rxsample:inst_gxb_rxsample|sample_pos[3]"
+Info: State machine "|aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull" contains 3 states and 2 state bits
+Info: State machine "|aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull" contains 3 states and 2 state bits
+Info: State machine "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx" contains 8 states and 0 state bits
+Info: State machine "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE" contains 5 states and 0 state bits
+Info: Selected Auto state machine encoding method for state machine "|aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull"
+Info: Encoding result for state machine "|aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull"
+    Info: Completed encoding using 3 state bits
+        Info: Encoded state bit "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle"
+        Info: Encoded state bit "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_full"
+        Info: Encoded state bit "fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty"
+    Info: State "|aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty" uses code string "000"
+    Info: State "|aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle" uses code string "101"
+    Info: State "|aes_demo_cvdb|fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_full" uses code string "011"
+Info: Selected Auto state machine encoding method for state machine "|aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull"
+Info: Encoding result for state machine "|aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull"
+    Info: Completed encoding using 3 state bits
+        Info: Encoded state bit "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle"
+        Info: Encoded state bit "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_full"
+        Info: Encoded state bit "fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty"
+    Info: State "|aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty" uses code string "000"
+    Info: State "|aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle" uses code string "101"
+    Info: State "|aes_demo_cvdb|fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_e021:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_full" uses code string "011"
+Info: Selected Auto state machine encoding method for state machine "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx"
+Info: Encoding result for state machine "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx"
+    Info: Completed encoding using 8 state bits
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_parity"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_preamble"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_aux"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_audio"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_validity_bit"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_user_data_bit"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_status_bit"
+        Info: Encoded state bit "aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_preamble_start"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_preamble_start" uses code string "00000000"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_status_bit" uses code string "00000011"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_user_data_bit" uses code string "00000101"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_validity_bit" uses code string "00001001"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_audio" uses code string "00010001"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_aux" uses code string "00100001"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_preamble" uses code string "01000001"
+    Info: State "|aes_demo_cvdb|aes_tx_phy_fifo:utx2|sm_aes_tx.st_aes_parity" uses code string "10000001"
+Info: Selected Auto state machine encoding method for state machine "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE"
+Info: Encoding result for state machine "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE"
+    Info: Completed encoding using 5 state bits
+        Info: Encoded state bit "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_X"
+        Info: Encoded state bit "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_Z"
+        Info: Encoded state bit "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.IDLE"
+        Info: Encoded state bit "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_Y"
+        Info: Encoded state bit "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.START"
+    Info: State "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.START" uses code string "00000"
+    Info: State "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_Y" uses code string "00011"
+    Info: State "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.IDLE" uses code string "00101"
+    Info: State "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_Z" uses code string "01001"
+    Info: State "|aes_demo_cvdb|aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_X" uses code string "10001"
+Info: Inferred 2 megafunctions from design logic
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=32) from the following logic: "aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|cnt[0]~161"
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=8) from the following logic: "aes_tx_phy_fifo:utx2|frame_count[0]~57"
+Info: Found 1 design units, including 1 entities, in source file db/cntr_m39.tdf
+    Info: Found entity 1: cntr_m39
+Info: Found 1 design units, including 1 entities, in source file db/cntr_id8.tdf
+    Info: Found entity 1: cntr_id8
+Info: Ignored 45 buffer(s)
+    Info: Ignored 45 SOFT buffer(s)
+Warning: Output pins are stuck at VCC or GND
+    Warning: Pin "led[7]" stuck at GND
+    Warning: Pin "led[6]" stuck at GND
+    Warning: Pin "led[5]" stuck at GND
+    Warning: Pin "led[4]" stuck at GND
+Info: Registers with preset signals will power-up high
+Info: Implemented 995 device resources after synthesis - the final resource count might be different
+    Info: Implemented 3 input pins
+    Info: Implemented 9 output pins
+    Info: Implemented 928 logic cells
+    Info: Implemented 54 RAM segments
+    Info: Implemented 1 ClockLock PLLs
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 26 warnings
+    Info: Processing ended: Mon Feb 14 17:58:02 2005
+    Info: Elapsed time: 00:00:56
+
+

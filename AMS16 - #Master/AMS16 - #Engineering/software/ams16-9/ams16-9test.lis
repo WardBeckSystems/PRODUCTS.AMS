@@ -1,0 +1,195 @@
+                        .module ams16-9test.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile ams16-9test.c
+ 0000                   .dbfile H:\AMS16\software\ams16-9\ams16-9test.c
+ 0000                   .dbfunc e port_init _port_init fV
+                        .even
+ 0000           _port_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 11
+ 0000           ; //ICC-AVR application builder : 04/09/2008 2:23:10 PM
+ 0000           ; // Target : M128
+ 0000           ; // Crystal: 8.0000Mhz
+ 0000           ; 
+ 0000           ; #include <iom128v.h>
+ 0000           ; #include <macros.h>
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; /*******************************************************************/
+ 0000           ; void port_init(void)
+ 0000           ; {
+ 0000                   .dbline 12
+ 0000           ;  PORTA = 0x00;
+ 0000 2224              clr R2
+ 0002 2BBA              out 0x1b,R2
+ 0004                   .dbline 13
+ 0004           ;  DDRA  = 0x00;
+ 0004 2ABA              out 0x1a,R2
+ 0006                   .dbline 14
+ 0006           ;  PORTB = 0x00;
+ 0006 28BA              out 0x18,R2
+ 0008                   .dbline 15
+ 0008           ;  DDRB  = 0x00;
+ 0008 27BA              out 0x17,R2
+ 000A                   .dbline 16
+ 000A           ;  PORTC = 0x00; //m103 output only
+ 000A 25BA              out 0x15,R2
+ 000C                   .dbline 17
+ 000C           ;  DDRC  = 0x00;
+ 000C 24BA              out 0x14,R2
+ 000E                   .dbline 18
+ 000E           ;  PORTD = 0x00;
+ 000E 22BA              out 0x12,R2
+ 0010                   .dbline 19
+ 0010           ;  DDRD  = 0x00;
+ 0010 21BA              out 0x11,R2
+ 0012                   .dbline 20
+ 0012           ;  PORTE = 0x00;
+ 0012 23B8              out 0x3,R2
+ 0014                   .dbline 21
+ 0014           ;  DDRE  = 0x00;
+ 0014 22B8              out 0x2,R2
+ 0016                   .dbline 22
+ 0016           ;  PORTF = 0x00;
+ 0016 20926200          sts 98,R2
+ 001A                   .dbline 23
+ 001A           ;  DDRF  = 0x00;
+ 001A 20926100          sts 97,R2
+ 001E                   .dbline 24
+ 001E           ;  PORTG = 0x00;
+ 001E 20926500          sts 101,R2
+ 0022                   .dbline 25
+ 0022           ;  DDRG  = 0x04;
+ 0022 84E0              ldi R24,4
+ 0024 80936400          sts 100,R24
+ 0028                   .dbline -2
+ 0028           L1:
+ 0028                   .dbline 0 ; func end
+ 0028 0895              ret
+ 002A                   .dbend
+ 002A                   .dbfunc e watchdog_init _watchdog_init fV
+                        .even
+ 002A           _watchdog_init::
+ 002A                   .dbline -1
+ 002A                   .dbline 31
+ 002A           ; }
+ 002A           ; /*******************************************************************/
+ 002A           ; //Watchdog initialize
+ 002A           ; // prescale: 16K 
+ 002A           ; void watchdog_init(void)
+ 002A           ; {
+ 002A                   .dbline 32
+ 002A           ;  WDR (); //this prevents a timeout on enabling
+ 002A A895              wdr
+ 002C                   .dbline 33
+ 002C           ;  WDTCR |= (1<<WDCE) | (1<<WDE);/* 30-Oct-2006 Umesh*/  
+ 002C 81B5              in R24,0x21
+ 002E 8861              ori R24,24
+ 0030 81BD              out 0x21,R24
+ 0032                   .dbline 34
+ 0032           ;  WDTCR = 0x00; //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0032 2224              clr R2
+ 0034 21BC              out 0x21,R2
+ 0036                   .dbline -2
+ 0036           L2:
+ 0036                   .dbline 0 ; func end
+ 0036 0895              ret
+ 0038                   .dbend
+ 0038                   .dbfunc e init_devices _init_devices fV
+                        .even
+ 0038           _init_devices::
+ 0038                   .dbline -1
+ 0038                   .dbline 40
+ 0038           ; }
+ 0038           ; 
+ 0038           ; /********************************************************************/
+ 0038           ; //call this routine to initialize all peripherals
+ 0038           ; void init_devices(void)
+ 0038           ; {
+ 0038                   .dbline 42
+ 0038           ;  //stop errant interrupts until set up
+ 0038           ;  CLI(); //disable all interrupts
+ 0038 F894              cli
+ 003A                   .dbline 43
+ 003A           ;  XDIV  = 0x00; //xtal divider
+ 003A 2224              clr R2
+ 003C 2CBE              out 0x3c,R2
+ 003E                   .dbline 44
+ 003E           ;  XMCRA = 0x00; //external memory
+ 003E 20926D00          sts 109,R2
+ 0042                   .dbline 45
+ 0042           ;  port_init();
+ 0042 DEDF              xcall _port_init
+ 0044                   .dbline 46
+ 0044           ;  watchdog_init();
+ 0044 F2DF              xcall _watchdog_init
+ 0046                   .dbline 48
+ 0046           ; 
+ 0046           ;  MCUCR = 0x00;
+ 0046 2224              clr R2
+ 0048 25BE              out 0x35,R2
+ 004A                   .dbline 49
+ 004A           ;  EICRA = 0x00; //extended ext ints
+ 004A 20926A00          sts 106,R2
+ 004E                   .dbline 50
+ 004E           ;  EICRB = 0x00; //extended ext ints
+ 004E 2ABE              out 0x3a,R2
+ 0050                   .dbline 51
+ 0050           ;  EIMSK = 0x00;
+ 0050 29BE              out 0x39,R2
+ 0052                   .dbline 52
+ 0052           ;  TIMSK = 0x00; //timer interrupt sources
+ 0052 27BE              out 0x37,R2
+ 0054                   .dbline 53
+ 0054           ;  ETIMSK = 0x00; //extended timer interrupt sources
+ 0054 20927D00          sts 125,R2
+ 0058                   .dbline 54
+ 0058           ;  SEI(); //re-enable interrupts
+ 0058 7894              sei
+ 005A                   .dbline -2
+ 005A           L3:
+ 005A                   .dbline 0 ; func end
+ 005A 0895              ret
+ 005C                   .dbend
+ 005C                   .dbfunc e main _main fV
+                        .even
+ 005C           _main::
+ 005C                   .dbline -1
+ 005C                   .dbline 61
+ 005C           ;  //all peripherals are now initialized
+ 005C           ; }
+ 005C           ; 
+ 005C           ; /*********************************************************************/
+ 005C           ; //
+ 005C           ; void main(void)
+ 005C           ; {
+ 005C                   .dbline 62
+ 005C           ;  init_devices();
+ 005C EDDF              xcall _init_devices
+ 005E                   .dbline 63
+ 005E           ;  ALTERA_RESET(1000);
+ 005E 08EE              ldi R16,1000
+ 0060 13E0              ldi R17,3
+ 0062 0E940000          xcall _ALTERA_RESET
+ 0066 01C0              xjmp L6
+ 0068           L5:
+ 0068                   .dbline 65
+ 0068           ;  
+ 0068           ;  while(1){
+ 0068                   .dbline 66
+ 0068           ;       WDR();
+ 0068 A895              wdr
+ 006A                   .dbline 68
+ 006A           ;       
+ 006A           ;       }
+ 006A           L6:
+ 006A                   .dbline 65
+ 006A FECF              xjmp L5
+ 006C           X0:
+ 006C                   .dbline -2
+ 006C           L4:
+ 006C                   .dbline 0 ; func end
+ 006C 0895              ret
+ 006E                   .dbend
+ 006E           ; }
+ 006E           ; 

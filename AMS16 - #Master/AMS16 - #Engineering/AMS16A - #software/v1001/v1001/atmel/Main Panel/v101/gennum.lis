@@ -1,0 +1,935 @@
+                        .module gennum.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\working\gennum.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\working\gennum.c
+ 0000           _CD::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile H:\AMS16\software\atmel\MAINBO~1\working\gennum.c
+ 0001                   .dbsym e CD _CD c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\working\gennum.c
+ 0000                   .dbfunc e READ_GS1559_STATUS _READ_GS1559_STATUS fV
+                        .even
+ 0000           _READ_GS1559_STATUS::
+ 0000                   .dbline -1
+ 0000                   .dbline 80
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; unsigned char lock59, sd_hd, sdi_format, rc_byp, smpte, dvb_asi;
+ 0000           ; unsigned int gs1531_video_standard;
+ 0000           ; unsigned char gs1559_video_standard;
+ 0000           ; unsigned char gs1559_interlace_progressive;
+ 0000           ; unsigned char gs1559_locked;
+ 0000           ; unsigned char CD = NO;
+ 0000           ;  
+ 0000           ; void READ_GS1560_STATUS(void);
+ 0000           ; void PROCESS_SDI_LOCK_STATUS(void);
+ 0000           ; void PROCESS_HD_SD_CONTROL(void);
+ 0000           ; void READ_GS1559_STATUS(void);
+ 0000           ; void PROCESS_SDI_LOCK_STATUS(void);
+ 0000           ; void PROCESS_HD_SD_CONTROL(void);
+ 0000           ; void GS1531_WRITE(unsigned int address, unsigned int data);
+ 0000           ; void GS1559_WRITE(unsigned int address, unsigned int data);
+ 0000           ; unsigned char GS1559_READ(unsigned int address);
+ 0000           ; unsigned char GS1531_READ(unsigned int address);
+ 0000           ; void GS1531_READ_REGISTER(void);
+ 0000           ; void GS1559_READ_REGISTER(void);
+ 0000           ; void GS1559_WRITE_REGISTER(void);
+ 0000           ; 
+ 0000           ; #ifdef GS1560
+ 0000           ; /******************************************************************/
+ 0000           ; void READ_GS1560_STATUS(void)
+ 0000           ; {
+ 0000           ;  rc_byp = RC_BYP_mask & PINE;         
+ 0000           ;  lock60 = lock60_mask & PIND;         
+ 0000           ;  smpte =  SMPTE_mask & PING;          
+ 0000           ;  sd_hd =  SD_HD_mask & PIND;          
+ 0000           ; }
+ 0000           ; /******************************************************************/
+ 0000           ; void PROCESS_SDI_LOCK_STATUS(void)
+ 0000           ; {
+ 0000           ;  if ((rc_byp != 0) && (lock60 != 0) && (smpte != 0)){
+ 0000           ;       //PORTA |= LED_Y_mask;   //the signal is valid yellow is on
+ 0000           ;       //PORTA &= ~LED_R_mask;  //red is off
+ 0000           ;       ERROR_LED_OFF;
+ 0000           ;       CD = 1;
+ 0000           ;       SD_LED_ON;
+ 0000           ;       if (sd_hd != 0){
+ 0000           ;               HD_LED_OFF;
+ 0000           ;               sdi_format = SD_FORMAT;
+ 0000           ;               }
+ 0000           ;       else{
+ 0000           ;               HD_LED_ON;
+ 0000           ;               sdi_format = HD_FORMAT;
+ 0000           ;               }
+ 0000           ;       }                                                 
+ 0000           ;  else{
+ 0000           ;       //PORTA |= LED_R_mask;   //the signal is not valid red is on
+ 0000           ;       //PORTA &= ~LED_Y_mask;  //yellow is off
+ 0000           ;       ERROR_LED_ON;
+ 0000           ;       SD_LED_OFF;
+ 0000           ;       HD_LED_OFF;
+ 0000           ;       CD = 0;
+ 0000           ;       sdi_format = NO_LOCK;
+ 0000           ;       }        
+ 0000           ; }
+ 0000           ; /******************************************************************/
+ 0000           ; void PROCESS_HD_SD_CONTROL(void)
+ 0000           ; {
+ 0000           ;  //Is it SD(1) or HD(0) from GS1559    
+ 0000           ;  if (sd_hd != HD){
+ 0000           ;       PORTC |= BIT0;                                  //SET ALTERA15 TO SELECT SD
+ 0000           ;       PORTG &= ~BIT20_10_mask;                //10 bit mode
+ 0000           ;       }
+ 0000           ;  else{
+ 0000           ;       PORTC &= ~BIT0;                                 //CLEAR ALTERA15 TO SELECT HD
+ 0000           ;       PORTG |= BIT20_10_mask;         //20 bit mode
+ 0000           ;       }       
+ 0000           ; }
+ 0000           ; /******************************************************************/
+ 0000           ; #endif
+ 0000           ; 
+ 0000           ; #ifdef GS1559
+ 0000           ; /******************************************************************/
+ 0000           ; void READ_GS1559_STATUS(void)
+ 0000           ; {
+ 0000                   .dbline 84
+ 0000           ;  //rc_byp = (PINC & BIT3) >> 3;               
+ 0000           ;  //lock59 = PINC & BIT0;              
+ 0000           ;  //smpte =  (PINC & BIT4) >> 4;
+ 0000           ;  smpte = (ALTERA_BUFFER_in[24] & BIT6) >> 6;
+ 0000 80911800          lds R24,_ALTERA_BUFFER_in+24
+ 0004 8074              andi R24,64
+ 0006 8695              lsr R24
+ 0008 8695              lsr R24
+ 000A 8695              lsr R24
+ 000C 8695              lsr R24
+ 000E 8695              lsr R24
+ 0010 8695              lsr R24
+ 0012 80930100          sts _smpte,R24
+ 0016                   .dbline 86
+ 0016           ;  //sd_hd =  (PINC & BIT1) >> 1;
+ 0016           ;  sd_hd = (ALTERA_BUFFER_in[24] & BIT7) >> 7;
+ 0016 80911800          lds R24,_ALTERA_BUFFER_in+24
+ 001A 8078              andi R24,128
+ 001C 8695              lsr R24
+ 001E 8695              lsr R24
+ 0020 8695              lsr R24
+ 0022 8695              lsr R24
+ 0024 8695              lsr R24
+ 0026 8695              lsr R24
+ 0028 8695              lsr R24
+ 002A 80930400          sts _sd_hd,R24
+ 002E                   .dbline -2
+ 002E           L1:
+ 002E                   .dbline 0 ; func end
+ 002E 0895              ret
+ 0030                   .dbend
+ 0030                   .dbfunc e PROCESS_SDI_LOCK_STATUS _PROCESS_SDI_LOCK_STATUS fV
+                        .even
+ 0030           _PROCESS_SDI_LOCK_STATUS::
+ 0030                   .dbline -1
+ 0030                   .dbline 91
+ 0030           ;  //dvb_asi = (PINC & BIT5) >> 5;
+ 0030           ; }
+ 0030           ; /******************************************************************/
+ 0030           ; void PROCESS_SDI_LOCK_STATUS(void)
+ 0030           ; {
+ 0030                   .dbline 93
+ 0030           ;  //if ((rc_byp != 0) && (lock59 != 0) && (smpte != 0)){
+ 0030           ;  if (smpte != NO_LOCK){
+ 0030 20900100          lds R2,_smpte
+ 0034 2220              tst R2
+ 0036 71F0              breq L5
+ 0038           X0:
+ 0038                   .dbline 93
+ 0038                   .dbline 97
+ 0038           ;       //PORTA |= LED_Y_mask;   //the signal is valid yellow is on
+ 0038           ;       //PORTA &= ~LED_R_mask;  //red is off
+ 0038           ;       //ERROR_LED_OFF;
+ 0038           ;       CD = 1;
+ 0038 81E0              ldi R24,1
+ 003A 80930000          sts _CD,R24
+ 003E                   .dbline 99
+ 003E           ;       //SD_LED_ON;
+ 003E           ;       if (sd_hd != 0){
+ 003E 20900400          lds R2,_sd_hd
+ 0042 2220              tst R2
+ 0044 19F0              breq L7
+ 0046           X1:
+ 0046                   .dbline 99
+ 0046                   .dbline 101
+ 0046           ;               //HD_LED_OFF;
+ 0046           ;               sdi_format = SD_FORMAT;
+ 0046 80930300          sts _sdi_format,R24
+ 004A                   .dbline 102
+ 004A           ;               }
+ 004A 09C0              xjmp L6
+ 004C           L7:
+ 004C                   .dbline 103
+ 004C           ;       else{
+ 004C                   .dbline 105
+ 004C           ;               //HD_LED_ON;
+ 004C           ;               sdi_format = HD_FORMAT;
+ 004C 82E0              ldi R24,2
+ 004E 80930300          sts _sdi_format,R24
+ 0052                   .dbline 106
+ 0052           ;               }
+ 0052                   .dbline 107
+ 0052           ;       }                                                 
+ 0052 05C0              xjmp L6
+ 0054           L5:
+ 0054                   .dbline 108
+ 0054           ;  else{
+ 0054                   .dbline 114
+ 0054           ;       //PORTA |= LED_R_mask;   //the signal is not valid red is on
+ 0054           ;       //PORTA &= ~LED_Y_mask;  //yellow is off
+ 0054           ;       //ERROR_LED_ON;
+ 0054           ;       //SD_LED_OFF;
+ 0054           ;       //HD_LED_OFF;
+ 0054           ;       CD = 0;
+ 0054 2224              clr R2
+ 0056 20920000          sts _CD,R2
+ 005A                   .dbline 115
+ 005A           ;       sdi_format = NO_LOCK;
+ 005A 20920300          sts _sdi_format,R2
+ 005E                   .dbline 116
+ 005E           ;       }        
+ 005E           L6:
+ 005E                   .dbline -2
+ 005E           L4:
+ 005E                   .dbline 0 ; func end
+ 005E 0895              ret
+ 0060                   .dbend
+ 0060                   .dbfunc e PROCESS_HD_SD_CONTROL _PROCESS_HD_SD_CONTROL fV
+                        .even
+ 0060           _PROCESS_HD_SD_CONTROL::
+ 0060                   .dbline -1
+ 0060                   .dbline 120
+ 0060           ; }
+ 0060           ; /******************************************************************/
+ 0060           ; void PROCESS_HD_SD_CONTROL(void)
+ 0060           ; {
+ 0060                   .dbline 122
+ 0060           ;  //Is it SD(1) or HD(0) from GS1559    
+ 0060           ;  if (sd_hd != HD){
+ 0060 20900400          lds R2,_sd_hd
+ 0064 2220              tst R2
+ 0066 11F0              breq L10
+ 0068           X2:
+ 0068                   .dbline 122
+ 0068                   .dbline 125
+ 0068           ;       //PORTC |= BIT0;                                        //SET ALTERA15 TO SELECT SD
+ 0068           ;       //PORTG &= ~BIT20_10_mask;                      //10 bit mode
+ 0068           ;       NOP();
+ 0068 0000              nop
+ 006A                   .dbline 126
+ 006A           ;       }
+ 006A 01C0              xjmp L11
+ 006C           L10:
+ 006C                   .dbline 127
+ 006C           ;  else{
+ 006C                   .dbline 130
+ 006C           ;       //PORTC &= ~BIT0;                                       //CLEAR ALTERA15 TO SELECT HD
+ 006C           ;       //PORTG |= BIT20_10_mask;               //20 bit mode
+ 006C           ;       NOP();
+ 006C 0000              nop
+ 006E                   .dbline 131
+ 006E           ;       }       
+ 006E           L11:
+ 006E                   .dbline -2
+ 006E           L9:
+ 006E                   .dbline 0 ; func end
+ 006E 0895              ret
+ 0070                   .dbend
+ 0070                   .dbfunc e GS1559_WRITE _GS1559_WRITE fV
+ 0070           ;              i -> R20
+ 0070           ;       data_out -> R18,R19
+ 0070           ;        address -> R16,R17
+                        .even
+ 0070           _GS1559_WRITE::
+ 0070 4A93              st -y,R20
+ 0072                   .dbline -1
+ 0072                   .dbline 135
+ 0072           ; }
+ 0072           ; /*******************************************************************/
+ 0072           ; void GS1559_WRITE(unsigned int address, unsigned int data_out)
+ 0072           ; {
+ 0072                   .dbline 138
+ 0072           ;  unsigned char i;
+ 0072           ;  
+ 0072           ;  GS1559_CLOCK_LOW;                                // have clock low
+ 0072 C398              cbi 0x18,3
+ 0074                   .dbline 140
+ 0074           ;  
+ 0074           ;  for (i=0;i<16;i++){                            
+ 0074 4427              clr R20
+ 0076 0AC0              xjmp L16
+ 0078           L13:
+ 0078                   .dbline 140
+ 0078                   .dbline 141
+ 0078           ;        if ((address & BIT15) == 0)
+ 0078 17FD              sbrc R17,7
+ 007A 02C0              rjmp L17
+ 007C           X3:
+ 007C                   .dbline 142
+ 007C           ;               GS1559_DATA_WRITE_LOW;          // send 0 for data
+ 007C AF98              cbi 0x15,7
+ 007E 01C0              xjmp L18
+ 0080           L17:
+ 0080                   .dbline 144
+ 0080           ;      else
+ 0080           ;               GS1559_DATA_WRITE_HIGH;         // send 1 for data
+ 0080 AF9A              sbi 0x15,7
+ 0082           L18:
+ 0082                   .dbline 146
+ 0082           ;   
+ 0082           ;        address = address << 1;                // left shift 1 place
+ 0082 000F              lsl R16
+ 0084 111F              rol R17
+ 0086                   .dbline 148
+ 0086           ; 
+ 0086           ;        GS1559_CLOCK_HIGH;
+ 0086 C39A              sbi 0x18,3
+ 0088                   .dbline 149
+ 0088           ;        GS1559_CLOCK_LOW;
+ 0088 C398              cbi 0x18,3
+ 008A                   .dbline 150
+ 008A           ;        }
+ 008A           L14:
+ 008A                   .dbline 140
+ 008A 4395              inc R20
+ 008C           L16:
+ 008C                   .dbline 140
+ 008C 4031              cpi R20,16
+ 008E A0F3              brlo L13
+ 0090           X4:
+ 0090                   .dbline 152
+ 0090           ;   
+ 0090           ;   for (i=0;i<16;i++){                                   
+ 0090 4427              clr R20
+ 0092 0AC0              xjmp L22
+ 0094           L19:
+ 0094                   .dbline 152
+ 0094                   .dbline 153
+ 0094           ;        if ((data_out & BIT15) == 0)
+ 0094 37FD              sbrc R19,7
+ 0096 02C0              rjmp L23
+ 0098           X5:
+ 0098                   .dbline 154
+ 0098           ;               GS1559_DATA_WRITE_LOW;          // send 0 for data
+ 0098 AF98              cbi 0x15,7
+ 009A 01C0              xjmp L24
+ 009C           L23:
+ 009C                   .dbline 156
+ 009C           ;      else
+ 009C           ;               GS1559_DATA_WRITE_HIGH;         // send 1 for data
+ 009C AF9A              sbi 0x15,7
+ 009E           L24:
+ 009E                   .dbline 158
+ 009E           ;   
+ 009E           ;        data_out = data_out << 1;              // left shift 1 place
+ 009E 220F              lsl R18
+ 00A0 331F              rol R19
+ 00A2                   .dbline 160
+ 00A2           ; 
+ 00A2           ;        GS1559_CLOCK_HIGH;
+ 00A2 C39A              sbi 0x18,3
+ 00A4                   .dbline 161
+ 00A4           ;        GS1559_CLOCK_LOW;
+ 00A4 C398              cbi 0x18,3
+ 00A6                   .dbline 162
+ 00A6           ;        }
+ 00A6           L20:
+ 00A6                   .dbline 152
+ 00A6 4395              inc R20
+ 00A8           L22:
+ 00A8                   .dbline 152
+ 00A8 4031              cpi R20,16
+ 00AA A0F3              brlo L19
+ 00AC           X6:
+ 00AC                   .dbline -2
+ 00AC           L12:
+ 00AC                   .dbline 0 ; func end
+ 00AC 4991              ld R20,y+
+ 00AE 0895              ret
+ 00B0                   .dbsym r i 20 c
+ 00B0                   .dbsym r data_out 18 i
+ 00B0                   .dbsym r address 16 i
+ 00B0                   .dbend
+ 00B0                   .dbfunc e GS1559_READ _GS1559_READ fc
+ 00B0           ;        data_in -> R20
+ 00B0           ;              i -> R22
+ 00B0           ;        address -> R16,R17
+                        .even
+ 00B0           _GS1559_READ::
+ 00B0 4A93              st -y,R20
+ 00B2 6A93              st -y,R22
+ 00B4                   .dbline -1
+ 00B4                   .dbline 166
+ 00B4           ; }      
+ 00B4           ; /*****************************************************************/
+ 00B4           ; unsigned char GS1559_READ(unsigned int address)
+ 00B4           ; {
+ 00B4                   .dbline 169
+ 00B4           ;  unsigned char i,data_in;
+ 00B4           ; 
+ 00B4           ;  data_in = 0;                          // reset the data register
+ 00B4 4427              clr R20
+ 00B6                   .dbline 171
+ 00B6           ;  
+ 00B6           ;  address |= BIT15;                     // read bit = 1
+ 00B6 1068              ori R17,128
+ 00B8                   .dbline 173
+ 00B8           ; 
+ 00B8           ;  GS1559_CLOCK_LOW;                                // have clock low
+ 00B8 C398              cbi 0x18,3
+ 00BA                   .dbline 175
+ 00BA           ;  
+ 00BA           ;  for (i=0;i<16;i++){                            
+ 00BA 6627              clr R22
+ 00BC 0AC0              xjmp L29
+ 00BE           L26:
+ 00BE                   .dbline 175
+ 00BE                   .dbline 176
+ 00BE           ;        if ((address & BIT15) == 0)
+ 00BE 17FD              sbrc R17,7
+ 00C0 02C0              rjmp L30
+ 00C2           X7:
+ 00C2                   .dbline 177
+ 00C2           ;               GS1559_DATA_WRITE_LOW;          // send 0 for data
+ 00C2 AF98              cbi 0x15,7
+ 00C4 01C0              xjmp L31
+ 00C6           L30:
+ 00C6                   .dbline 179
+ 00C6           ;      else
+ 00C6           ;               GS1559_DATA_WRITE_HIGH;         // send 1 for data
+ 00C6 AF9A              sbi 0x15,7
+ 00C8           L31:
+ 00C8                   .dbline 181
+ 00C8           ;   
+ 00C8           ;        address = address << 1;                // left shift 1 place
+ 00C8 000F              lsl R16
+ 00CA 111F              rol R17
+ 00CC                   .dbline 183
+ 00CC           ; 
+ 00CC           ;        GS1559_CLOCK_HIGH;
+ 00CC C39A              sbi 0x18,3
+ 00CE                   .dbline 184
+ 00CE           ;        GS1559_CLOCK_LOW;
+ 00CE C398              cbi 0x18,3
+ 00D0                   .dbline 185
+ 00D0           ;        }
+ 00D0           L27:
+ 00D0                   .dbline 175
+ 00D0 6395              inc R22
+ 00D2           L29:
+ 00D2                   .dbline 175
+ 00D2 6031              cpi R22,16
+ 00D4 A0F3              brlo L26
+ 00D6           X8:
+ 00D6                   .dbline 187
+ 00D6           ; 
+ 00D6           ;  for (i=0;i<16;i++){
+ 00D6 6627              clr R22
+ 00D8 09C0              xjmp L35
+ 00DA           L32:
+ 00DA                   .dbline 187
+ 00DA                   .dbline 188
+ 00DA           ;        GS1559_CLOCK_HIGH;             // CLOCK HIGH
+ 00DA C39A              sbi 0x18,3
+ 00DC                   .dbline 190
+ 00DC           ;        
+ 00DC           ;        data_in = data_in << 1;         // left shift 1 place
+ 00DC 440F              lsl R20
+ 00DE                   .dbline 192
+ 00DE           ;   
+ 00DE           ;        if ((GS1559_DATA_READ) == 0) 
+ 00DE 9E99              sbic 0x13,6
+ 00E0 02C0              rjmp L36
+ 00E2           X9:
+ 00E2                   .dbline 193
+ 00E2           ;               data_in &= ~BIT0;                // read 0 for data
+ 00E2 4E7F              andi R20,254
+ 00E4 01C0              xjmp L37
+ 00E6           L36:
+ 00E6                   .dbline 195
+ 00E6           ;        else
+ 00E6           ;                data_in |= BIT0;                // read 1 for data
+ 00E6 4160              ori R20,1
+ 00E8           L37:
+ 00E8                   .dbline 197
+ 00E8           ;        
+ 00E8           ;        GS1559_CLOCK_LOW;                      // CLOCK LOW
+ 00E8 C398              cbi 0x18,3
+ 00EA                   .dbline 199
+ 00EA           ;   
+ 00EA           ;        }
+ 00EA           L33:
+ 00EA                   .dbline 187
+ 00EA 6395              inc R22
+ 00EC           L35:
+ 00EC                   .dbline 187
+ 00EC 6031              cpi R22,16
+ 00EE A8F3              brlo L32
+ 00F0           X10:
+ 00F0                   .dbline 201
+ 00F0           ;        
+ 00F0           ;  return data_in;
+ 00F0 042F              mov R16,R20
+ 00F2                   .dbline -2
+ 00F2           L25:
+ 00F2                   .dbline 0 ; func end
+ 00F2 6991              ld R22,y+
+ 00F4 4991              ld R20,y+
+ 00F6 0895              ret
+ 00F8                   .dbsym r data_in 20 c
+ 00F8                   .dbsym r i 22 c
+ 00F8                   .dbsym r address 16 i
+ 00F8                   .dbend
+ 00F8                   .dbfunc e GS1559_READ_REGISTER _GS1559_READ_REGISTER fV
+ 00F8           ;           temp -> R20,R21
+                        .even
+ 00F8           _GS1559_READ_REGISTER::
+ 00F8 4A93              st -y,R20
+ 00FA 5A93              st -y,R21
+ 00FC                   .dbline -1
+ 00FC                   .dbline 205
+ 00FC           ; }
+ 00FC           ; /******************************************************************/
+ 00FC           ; void GS1559_READ_REGISTER(void)
+ 00FC           ; {
+ 00FC                   .dbline 208
+ 00FC           ;  unsigned int temp;
+ 00FC           ;  
+ 00FC           ;  GS1559_CS_LOW;
+ 00FC C498              cbi 0x18,4
+ 00FE                   .dbline 210
+ 00FE           ;  
+ 00FE           ;  temp = GS1559_READ(1);
+ 00FE 01E0              ldi R16,1
+ 0100 10E0              ldi R17,0
+ 0102 D6DF              xcall _GS1559_READ
+ 0104 402F              mov R20,R16
+ 0106 5527              clr R21
+ 0108                   .dbline 212
+ 0108           ;  
+ 0108           ;  GS1559_CS_HIGH;
+ 0108 C49A              sbi 0x18,4
+ 010A                   .dbline 226
+ 010A           ;  
+ 010A           ; /* GS1559_CS_LOW;
+ 010A           ;  
+ 010A           ;  temp = GS1559_READ(0x000C);
+ 010A           ;  
+ 010A           ;  GS1559_CS_HIGH;
+ 010A           ; 
+ 010A           ;  GS1559_CS_LOW;
+ 010A           ;  
+ 010A           ;  temp = GS1559_READ(0x000D);
+ 010A           ;  
+ 010A           ;  GS1559_CS_HIGH;
+ 010A           ; */
+ 010A           ;  GS1559_CS_LOW;
+ 010A C498              cbi 0x18,4
+ 010C                   .dbline 228
+ 010C           ;  
+ 010C           ;  temp = GS1559_READ(4);
+ 010C 04E0              ldi R16,4
+ 010E 10E0              ldi R17,0
+ 0110 CFDF              xcall _GS1559_READ
+ 0112 402F              mov R20,R16
+ 0114 5527              clr R21
+ 0116                   .dbline 229
+ 0116           ;  gs1559_video_standard = (temp & (BIT14|BIT13|BIT12|BIT11|BIT10)) >> 10;
+ 0116 2AE0              ldi R18,10
+ 0118 30E0              ldi R19,0
+ 011A 8A01              movw R16,R20
+ 011C 0070              andi R16,0
+ 011E 1C77              andi R17,124
+ 0120 0E940000          xcall lsr16
+ 0124 00930800          sts _gs1559_video_standard,R16
+ 0128                   .dbline 230
+ 0128           ;  gs1559_interlace_progressive = (temp & BIT9) >> 9;
+ 0128 29E0              ldi R18,9
+ 012A 30E0              ldi R19,0
+ 012C 8A01              movw R16,R20
+ 012E 0070              andi R16,0
+ 0130 1270              andi R17,2
+ 0132 0E940000          xcall lsr16
+ 0136 00930700          sts _gs1559_interlace_progressive,R16
+ 013A                   .dbline 231
+ 013A           ;  gs1559_locked = (temp & BIT8) >> 8;
+ 013A CA01              movw R24,R20
+ 013C 8070              andi R24,0
+ 013E 9170              andi R25,1
+ 0140 892F              mov R24,R25
+ 0142 9927              clr R25
+ 0144 80930600          sts _gs1559_locked,R24
+ 0148                   .dbline 233
+ 0148           ;  
+ 0148           ;  GS1559_CS_HIGH;
+ 0148 C49A              sbi 0x18,4
+ 014A                   .dbline -2
+ 014A           L38:
+ 014A                   .dbline 0 ; func end
+ 014A 5991              ld R21,y+
+ 014C 4991              ld R20,y+
+ 014E 0895              ret
+ 0150                   .dbsym r temp 20 i
+ 0150                   .dbend
+ 0150                   .dbfunc e GS1559_WRITE_REGISTER _GS1559_WRITE_REGISTER fV
+                        .even
+ 0150           _GS1559_WRITE_REGISTER::
+ 0150                   .dbline -1
+ 0150                   .dbline 238
+ 0150           ;   
+ 0150           ; }
+ 0150           ; /******************************************************************/
+ 0150           ; void GS1559_WRITE_REGISTER(void)
+ 0150           ; {
+ 0150                   .dbline 239
+ 0150           ;  GS1559_CS_LOW;
+ 0150 C498              cbi 0x18,4
+ 0152                   .dbline 241
+ 0152           ;  
+ 0152           ;  GS1559_WRITE(0x001A, 0x0000);
+ 0152 2227              clr R18
+ 0154 3327              clr R19
+ 0156 0AE1              ldi R16,26
+ 0158 10E0              ldi R17,0
+ 015A 8ADF              xcall _GS1559_WRITE
+ 015C                   .dbline 243
+ 015C           ;  
+ 015C           ;  GS1559_CS_HIGH;
+ 015C C49A              sbi 0x18,4
+ 015E                   .dbline -2
+ 015E           L39:
+ 015E                   .dbline 0 ; func end
+ 015E 0895              ret
+ 0160                   .dbend
+ 0160                   .dbfunc e GS1531_WRITE _GS1531_WRITE fV
+ 0160           ;              i -> R20
+ 0160           ;       data_out -> R18,R19
+ 0160           ;        address -> R16,R17
+                        .even
+ 0160           _GS1531_WRITE::
+ 0160 4A93              st -y,R20
+ 0162                   .dbline -1
+ 0162                   .dbline 251
+ 0162           ;  
+ 0162           ; }
+ 0162           ; /******************************************************************/
+ 0162           ; #endif
+ 0162           ; #ifdef GS1531
+ 0162           ; /*******************************************************************/
+ 0162           ; void GS1531_WRITE(unsigned int address, unsigned int data_out)
+ 0162           ; {
+ 0162                   .dbline 254
+ 0162           ;  unsigned char i;
+ 0162           ;  
+ 0162           ;  GS1531_CLOCK_LOW;                                // have clock low
+ 0162 C398              cbi 0x18,3
+ 0164                   .dbline 256
+ 0164           ;  
+ 0164           ;  for (i=0;i<16;i++){                            
+ 0164 4427              clr R20
+ 0166 0AC0              xjmp L44
+ 0168           L41:
+ 0168                   .dbline 256
+ 0168                   .dbline 257
+ 0168           ;        if ((address & BIT15) == 0)
+ 0168 17FD              sbrc R17,7
+ 016A 02C0              rjmp L45
+ 016C           X11:
+ 016C                   .dbline 258
+ 016C           ;               GS1531_DATA_WRITE_LOW;          // send 0 for data
+ 016C AF98              cbi 0x15,7
+ 016E 01C0              xjmp L46
+ 0170           L45:
+ 0170                   .dbline 260
+ 0170           ;      else
+ 0170           ;               GS1531_DATA_WRITE_HIGH;         // send 1 for data
+ 0170 AF9A              sbi 0x15,7
+ 0172           L46:
+ 0172                   .dbline 262
+ 0172           ;   
+ 0172           ;        address = address << 1;                // left shift 1 place
+ 0172 000F              lsl R16
+ 0174 111F              rol R17
+ 0176                   .dbline 264
+ 0176           ; 
+ 0176           ;        GS1531_CLOCK_HIGH;
+ 0176 C39A              sbi 0x18,3
+ 0178                   .dbline 265
+ 0178           ;        GS1531_CLOCK_LOW;
+ 0178 C398              cbi 0x18,3
+ 017A                   .dbline 266
+ 017A           ;        }
+ 017A           L42:
+ 017A                   .dbline 256
+ 017A 4395              inc R20
+ 017C           L44:
+ 017C                   .dbline 256
+ 017C 4031              cpi R20,16
+ 017E A0F3              brlo L41
+ 0180           X12:
+ 0180                   .dbline 268
+ 0180           ;   
+ 0180           ;   for (i=0;i<16;i++){                                   
+ 0180 4427              clr R20
+ 0182 0AC0              xjmp L50
+ 0184           L47:
+ 0184                   .dbline 268
+ 0184                   .dbline 269
+ 0184           ;        if ((data_out & BIT15) == 0)
+ 0184 37FD              sbrc R19,7
+ 0186 02C0              rjmp L51
+ 0188           X13:
+ 0188                   .dbline 270
+ 0188           ;               GS1531_DATA_WRITE_LOW;          // send 0 for data
+ 0188 AF98              cbi 0x15,7
+ 018A 01C0              xjmp L52
+ 018C           L51:
+ 018C                   .dbline 272
+ 018C           ;      else
+ 018C           ;               GS1531_DATA_WRITE_HIGH;         // send 1 for data
+ 018C AF9A              sbi 0x15,7
+ 018E           L52:
+ 018E                   .dbline 274
+ 018E           ;   
+ 018E           ;        data_out = data_out << 1;              // left shift 1 place
+ 018E 220F              lsl R18
+ 0190 331F              rol R19
+ 0192                   .dbline 276
+ 0192           ; 
+ 0192           ;        GS1531_CLOCK_HIGH;
+ 0192 C39A              sbi 0x18,3
+ 0194                   .dbline 277
+ 0194           ;        GS1531_CLOCK_LOW;
+ 0194 C398              cbi 0x18,3
+ 0196                   .dbline 278
+ 0196           ;        }
+ 0196           L48:
+ 0196                   .dbline 268
+ 0196 4395              inc R20
+ 0198           L50:
+ 0198                   .dbline 268
+ 0198 4031              cpi R20,16
+ 019A A0F3              brlo L47
+ 019C           X14:
+ 019C                   .dbline -2
+ 019C           L40:
+ 019C                   .dbline 0 ; func end
+ 019C 4991              ld R20,y+
+ 019E 0895              ret
+ 01A0                   .dbsym r i 20 c
+ 01A0                   .dbsym r data_out 18 i
+ 01A0                   .dbsym r address 16 i
+ 01A0                   .dbend
+ 01A0                   .dbfunc e GS1531_READ _GS1531_READ fc
+ 01A0           ;        data_in -> R20
+ 01A0           ;              i -> R22
+ 01A0           ;        address -> R16,R17
+                        .even
+ 01A0           _GS1531_READ::
+ 01A0 4A93              st -y,R20
+ 01A2 6A93              st -y,R22
+ 01A4                   .dbline -1
+ 01A4                   .dbline 282
+ 01A4           ; }      
+ 01A4           ; /*****************************************************************/
+ 01A4           ; unsigned char GS1531_READ(unsigned int address)
+ 01A4           ; {
+ 01A4                   .dbline 285
+ 01A4           ;  unsigned char i,data_in;
+ 01A4           ; 
+ 01A4           ;  data_in = 0;                          // reset the data register
+ 01A4 4427              clr R20
+ 01A6                   .dbline 287
+ 01A6           ;  
+ 01A6           ;  address |= BIT15;                     // read bit = 1
+ 01A6 1068              ori R17,128
+ 01A8                   .dbline 289
+ 01A8           ;  
+ 01A8           ;  GS1531_CLOCK_LOW;                                // have clock low
+ 01A8 C398              cbi 0x18,3
+ 01AA                   .dbline 291
+ 01AA           ;  
+ 01AA           ;  for (i=0;i<16;i++){                            
+ 01AA 6627              clr R22
+ 01AC 0AC0              xjmp L57
+ 01AE           L54:
+ 01AE                   .dbline 291
+ 01AE                   .dbline 292
+ 01AE           ;        if ((address & BIT15) == 0)
+ 01AE 17FD              sbrc R17,7
+ 01B0 02C0              rjmp L58
+ 01B2           X15:
+ 01B2                   .dbline 293
+ 01B2           ;               GS1531_DATA_WRITE_LOW;          // send 0 for data
+ 01B2 AF98              cbi 0x15,7
+ 01B4 01C0              xjmp L59
+ 01B6           L58:
+ 01B6                   .dbline 295
+ 01B6           ;      else
+ 01B6           ;               GS1531_DATA_WRITE_HIGH;         // send 1 for data
+ 01B6 AF9A              sbi 0x15,7
+ 01B8           L59:
+ 01B8                   .dbline 297
+ 01B8           ;   
+ 01B8           ;        address = address << 1;                // left shift 1 place
+ 01B8 000F              lsl R16
+ 01BA 111F              rol R17
+ 01BC                   .dbline 299
+ 01BC           ; 
+ 01BC           ;        GS1531_CLOCK_HIGH;
+ 01BC C39A              sbi 0x18,3
+ 01BE                   .dbline 300
+ 01BE           ;        GS1531_CLOCK_LOW;
+ 01BE C398              cbi 0x18,3
+ 01C0                   .dbline 301
+ 01C0           ;        }
+ 01C0           L55:
+ 01C0                   .dbline 291
+ 01C0 6395              inc R22
+ 01C2           L57:
+ 01C2                   .dbline 291
+ 01C2 6031              cpi R22,16
+ 01C4 A0F3              brlo L54
+ 01C6           X16:
+ 01C6                   .dbline 303
+ 01C6           ; 
+ 01C6           ;  for (i=0;i<16;i++){
+ 01C6 6627              clr R22
+ 01C8 09C0              xjmp L63
+ 01CA           L60:
+ 01CA                   .dbline 303
+ 01CA                   .dbline 304
+ 01CA           ;        GS1531_CLOCK_HIGH;             // CLOCK HIGH
+ 01CA C39A              sbi 0x18,3
+ 01CC                   .dbline 306
+ 01CC           ;        
+ 01CC           ;        data_in = data_in << 1;         // left shift 1 place
+ 01CC 440F              lsl R20
+ 01CE                   .dbline 308
+ 01CE           ;   
+ 01CE           ;        if ((GS1531_DATA_READ) == 0) 
+ 01CE B699              sbic 0x16,6
+ 01D0 02C0              rjmp L64
+ 01D2           X17:
+ 01D2                   .dbline 309
+ 01D2           ;               data_in &= ~BIT0;                // read 0 for data
+ 01D2 4E7F              andi R20,254
+ 01D4 01C0              xjmp L65
+ 01D6           L64:
+ 01D6                   .dbline 311
+ 01D6           ;        else
+ 01D6           ;                data_in |= BIT0;                // read 1 for data
+ 01D6 4160              ori R20,1
+ 01D8           L65:
+ 01D8                   .dbline 313
+ 01D8           ;        
+ 01D8           ;        GS1531_CLOCK_LOW;                      // CLOCK LOW
+ 01D8 C398              cbi 0x18,3
+ 01DA                   .dbline 315
+ 01DA           ;   
+ 01DA           ;        }
+ 01DA           L61:
+ 01DA                   .dbline 303
+ 01DA 6395              inc R22
+ 01DC           L63:
+ 01DC                   .dbline 303
+ 01DC 6031              cpi R22,16
+ 01DE A8F3              brlo L60
+ 01E0           X18:
+ 01E0                   .dbline 317
+ 01E0           ;        
+ 01E0           ;  return data_in;
+ 01E0 042F              mov R16,R20
+ 01E2                   .dbline -2
+ 01E2           L53:
+ 01E2                   .dbline 0 ; func end
+ 01E2 6991              ld R22,y+
+ 01E4 4991              ld R20,y+
+ 01E6 0895              ret
+ 01E8                   .dbsym r data_in 20 c
+ 01E8                   .dbsym r i 22 c
+ 01E8                   .dbsym r address 16 i
+ 01E8                   .dbend
+ 01E8                   .dbfunc e GS1531_READ_REGISTER _GS1531_READ_REGISTER fV
+                        .even
+ 01E8           _GS1531_READ_REGISTER::
+ 01E8                   .dbline -1
+ 01E8                   .dbline 322
+ 01E8           ; }
+ 01E8           ; 
+ 01E8           ; /******************************************************************/
+ 01E8           ; void GS1531_READ_REGISTER(void)
+ 01E8           ; {
+ 01E8                   .dbline 323
+ 01E8           ;  GS1531_CS_LOW;
+ 01E8 C598              cbi 0x18,5
+ 01EA                   .dbline 325
+ 01EA           ;  
+ 01EA           ;  gs1531_video_standard = (GS1531_READ(4) & (BIT14|BIT13|BIT12|BIT11|BIT10)) >> 10;
+ 01EA 04E0              ldi R16,4
+ 01EC 10E0              ldi R17,0
+ 01EE D8DF              xcall _GS1531_READ
+ 01F0 2AE0              ldi R18,10
+ 01F2 30E0              ldi R19,0
+ 01F4 1127              clr R17
+ 01F6 0070              andi R16,0
+ 01F8 1C77              andi R17,124
+ 01FA 0E940000          xcall asr16
+ 01FE 10930A00          sts _gs1531_video_standard+1,R17
+ 0202 00930900          sts _gs1531_video_standard,R16
+ 0206                   .dbline 327
+ 0206           ;  
+ 0206           ;  GS1531_CS_HIGH;
+ 0206 C59A              sbi 0x18,5
+ 0208                   .dbline -2
+ 0208           L66:
+ 0208                   .dbline 0 ; func end
+ 0208 0895              ret
+ 020A                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\MAINBO~1\working\gennum.c
+ 0000           _dvb_asi::
+ 0000                   .blkb 1
+ 0001                   .dbsym e dvb_asi _dvb_asi c
+ 0001           _smpte::
+ 0001                   .blkb 1
+ 0002                   .dbsym e smpte _smpte c
+ 0002           _rc_byp::
+ 0002                   .blkb 1
+ 0003                   .dbsym e rc_byp _rc_byp c
+ 0003           _sdi_format::
+ 0003                   .blkb 1
+ 0004                   .dbsym e sdi_format _sdi_format c
+ 0004           _sd_hd::
+ 0004                   .blkb 1
+ 0005                   .dbsym e sd_hd _sd_hd c
+ 0005           _lock59::
+ 0005                   .blkb 1
+ 0006                   .dbsym e lock59 _lock59 c
+ 0006           _gs1559_locked::
+ 0006                   .blkb 1
+ 0007                   .dbsym e gs1559_locked _gs1559_locked c
+ 0007           _gs1559_interlace_progressive::
+ 0007                   .blkb 1
+ 0008                   .dbsym e gs1559_interlace_progressive _gs1559_interlace_progressive c
+ 0008           _gs1559_video_standard::
+ 0008                   .blkb 1
+ 0009                   .dbsym e gs1559_video_standard _gs1559_video_standard c
+ 0009           _gs1531_video_standard::
+ 0009                   .blkb 2
+ 000B                   .dbsym e gs1531_video_standard _gs1531_video_standard i
+ 000B           ; }
+ 000B           ; 
+ 000B           ; #endif
+ 000B           ;  

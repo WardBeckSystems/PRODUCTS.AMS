@@ -1,0 +1,627 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : sans-serif;
+			color : white;
+			background-color : #21489e;
+			padding: 0.3em;
+		}
+		body {
+			font-family : verdana;
+		}
+		td, th {
+			padding: 0.5em;
+			text-align : center;
+			width : 18%;
+		}
+		th {
+			background-color : #A6CAF0;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+		}
+		
+		.DRC_summary_header {							
+			padding-bottom : 0.1em;
+			border : 0px solid black;							
+			width: 100%;
+                        align: right;
+                        
+		}
+
+		.DRC_summary_header_col1, 
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3
+		{
+			color : black;
+			font-size:150%;
+                        padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2: 0em;
+			border : 0px solid black;
+			width : auto;
+			vertical-align: top;
+			font-weight: bold;				
+		}
+		
+		.DRC_summary_header_col1 	
+		{		                       
+			text-align: right;
+                        width: auto;	
+		}
+
+		.DRC_summary_header_col2 	
+		{		
+			text-align: center;	
+		}
+
+		.DRC_summary_header_col3 	
+		{		
+			text-align: left;	
+		}
+
+
+		
+		.header_holder
+		{
+		Width = 100%;
+		border = 0px solid green;
+		padding = 0;
+		}
+		
+		
+		
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+			left:0;
+			top:0;
+			padding-top : 0.1em;			
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top
+
+		}
+		.front_matter {	
+			
+			margin-top: 5px;
+ 			margin-left: 0px;					 			
+ 			horizontal-align: left;
+		}
+				
+		
+		.front_matter_column1 {
+			width : 10em;	
+			text-align  : right;
+			padding-right:0.1em;
+			
+		}
+		
+		.front_matter_column2 {
+                        width: 0.1em;
+			align: center;
+			text-align : center;
+			margin-right  : 0.1em;	
+			margin-left   : 0.1em;
+		}
+		.front_matter_column3 {
+			width         : auto;  
+			text-align    : left;	
+			margin-right  : 0.5em;				
+		}
+		
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : right;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #EEEEE0 
+		}
+		tr.onmouseout_even { 
+			background-color : #F3F3E3   
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : lightYellow
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #008000 
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script></head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\PROGRAM FILES\ALTIUM DESIGNER WINTER 09\Templates\AD-rgb_logo_223x64.gif
+		"><a href="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports" class="customize"><acronym title="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports">customize</acronym></a><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td Style="width:70%">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">11/05/2009</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">1:33:41 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">00:00:21</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3"><a href="file:///H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC" class="file"><acronym title="H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC">H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC</acronym></a></td>
+</tr>
+</table>
+</td>
+<td Style="Width:30%">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings</td>
+<td class="DRC_summary_header_col2">:</td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations</td>
+<td class="DRC_summary_header_col2">:</td>
+<td class="DRC_summary_header_col3" style="color : red">4</td></tr>
+</table>
+</td>
+</table>
+<hr><a name="IDATAA0L"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAFBA0L">Width Constraint (Min=10mil) (Max=100mil) (Preferred=24mil) (InNetClass('POWER'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDALBA0L">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDARBA0L">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAPCA0L">Clearance Constraint (Gap=8mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAVCA0L">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA1CA0L">Width Constraint (Min=7mil) (Max=50mil) (Preferred=8mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDABDA0L">Hole Size Constraint (Min=15mil) (Max=125mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAHDA0L">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDANDA0L">Minimum Solder Mask Sliver (Gap=0mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDATDA0L">Silkscreen Over Component Pads (Clearance=0mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAZDA0L">Silk to Silk (Clearance=0mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA5DA0L">Net Antennae (Tolerance=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAFEA0L">Power Plane Connect Rule(Relief Connect )(Expansion=31.25mil) (Conductor Width=41.666mil) (Air Gap=31.25mil) (Entries=4) (InPadClass('toolinghole'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDALEA0L">Power Plane Connect Rule(Relief Connect )(Expansion=9.5mil) (Conductor Width=12.666mil) (Air Gap=9.5mil) (Entries=4) (InPadClass('PAD60X38'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAREA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('PAD1 [3]'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAXEA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:SX80Y26D0T [1]'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA3EA0L">Power Plane Connect Rule(Relief Connect )(Expansion=9.5mil) (Conductor Width=12.666mil) (Air Gap=9.5mil) (Entries=4) (InPadClass('P:SX64Y64D38A'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDADFA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:SX64Y64D0T'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAJFA0L">Power Plane Connect Rule(Relief Connect )(Expansion=9.5mil) (Conductor Width=12.666mil) (Air Gap=9.5mil) (Entries=4) (InPadClass('P:SX60Y60D38A'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAPFA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:SX50X126'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAVFA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:SX32Y32D0T'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA1FA0L">Power Plane Connect Rule(Relief Connect )(Expansion=9.5mil) (Conductor Width=12.666mil) (Air Gap=9.5mil) (Entries=4) (InPadClass('P:EX64Y64D38A'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDABGA0L">Power Plane Connect Rule(Relief Connect )(Expansion=9.5mil) (Conductor Width=12.666mil) (Air Gap=9.5mil) (Entries=4) (InPadClass('P:EX60Y60D38A'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAHGA0L">Power Plane Connect Rule(Relief Connect )(Expansion=7.5mil) (Conductor Width=10mil) (Air Gap=7.5mil) (Entries=4) (InPadClass('P:EX60Y60D30A'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDANGA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:70X18'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDATGA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:70X10'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAZGA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:60X10'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA5GA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:4.0X1.8'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAFHA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:16X70'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDALHA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:12X50'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDARHA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('P:0.35X1.7'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAXHA0L">Power Plane Connect Rule(Relief Connect )(Expansion=27.5mil) (Conductor Width=36.666mil) (Air Gap=27.5mil) (Entries=4) (InPadClass('MOUNT110'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA3HA0L">Power Plane Connect Rule(Relief Connect )(Expansion=7mil) (Conductor Width=9.333mil) (Air Gap=7mil) (Entries=4) (InPadClass('MH28'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAGQA0L">Power Plane Connect Rule(Relief Connect )(Expansion=24.5mil) (Conductor Width=32.666mil) (Air Gap=24.5mil) (Entries=4) (InPadClass('MH2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAMQA0L">Power Plane Connect Rule(Relief Connect )(Expansion=16mil) (Conductor Width=21.333mil) (Air Gap=16mil) (Entries=4) (InPadClass('MH1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDASQA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('fiducial-pnl-ref'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAYQA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('fiducial'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA4QA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('80x40'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAERA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('75x75'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAKRA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('60x50top'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAQRA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('40x50'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAWRA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('180X55TOP'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA2RA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('130x100'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDACSA0L">Power Plane Connect Rule(Relief Connect )(Expansion=0mil) (Conductor Width=0mil) (Air Gap=0mil) (Entries=4) (InPadClass('110X40TOP'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAISA0L">Clearance Constraint (Gap=13mil) ((IsVia Or IsThruPin)),((IsVia Or IsThruPin))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAOSA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsVia),(ExistsOnLayer('Bottom') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAUSA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Bottom') And IsVia),(ExistsOnLayer('Bottom') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA0SA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Bottom') And IsVia),(ExistsOnLayer('Bottom') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAATA0L">Clearance Constraint (Gap=7mil) (ExistsOnLayer('Bottom') And IsWire),(ExistsOnLayer('Bottom') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAGTA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Bottom') And IsPad),(ExistsOnLayer('Bottom') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAMTA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Bottom') And IsPad),(ExistsOnLayer('Bottom') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDASTA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('SIG2') And IsVia),(ExistsOnLayer('SIG2') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAYTA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG2') And IsVia),(ExistsOnLayer('SIG2') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA4TA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG2') And IsVia),(ExistsOnLayer('SIG2') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAEUA0L">Clearance Constraint (Gap=7mil) (ExistsOnLayer('SIG2') And IsWire),(ExistsOnLayer('SIG2') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAKUA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG2') And IsPad),(ExistsOnLayer('SIG2') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAQUA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG2') And IsPad),(ExistsOnLayer('SIG2') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAWUA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('PWR_PLANE') And IsVia),(ExistsOnLayer('PWR_PLANE') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA2UA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('PWR_PLANE') And IsVia),(ExistsOnLayer('PWR_PLANE') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDACVA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('PWR_PLANE') And IsVia),(ExistsOnLayer('PWR_PLANE') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAIVA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('PWR_PLANE') And IsWire),(ExistsOnLayer('PWR_PLANE') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAOVA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('PWR_PLANE') And IsPad),(ExistsOnLayer('PWR_PLANE') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAUVA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('PWR_PLANE') And IsPad),(ExistsOnLayer('PWR_PLANE') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA0VA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('GND_PLANE') And IsVia),(ExistsOnLayer('GND_PLANE') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAAWA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('GND_PLANE') And IsVia),(ExistsOnLayer('GND_PLANE') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAGWA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('GND_PLANE') And IsVia),(ExistsOnLayer('GND_PLANE') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAMWA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('GND_PLANE') And IsWire),(ExistsOnLayer('GND_PLANE') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDASWA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('GND_PLANE') And IsPad),(ExistsOnLayer('GND_PLANE') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAYWA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('GND_PLANE') And IsPad),(ExistsOnLayer('GND_PLANE') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA4WA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('SIG1') And IsVia),(ExistsOnLayer('SIG1') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAEXA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG1') And IsVia),(ExistsOnLayer('SIG1') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAKXA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG1') And IsVia),(ExistsOnLayer('SIG1') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAQXA0L">Clearance Constraint (Gap=7mil) (ExistsOnLayer('SIG1') And IsWire),(ExistsOnLayer('SIG1') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAWXA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG1') And IsPad),(ExistsOnLayer('SIG1') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA2XA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('SIG1') And IsPad),(ExistsOnLayer('SIG1') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAFYA0L">Clearance Constraint (Gap=5mil) (ExistsOnLayer('Top') And IsVia),(ExistsOnLayer('Top') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDALYA0L">Clearance Constraint (Gap=7mil) (ExistsOnLayer('Top') And IsVia),(ExistsOnLayer('Top') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDARYA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Top') And IsPad),(ExistsOnLayer('Top') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAXYA0L">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsVia),(ExistsOnLayer('Top') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA3YA0L">Clearance Constraint (Gap=7mil) (ExistsOnLayer('Top') And IsWire),(ExistsOnLayer('Top') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDADZA0L">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Top') And IsPad),(ExistsOnLayer('Top') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAJZA0L">Silk to Silk (Clearance=2mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">4</td>
+</tr>
+</table><br><hr><a name="IDARBA0L"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=10495.097mil|Location2.Y=10853.027mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=10495.097mil|Location2.Y=10853.027mil|Absolute=True">Isolated copper: Split Plane  (GNDD)  on GND_PLANE. Dead copper detected. Copper area is : 1.8E6 sq. mils</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=14571.973mil|Location2.Y=14929.903mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=14571.973mil|Location2.Y=14929.903mil|Absolute=True">Isolated copper: Split Plane  (GNDD)  on GND_PLANE. Dead copper detected. Copper area is : 1.8E6 sq. mils</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=10495.097mil|Location2.Y=10853.027mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=10495.097mil|Location2.Y=10853.027mil|Absolute=True">Isolated copper: Split Plane  (3V)  on PWR_PLANE. Dead copper detected. Copper area is : 1.8E6 sq. mils</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=14571.973mil|Location2.Y=14929.903mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS8\pcb\Ams8e-1\Imported AMS8E-1iss4.PRJPCB\Ams8e-1iss4.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1220.097mil|Location2.X=6979.903mil|Location1.Y=14571.973mil|Location2.Y=14929.903mil|Absolute=True">Isolated copper: Split Plane  (3V)  on PWR_PLANE. Dead copper detected. Copper area is : 1.8E6 sq. mils</acronym></a><br></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br></body>
+</html>

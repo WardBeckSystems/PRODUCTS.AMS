@@ -1,0 +1,1103 @@
+ -- Copyright (C) 1991-2004 Altera Corporation
+ -- Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+ -- support information,  device programming or simulation file,  and any other
+ -- associated  documentation or information  provided by  Altera  or a partner
+ -- under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+ -- to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+ -- other  use  of such  megafunction  design,  netlist,  support  information,
+ -- device programming or simulation file,  or any other  related documentation
+ -- or information  is prohibited  for  any  other purpose,  including, but not
+ -- limited to  modification,  reverse engineering,  de-compiling, or use  with
+ -- any other  silicon devices,  unless such use is  explicitly  licensed under
+ -- a separate agreement with  Altera  or a megafunction partner.  Title to the
+ -- intellectual property,  including patents,  copyrights,  trademarks,  trade
+ -- secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+ -- support  information,  device programming or simulation file,  or any other
+ -- related documentation or information provided by  Altera  or a megafunction
+ -- partner, remains with Altera, the megafunction partner, or their respective
+ -- licensors. No other licenses, including any licenses needed under any third
+ -- party's intellectual property, are provided herein.
+ -- 
+ -- This is a Quartus II output file. It is for reporting purposes only, and is
+ -- not intended for use as a Quartus II input file. This file cannot be used
+ -- to make Quartus II pin assignments - for instructions on how to make pin
+ -- assignments, please see Quartus II help.
+ ---------------------------------------------------------------------------------
+
+
+
+ ---------------------------------------------------------------------------------
+ -- NC            : No Connect. This pin has no internal connection to the device.
+ -- VCCINT        : Dedicated power pin, which MUST be connected to VCC  (1.5V).
+ -- VCCIO         : Dedicated power pin, which MUST be connected to VCC
+ --                 of its bank.
+ --					Bank 1:		3.3V
+ --					Bank 2:		3.3V
+ --					Bank 3:		3.3V
+ --					Bank 4:		3.3V
+ --					Bank 5:		3.3V
+ --					Bank 6:		3.3V
+ --					Bank 7:		3.3V
+ --					Bank 8:		3.3V
+ --					Bank 9:		3.3V
+ --					Bank 10:	3.3V
+ --					Bank 11:	3.3V
+ --					Bank 12:	3.3V
+ --					Bank 13:	3.3V
+ --					Bank 14:	3.3V
+ --					Bank 15:	3.3V
+ --					Bank 16:	3.3V
+ -- GND           : Dedicated ground pin. Dedicated GND pins MUST be connected to GND.
+ --					It can also be used to report unused dedicated pins. The connection
+ --					on the board for unused dedicated pins depends on whether this will
+ --					be used in a future design. One example is device migration. When
+ --					using device migration, refer to the device pin-tables. If it is a
+ --					GND pin in the pin table or if it will not be used in a future design
+ --					for another purpose the it MUST be connected to GND. If it is an unused
+ --					dedicated pin, then it can be connected to a valid signal on the board
+ --					(low, high, or toggling) if that signal is required for a different
+ --					revision of the design.
+ -- GND+          : Unused input pin. It can also be used to report unused dual-purpose pins.
+ --					This pin should be connected to GND. It may also be connected  to a
+ --					valid signal  on the board  (low, high, or toggling)  if that signal
+ --					is required for a different revision of the design.
+ -- GND*          : Unused  I/O  pin.   This pin can either be left unconnected or
+ --           	    connected to GND.  Connecting this pin to GND will improve the
+ --           	    device's immunity to noise.
+ -- RESERVED      : Unused I/O pin, which MUST be left unconnected.
+ -- RESERVED_INPUT    : Pin is tri-stated and should be connected to the board.
+ -- GXB_GND*      : Unused GXB Receiver, Transmitter or dedicated reference clock pin. This pin
+ --                 can be left unconnected or connected to GXB_GND through a 10Kohm resistor.
+ --                 Connecting this pin to GXB_GND through a 10Kohm resistor may improve the
+ --                 device's immunity to noise.
+ -- GXB_VCC*      : Unused GXB Receiver, Transmitter or dedicated reference clock pin. This pin
+ --                 can be left unconnected or connected to GXB_VCC through a 10Kohm resistor.
+ --                 Connecting this pin to GXB_VCC through a 10Kohm resistor may improve the
+ --                 device's immunity to noise.
+ ---------------------------------------------------------------------------------
+
+Quartus II Version 4.2 Build 176 01/06/2005 Service Pack 1 SJ Full Version
+CHIP  "aes_demo_svdb"  ASSIGNED TO AN: EP1SGX25FF1020C6ES
+
+Pin Name/Usage               : Location  : Dir.   : I/O Standard      : Voltage : I/O Bank  : User Assignment
+-------------------------------------------------------------------------------------------------------------
+GXB_GND                      : A2        :        :                   :         :           :                
+GXB_GND                      : A3        :        :                   :         :           :                
+GXB_VCC*                     : A4        :        :                   : 1.5V    : 13        :                
+GXB_GND                      : A5        :        :                   :         :           :                
+GXB_VCC*                     : A6        :        :                   : 1.5V    : 13        :                
+GXB_GND                      : A7        :        :                   :         :           :                
+GXB_VCC*                     : A8        :        :                   : 1.5V    : 13        :                
+GXB_GND                      : A9        :        :                   :         :           :                
+GXB_VCC*                     : A10       :        :                   : 1.5V    : 13        :                
+GXB_GND                      : A11       :        :                   :         :           :                
+GXB_VCC*                     : A12       :        :                   : 1.5V    : 13        :                
+VCCIO4                       : A13       : power  :                   : 3.3V    : 4         :                
+RESERVED_INPUT               : A14       :        :                   :         : 4         :                
+RESERVED_INPUT               : A15       :        :                   :         : 4         :                
+VCCIO4                       : A16       : power  :                   : 3.3V    : 4         :                
+RESERVED_INPUT               : A17       :        :                   :         : 10        :                
+RESERVED_INPUT               : A18       :        :                   :         : 3         :                
+VCCIO3                       : A19       : power  :                   : 3.3V    : 3         :                
+GND                          : A20       : gnd    :                   :         :           :                
+clk_rx                       : A21       : output : LVTTL             :         : 3         : Y              
+RESERVED_INPUT               : A22       :        :                   :         : 3         :                
+RESERVED_INPUT               : A23       :        :                   :         : 3         :                
+RESERVED_INPUT               : A24       :        :                   :         : 3         :                
+RESERVED_INPUT               : A25       :        :                   :         : 3         :                
+RESERVED_INPUT               : A26       :        :                   :         : 3         :                
+RESERVED_INPUT               : A27       :        :                   :         : 3         :                
+RESERVED_INPUT               : A28       :        :                   :         : 3         :                
+RESERVED_INPUT               : A29       :        :                   :         : 3         :                
+VCCIO3                       : A30       : power  :                   : 3.3V    : 3         :                
+GND                          : A31       : gnd    :                   :         :           :                
+GXB_GND                      : AA1       :        :                   :         :           :                
+GXB_GND                      : AA2       :        :                   :         :           :                
+GXB_GND                      : AA3       :        :                   :         :           :                
+GXB_VCC*                     : AA4       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AA5       :        :                   :         : 15        :                
+VCCA_B15                     : AA6       : power  :                   : 3.3V    : 15        :                
+VCCT_B16                     : AA7       : power  :                   : 1.5V    : 16        :                
+VCCR_B16                     : AA8       : power  :                   : 1.5V    : 16        :                
+VCCP_B16                     : AA9       : power  :                   : 1.5V    : 16        :                
+RESERVED_INPUT               : AA10      :        :                   :         : 7         :                
+RESERVED_INPUT               : AA11      :        :                   :         : 7         :                
+RESERVED_INPUT               : AA12      :        :                   :         : 7         :                
+RESERVED_INPUT               : AA13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AA14      :        :                   :         : 7         :                
+VCCSEL                       : AA15      :        :                   :         : 7         :                
+NC                           : AA16      :        :                   :         :           :                
+GNDG_PLL6                    : AA17      : gnd    :                   :         :           :                
+VCC_PLL6_OUTB                : AA18      : power  :                   : 3.3V    : 12        :                
+NC                           : AA19      :        :                   :         :           :                
+GND                          : AA20      :        :                   :         :           :                
+GND                          : AA21      :        :                   :         :           :                
+GND                          : AA22      :        :                   :         :           :                
+RESERVED_INPUT               : AA23      :        :                   :         : 8         :                
+GND                          : AA24      :        :                   :         :           :                
+RESERVED_INPUT               : AA25      :        :                   :         : 1         :                
+RESERVED_INPUT               : AA26      :        :                   :         : 1         :                
+RESERVED_INPUT               : AA27      :        :                   :         : 1         :                
+RESERVED_INPUT               : AA28      :        :                   :         : 1         :                
+GND+                         : AA29      :        :                   :         : 1         :                
+GND+                         : AA30      :        :                   :         : 1         :                
+GND+                         : AA31      :        :                   :         : 1         :                
+GND+                         : AA32      :        :                   :         : 1         :                
+GXB_VCC*                     : AB1       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AB2       :        :                   :         : 15        :                
+GXB_GND                      : AB3       :        :                   :         :           :                
+GXB_GND                      : AB4       :        :                   :         :           :                
+GXB_GND                      : AB5       :        :                   :         :           :                
+GND                          : AB6       : gnd    :                   :         :           :                
+VCCT_B16                     : AB7       : power  :                   : 1.5V    : 16        :                
+VCCR_B16                     : AB8       : power  :                   : 1.5V    : 16        :                
+VCCP_B16                     : AB9       : power  :                   : 1.5V    : 16        :                
+RESERVED_INPUT               : AB10      :        :                   :         : 7         :                
+RESERVED_INPUT               : AB11      :        :                   :         : 7         :                
+RESERVED_INPUT               : AB12      :        :                   :         : 7         :                
+RESERVED_INPUT               : AB13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AB14      :        :                   :         : 7         :                
+nIO_PULLUP                   : AB15      :        :                   :         : 7         :                
+NC                           : AB16      :        :                   :         :           :                
+GNDA_PLL6                    : AB17      : gnd    :                   :         :           :                
+VCC_PLL6_OUTA                : AB18      : power  :                   : 3.3V    : 11        :                
+MSEL2                        : AB19      :        :                   :         : 8         :                
+MSEL1                        : AB20      :        :                   :         : 8         :                
+~nCS~ / RESERVED_INPUT       : AB21      : input  : LVTTL             :         : 8         : N              
+RESERVED_INPUT               : AB22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AB23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AB24      :        :                   :         : 1         :                
+RESERVED_INPUT               : AB25      :        :                   :         : 1         :                
+RESERVED_INPUT               : AB26      :        :                   :         : 1         :                
+RESERVED_INPUT               : AB27      :        :                   :         : 1         :                
+RESERVED_INPUT               : AB28      :        :                   :         : 1         :                
+GND+                         : AB29      :        :                   :         : 1         :                
+GND+                         : AB30      :        :                   :         : 1         :                
+aes_in                       : AB31      : input  : LVDS              :         : 1         : Y              
+aes_in(n)                    : AB32      : input  : LVDS              :         : 1         : N              
+GXB_GND                      : AC1       :        :                   :         :           :                
+GXB_GND                      : AC2       :        :                   :         :           :                
+GXB_GND                      : AC3       :        :                   :         :           :                
+GXB_VCC*                     : AC4       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AC5       :        :                   :         : 15        :                
+VCCG_B16                     : AC6       : power  :                   : 1.5V    : 16        :                
+RREFB16                      : AC7       :        :                   :         :           :                
+RESERVED_INPUT               : AC8       :        :                   :         : 7         :                
+RESERVED_INPUT               : AC9       :        :                   :         : 7         :                
+RESERVED_INPUT               : AC10      :        :                   :         : 7         :                
+RESERVED_INPUT               : AC11      :        :                   :         : 7         :                
+RESERVED_INPUT               : AC12      :        :                   :         : 7         :                
+RESERVED_INPUT               : AC13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AC14      :        :                   :         : 7         :                
+PORSEL                       : AC15      :        :                   :         : 7         :                
+NC                           : AC16      :        :                   :         :           :                
+VCCG_PLL6                    : AC17      : power  :                   : 1.5V    : 1         :                
+VCCA_PLL6                    : AC18      : power  :                   : 1.5V    :           :                
+RESERVED_INPUT               : AC19      :        :                   :         : 7         :                
+PLL_ENA                      : AC20      :        :                   :         : 8         :                
+~RDYnBSY~ / GND*             : AC21      : output : LVTTL             :         : 8         : N              
+RESERVED_INPUT               : AC22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AC23      :        :                   :         : 8         :                
+aes_out                      : AC24      : output : LVDS              :         : 1         : Y              
+aes_out(n)                   : AC25      : output : LVDS              :         : 1         : N              
+NC                           : AC26      :        :                   :         :           :                
+NC                           : AC27      :        :                   :         :           :                
+RESERVED_INPUT               : AC28      :        :                   :         : 1         :                
+GND+                         : AC29      :        :                   :         : 1         :                
+GND+                         : AC30      :        :                   :         : 1         :                
+GND+                         : AC31      :        :                   :         : 1         :                
+GND+                         : AC32      :        :                   :         : 1         :                
+GXB_VCC*                     : AD1       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AD2       :        :                   :         : 15        :                
+GXB_GND                      : AD3       :        :                   :         :           :                
+GXB_GND                      : AD4       :        :                   :         :           :                
+GXB_GND                      : AD5       :        :                   :         :           :                
+VCCA_B16                     : AD6       : power  :                   : 3.3V    : 16        :                
+RESERVED_INPUT               : AD7       :        :                   :         : 7         :                
+RESERVED_INPUT               : AD8       :        :                   :         : 7         :                
+RESERVED_INPUT               : AD9       :        :                   :         : 7         :                
+RESERVED_INPUT               : AD10      :        :                   :         : 7         :                
+RESERVED_INPUT               : AD11      :        :                   :         : 7         :                
+RESERVED_INPUT               : AD12      :        :                   :         : 7         :                
+RESERVED_INPUT               : AD13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AD14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AD15      :        :                   :         : 7         :                
+nCE                          : AD16      :        :                   :         : 7         :                
+NC                           : AD17      :        :                   :         :           :                
+RESERVED_INPUT               : AD18      :        :                   :         : 7         :                
+RESERVED_INPUT               : AD19      :        :                   :         : 7         :                
+MSEL0                        : AD20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AD21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AD22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AD23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AD24      :        :                   :         : 1         :                
+RESERVED_INPUT               : AD25      :        :                   :         : 1         :                
+NC                           : AD26      :        :                   :         :           :                
+NC                           : AD27      :        :                   :         :           :                
+RESERVED_INPUT               : AD28      :        :                   :         : 1         :                
+GND+                         : AD29      :        :                   :         : 1         :                
+GND+                         : AD30      :        :                   :         : 1         :                
+GND+                         : AD31      :        :                   :         : 1         :                
+GND+                         : AD32      :        :                   :         : 1         :                
+GXB_GND                      : AE1       :        :                   :         :           :                
+GXB_GND                      : AE2       :        :                   :         :           :                
+GXB_GND                      : AE3       :        :                   :         :           :                
+GXB_VCC*                     : AE4       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AE5       :        :                   :         : 15        :                
+GXB_GND                      : AE6       :        :                   :         :           :                
+GND                          : AE7       : gnd    :                   :         :           :                
+RESERVED_INPUT               : AE8       :        :                   :         : 7         :                
+RESERVED_INPUT               : AE9       :        :                   :         : 7         :                
+RESERVED_INPUT               : AE10      :        :                   :         : 7         :                
+RESERVED_INPUT               : AE11      :        :                   :         : 7         :                
+RESERVED_INPUT               : AE12      :        :                   :         : 7         :                
+RESERVED_INPUT               : AE13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AE14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AE15      :        :                   :         : 7         :                
+nCEO                         : AE16      :        :                   :         : 7         :                
+~nRS~ / RESERVED_INPUT       : AE17      : input  : LVTTL             :         : 7         : N              
+RESERVED_INPUT               : AE18      :        :                   :         : 7         :                
+RESERVED_INPUT               : AE19      :        :                   :         : 7         :                
+~CS~ / RESERVED_INPUT        : AE20      : input  : LVTTL             :         : 8         : N              
+RESERVED_INPUT               : AE21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AE22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AE23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AE24      :        :                   :         : 1         :                
+RESERVED_INPUT               : AE25      :        :                   :         : 1         :                
+RESERVED_INPUT               : AE26      :        :                   :         : 1         :                
+RESERVED_INPUT               : AE27      :        :                   :         : 1         :                
+RESERVED_INPUT               : AE28      :        :                   :         : 1         :                
+GND+                         : AE29      :        :                   :         : 1         :                
+GND+                         : AE30      :        :                   :         : 1         :                
+GND+                         : AE31      :        :                   :         : 1         :                
+GND+                         : AE32      :        :                   :         : 1         :                
+GXB_VCC*                     : AF1       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AF2       :        :                   :         : 15        :                
+GXB_GND                      : AF3       :        :                   :         :           :                
+GXB_GND                      : AF4       :        :                   :         :           :                
+GXB_GND                      : AF5       :        :                   :         :           :                
+GND                          : AF6       : gnd    :                   :         :           :                
+VCCIO7                       : AF7       : power  :                   : 3.3V    : 7         :                
+RESERVED_INPUT               : AF8       :        :                   :         : 7         :                
+RESERVED_INPUT               : AF9       :        :                   :         : 7         :                
+RESERVED_INPUT               : AF10      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF11      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF12      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF15      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF16      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF17      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF18      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF19      :        :                   :         : 7         :                
+RESERVED_INPUT               : AF20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AF21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AF22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AF23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AF24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AF25      :        :                   :         : 1         :                
+RESERVED_INPUT               : AF26      :        :                   :         : 1         :                
+RESERVED_INPUT               : AF27      :        :                   :         : 1         :                
+RESERVED_INPUT               : AF28      :        :                   :         : 1         :                
+GND+                         : AF29      :        :                   :         : 1         :                
+GND+                         : AF30      :        :                   :         : 1         :                
+GND+                         : AF31      :        :                   :         : 1         :                
+GND+                         : AF32      :        :                   :         : 1         :                
+GXB_GND                      : AG1       :        :                   :         :           :                
+GXB_GND                      : AG2       :        :                   :         :           :                
+GXB_GND                      : AG3       :        :                   :         :           :                
+GXB_VCC*                     : AG4       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AG5       :        :                   :         : 15        :                
+GND                          : AG6       : gnd    :                   :         :           :                
+GND                          : AG7       : gnd    :                   :         :           :                
+GND                          : AG8       : gnd    :                   :         :           :                
+GND                          : AG9       : gnd    :                   :         :           :                
+VCCINT                       : AG10      : power  :                   : 1.5V    :           :                
+GND                          : AG11      : gnd    :                   :         :           :                
+VCCINT                       : AG12      : power  :                   : 1.5V    :           :                
+RESERVED_INPUT               : AG13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AG14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AG15      :        :                   :         : 7         :                
+GND+                         : AG16      :        :                   :         : 7         :                
+RESERVED_INPUT               : AG17      :        :                   :         : 11        :                
+ddr_clk_fb_out               : AG18      : output : LVTTL             :         : 12        : Y              
+RESERVED_INPUT               : AG19      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG25      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG26      :        :                   :         : 8         :                
+RESERVED_INPUT               : AG27      :        :                   :         : 1         :                
+RESERVED_INPUT               : AG28      :        :                   :         : 1         :                
+GND+                         : AG29      :        :                   :         : 1         :                
+GND+                         : AG30      :        :                   :         : 1         :                
+GND+                         : AG31      :        :                   :         : 1         :                
+GND+                         : AG32      :        :                   :         : 1         :                
+GXB_VCC*                     : AH1       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AH2       :        :                   :         : 15        :                
+GXB_GND                      : AH3       :        :                   :         :           :                
+GXB_GND                      : AH4       :        :                   :         :           :                
+GXB_GND                      : AH5       :        :                   :         :           :                
+GXB_GND                      : AH6       :        :                   :         :           :                
+GXB_GND*                     : AH7       :        :                   :         : 16        :                
+GXB_GND                      : AH8       :        :                   :         :           :                
+GXB_GND*                     : AH9       :        :                   :         : 16        :                
+GXB_GND                      : AH10      :        :                   :         :           :                
+GXB_GND*                     : AH11      :        :                   :         : 16        :                
+GND                          : AH12      : gnd    :                   :         :           :                
+RESERVED_INPUT               : AH13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AH14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AH15      :        :                   :         : 7         :                
+RESERVED_INPUT               : AH16      :        :                   :         : 7         :                
+RESERVED_INPUT               : AH17      :        :                   :         : 11        :                
+RESERVED_INPUT               : AH18      :        :                   :         : 12        :                
+RESERVED_INPUT               : AH19      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH25      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH26      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH27      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH28      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH29      :        :                   :         : 8         :                
+RESERVED_INPUT               : AH30      :        :                   :         : 8         :                
+GND+                         : AH31      :        :                   :         : 1         :                
+GND+                         : AH32      :        :                   :         : 1         :                
+GXB_GND                      : AJ1       :        :                   :         :           :                
+GXB_GND                      : AJ2       :        :                   :         :           :                
+GXB_GND                      : AJ3       :        :                   :         :           :                
+GXB_VCC*                     : AJ4       :        :                   : 1.5V    : 16        :                
+GXB_GND*                     : AJ5       :        :                   :         : 16        :                
+GXB_GND                      : AJ6       :        :                   :         :           :                
+GXB_VCC*                     : AJ7       :        :                   : 1.5V    : 16        :                
+GXB_GND                      : AJ8       :        :                   :         :           :                
+GXB_VCC*                     : AJ9       :        :                   : 1.5V    : 16        :                
+GXB_GND                      : AJ10      :        :                   :         :           :                
+GXB_VCC*                     : AJ11      :        :                   : 1.5V    : 16        :                
+GND                          : AJ12      : gnd    :                   :         :           :                
+RESERVED_INPUT               : AJ13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AJ14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AJ15      :        :                   :         : 7         :                
+GND+                         : AJ16      :        :                   :         : 7         :                
+RESERVED_INPUT               : AJ17      :        :                   :         : 11        :                
+RESERVED_INPUT               : AJ18      :        :                   :         : 12        :                
+RESERVED_INPUT               : AJ19      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ25      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ26      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ27      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ28      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ29      :        :                   :         : 8         :                
+RESERVED_INPUT               : AJ30      :        :                   :         : 8         :                
+NC                           : AJ31      :        :                   :         :           :                
+NC                           : AJ32      :        :                   :         :           :                
+GXB_VCC*                     : AK1       :        :                   : 1.5V    : 15        :                
+GXB_GND*                     : AK2       :        :                   :         : 15        :                
+GXB_GND                      : AK3       :        :                   :         :           :                
+GXB_GND                      : AK4       :        :                   :         :           :                
+GXB_GND                      : AK5       :        :                   :         :           :                
+GXB_GND                      : AK6       :        :                   :         :           :                
+GXB_GND                      : AK7       :        :                   :         :           :                
+GXB_GND                      : AK8       :        :                   :         :           :                
+GXB_GND                      : AK9       :        :                   :         :           :                
+GXB_GND                      : AK10      :        :                   :         :           :                
+GXB_GND                      : AK11      :        :                   :         :           :                
+GND                          : AK12      : gnd    :                   :         :           :                
+RESERVED_INPUT               : AK13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AK14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AK15      :        :                   :         : 7         :                
+RESERVED_INPUT               : AK16      :        :                   :         : 7         :                
+RESERVED_INPUT               : AK17      :        :                   :         : 11        :                
+RESERVED_INPUT               : AK18      :        :                   :         : 12        :                
+ddr_clk_fb_in                : AK19      : input  : LVTTL             :         : 8         : Y              
+RESERVED_INPUT               : AK20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK25      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK26      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK27      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK28      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK29      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK30      :        :                   :         : 8         :                
+RESERVED_INPUT               : AK31      :        :                   :         : 8         :                
+VCCIO1                       : AK32      : power  :                   : 3.3V    : 1         :                
+GXB_GND                      : AL1       :        :                   :         :           :                
+GXB_GND                      : AL2       :        :                   :         :           :                
+GXB_GND                      : AL3       :        :                   :         :           :                
+GXB_GND                      : AL4       :        :                   :         :           :                
+GXB_GND*                     : AL5       :        :                   :         : 16        :                
+GXB_GND                      : AL6       :        :                   :         :           :                
+GXB_GND*                     : AL7       :        :                   :         : 16        :                
+GXB_GND                      : AL8       :        :                   :         :           :                
+GXB_GND*                     : AL9       :        :                   :         : 16        :                
+GXB_GND                      : AL10      :        :                   :         :           :                
+GXB_GND*                     : AL11      :        :                   :         : 16        :                
+GND                          : AL12      : gnd    :                   :         :           :                
+RESERVED_INPUT               : AL13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AL14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AL15      :        :                   :         : 7         :                
+GND                          : AL16      : gnd    :                   :         :           :                
+RESERVED_INPUT               : AL17      :        :                   :         : 11        :                
+GND+                         : AL18      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL19      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL20      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL25      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL26      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL27      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL28      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL29      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL30      :        :                   :         : 8         :                
+RESERVED_INPUT               : AL31      :        :                   :         : 8         :                
+GND                          : AL32      : gnd    :                   :         :           :                
+GXB_VCC*                     : AM2       :        :                   : 1.5V    : 16        :                
+GXB_GND*                     : AM3       :        :                   :         : 16        :                
+GXB_GND                      : AM4       :        :                   :         :           :                
+GXB_VCC*                     : AM5       :        :                   : 1.5V    : 16        :                
+GXB_GND                      : AM6       :        :                   :         :           :                
+GXB_VCC*                     : AM7       :        :                   : 1.5V    : 16        :                
+GXB_GND                      : AM8       :        :                   :         :           :                
+GXB_VCC*                     : AM9       :        :                   : 1.5V    : 16        :                
+GXB_GND                      : AM10      :        :                   :         :           :                
+GXB_VCC*                     : AM11      :        :                   : 1.5V    : 16        :                
+VCCIO7                       : AM12      : power  :                   : 3.3V    : 7         :                
+RESERVED_INPUT               : AM13      :        :                   :         : 7         :                
+RESERVED_INPUT               : AM14      :        :                   :         : 7         :                
+RESERVED_INPUT               : AM15      :        :                   :         : 7         :                
+VCCIO7                       : AM16      : power  :                   : 3.3V    : 7         :                
+RESERVED_INPUT               : AM17      :        :                   :         : 11        :                
+RESERVED_INPUT               : AM18      :        :                   :         : 8         :                
+VCCIO8                       : AM19      : power  :                   : 3.3V    : 8         :                
+GND                          : AM20      : gnd    :                   :         :           :                
+RESERVED_INPUT               : AM21      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM22      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM23      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM24      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM25      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM26      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM27      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM28      :        :                   :         : 8         :                
+RESERVED_INPUT               : AM29      :        :                   :         : 8         :                
+VCCIO8                       : AM30      : power  :                   : 3.3V    : 8         :                
+GND                          : AM31      : gnd    :                   :         :           :                
+GXB_VCC*                     : B1        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : B2        :        :                   :         : 14        :                
+GXB_GND                      : B3        :        :                   :         :           :                
+GXB_GND*                     : B4        :        :                   :         : 13        :                
+GXB_GND                      : B5        :        :                   :         :           :                
+GXB_GND*                     : B6        :        :                   :         : 13        :                
+GXB_GND                      : B7        :        :                   :         :           :                
+GXB_GND*                     : B8        :        :                   :         : 13        :                
+GXB_GND                      : B9        :        :                   :         :           :                
+GXB_GND*                     : B10       :        :                   :         : 13        :                
+GXB_GND                      : B11       :        :                   :         :           :                
+GXB_GND*                     : B12       :        :                   :         : 13        :                
+GND                          : B13       : gnd    :                   :         :           :                
+RESERVED_INPUT               : B14       :        :                   :         : 4         :                
+RESERVED_INPUT               : B15       :        :                   :         : 4         :                
+GND                          : B16       : gnd    :                   :         :           :                
+RESERVED_INPUT               : B17       :        :                   :         : 10        :                
+clk_in                       : B18       : input  : LVTTL             :         : 3         : Y              
+RESERVED_INPUT               : B19       :        :                   :         : 3         :                
+RESERVED_INPUT               : B20       :        :                   :         : 3         :                
+RESERVED_INPUT               : B21       :        :                   :         : 3         :                
+RESERVED_INPUT               : B22       :        :                   :         : 3         :                
+RESERVED_INPUT               : B23       :        :                   :         : 3         :                
+RESERVED_INPUT               : B24       :        :                   :         : 3         :                
+RESERVED_INPUT               : B25       :        :                   :         : 3         :                
+RESERVED_INPUT               : B26       :        :                   :         : 3         :                
+RESERVED_INPUT               : B27       :        :                   :         : 3         :                
+RESERVED_INPUT               : B28       :        :                   :         : 3         :                
+RESERVED_INPUT               : B29       :        :                   :         : 3         :                
+RESERVED_INPUT               : B30       :        :                   :         : 3         :                
+led[7]                       : B31       : output : LVTTL             :         : 3         : Y              
+GND                          : B32       : gnd    :                   :         :           :                
+GXB_GND                      : C1        :        :                   :         :           :                
+GXB_GND                      : C2        :        :                   :         :           :                
+GXB_GND                      : C3        :        :                   :         :           :                
+GXB_GND                      : C4        :        :                   :         :           :                
+GXB_GND                      : C5        :        :                   :         :           :                
+GXB_GND                      : C6        :        :                   :         :           :                
+GXB_GND                      : C7        :        :                   :         :           :                
+GXB_GND                      : C8        :        :                   :         :           :                
+GXB_GND                      : C9        :        :                   :         :           :                
+GXB_GND                      : C10       :        :                   :         :           :                
+GXB_GND                      : C11       :        :                   :         :           :                
+GXB_GND                      : C12       :        :                   :         :           :                
+GND                          : C13       : gnd    :                   :         :           :                
+RESERVED_INPUT               : C14       :        :                   :         : 4         :                
+RESERVED_INPUT               : C15       :        :                   :         : 4         :                
+RESERVED_INPUT               : C16       :        :                   :         : 4         :                
+RESERVED_INPUT               : C17       :        :                   :         : 9         :                
+RESERVED_INPUT               : C18       :        :                   :         : 10        :                
+GND+                         : C19       :        :                   :         : 3         :                
+RESERVED_INPUT               : C20       :        :                   :         : 3         :                
+RESERVED_INPUT               : C21       :        :                   :         : 3         :                
+RESERVED_INPUT               : C22       :        :                   :         : 3         :                
+RESERVED_INPUT               : C23       :        :                   :         : 3         :                
+RESERVED_INPUT               : C24       :        :                   :         : 3         :                
+RESERVED_INPUT               : C25       :        :                   :         : 3         :                
+RESERVED_INPUT               : C26       :        :                   :         : 3         :                
+RESERVED_INPUT               : C27       :        :                   :         : 3         :                
+RESERVED_INPUT               : C28       :        :                   :         : 3         :                
+RESERVED_INPUT               : C29       :        :                   :         : 3         :                
+RESERVED_INPUT               : C30       :        :                   :         : 3         :                
+RESERVED_INPUT               : C31       :        :                   :         : 3         :                
+VCCIO2                       : C32       : power  :                   : 3.3V    : 2         :                
+GXB_VCC*                     : D1        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : D2        :        :                   :         : 14        :                
+GXB_GND                      : D3        :        :                   :         :           :                
+GXB_VCC*                     : D4        :        :                   : 1.5V    : 14        :                
+GXB_GND                      : D5        :        :                   :         :           :                
+GXB_VCC*                     : D6        :        :                   : 1.5V    : 13        :                
+GXB_GND                      : D7        :        :                   :         :           :                
+GXB_VCC*                     : D8        :        :                   : 1.5V    : 13        :                
+GXB_GND                      : D9        :        :                   :         :           :                
+GXB_VCC*                     : D10       :        :                   : 1.5V    : 13        :                
+GXB_GND                      : D11       :        :                   :         :           :                
+GXB_VCC*                     : D12       :        :                   : 1.5V    : 13        :                
+GND                          : D13       : gnd    :                   :         :           :                
+RESERVED_INPUT               : D14       :        :                   :         : 4         :                
+RESERVED_INPUT               : D15       :        :                   :         : 4         :                
+GND+                         : D16       :        :                   :         : 4         :                
+RESERVED_INPUT               : D17       :        :                   :         : 9         :                
+RESERVED_INPUT               : D18       :        :                   :         : 10        :                
+RESERVED_INPUT               : D19       :        :                   :         : 3         :                
+RESERVED_INPUT               : D20       :        :                   :         : 3         :                
+RESERVED_INPUT               : D21       :        :                   :         : 3         :                
+RESERVED_INPUT               : D22       :        :                   :         : 3         :                
+RESERVED_INPUT               : D23       :        :                   :         : 3         :                
+RESERVED_INPUT               : D24       :        :                   :         : 3         :                
+RESERVED_INPUT               : D25       :        :                   :         : 3         :                
+RESERVED_INPUT               : D26       :        :                   :         : 3         :                
+RESERVED_INPUT               : D27       :        :                   :         : 3         :                
+led[1]                       : D28       : output : LVTTL             :         : 3         : Y              
+led[4]                       : D29       : output : LVTTL             :         : 3         : Y              
+RESERVED_INPUT               : D30       :        :                   :         : 3         :                
+NC                           : D31       :        :                   :         :           :                
+NC                           : D32       :        :                   :         :           :                
+GXB_GND                      : E1        :        :                   :         :           :                
+GXB_GND                      : E2        :        :                   :         :           :                
+GXB_GND                      : E3        :        :                   :         :           :                
+GXB_GND*                     : E4        :        :                   :         : 14        :                
+GXB_GND                      : E5        :        :                   :         :           :                
+GXB_GND*                     : E6        :        :                   :         : 13        :                
+GXB_GND                      : E7        :        :                   :         :           :                
+GXB_GND*                     : E8        :        :                   :         : 13        :                
+GXB_GND                      : E9        :        :                   :         :           :                
+GXB_GND*                     : E10       :        :                   :         : 13        :                
+GXB_GND                      : E11       :        :                   :         :           :                
+GXB_GND*                     : E12       :        :                   :         : 13        :                
+GND                          : E13       : gnd    :                   :         :           :                
+RESERVED_INPUT               : E14       :        :                   :         : 4         :                
+RESERVED_INPUT               : E15       :        :                   :         : 4         :                
+RESERVED_INPUT               : E16       :        :                   :         : 4         :                
+RESERVED_INPUT               : E17       :        :                   :         : 9         :                
+RESERVED_INPUT               : E18       :        :                   :         : 9         :                
+RESERVED_INPUT               : E19       :        :                   :         : 3         :                
+RESERVED_INPUT               : E20       :        :                   :         : 3         :                
+RESERVED_INPUT               : E21       :        :                   :         : 3         :                
+RESERVED_INPUT               : E22       :        :                   :         : 3         :                
+RESERVED_INPUT               : E23       :        :                   :         : 3         :                
+RESERVED_INPUT               : E24       :        :                   :         : 3         :                
+RESERVED_INPUT               : E25       :        :                   :         : 3         :                
+led[2]                       : E26       : output : LVTTL             :         : 3         : Y              
+RESERVED_INPUT               : E27       :        :                   :         : 3         :                
+RESERVED_INPUT               : E28       :        :                   :         : 3         :                
+RESERVED_INPUT               : E29       :        :                   :         : 3         :                
+RESERVED_INPUT               : E30       :        :                   :         : 3         :                
+GND+                         : E31       :        :                   :         : 2         :                
+GND+                         : E32       :        :                   :         : 2         :                
+GXB_VCC*                     : F1        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : F2        :        :                   :         : 14        :                
+GXB_GND                      : F3        :        :                   :         :           :                
+GXB_GND                      : F4        :        :                   :         :           :                
+GXB_GND                      : F5        :        :                   :         :           :                
+GXB_GND                      : F6        :        :                   :         :           :                
+GND                          : F7        : gnd    :                   :         :           :                
+GND                          : F8        : gnd    :                   :         :           :                
+VCCINT                       : F9        : power  :                   : 1.5V    :           :                
+GND                          : F10       : gnd    :                   :         :           :                
+VCCINT                       : F11       : power  :                   : 1.5V    :           :                
+GND                          : F12       : gnd    :                   :         :           :                
+VCCINT                       : F13       : power  :                   : 1.5V    :           :                
+RESERVED_INPUT               : F14       :        :                   :         : 4         :                
+RESERVED_INPUT               : F15       :        :                   :         : 4         :                
+GND+                         : F16       :        :                   :         : 4         :                
+RESERVED_INPUT               : F17       :        :                   :         : 9         :                
+RESERVED_INPUT               : F18       :        :                   :         : 9         :                
+RESERVED_INPUT               : F19       :        :                   :         : 3         :                
+RESERVED_INPUT               : F20       :        :                   :         : 3         :                
+~DATA7~ / RESERVED_INPUT     : F21       : input  : LVTTL             :         : 3         : N              
+RESERVED_INPUT               : F22       :        :                   :         : 3         :                
+RESERVED_INPUT               : F23       :        :                   :         : 3         :                
+RESERVED_INPUT               : F24       :        :                   :         : 3         :                
+RESERVED_INPUT               : F25       :        :                   :         : 3         :                
+RESERVED_INPUT               : F26       :        :                   :         : 3         :                
+RESERVED_INPUT               : F27       :        :                   :         : 3         :                
+RESERVED_INPUT               : F28       :        :                   :         : 3         :                
+RESERVED_INPUT               : F29       :        :                   :         : 3         :                
+RESERVED_INPUT               : F30       :        :                   :         : 3         :                
+GND+                         : F31       :        :                   :         : 2         :                
+GND+                         : F32       :        :                   :         : 2         :                
+GXB_GND                      : G1        :        :                   :         :           :                
+GXB_GND                      : G2        :        :                   :         :           :                
+GXB_GND                      : G3        :        :                   :         :           :                
+GXB_VCC*                     : G4        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : G5        :        :                   :         : 14        :                
+GXB_GND                      : G6        :        :                   :         :           :                
+VCCIO4                       : G7        : power  :                   : 3.3V    : 4         :                
+RESERVED_INPUT               : G8        :        :                   :         : 4         :                
+RESERVED_INPUT               : G9        :        :                   :         : 4         :                
+RESERVED_INPUT               : G10       :        :                   :         : 4         :                
+RESERVED_INPUT               : G11       :        :                   :         : 4         :                
+RESERVED_INPUT               : G12       :        :                   :         : 4         :                
+RESERVED_INPUT               : G13       :        :                   :         : 4         :                
+reset_n                      : G14       : input  : LVTTL             :         : 4         : Y              
+RESERVED_INPUT               : G15       :        :                   :         : 4         :                
+TMS                          : G16       : input  :                   :         : 4         :                
+RESERVED_INPUT               : G17       :        :                   :         : 4         :                
+RESERVED_INPUT               : G18       :        :                   :         : 4         :                
+~nWS~ / RESERVED_INPUT       : G19       : input  : LVTTL             :         : 4         : N              
+~DATA4~ / RESERVED_INPUT     : G20       : input  : LVTTL             :         : 3         : N              
+RESERVED_INPUT               : G21       :        :                   :         : 3         :                
+RESERVED_INPUT               : G22       :        :                   :         : 3         :                
+led[0]                       : G23       : output : LVTTL             :         : 3         : Y              
+led[3]                       : G24       : output : LVTTL             :         : 3         : Y              
+mk2069_clrn                  : G25       : output : LVTTL             :         : 2         : Y              
+mk2069_ld                    : G26       : input  : LVTTL             :         : 2         : Y              
+RESERVED_INPUT               : G27       :        :                   :         : 2         :                
+RESERVED_INPUT               : G28       :        :                   :         : 2         :                
+GND+                         : G29       :        :                   :         : 2         :                
+GND+                         : G30       :        :                   :         : 2         :                
+GND+                         : G31       :        :                   :         : 2         :                
+GND+                         : G32       :        :                   :         : 2         :                
+GXB_VCC*                     : H1        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : H2        :        :                   :         : 14        :                
+GXB_GND                      : H3        :        :                   :         :           :                
+GXB_GND                      : H4        :        :                   :         :           :                
+GXB_GND                      : H5        :        :                   :         :           :                
+GXB_GND                      : H6        :        :                   :         :           :                
+RESERVED_INPUT               : H7        :        :                   :         : 4         :                
+RESERVED_INPUT               : H8        :        :                   :         : 4         :                
+RESERVED_INPUT               : H9        :        :                   :         : 4         :                
+RESERVED_INPUT               : H10       :        :                   :         : 4         :                
+RESERVED_INPUT               : H11       :        :                   :         : 4         :                
+RESERVED_INPUT               : H12       :        :                   :         : 4         :                
+RESERVED_INPUT               : H13       :        :                   :         : 4         :                
+RESERVED_INPUT               : H14       :        :                   :         : 4         :                
+RESERVED_INPUT               : H15       :        :                   :         : 4         :                
+TDI                          : H16       : input  :                   :         : 4         :                
+~DATA0~ / RESERVED_INPUT     : H17       : input  : LVTTL             :         : 4         : N              
+~DATA1~ / RESERVED_INPUT     : H18       : input  : LVTTL             :         : 4         : N              
+RESERVED_INPUT               : H19       :        :                   :         : 4         :                
+~DATA5~ / RESERVED_INPUT     : H20       : input  : LVTTL             :         : 3         : N              
+RESERVED_INPUT               : H21       :        :                   :         : 3         :                
+RESERVED_INPUT               : H22       :        :                   :         : 3         :                
+RESERVED_INPUT               : H23       :        :                   :         : 3         :                
+ics660_sel[1]                : H24       : output : LVTTL             :         : 2         : Y              
+ics660_sel[0]                : H25       : output : LVTTL             :         : 2         : Y              
+ics660_sel[3]                : H26       : output : LVTTL             :         : 2         : Y              
+ics660_sel[2]                : H27       : output : LVTTL             :         : 2         : Y              
+RESERVED_INPUT               : H28       :        :                   :         : 2         :                
+GND+                         : H29       :        :                   :         : 2         :                
+GND+                         : H30       :        :                   :         : 2         :                
+GND+                         : H31       :        :                   :         : 2         :                
+GND+                         : H32       :        :                   :         : 2         :                
+GXB_GND                      : J1        :        :                   :         :           :                
+GXB_GND                      : J2        :        :                   :         :           :                
+GXB_GND                      : J3        :        :                   :         :           :                
+GXB_VCC*                     : J4        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : J5        :        :                   :         : 14        :                
+GXB_GND                      : J6        :        :                   :         :           :                
+RREFB13                      : J7        :        :                   :         :           :                
+RESERVED_INPUT               : J8        :        :                   :         : 4         :                
+RESERVED_INPUT               : J9        :        :                   :         : 4         :                
+RESERVED_INPUT               : J10       :        :                   :         : 4         :                
+RESERVED_INPUT               : J11       :        :                   :         : 4         :                
+RESERVED_INPUT               : J12       :        :                   :         : 4         :                
+RESERVED_INPUT               : J13       :        :                   :         : 4         :                
+RESERVED_INPUT               : J14       :        :                   :         : 4         :                
+TRST                         : J15       : input  :                   :         : 4         :                
+TDO                          : J16       : output :                   :         : 4         :                
+NC                           : J17       :        :                   :         :           :                
+RESERVED_INPUT               : J18       :        :                   :         : 4         :                
+~DATA3~ / RESERVED_INPUT     : J19       : input  : LVTTL             :         : 4         : N              
+DCLK                         : J20       :        :                   :         : 3         :                
+~DATA6~ / RESERVED_INPUT     : J21       : input  : LVTTL             :         : 3         : N              
+led[5]                       : J22       : output : LVTTL             :         : 3         : Y              
+RESERVED_INPUT               : J23       :        :                   :         : 3         :                
+mk2069_fv[11]                : J24       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[10]                : J25       : output : LVTTL             :         : 2         : Y              
+NC                           : J26       :        :                   :         :           :                
+NC                           : J27       :        :                   :         :           :                
+pll_locked                   : J28       : output : LVTTL             :         : 2         : N              
+GND+                         : J29       :        :                   :         : 2         :                
+GND+                         : J30       :        :                   :         : 2         :                
+GND+                         : J31       :        :                   :         : 2         :                
+GND+                         : J32       :        :                   :         : 2         :                
+GXB_VCC*                     : K1        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : K2        :        :                   :         : 14        :                
+GXB_GND                      : K3        :        :                   :         :           :                
+GXB_GND                      : K4        :        :                   :         :           :                
+GXB_GND                      : K5        :        :                   :         :           :                
+VCCG_B13                     : K6        : power  :                   : 1.5V    : 13        :                
+RESERVED_INPUT               : K7        :        :                   :         : 4         :                
+RESERVED_INPUT               : K8        :        :                   :         : 4         :                
+RESERVED_INPUT               : K9        :        :                   :         : 4         :                
+RESERVED_INPUT               : K10       :        :                   :         : 4         :                
+RESERVED_INPUT               : K11       :        :                   :         : 4         :                
+RESERVED_INPUT               : K12       :        :                   :         : 4         :                
+RESERVED_INPUT               : K13       :        :                   :         : 4         :                
+RESERVED_INPUT               : K14       :        :                   :         : 4         :                
+TCK                          : K15       : input  :                   :         : 4         :                
+NC                           : K16       :        :                   :         :           :                
+VCCG_PLL5                    : K17       : power  :                   : 1.5V    : 1         :                
+VCC_PLL5_OUTA                : K18       : power  :                   : 3.3V    : 9         :                
+RESERVED_INPUT               : K19       :        :                   :         : 4         :                
+nCONFIG                      : K20       :        :                   :         : 3         :                
+CONF_DONE                    : K21       :        :                   :         : 3         :                
+GND                          : K22       :        :                   :         :           :                
+RESERVED_INPUT               : K23       :        :                   :         : 3         :                
+mk2069_fv[9]                 : K24       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[8]                 : K25       : output : LVTTL             :         : 2         : Y              
+NC                           : K26       :        :                   :         :           :                
+NC                           : K27       :        :                   :         :           :                
+mk2069_sv[0]                 : K28       : output : LVTTL             :         : 2         : Y              
+GND+                         : K29       :        :                   :         : 2         :                
+GND+                         : K30       :        :                   :         : 2         :                
+GND+                         : K31       :        :                   :         : 2         :                
+GND+                         : K32       :        :                   :         : 2         :                
+GXB_GND                      : L1        :        :                   :         :           :                
+GXB_GND                      : L2        :        :                   :         :           :                
+GXB_GND                      : L3        :        :                   :         :           :                
+GXB_VCC*                     : L4        :        :                   : 1.5V    : 14        :                
+GXB_GND*                     : L5        :        :                   :         : 14        :                
+GND                          : L6        : gnd    :                   :         :           :                
+RREFB14                      : L7        :        :                   :         :           :                
+RESERVED_INPUT               : L8        :        :                   :         : 4         :                
+RESERVED_INPUT               : L9        :        :                   :         : 4         :                
+RESERVED_INPUT               : L10       :        :                   :         : 4         :                
+RESERVED_INPUT               : L11       :        :                   :         : 4         :                
+RESERVED_INPUT               : L12       :        :                   :         : 4         :                
+RESERVED_INPUT               : L13       :        :                   :         : 4         :                
+RESERVED_INPUT               : L14       :        :                   :         : 4         :                
+RESERVED_INPUT               : L15       :        :                   :         : 4         :                
+NC                           : L16       :        :                   :         :           :                
+GNDA_PLL5                    : L17       : gnd    :                   :         :           :                
+VCCA_PLL5                    : L18       : power  :                   : 1.5V    :           :                
+~DATA2~ / RESERVED_INPUT     : L19       : input  : LVTTL             :         : 4         : N              
+TEMPDIODEn                   : L20       :        :                   :         :           :                
+TEMPDIODEp                   : L21       :        :                   :         :           :                
+nSTATUS                      : L22       :        :                   :         : 3         :                
+led[6]                       : L23       : output : LVTTL             :         : 3         : Y              
+mk2069_fv[7]                 : L24       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[6]                 : L25       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[5]                 : L26       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[4]                 : L27       : output : LVTTL             :         : 2         : Y              
+mk2069_sv[1]                 : L28       : output : LVTTL             :         : 2         : Y              
+GND+                         : L29       :        :                   :         : 2         :                
+GND+                         : L30       :        :                   :         : 2         :                
+GND+                         : L31       :        :                   :         : 2         :                
+GND+                         : L32       :        :                   :         : 2         :                
+NC                           : M1        :        :                   :         :           :                
+NC                           : M2        :        :                   :         :           :                
+GXB_GND                      : M3        :        :                   :         :           :                
+GXB_GND                      : M4        :        :                   :         :           :                
+GXB_GND                      : M5        :        :                   :         :           :                
+VCCA_B13                     : M6        : power  :                   : 3.3V    : 13        :                
+VCCT_B13                     : M7        : power  :                   : 1.5V    : 13        :                
+VCCR_B13                     : M8        : power  :                   : 1.5V    : 13        :                
+VCCP_B13                     : M9        : power  :                   : 1.5V    : 13        :                
+RESERVED_INPUT               : M10       :        :                   :         : 4         :                
+RESERVED_INPUT               : M11       :        :                   :         : 4         :                
+RESERVED_INPUT               : M12       :        :                   :         : 4         :                
+RESERVED_INPUT               : M13       :        :                   :         : 4         :                
+RESERVED_INPUT               : M14       :        :                   :         : 4         :                
+RESERVED_INPUT               : M15       :        :                   :         : 4         :                
+NC                           : M16       :        :                   :         :           :                
+GNDG_PLL5                    : M17       : gnd    :                   :         :           :                
+VCC_PLL5_OUTB                : M18       : power  :                   : 3.3V    : 10        :                
+GND                          : M19       :        :                   :         :           :                
+GND                          : M20       :        :                   :         :           :                
+GND                          : M21       :        :                   :         :           :                
+NC                           : M22       :        :                   :         :           :                
+RESERVED_INPUT               : M23       :        :                   :         : 3         :                
+GND                          : M24       :        :                   :         :           :                
+mk2069_fv[3]                 : M25       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[2]                 : M26       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[1]                 : M27       : output : LVTTL             :         : 2         : Y              
+mk2069_fv[0]                 : M28       : output : LVTTL             :         : 2         : Y              
+GND+                         : M29       :        :                   :         : 2         :                
+GND+                         : M30       :        :                   :         : 2         :                
+GND+                         : M31       :        :                   :         : 2         :                
+GND+                         : M32       :        :                   :         : 2         :                
+GXB_GND                      : N1        :        :                   :         :           :                
+GXB_GND                      : N2        :        :                   :         :           :                
+GXB_GND                      : N3        :        :                   :         :           :                
+NC                           : N4        :        :                   :         :           :                
+NC                           : N5        :        :                   :         :           :                
+VCCG_B14                     : N6        : power  :                   : 1.5V    : 14        :                
+VCCT_B13                     : N7        : power  :                   : 1.5V    : 13        :                
+VCCR_B13                     : N8        : power  :                   : 1.5V    : 13        :                
+VCCP_B13                     : N9        : power  :                   : 1.5V    : 13        :                
+RESERVED_INPUT               : N10       :        :                   :         : 4         :                
+RESERVED_INPUT               : N11       :        :                   :         : 4         :                
+GND                          : N12       :        :                   :         :           :                
+GND                          : N13       :        :                   :         :           :                
+RESERVED_INPUT               : N14       :        :                   :         : 4         :                
+GND                          : N15       :        :                   :         :           :                
+NC                           : N16       :        :                   :         :           :                
+RESERVED_INPUT               : N17       :        :                   :         : 4         :                
+RESERVED_INPUT               : N18       :        :                   :         : 4         :                
+VCCIO3                       : N19       : power  :                   : 3.3V    : 3         :                
+GND                          : N20       : gnd    :                   :         :           :                
+VCCIO3                       : N21       : power  :                   : 3.3V    : 3         :                
+GND                          : N22       : gnd    :                   :         :           :                
+VCCIO2                       : N23       : power  :                   : 3.3V    : 2         :                
+GND                          : N24       : gnd    :                   :         :           :                
+mk2069_rv[11]                : N25       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[10]                : N26       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[9]                 : N27       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[8]                 : N28       : output : LVTTL             :         : 2         : Y              
+GND+                         : N29       :        :                   :         : 2         :                
+GND+                         : N30       :        :                   :         : 2         :                
+GND+                         : N31       :        :                   :         : 2         :                
+GND+                         : N32       :        :                   :         : 2         :                
+NC                           : P1        :        :                   :         :           :                
+NC                           : P2        :        :                   :         :           :                
+GXB_GND                      : P3        :        :                   :         :           :                
+GXB_GND                      : P4        :        :                   :         :           :                
+GXB_GND                      : P5        :        :                   :         :           :                
+GND                          : P6        : gnd    :                   :         :           :                
+VCCT_B14                     : P7        : power  :                   : 1.5V    : 14        :                
+VCCR_B14                     : P8        : power  :                   : 1.5V    : 14        :                
+VCCP_B14                     : P9        : power  :                   : 1.5V    : 14        :                
+RESERVED_INPUT               : P10       :        :                   :         : 4         :                
+RESERVED_INPUT               : P11       :        :                   :         : 4         :                
+RESERVED_INPUT               : P12       :        :                   :         : 4         :                
+RESERVED_INPUT               : P13       :        :                   :         : 4         :                
+RESERVED_INPUT               : P14       :        :                   :         : 4         :                
+VCCINT                       : P15       : power  :                   : 1.5V    :           :                
+GND                          : P16       : gnd    :                   :         :           :                
+VCCINT                       : P17       : power  :                   : 1.5V    :           :                
+GND                          : P18       : gnd    :                   :         :           :                
+VCCINT                       : P19       : power  :                   : 1.5V    :           :                
+VCCINT                       : P20       : power  :                   : 1.5V    :           :                
+VCCINT                       : P21       : power  :                   : 1.5V    :           :                
+VCCINT                       : P22       : power  :                   : 1.5V    :           :                
+GND                          : P23       :        :                   :         :           :                
+mk2069_rv[5]                 : P24       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[7]                 : P25       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[6]                 : P26       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[3]                 : P27       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[2]                 : P28       : output : LVTTL             :         : 2         : Y              
+GND+                         : P29       :        :                   :         : 2         :                
+GND+                         : P30       :        :                   :         : 2         :                
+GND+                         : P31       :        :                   :         : 2         :                
+GND                          : P32       : gnd    :                   :         :           :                
+GXB_GND                      : R1        :        :                   :         :           :                
+GXB_GND                      : R2        :        :                   :         :           :                
+GXB_GND                      : R3        :        :                   :         :           :                
+NC                           : R4        :        :                   :         :           :                
+NC                           : R5        :        :                   :         :           :                
+VCCA_B14                     : R6        : power  :                   : 3.3V    : 14        :                
+VCCT_B14                     : R7        : power  :                   : 1.5V    : 14        :                
+VCCR_B14                     : R8        : power  :                   : 1.5V    : 14        :                
+VCCP_B14                     : R9        : power  :                   : 1.5V    : 14        :                
+RESERVED_INPUT               : R10       :        :                   :         : 4         :                
+RESERVED_INPUT               : R11       :        :                   :         : 4         :                
+RESERVED_INPUT               : R12       :        :                   :         : 4         :                
+RESERVED_INPUT               : R13       :        :                   :         : 4         :                
+RESERVED_INPUT               : R14       :        :                   :         : 4         :                
+VCCINT                       : R15       : power  :                   : 1.5V    :           :                
+VCCINT                       : R16       : power  :                   : 1.5V    :           :                
+GND                          : R17       : gnd    :                   :         :           :                
+VCCINT                       : R18       : power  :                   : 1.5V    :           :                
+GND                          : R19       : gnd    :                   :         :           :                
+VCCINT                       : R20       : power  :                   : 1.5V    :           :                
+VCCINT                       : R21       : power  :                   : 1.5V    :           :                
+VCCINT                       : R22       : power  :                   : 1.5V    :           :                
+NC                           : R23       :        :                   :         :           :                
+mk2069_rv[4]                 : R24       : output : LVTTL             :         : 2         : Y              
+RESERVED_INPUT               : R25       :        :                   :         : 2         :                
+RESERVED_INPUT               : R26       :        :                   :         : 2         :                
+mk2069_rv[1]                 : R27       : output : LVTTL             :         : 2         : Y              
+mk2069_rv[0]                 : R28       : output : LVTTL             :         : 2         : Y              
+GND+                         : R29       :        :                   :         : 2         :                
+GND+                         : R30       :        :                   :         : 2         :                
+GND+                         : R31       :        :                   :         : 2         :                
+VCCIO2                       : R32       : power  :                   : 3.3V    : 2         :                
+NC                           : T1        :        :                   :         :           :                
+NC                           : T2        :        :                   :         :           :                
+GXB_GND                      : T3        :        :                   :         :           :                
+GXB_GND                      : T4        :        :                   :         :           :                
+GXB_GND                      : T5        :        :                   :         :           :                
+NC                           : T6        :        :                   :         :           :                
+NC                           : T7        :        :                   :         :           :                
+RREFB15                      : T8        :        :                   :         :           :                
+VCCINT                       : T9        : power  :                   : 1.5V    :           :                
+GND                          : T10       : gnd    :                   :         :           :                
+VCCIO4                       : T11       : power  :                   : 3.3V    : 4         :                
+RESERVED_INPUT               : T12       :        :                   :         : 4         :                
+RESERVED_INPUT               : T13       :        :                   :         : 4         :                
+RESERVED_INPUT               : T14       :        :                   :         : 4         :                
+VCCINT                       : T15       : power  :                   : 1.5V    :           :                
+GND                          : T16       : gnd    :                   :         :           :                
+VCCINT                       : T17       : power  :                   : 1.5V    :           :                
+GND                          : T18       : gnd    :                   :         :           :                
+VCCINT                       : T19       : power  :                   : 1.5V    :           :                
+GND                          : T20       : gnd    :                   :         :           :                
+VCCINT                       : T21       : power  :                   : 1.5V    :           :                
+GND                          : T22       : gnd    :                   :         :           :                
+NC                           : T23       :        :                   :         :           :                
+VCCIO2                       : T24       : power  :                   : 3.3V    : 2         :                
+VCCG_PLL1                    : T25       : power  :                   : 1.5V    : 1         :                
+GNDG_PLL1                    : T26       : gnd    :                   :         :           :                
+VCCA_PLL1                    : T27       : power  :                   : 1.5V    :           :                
+GNDA_PLL1                    : T28       : gnd    :                   :         :           :                
+GND+                         : T29       :        :                   :         : 2         :                
+RESERVED_INPUT               : T30       :        :                   :         : 2         :                
+vcxo_out                     : T31       : input  : LVTTL             :         : 2         : Y              
+GND+                         : T32       :        :                   :         : 2         :                
+GXB_GND                      : U1        :        :                   :         :           :                
+GXB_GND                      : U2        :        :                   :         :           :                
+GXB_GND                      : U3        :        :                   :         :           :                
+NC                           : U4        :        :                   :         :           :                
+NC                           : U5        :        :                   :         :           :                
+NC                           : U6        :        :                   :         :           :                
+NC                           : U7        :        :                   :         :           :                
+NC                           : U8        :        :                   :         :           :                
+NC                           : U9        :        :                   :         :           :                
+GND                          : U10       : gnd    :                   :         :           :                
+VCCIO7                       : U11       : power  :                   : 3.3V    : 7         :                
+RESERVED_INPUT               : U12       :        :                   :         : 4         :                
+RESERVED_INPUT               : U13       :        :                   :         : 7         :                
+RESERVED_INPUT               : U14       :        :                   :         : 7         :                
+VCCINT                       : U15       : power  :                   : 1.5V    :           :                
+VCCINT                       : U16       : power  :                   : 1.5V    :           :                
+GND                          : U17       : gnd    :                   :         :           :                
+VCCINT                       : U18       : power  :                   : 1.5V    :           :                
+GND                          : U19       : gnd    :                   :         :           :                
+VCCINT                       : U20       : power  :                   : 1.5V    :           :                
+VCCINT                       : U21       : power  :                   : 1.5V    :           :                
+GND                          : U22       : gnd    :                   :         :           :                
+VCCIO1                       : U23       : power  :                   : 3.3V    : 1         :                
+NC                           : U24       :        :                   :         :           :                
+VCCG_PLL2                    : U25       : power  :                   : 1.5V    : 1         :                
+GNDG_PLL2                    : U26       : gnd    :                   :         :           :                
+VCCA_PLL2                    : U27       : power  :                   : 1.5V    :           :                
+GNDA_PLL2                    : U28       : gnd    :                   :         :           :                
+GND+                         : U29       :        :                   :         : 1         :                
+RESERVED_INPUT               : U30       :        :                   :         : 1         :                
+GND+                         : U31       :        :                   :         : 1         :                
+GND+                         : U32       :        :                   :         : 1         :                
+NC                           : V1        :        :                   :         :           :                
+NC                           : V2        :        :                   :         :           :                
+GXB_GND                      : V3        :        :                   :         :           :                
+GXB_GND                      : V4        :        :                   :         :           :                
+GXB_GND                      : V5        :        :                   :         :           :                
+NC                           : V6        :        :                   :         :           :                
+NC                           : V7        :        :                   :         :           :                
+NC                           : V8        :        :                   :         :           :                
+NC                           : V9        :        :                   :         :           :                
+RESERVED_INPUT               : V10       :        :                   :         : 7         :                
+RESERVED_INPUT               : V11       :        :                   :         : 7         :                
+RESERVED_INPUT               : V12       :        :                   :         : 7         :                
+RESERVED_INPUT               : V13       :        :                   :         : 7         :                
+RESERVED_INPUT               : V14       :        :                   :         : 7         :                
+VCCINT                       : V15       : power  :                   : 1.5V    :           :                
+GND                          : V16       : gnd    :                   :         :           :                
+VCCINT                       : V17       : power  :                   : 1.5V    :           :                
+GND                          : V18       : gnd    :                   :         :           :                
+VCCINT                       : V19       : power  :                   : 1.5V    :           :                
+GND                          : V20       : gnd    :                   :         :           :                
+VCCINT                       : V21       : power  :                   : 1.5V    :           :                
+VCCINT                       : V22       : power  :                   : 1.5V    :           :                
+GND                          : V23       :        :                   :         :           :                
+RESERVED_INPUT               : V24       :        :                   :         : 1         :                
+RESERVED_INPUT               : V25       :        :                   :         : 1         :                
+RESERVED_INPUT               : V26       :        :                   :         : 1         :                
+rxclk_out                    : V27       : output : LVTTL             :         : 1         : Y              
+RESERVED_INPUT               : V28       :        :                   :         : 1         :                
+GND+                         : V29       :        :                   :         : 1         :                
+GND+                         : V30       :        :                   :         : 1         :                
+GND+                         : V31       :        :                   :         : 1         :                
+VCCIO1                       : V32       : power  :                   : 3.3V    : 1         :                
+GXB_GND                      : W1        :        :                   :         :           :                
+GXB_GND                      : W2        :        :                   :         :           :                
+GXB_GND                      : W3        :        :                   :         :           :                
+NC                           : W4        :        :                   :         :           :                
+NC                           : W5        :        :                   :         :           :                
+VCCG_B15                     : W6        : power  :                   : 1.5V    : 15        :                
+VCCT_B15                     : W7        : power  :                   : 1.5V    : 15        :                
+VCCR_B15                     : W8        : power  :                   : 1.5V    : 15        :                
+VCCP_B15                     : W9        : power  :                   : 1.5V    : 15        :                
+RESERVED_INPUT               : W10       :        :                   :         : 7         :                
+RESERVED_INPUT               : W11       :        :                   :         : 7         :                
+RESERVED_INPUT               : W12       :        :                   :         : 7         :                
+RESERVED_INPUT               : W13       :        :                   :         : 7         :                
+RESERVED_INPUT               : W14       :        :                   :         : 7         :                
+VCCINT                       : W15       : power  :                   : 1.5V    :           :                
+VCCINT                       : W16       : power  :                   : 1.5V    :           :                
+GND                          : W17       : gnd    :                   :         :           :                
+VCCINT                       : W18       : power  :                   : 1.5V    :           :                
+GND                          : W19       : gnd    :                   :         :           :                
+VCCINT                       : W20       : power  :                   : 1.5V    :           :                
+VCCINT                       : W21       : power  :                   : 1.5V    :           :                
+VCCINT                       : W22       : power  :                   : 1.5V    :           :                
+GND                          : W23       :        :                   :         :           :                
+RESERVED_INPUT               : W24       :        :                   :         : 1         :                
+RESERVED_INPUT               : W25       :        :                   :         : 1         :                
+RESERVED_INPUT               : W26       :        :                   :         : 1         :                
+RESERVED_INPUT               : W27       :        :                   :         : 1         :                
+RESERVED_INPUT               : W28       :        :                   :         : 1         :                
+GND+                         : W29       :        :                   :         : 1         :                
+GND+                         : W30       :        :                   :         : 1         :                
+GND+                         : W31       :        :                   :         : 1         :                
+GND                          : W32       : gnd    :                   :         :           :                
+NC                           : Y1        :        :                   :         :           :                
+NC                           : Y2        :        :                   :         :           :                
+GXB_GND                      : Y3        :        :                   :         :           :                
+GXB_GND                      : Y4        :        :                   :         :           :                
+GXB_GND                      : Y5        :        :                   :         :           :                
+GND                          : Y6        : gnd    :                   :         :           :                
+VCCT_B15                     : Y7        : power  :                   : 1.5V    : 15        :                
+VCCR_B15                     : Y8        : power  :                   : 1.5V    : 15        :                
+VCCP_B15                     : Y9        : power  :                   : 1.5V    : 15        :                
+RESERVED_INPUT               : Y10       :        :                   :         : 7         :                
+RESERVED_INPUT               : Y11       :        :                   :         : 7         :                
+NC                           : Y12       :        :                   :         :           :                
+GND                          : Y13       :        :                   :         :           :                
+RESERVED_INPUT               : Y14       :        :                   :         : 7         :                
+GND                          : Y15       :        :                   :         :           :                
+GND                          : Y16       :        :                   :         :           :                
+RESERVED_INPUT               : Y17       :        :                   :         : 7         :                
+RESERVED_INPUT               : Y18       :        :                   :         : 7         :                
+VCCIO8                       : Y19       : power  :                   : 3.3V    : 8         :                
+GND                          : Y20       : gnd    :                   :         :           :                
+VCCIO8                       : Y21       : power  :                   : 3.3V    : 8         :                
+GND                          : Y22       : gnd    :                   :         :           :                
+VCCIO1                       : Y23       : power  :                   : 3.3V    : 1         :                
+GND                          : Y24       : gnd    :                   :         :           :                
+RESERVED_INPUT               : Y25       :        :                   :         : 1         :                
+RESERVED_INPUT               : Y26       :        :                   :         : 1         :                
+RESERVED_INPUT               : Y27       :        :                   :         : 1         :                
+RESERVED_INPUT               : Y28       :        :                   :         : 1         :                
+GND+                         : Y29       :        :                   :         : 1         :                
+GND+                         : Y30       :        :                   :         : 1         :                
+GND+                         : Y31       :        :                   :         : 1         :                
+GND+                         : Y32       :        :                   :         : 1         :                

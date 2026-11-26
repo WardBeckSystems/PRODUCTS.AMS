@@ -1,0 +1,62 @@
+
+FPGA registers written by software:
+----------------------------------
+
+CONTROL
+0x09 control_status [ 7,6,5,4,3,2,1,update_done]
+	update_done: generally used to indicate update done upon restart
+		     0 - atmel is still update control block
+		     1 - atmel has completed updating the control block
+
+DTS
+0x06 - dts_upmix [7,6,5,4,3,2,1,input_mode]
+		input_mode: 0 - 2 channel input to daughter board
+		    	    1 - 5.1 channel input to daughter board
+EGRESS VIDEO
+0x04 - video_xlnx_hdemb [groups_enabled[7:4], line_std_xlnx[3:0]]
+	groups_enabled[7:4]: 0001 - 1 group enabled
+			     0011 - 2 groups enabled
+			     0111 - 3 groups enabled
+			     1111 - 4 groups enabled
+
+
+INGRESS AUDIO
+0x05 - audio_present [7,6,5,4,group4 present, group3 present, group2 present, group 1 present]				
+0x07 - audio_present_sd [ ch8, ch7, ch6, ch5, ch4, ch3, ch2, ch1]
+0x08 - audio_present_sd [ ch16, ch15, ch14, ch13, ch12, ch11, ch10, ch9]
+
+
+
+0x0D - fpga mode loopback/normal
+0x0E - LEDs
+0x0F - LEDs
+0x10 - video1[ 7, 6, temp_audiogp1or2en, lock_3g, lock50_lock60or60/1.001, hd_lock, lock59, sd_hd]
+0x11 - Gennum chip select (2970 and 2962)
+0x14 - GS2962 reset (bit 4)
+0x16 - GS2970 reset (bit 4)
+
+ information for xilinx core.
+
+					
+
+0x17 - AES audio source  
+0x18 - SDO audio source
+0x19 - dolby selector (0, 1, 2, 3 = group 1, 2, 3 or 4)
+0x21 - dialnorm 
+0x22 - audio groups (#groups enabled minus 1)
+
+
+FPGA registers read by software:
+-------------------------------
+
+0x0E - LEDs
+0x0F - LEDs
+0x14 - GS2962 (read-modify-write)
+0x16 - GS2970 (read-modify-write)
+0x20 - dolby status, bit 0
+
+0x30 - SDI audio format, group 4 (pair 7 & 8)
+0x31 - SDI audio format, group 3 (pair 5 & 6)
+0x32 - SDI audio format, group 2 (pair 3 & 4)
+0x33 - SDI audio format, group 1 (pair 1 & 2)
+

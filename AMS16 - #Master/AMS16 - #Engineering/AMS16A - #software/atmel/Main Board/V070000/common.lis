@@ -1,0 +1,120 @@
+                        .module common.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\common.c
+ 0000                   .dbfunc e wait _wait fV
+ 0000           ;           time -> R16,R17
+                        .even
+ 0000           _wait::
+ 0000                   .dbline -1
+ 0000                   .dbline 10
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; 
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; /**
+ 0000           ;  * wait for some time
+ 0000           ;  */
+ 0000           ; void wait(unsigned int time)
+ 0000           ; {
+ 0000 03C0              xjmp L3
+ 0002           L2:
+ 0002                   .dbline 12
+ 0002           ;    while(time)
+ 0002           ;    {
+ 0002                   .dbline 13
+ 0002           ;       WDR();
+ 0002 A895              wdr
+ 0004                   .dbline 14
+ 0004           ;         time--;
+ 0004 0150              subi R16,1
+ 0006 1040              sbci R17,0
+ 0008                   .dbline 15
+ 0008           ;    }
+ 0008           L3:
+ 0008                   .dbline 11
+ 0008 0030              cpi R16,0
+ 000A 0107              cpc R16,R17
+ 000C D1F7              brne L2
+ 000E           X0:
+ 000E                   .dbline -2
+ 000E           L1:
+ 000E                   .dbline 0 ; func end
+ 000E 0895              ret
+ 0010                   .dbsym r time 16 i
+ 0010                   .dbend
+ 0010                   .dbfunc e waitMillis _waitMillis fV
+ 0010           ;           time -> R10,R11
+ 0010           ;              t -> R10
+                        .even
+ 0010           _waitMillis::
+ 0010 AA92              st -y,R10
+ 0012 BA92              st -y,R11
+ 0014 A02E              mov R10,R16
+ 0016                   .dbline -1
+ 0016                   .dbline 23
+ 0016           ; }      
+ 0016           ; 
+ 0016           ; /**
+ 0016           ;  * waits approximately for t milliseconds
+ 0016           ;  * t must not be bigger than 93
+ 0016           ;  */
+ 0016           ; void waitMillis(unsigned char t)
+ 0016           ; {
+ 0016                   .dbline 24
+ 0016           ;    unsigned int time = t * 700;
+ 0016 2A2D              mov R18,R10
+ 0018 3327              clr R19
+ 001A 0CEB              ldi R16,700
+ 001C 12E0              ldi R17,2
+ 001E 0E940000          xcall empy16s
+ 0022 5801              movw R10,R16
+ 0024                   .dbline 25
+ 0024           ;    wait(time);
+ 0024 EDDF              xcall _wait
+ 0026                   .dbline -2
+ 0026           L5:
+ 0026                   .dbline 0 ; func end
+ 0026 B990              ld R11,y+
+ 0028 A990              ld R10,y+
+ 002A 0895              ret
+ 002C                   .dbsym r time 10 i
+ 002C                   .dbsym r t 10 c
+ 002C                   .dbend
+ 002C                   .dbfunc e INVERT_DATA _INVERT_DATA fc
+ 002C           ;              i -> R10
+ 002C           ;           data -> R16
+                        .even
+ 002C           _INVERT_DATA::
+ 002C AA92              st -y,R10
+ 002E BA92              st -y,R11
+ 0030                   .dbline -1
+ 0030                   .dbline 29
+ 0030           ; }
+ 0030           ; 
+ 0030           ; unsigned char INVERT_DATA(unsigned char data)
+ 0030           ; {
+ 0030                   .dbline 32
+ 0030           ;    unsigned char i;
+ 0030           ;  
+ 0030           ;    i = data ^ 0xFF;                              //invert data
+ 0030 8FEF              ldi R24,255
+ 0032 90E0              ldi R25,0
+ 0034 A02E              mov R10,R16
+ 0036 BB24              clr R11
+ 0038 A826              eor R10,R24
+ 003A B926              eor R11,R25
+ 003C                   .dbline 34
+ 003C           ; 
+ 003C           ;    return i;
+ 003C 0A2D              mov R16,R10
+ 003E                   .dbline -2
+ 003E           L6:
+ 003E                   .dbline 0 ; func end
+ 003E B990              ld R11,y+
+ 0040 A990              ld R10,y+
+ 0042 0895              ret
+ 0044                   .dbsym r i 10 c
+ 0044                   .dbsym r data 16 c
+ 0044                   .dbend
+ 0044           ; }  

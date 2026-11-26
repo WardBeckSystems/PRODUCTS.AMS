@@ -1,0 +1,103 @@
+                        .module gennum.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\gennum.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\gennum.c
+ 0000           _CD::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\gennum.c
+ 0001                   .dbsym e CD _CD c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\gennum.c
+ 0000                   .dbfunc e PROCESS_SDI_LOCK_STATUS _PROCESS_SDI_LOCK_STATUS fV
+                        .even
+ 0000           _PROCESS_SDI_LOCK_STATUS::
+ 0000                   .dbline -1
+ 0000                   .dbline 14
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; 
+ 0000           ; #include "common.h"
+ 0000           ; #include "gennum.h"
+ 0000           ; 
+ 0000           ; unsigned char smpte;
+ 0000           ; unsigned char CD = NO;
+ 0000           ; unsigned char sd_hd;
+ 0000           ; unsigned char sdi_format;
+ 0000           ; 
+ 0000           ; 
+ 0000           ; void PROCESS_SDI_LOCK_STATUS(void)
+ 0000           ; {
+ 0000                   .dbline 15
+ 0000           ;    if (smpte != NO_LOCK)
+ 0000 20900000          lds R2,_smpte
+ 0004 2220              tst R2
+ 0006 71F0              breq L2
+ 0008           X0:
+ 0008                   .dbline 16
+ 0008           ;    {
+ 0008                   .dbline 17
+ 0008           ;       CD = 1;
+ 0008 81E0              ldi R24,1
+ 000A 80930000          sts _CD,R24
+ 000E                   .dbline 18
+ 000E           ;         if (sd_hd != 0)
+ 000E 20900100          lds R2,_sd_hd
+ 0012 2220              tst R2
+ 0014 19F0              breq L4
+ 0016           X1:
+ 0016                   .dbline 19
+ 0016           ;         {
+ 0016                   .dbline 20
+ 0016           ;            sdi_format = SD_FORMAT;
+ 0016 80930200          sts _sdi_format,R24
+ 001A                   .dbline 21
+ 001A           ;         }
+ 001A 09C0              xjmp L3
+ 001C           L4:
+ 001C                   .dbline 23
+ 001C           ;         else
+ 001C           ;         {
+ 001C                   .dbline 24
+ 001C           ;            sdi_format = HD_FORMAT;
+ 001C 82E0              ldi R24,2
+ 001E 80930200          sts _sdi_format,R24
+ 0022                   .dbline 25
+ 0022           ;         }
+ 0022                   .dbline 26
+ 0022           ;    }                                            
+ 0022 05C0              xjmp L3
+ 0024           L2:
+ 0024                   .dbline 28
+ 0024           ;    else
+ 0024           ;    {
+ 0024                   .dbline 29
+ 0024           ;       CD = 0;
+ 0024 2224              clr R2
+ 0026 20920000          sts _CD,R2
+ 002A                   .dbline 30
+ 002A           ;         sdi_format = NO_LOCK;
+ 002A 20920200          sts _sdi_format,R2
+ 002E                   .dbline 31
+ 002E           ;    }   
+ 002E           L3:
+ 002E                   .dbline -2
+ 002E           L1:
+ 002E                   .dbline 0 ; func end
+ 002E 0895              ret
+ 0030                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD23AMS163GSDIUpgrade\Adam\AMS16\software\atmel\MAINBO~1\v600\gennum.c
+ 0000           _smpte::
+ 0000                   .blkb 1
+ 0001                   .dbsym e smpte _smpte c
+ 0001           _sd_hd::
+ 0001                   .blkb 1
+ 0002                   .dbsym e sd_hd _sd_hd c
+ 0002           _sdi_format::
+ 0002                   .blkb 1
+ 0003                   .dbsym e sdi_format _sdi_format c
+ 0003           ; }
