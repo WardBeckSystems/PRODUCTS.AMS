@@ -1,0 +1,3421 @@
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001 ;Audio Monitor Switcher(AMS4)
+                      00002 ;version 2.00
+                      00003 ;July 25, 2001
+                      00004 ;
+                      00005 ;This version of software is AMS4 issue 4 PCBs
+                      00006 ;and communication with the DEMUX-1 board
+                      00007 ;for sdi signals.
+                      00008 ;Special features include an sdi check which allows
+                      00009 ;for the AMS4 to be sold without the demux-1 board.
+                      00010 ;Another feature is the auto detect feature which
+                      00011 ;allows the user to place any aes signal into the
+                      00012 ;rear termination and the AMS4 will acknowledge it
+                      00013 ;on the appropriate crosspoint.
+                      00014 ;
+                      00015 ;version 2.01
+                      00016 ;August 28, 2001
+                      00017 ;
+                      00018 ;This version of software can distinguish between
+                      00019 ;the two pairs of audio in one group of sdi signals.
+                      00020 ;Therefore, using the 8420 and the Demux board to 
+                      00021 ;relay audio lock information.
+                      00022 ;
+                      00023 ;version 2.02
+                      00024 ;January 7, 2002
+                      00025 ;
+                      00026 ;This version of software is to improve upon audio
+                      00027 ;performance by changing the DAC to 
+                      00028 ;CS4335 (24-bit, left-justified).
+                      00029 ;
+                      00030 ;version 2.03
+                      00031 ;June 17, 2002
+                      00032 ;
+                      00033 ;This version of software corrects an error in the
+                      00034 ;init file.  An oversight in the init.asm as the
+                      00035 ;change in issue of the main board, where the i/o
+                      00036 ;changed for the mute and pb, but the software
+                      00037 ;had an error which was corrected.  SDI input needed
+                      00038 ;to be changed as on the PCB.  Used for AMS4 issue 5.
+                      00039 
+                      00040  
+                      00041         ERRORLEVEL -302
+                      00042         
+                      00043         #INCLUDE "P16f874.INC"
+                      00001         LIST
+                      00002 ; P16F874.INC  Standard Header File, Version 1.00    Microchip Technology, Inc.
+                      00374         LIST
+                      00044         #INCLUDE "INIT.ASM"
+                      00001 ;************ CPU CONTROL MACROS **********
+                      00002 
+                      00003 BANK0           MACRO
+                      00004                 BCF STATUS,5
+                      00005                 BCF STATUS,6
+                      00006                 ENDM
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00007 
+                      00008 BANK1           MACRO
+                      00009                 BSF STATUS,5
+                      00010                 BCF STATUS,6
+                      00011                 ENDM
+                      00012 
+                      00013 BANK2           MACRO
+                      00014                 BCF STATUS,5
+                      00015                 BSF STATUS,6
+                      00016                 ENDM
+                      00017 
+                      00018 BANK3           MACRO
+                      00019                 BSF STATUS,5
+                      00020                 BSF STATUS,6
+                      00021                 ENDM
+                      00022 
+                      00023 WRITE           MACRO
+                      00024                 BCF PORTE,2     ;DISPLAY write pulse
+                      00025                 NOP
+                      00026                 BSF PORTE,2
+                      00027                 ENDM
+                      00028 
+                      00029 ADDRESS0        MACRO
+                      00030                 BCF PORTE,1     ;a1 = 0 set for char ram digit0
+                      00031                 BCF PORTE,0     ;a0 = 0
+                      00032                 ENDM
+                      00033 
+                      00034 ADDRESS1        MACRO
+                      00035                 BSF PORTE,1     ;a1 = 0 set for char ram digit1
+                      00036                 BCF PORTE,0     ;a0 = 1
+                      00037                 ENDM
+                      00038 
+                      00039 ADDRESS2        MACRO
+                      00040                 BCF PORTE,1     ;a1 = 1 set for char ram digit2
+                      00041                 BSF PORTE,0     ;a0 = 0
+                      00042                 ENDM
+                      00043 
+                      00044 ADDRESS3        MACRO
+                      00045                 BSF PORTE,1     ;a1 = 1 set for char ram digit3
+                      00046                 BSF PORTE,0     ;a0 = 1
+                      00047                 ENDM
+                      00048 
+  0000004F            00049 BINIT           EQU     0X4F
+                      00050 ;bounce_num     equ     0x05
+  0000000A            00051 BOUNCE_NUM      EQU     0X0A
+  00000002            00052 XPT1            EQU     0X02
+  00000003            00053 XPT2            EQU     0X03
+  00000004            00054 XPT3            EQU     0X04
+  00000005            00055 XPT4            EQU     0X05
+  00000002            00056 XPTAES          EQU     0X02
+  00000007            00057 LOCK_NUM        EQU     0X07
+                      00058 ;lock_num1      equ     0x06
+                      00059 ;lock_num2      equ     0x07
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+  0000000A            00060 LOCK_NUM1       EQU     10              ;aes lock xpt
+  00000004            00061 LOCK_NUM2       EQU     4               ;aes unlock xpt
+                      00062 
+                      00063 ;EEPROM CONSTANTS
+  00000007            00064 EEPGD           EQU     0X07
+  00000002            00065 WREN            EQU     0X02
+  00000001            00066 WR              EQU     0X01
+  00000000            00067 RD              EQU     0X00
+                      00068 
+                      00069 ;DISPLAY CONSTANTS
+  000000D3            00070 CHARS           EQU     B'11010011'
+  000000C4            00071 CHARD           EQU     B'11000100'
+  000000C1            00072 CHARA           EQU     B'11000001'
+  000000C5            00073 CHARE           EQU     B'11000101'
+  000000CE            00074 CHARN           EQU     B'11001110'
+  000000CC            00075 CHARL           EQU     B'11001100'
+  000000C7            00076 CHARG           EQU     B'11000111'
+  000000C9            00077 CHARI           EQU     B'11001001'
+  000000A0            00078 CHARBLANK       EQU     B'10100000'
+  000000CD            00079 CHARM           EQU     B'11001101'
+  000000D5            00080 CHARU           EQU     B'11010101'
+  000000D4            00081 CHART           EQU     B'11010100'
+  000000D6            00082 CHARV           EQU     B'11010110'
+                      00083 
+  000000B0            00084 CHAR0           EQU     B'10110000'
+  000000B1            00085 CHAR1           EQU     B'10110001'
+  000000B2            00086 CHAR2           EQU     B'10110010'
+  000000B3            00087 CHAR3           EQU     B'10110011'
+  000000B4            00088 CHAR4           EQU     B'10110100'
+  000000B5            00089 CHAR5           EQU     B'10110101'
+  000000B6            00090 CHAR6           EQU     B'10110110'
+  000000B7            00091 CHAR7           EQU     B'10110111'
+  000000B8            00092 CHAR8           EQU     B'10111000'
+                      00093 
+                      00094 ;cs8415 registers
+  00000000            00095 CS8415REG1DEF   EQU     B'00000000'
+  00000020            00096 CS8415REG1MUTE  EQU     B'00100000'
+                      00097 
+  00000047            00098 CS8415REG2OFF   EQU     B'01000111'
+                      00099 
+  00000040            00100 CS8415REG2DEF   EQU     B'01000000'
+  00000041            00101 CS8415REG2S1    EQU     B'01000001'
+  00000042            00102 CS8415REG2S2    EQU     B'01000010'
+  00000043            00103 CS8415REG2S3    EQU     B'01000011'
+  00000044            00104 CS8415REG2S4    EQU     B'01000100'
+                      00105 ;cs8415reg2mute         equ     b'01000101'
+  00000045            00106 CS8415REG2S5    EQU     B'01000101'
+  00000046            00107 CS8415REG2S6    EQU     B'01000110'
+  00000040            00108 CS8415REG2MUTE  EQU     B'01000000'
+                      00109 
+  00000041            00110 CS8415REG4DEF   EQU     B'01000001'
+  00000001            00111 CS8415REG4STOP  EQU     B'00000001'
+                      00112 
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+  00000080            00113 CS8415REG6DEF   EQU     B'10000000'
+  00000010            00114 CS8415REG17DEF  EQU     B'00010000'
+                      00115 ;cs8415reg17def equ     b'00011111'
+                      00116 
+0000                  00117                 ORG     0
+0000   2005           00118 RESET           CALL    INIT
+0001   2ABD           00119                 GOTO    PROGRAM
+                      00120 
+0020                  00121                 ORG     20H
+0020                  00122 DELAY1          RES     1       ;TEMP REG FOR DELAY ROUTINES
+0021                  00123 DELAY2          RES     1       ;TEMP REG FOR DELAY ROUTINES
+0022                  00124 INPUT           RES     1
+0023                  00125 BOUNCE_REG      RES     1
+0024                  00126 BOUNCE_COUNT    RES     1
+0025                  00127 INPUT_FLAG      RES     1
+0026                  00128 BOUNCE_FLAG     RES     1
+0027                  00129 MUTE_FLAG       RES     1
+0028                  00130 DIS0            RES     1
+0029                  00131 DIS1            RES     1
+002A                  00132 DIS2            RES     1
+002B                  00133 DIS3            RES     1
+002C                  00134 MODE            RES     1
+002D                  00135 SOURCED         RES     1
+002E                  00136 SOURCES         RES     1
+002F                  00137 SOURCEA         RES     1
+0030                  00138 CS8415_16       RES     1
+0031                  00139 CS8415REG1      RES     1
+0032                  00140 CS8415REG2      RES     1
+0033                  00141 CS8415REG3      RES     1
+0034                  00142 CS8415REG4      RES     1
+0035                  00143 CS8415REG6      RES     1
+0036                  00144 CS8415REG9      RES     1
+0037                  00145 CS8415REG17     RES     1
+0038                  00146 TEMP0           RES     1
+0039                  00147 TEMP1           RES     1
+003A                  00148 TEMP2           RES     1
+003B                  00149 TEMP4           RES     1
+003C                  00150 TXFLAGS         RES     1
+003D                  00151 POLECOUNT0      RES     1
+003E                  00152 POLECOUNT1      RES     1
+003F                  00153 POLECOUNT2      RES     1
+0040                  00154 TX0             RES     1
+0041                  00155 TX1             RES     1
+0042                  00156 UART0           RES     1
+0043                  00157 UART2           RES     1
+0044                  00158 COMOUT2         RES     1
+0045                  00159 COMOUT3         RES     1
+0046                  00160 LOCKFLASH0      RES     1
+0047                  00161 LOCKFLASH1      RES     1
+0048                  00162 LOCKFLASH2      RES     1
+0049                  00163 LOCKFLASH3      RES     1
+004A                  00164 LOCKFLASH4      RES     1
+004B                  00165 LOCKFLASH5      RES     1
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+004C                  00166 LOCKFLASH6      RES     1
+004D                  00167 LOCKFLASH7      RES     1
+004E                  00168 LOCKFLASH8      RES     1
+004F                  00169 LOCKFLASH9      RES     1
+0050                  00170 LOCKFLASH10     RES     1
+0051                  00171 LOCKFLASH11     RES     1
+0052                  00172 LOCK_COUNTER    RES     1
+0053                  00173 LOCK_COUNTER1   RES     1
+0054                  00174 LOCK_COUNTER2   RES     1
+0055                  00175 LOCK_COUNTER3   RES     1
+0056                  00176 WINDOW_COUNTER  RES     1
+0057                  00177 WINDOW_COUNTER1 RES     1
+0058                  00178 DISCTL          RES     1
+0059                  00179 SDI_DIS         RES     1
+005A                  00180 AES_DIS         RES     1
+005B                  00181 ANALOG_DIS      RES     1
+005C                  00182 LOCK            RES     1
+005D                  00183 REM2            RES     1
+005E                  00184 REM3            RES     1
+005F                  00185 REM4            RES     1
+0060                  00186 BCOUNT          RES     1
+0061                  00187 BCOUNT1         RES     1
+0062                  00188 BCOUNT2         RES     1
+0063                  00189 BCOUNT3         RES     1
+0064                  00190 EEADDRESS       RES     1
+0065                  00191 SETUP1          RES     1
+0066                  00192 PRESS_FLAG      RES     1
+0067                  00193 TEMP            RES     1
+0068                  00194 COMOUT          RES     1
+0069                  00195 COUNT           RES     1
+006A                  00196 READ            RES     1
+                      00197 
+006B                  00198 TEMP3           RES     1
+006C                  00199 CS8415REG8      RES     1
+006D                  00200 CS8420REG12     RES     1
+006E                  00201 CS8420REG18     RES     1
+006F                  00202 CS8420REG19     RES     1
+                      00203 
+0072                  00204         ORG 0X72
+                      00205 
+0072                  00206 CS8420REG32A    RES     1
+0073                  00207 CS8420REG32B    RES     1
+                      00208 
+0074                  00209 EE_DATA         RES     1       ;aes75/110,x,x,*2,xpt4,xpt3,xpt2,xpt1
+                      00210                                 ;               x x
+                      00211                                 ;               0 0     analog
+                      00212                                 ;               0 1     digital
+                      00213                                 ;               1 0     sdi
+                      00214                                 ;               1 1     reserved
+                      00215                         
+                      00216                                 
+0004                  00217                 ORG     4H              
+0004   0009           00218                 RETFIE
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00219 ;***********************************************
+                      00220 ;************** INIT  ******************************
+0005                  00221 INIT
+                      00222                 BANK0
+0005   1283               M                 BCF STATUS,5
+0006   1303               M                 BCF STATUS,6
+                      00223 
+0007   30F7           00224                 MOVLW   B'11110111'     ;rd,wr,a3,a2,a2,a1,a0
+0008   0085           00225                 MOVWF   PORTA
+                      00226 
+0009   30FF           00227                 MOVLW   B'11111111'     ;
+000A   0086           00228                 MOVWF   PORTB
+                      00229 
+000B   30FF           00230                 MOVLW   B'11111111'     ;bi-directional data bus d7 ... d0
+000C   0087           00231                 MOVWF   PORTC
+                      00232 
+000D   307F           00233                 MOVLW   B'01111111'     ;
+000E   0088           00234                 MOVWF   PORTD
+                      00235 
+000F   30FF           00236                 MOVLW   B'11111111'     ;
+0010   0089           00237                 MOVWF   PORTE
+                      00238 
+                      00239                 BANK1
+0011   1683               M                 BSF STATUS,5
+0012   1303               M                 BCF STATUS,6
+                      00240         
+0013   30D1           00241                 MOVLW   B'11010001'     ;
+0014   0085           00242                 MOVWF   TRISA
+                      00243         
+0015   30C9           00244                 MOVLW   B'11001001'     ;
+0016   0086           00245                 MOVWF   TRISB
+                      00246                         
+0017   1781           00247                 BSF     OPTION_REG,7    ;ENABLE PORT B WEAK PULL-UPS
+                      00248                 
+0018   3080           00249                 MOVLW   B'10000000'     ;
+0019   0087           00250                 MOVWF   TRISC
+                      00251         
+001A   3000           00252                 MOVLW   B'00000000'     ;
+001B   0088           00253                 MOVWF   TRISD
+                      00254 
+001C   30E0           00255                 MOVLW   B'11100000'     ;E2=AUD1 LED,E1=AUD2 LED,E0=ERROR LED
+001D   0089           00256                 MOVWF   TRISE
+                      00257 
+                      00258                 ;BSF    ADCON1,7        ;RIGHT-JUSTIFIED FIRST 6 ZEROES
+001E   139F           00259                 BCF     ADCON1,7        ;LEFT-JUSTIFIED LAST 6 ZEROES
+001F   159F           00260                 BSF     ADCON1,PCFG3    ;porta/e is digital i/o
+0020   151F           00261                 BSF     ADCON1,PCFG2
+0021   149F           00262                 BSF     ADCON1,PCFG1
+0022   101F           00263                 BCF     ADCON1,PCFG0
+                      00264 
+                      00265                 BANK0
+0023   1283               M                 BCF STATUS,5
+0024   1303               M                 BCF STATUS,6
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0025   179F           00266                 BSF     ADCON0,7        ;a/d clock=fosc/32
+0026   131F           00267                 BCF     ADCON0,6
+0027   129F           00268                 BCF     ADCON0,5        ;analog input is ra0    
+0028   121F           00269                 BCF     ADCON0,4
+0029   119F           00270                 BCF     ADCON0,3
+002A   111F           00271                 BCF     ADCON0,2        ;a 1 starts conversion,a 0 indicates conversion complete
+002B   141F           00272                 BSF     ADCON0,0        ;turn a/d converter on
+                      00273 
+                      00274 ;***************** uart setup *****************************
+                      00275                 BANK1
+002C   1683               M                 BSF STATUS,5
+002D   1303               M                 BCF STATUS,6
+002E   3020           00276                 MOVLW   B'00100000'
+002F   0098           00277                 MOVWF   TXSTA
+0030   3007           00278                 MOVLW   7
+0031   0099           00279                 MOVWF   SPBRG           ;set 9600 baud
+                      00280                 BANK0
+0032   1283               M                 BCF STATUS,5
+0033   1303               M                 BCF STATUS,6
+0034   3090           00281                 MOVLW   B'10010000'
+0035   0098           00282                 MOVWF   RCSTA
+0036   1087           00283                 BCF     PORTC,1
+0037   1218           00284                 BCF     RCSTA,4
+0038   1618           00285                 BSF     RCSTA,4
+                      00286 ;***********************************************************
+                      00287         
+                      00288                 ;bcf    PORTC,xpt1
+0039   1507           00289                 BSF     PORTC,XPT1
+003A   1587           00290                 BSF     PORTC,XPT2
+003B   1607           00291                 BSF     PORTC,XPT3
+003C   1687           00292                 BSF     PORTC,XPT4
+003D   1505           00293                 BSF     PORTA,XPTAES
+003E   1485           00294                 BSF     PORTA,1         ;TURN OFF 110
+003F   1007           00295                 BCF     PORTC,0         ;turn on 75
+0040   1285           00296                 BCF     PORTA,5         ;TURN OFF MUTE TALLEY
+                      00297                 
+0041   018B           00298                 CLRF    INTCON
+0042   01A5           00299                 CLRF    INPUT_FLAG
+0043   01A7           00300                 CLRF    MUTE_FLAG
+                      00301 
+0044   17A5           00302                 BSF     INPUT_FLAG,7
+                      00303                 
+0045   01C3           00304                 CLRF    UART2
+0046   01E8           00305                 CLRF    COMOUT
+0047   300A           00306                 MOVLW   10
+0048   00E9           00307                 MOVWF   COUNT
+0049   3064           00308                 MOVLW   100
+004A   00D7           00309                 MOVWF   WINDOW_COUNTER1
+004B   01E6           00310                 CLRF    PRESS_FLAG
+004C   01C6           00311                 CLRF    LOCKFLASH0
+004D   01C7           00312                 CLRF    LOCKFLASH1
+004E   01CB           00313                 CLRF    LOCKFLASH5
+004F   01CC           00314                 CLRF    LOCKFLASH6
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0050   01CE           00315                 CLRF    LOCKFLASH8
+0051   01D0           00316                 CLRF    LOCKFLASH10
+0052   300A           00317                 MOVLW   LOCK_NUM1
+0053   00D3           00318                 MOVWF   LOCK_COUNTER1
+0054   01D2           00319                 CLRF    LOCK_COUNTER
+0055   3004           00320                 MOVLW   LOCK_NUM2
+0056   00D5           00321                 MOVWF   LOCK_COUNTER3
+0057   01D4           00322                 CLRF    LOCK_COUNTER2
+0058   01D6           00323                 CLRF    WINDOW_COUNTER
+0059   01EA           00324                 CLRF    READ
+005A   3005           00325                 MOVLW   5
+005B   00A0           00326                 MOVWF   DELAY1
+005C   3007           00327                 MOVLW   LOCK_NUM
+005D   00C8           00328                 MOVWF   LOCKFLASH2
+005E   00C9           00329                 MOVWF   LOCKFLASH3
+005F   00CA           00330                 MOVWF   LOCKFLASH4
+0060   00CD           00331                 MOVWF   LOCKFLASH7
+0061   00CF           00332                 MOVWF   LOCKFLASH9
+0062   00D1           00333                 MOVWF   LOCKFLASH11
+0063   01D8           00334                 CLRF    DISCTL
+0064   15D8           00335                 BSF     DISCTL,3
+0065   01DA           00336                 CLRF    AES_DIS
+0066   01D9           00337                 CLRF    SDI_DIS
+0067   01DB           00338                 CLRF    ANALOG_DIS
+0068   30FA           00339                 MOVLW   250
+0069   00C5           00340                 MOVWF   COMOUT3
+006A   01C4           00341                 CLRF    COMOUT2
+006B   01C2           00342                 CLRF    UART0
+006C   01C0           00343                 CLRF    TX0
+006D   01C1           00344                 CLRF    TX1
+006E   01BB           00345                 CLRF    TEMP4
+006F   300A           00346                 MOVLW   10
+0070   00BE           00347                 MOVWF   POLECOUNT1
+0071   01BD           00348                 CLRF    POLECOUNT0
+0072   01BC           00349                 CLRF    TXFLAGS
+0073   01A8           00350                 CLRF    DIS0
+0074   01A9           00351                 CLRF    DIS1
+0075   01AA           00352                 CLRF    DIS2
+0076   01AB           00353                 CLRF    DIS3
+0077   01DC           00354                 CLRF    LOCK
+0078   01DD           00355                 CLRF    REM2
+0079   3080           00356                 MOVLW   128
+007A   00DE           00357                 MOVWF   REM3
+007B   304B           00358                 MOVLW   75
+007C   00DF           00359                 MOVWF   REM4
+007D   3032           00360                 MOVLW   50
+007E   00BF           00361                 MOVWF   POLECOUNT2
+007F   3005           00362                 MOVLW   0X05
+0080   00E3           00363                 MOVWF   BCOUNT3
+0081   00E2           00364                 MOVWF   BCOUNT2
+0082   2895           00365                 GOTO    NOMATCH
+                      00366 ;read eeprom here
+0083                  00367 EECHECK
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0083   300A           00368                 MOVLW   10
+0084   00E4           00369                 MOVWF   EEADDRESS
+0085   20B4           00370                 CALL    EER             ;read first time detect 'aaaa'  
+0086   0865           00371                 MOVF    SETUP1,W
+0087   3AAA           00372                 XORLW   0XAA
+0088   1D03           00373                 BTFSS   STATUS,Z
+0089   2895           00374                 GOTO    NOMATCH
+008A   0865           00375                 MOVF    SETUP1,W
+008B   3AAA           00376                 XORLW   0XAA
+008C   1D03           00377                 BTFSS   STATUS,Z
+008D   2895           00378                 GOTO    NOMATCH
+                      00379 ;aaaa matched, read status
+008E   3000           00380                 MOVLW   0
+008F   00E4           00381                 MOVWF   EEADDRESS
+0090   20B4           00382                 CALL    EER             ;read analog    
+0091   0865           00383                 MOVF    SETUP1,W
+0092   00F4           00384                 MOVWF   EE_DATA
+0093   1525           00385                 BSF     INPUT_FLAG,2
+0094   14A5           00386                 BSF     INPUT_FLAG,1
+                      00387 
+0095   143C           00388 NOMATCH         BSF     TXFLAGS,0       ;tx send data
+                      00389 
+0096   01AE           00390                 CLRF    SOURCES
+0097   01AF           00391                 CLRF    SOURCEA
+0098   01AD           00392                 CLRF    SOURCED
+0099   01AC           00393                 CLRF    MODE
+                      00394 
+009A   142E           00395                 BSF     SOURCES,0       ;default analog mode source 1
+009B   142F           00396                 BSF     SOURCEA,0
+009C   142D           00397                 BSF     SOURCED,0
+009D   14AC           00398                 BSF     MODE,1
+                      00399 
+009E   1388           00400                 BCF     PORTD,7         ;blank display
+                      00401                 
+009F   3000           00402                 MOVLW   CS8415REG1DEF   
+00A0   00B1           00403                 MOVWF   CS8415REG1
+00A1   3043           00404                 MOVLW   CS8415REG2S3    
+00A2   00B2           00405                 MOVWF   CS8415REG2
+00A3   3041           00406                 MOVLW   CS8415REG4DEF   
+00A4   00B4           00407                 MOVWF   CS8415REG4
+00A5   3080           00408                 MOVLW   CS8415REG6DEF   
+00A6   00B5           00409                 MOVWF   CS8415REG6
+00A7   3010           00410                 MOVLW   CS8415REG17DEF  
+00A8   00B7           00411                 MOVWF   CS8415REG17
+                      00412 
+00A9   01EB           00413                 CLRF    TEMP3
+00AA   01EE           00414                 CLRF    CS8420REG18
+00AB   01ED           00415                 CLRF    CS8420REG12
+00AC   01EC           00416                 CLRF    CS8415REG8
+00AD   16EE           00417                 BSF     CS8420REG18,5           ;data buffer address contains User Data
+                      00418                 ;bcf    cs8420reg18,5
+00AE   14EE           00419                 BSF     CS8420REG18,1           ;two byte mode
+                      00420                 ;bcf    cs8420reg18,1
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00AF   15ED           00421                 BSF     CS8420REG12,3           ;DtoE User interrupt mask
+00B0   156D           00422                 BSF     CS8420REG12,2           ;EtoF User interrupt mask
+00B1   3004           00423                 MOVLW   B'00000100'
+00B2   00EF           00424                 MOVWF   CS8420REG19             ;Block mode
+00B3   0008           00425                 RETURN
+                      00045         #INCLUDE "EE_DATA.ASM"
+                      00001 ;******************************************************************
+                      00002 ;eeprom read
+00B4                  00003 EER
+00B4   0864           00004                 MOVF    EEADDRESS,W     ;write address to read from
+                      00005                 BANK2
+00B5   1283               M                 BCF STATUS,5
+00B6   1703               M                 BSF STATUS,6
+00B7   008D           00006                 MOVWF   EEADR
+                      00007                 BANK3
+00B8   1683               M                 BSF STATUS,5
+00B9   1703               M                 BSF STATUS,6
+00BA   138C           00008                 BCF     EECON1,EEPGD    ;point to data memory
+00BB   140C           00009                 BSF     EECON1,RD       ;start read operation
+                      00010                 BANK2
+00BC   1283               M                 BCF STATUS,5
+00BD   1703               M                 BSF STATUS,6
+00BE   080C           00011                 MOVF    EEDATA,W        
+                      00012                 BANK0
+00BF   1283               M                 BCF STATUS,5
+00C0   1303               M                 BCF STATUS,6
+00C1   00E5           00013                 MOVWF   SETUP1          ;setup1 = eedata
+00C2   0008           00014                 RETURN
+                      00015 
+                      00016 ;******************************************************************
+                      00017 ;eeprom write
+00C3                  00018 EEW
+                      00019                 BANK3
+00C3   1683               M                 BSF STATUS,5
+00C4   1703               M                 BSF STATUS,6
+00C5   188C           00020 WAIT            BTFSC   EECON1,WR       ;wait for write to finish
+00C6   28C5           00021                 GOTO    WAIT
+                      00022                 
+                      00023                 BANK0
+00C7   1283               M                 BCF STATUS,5
+00C8   1303               M                 BCF STATUS,6
+00C9   0864           00024                 MOVF    EEADDRESS,W     ;address to write to
+                      00025                 BANK2
+00CA   1283               M                 BCF STATUS,5
+00CB   1703               M                 BSF STATUS,6
+00CC   008D           00026                 MOVWF   EEADR
+                      00027                 BANK0
+00CD   1283               M                 BCF STATUS,5
+00CE   1303               M                 BCF STATUS,6
+00CF   0865           00028                 MOVF    SETUP1,W        ;data to write
+                      00029                 BANK2
+00D0   1283               M                 BCF STATUS,5
+00D1   1703               M                 BSF STATUS,6
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00D2   008C           00030                 MOVWF   EEDATA
+                      00031                 BANK3
+00D3   1683               M                 BSF STATUS,5
+00D4   1703               M                 BSF STATUS,6
+00D5   138C           00032                 BCF     EECON1,EEPGD    ;point to data memory
+00D6   150C           00033                 BSF     EECON1,WREN     ;enables writes
+00D7   3055           00034                 MOVLW   0X55            ;write 55h to eecon2
+00D8   008D           00035                 MOVWF   EECON2
+00D9   30AA           00036                 MOVLW   0XAA            ;write AAh to eecon2
+00DA   008D           00037                 MOVWF   EECON2
+00DB   148C           00038                 BSF     EECON1,WR       ;start write operation
+00DC   110C           00039                 BCF     EECON1,WREN     ;disables writes
+                      00040                 BANK0
+00DD   1283               M                 BCF STATUS,5
+00DE   1303               M                 BCF STATUS,6
+00DF   0008           00041                 RETURN
+                      00042 ;***************************************************************************
+00E0                  00043 EEWRITE
+                      00044 ;write to eeprom now
+00E0   1D66           00045                 BTFSS PRESS_FLAG,2      ;checking if user released select switch for x seconds
+00E1   0008           00046                 RETURN
+                      00047 
+00E2   0FDD           00048                 INCFSZ REM2,F
+00E3   0008           00049                 RETURN
+00E4   0FDF           00050                 INCFSZ REM4,F
+00E5   0008           00051                 RETURN
+                      00052 
+00E6   1166           00053                 BCF PRESS_FLAG,2        ;data written to eeprom
+                      00054 
+00E7   30FA           00055                 MOVLW 250
+00E8   00DE           00056                 MOVWF REM3
+00E9   0064           00057 REMEMBER5       CLRWDT
+00EA   0FDE           00058                 INCFSZ REM3,F           
+00EB   28E9           00059                 GOTO REMEMBER5
+                      00060 
+                      00061 ;save analog mode
+00EC   3000           00062                 MOVLW 0
+00ED   00E4           00063                 MOVWF EEADDRESS
+00EE   0874           00064                 MOVF EE_DATA,W
+00EF   00E5           00065                 MOVWF SETUP1
+00F0   20C3           00066                 CALL EEW
+                      00067 
+                      00068 ;save first time detect
+                      00069 
+00F1   300A           00070                 MOVLW 10
+00F2   00E4           00071                 MOVWF EEADDRESS
+00F3   30AA           00072                 MOVLW 0XAA
+00F4   00E5           00073                 MOVWF SETUP1
+00F5   20C3           00074                 CALL EEW
+                      00075 
+00F6   01DD           00076                 CLRF REM2
+00F7   304B           00077                 MOVLW 75
+00F8   00DF           00078                 MOVWF REM4
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00F9   0008           00079                 RETURN
+                      00080 ;*****************************************************
+                      00081 ;this subroutine translates the eeprom data 
+00FA                  00082 TRANSLATE
+00FA   1D25           00083                 BTFSS   INPUT_FLAG,2
+00FB   0008           00084                 RETURN
+                      00085                 
+00FC   1125           00086                 BCF     INPUT_FLAG,2
+00FD   14A5           00087                 BSF     INPUT_FLAG,1
+                      00088 
+00FE   01AC           00089                 CLRF    MODE
+00FF   01AE           00090                 CLRF    SOURCES
+0100   01AF           00091                 CLRF    SOURCEA
+0101   01AD           00092                 CLRF    SOURCED
+                      00093 
+0102   1AF4           00094                 BTFSC   EE_DATA,5
+0103   2907           00095                 GOTO    SET_DIGITAL
+0104   1B74           00096                 BTFSC   EE_DATA,6
+0105   2913           00097                 GOTO    SET_SDI
+0106   292D           00098                 GOTO    SET_ANALOG
+                      00099 
+0107                  00100 SET_DIGITAL
+0107   14AC           00101                 BSF     MODE,1          ;digital mode
+0108   1874           00102                 BTFSC   EE_DATA,0
+0109   142D           00103                 BSF     SOURCED,0       ;set port 1
+010A   18F4           00104                 BTFSC   EE_DATA,1
+010B   14AD           00105                 BSF     SOURCED,1       ;set port 2
+010C   1974           00106                 BTFSC   EE_DATA,2
+010D   152D           00107                 BSF     SOURCED,2       ;set port 3
+010E   19F4           00108                 BTFSC   EE_DATA,3
+010F   15AD           00109                 BSF     SOURCED,3       ;set port 4
+0110   142E           00110                 BSF     SOURCES,0       ;set sdi port 1
+0111   142F           00111                 BSF     SOURCEA,0       ;set analog port 1
+0112   0008           00112                 RETURN
+                      00113 
+0113                  00114 SET_SDI
+0113   1C68           00115                 BTFSS   COMOUT,0        ;check if sdi board exists
+0114   292D           00116                 GOTO    SET_ANALOG
+                      00117 
+0115   142D           00118                 BSF     SOURCED,0       ;set digital port 1
+0116   142F           00119                 BSF     SOURCEA,0       ;set analog port 1
+0117   152C           00120                 BSF     MODE,2          ;sdi mode
+0118   1A74           00121                 BTFSC   EE_DATA,4       ;check for second group
+0119   291B           00122                 GOTO    SECOND_GROUP
+011A   2924           00123                 GOTO    FIRST_GROUP
+                      00124 
+011B                  00125 SECOND_GROUP
+011B   1874           00126                 BTFSC   EE_DATA,0
+011C   162E           00127                 BSF     SOURCES,4       ;set port 5
+011D   18F4           00128                 BTFSC   EE_DATA,1
+011E   16AE           00129                 BSF     SOURCES,5       ;set port 6
+011F   1974           00130                 BTFSC   EE_DATA,2
+0120   172E           00131                 BSF     SOURCES,6       ;set port 7
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 13
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0121   19F4           00132                 BTFSC   EE_DATA,3
+0122   17AE           00133                 BSF     SOURCES,7       ;set port 8
+0123   0008           00134                 RETURN
+                      00135 
+0124                  00136 FIRST_GROUP
+0124   1874           00137                 BTFSC   EE_DATA,0
+0125   142E           00138                 BSF     SOURCES,0       ;set port 1
+0126   18F4           00139                 BTFSC   EE_DATA,1
+0127   14AE           00140                 BSF     SOURCES,1       ;set port 2
+0128   1974           00141                 BTFSC   EE_DATA,2
+0129   152E           00142                 BSF     SOURCES,2       ;set port 3
+012A   19F4           00143                 BTFSC   EE_DATA,3
+012B   15AE           00144                 BSF     SOURCES,3       ;set port 4
+012C   0008           00145                 RETURN
+                      00146 
+012D                  00147 SET_ANALOG              
+012D   142C           00148                 BSF     MODE,0          ;analog mode
+012E   1874           00149                 BTFSC   EE_DATA,0
+012F   142F           00150                 BSF     SOURCEA,0       ;set port 1
+0130   18F4           00151                 BTFSC   EE_DATA,1
+0131   14AF           00152                 BSF     SOURCEA,1       ;set port 2
+0132   1974           00153                 BTFSC   EE_DATA,2
+0133   152F           00154                 BSF     SOURCEA,2       ;set port 3
+0134   19F4           00155                 BTFSC   EE_DATA,3
+0135   15AF           00156                 BSF     SOURCEA,3       ;set port 4
+0136   142D           00157                 BSF     SOURCED,0       ;set digital port 1
+0137   142E           00158                 BSF     SOURCES,0       ;set sdi port 1
+0138   0008           00159                 RETURN
+                      00046         #INCLUDE "MODE.ASM"
+                      00001 ;***********************************************************************************
+0139                  00002 ANALOG_MODE
+0139   1C2C           00003                 BTFSS   MODE,0
+013A   0008           00004                 RETURN
+                      00005 
+013B   1827           00006                 BTFSC   MUTE_FLAG,0
+013C   2957           00007                 GOTO    MUTE_ANALOG
+013D                  00008 ANALOG_LOCK
+013D   30C1           00009                 MOVLW   CHARA
+013E   00AA           00010                 MOVWF   DIS2
+013F   30B1           00011                 MOVLW   CHAR1
+0140   18AF           00012                 BTFSC   SOURCEA,1
+0141   30B2           00013                 MOVLW   CHAR2
+0142   192F           00014                 BTFSC   SOURCEA,2
+0143   30B3           00015                 MOVLW   CHAR3
+0144   19AF           00016                 BTFSC   SOURCEA,3
+0145   30B4           00017                 MOVLW   CHAR4
+0146   00A9           00018                 MOVWF   DIS1
+0147   30A0           00019                 MOVLW   CHARBLANK
+0148   00AB           00020                 MOVWF   DIS3
+0149   00A8           00021                 MOVWF   DIS0
+                      00022                 
+014A   3080           00023                 MOVLW   B'10000000'
+014B   05F4           00024                 ANDWF   EE_DATA,F
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 14
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00025 
+014C   12F4           00026                 BCF     EE_DATA,5
+014D   1374           00027                 BCF     EE_DATA,6       ;5,6 = 00 for analog mode
+014E   182F           00028                 BTFSC   SOURCEA,0
+014F   1474           00029                 BSF     EE_DATA,0       ;store port 1
+0150   18AF           00030                 BTFSC   SOURCEA,1
+0151   14F4           00031                 BSF     EE_DATA,1       ;store port 2
+0152   192F           00032                 BTFSC   SOURCEA,2
+0153   1574           00033                 BSF     EE_DATA,2       ;store port 3
+0154   19AF           00034                 BTFSC   SOURCEA,3
+0155   15F4           00035                 BSF     EE_DATA,3       ;store port 4           
+0156   0008           00036                 RETURN
+                      00037 
+0157                  00038 MUTE_ANALOG
+0157   0BD0           00039                 DECFSZ  LOCKFLASH10,F
+0158   0008           00040                 RETURN
+0159   0BD1           00041                 DECFSZ  LOCKFLASH11,F
+015A   0008           00042                 RETURN
+                      00043 
+015B   3007           00044                 MOVLW   LOCK_NUM
+015C   00D1           00045                 MOVWF   LOCKFLASH11
+015D   01D0           00046                 CLRF    LOCKFLASH10
+015E   3001           00047                 MOVLW   1
+015F   06DB           00048                 XORWF   ANALOG_DIS,F
+                      00049 
+0160   1C5B           00050                 BTFSS   ANALOG_DIS,0
+0161   293D           00051                 GOTO    ANALOG_LOCK
+                      00052 
+0162   30CD           00053                 MOVLW   CHARM
+0163   00AB           00054                 MOVWF   DIS3
+0164   30D5           00055                 MOVLW   CHARU
+0165   00AA           00056                 MOVWF   DIS2
+0166   30D4           00057                 MOVLW   CHART
+0167   00A9           00058                 MOVWF   DIS1
+0168   30C5           00059                 MOVLW   CHARE
+0169   00A8           00060                 MOVWF   DIS0
+016A   0008           00061                 RETURN
+                      00062 
+                      00063 ;*****************************************************************************
+016B                  00064 AES_MODE
+016B   1CAC           00065                 BTFSS   MODE,1
+016C   0008           00066                 RETURN
+                      00067 
+016D   1827           00068                 BTFSC   MUTE_FLAG,0
+016E   2986           00069                 GOTO    MUTE_AES
+016F   1C58           00070                 BTFSS   DISCTL,0        ;test for aes lock
+0170   299A           00071                 GOTO    AES_LOCK
+0171                  00072 AES_NOLOCK
+0171   19D8           00073                 BTFSC   DISCTL,3
+0172   223A           00074                 CALL    DIGITAL_MUTE
+                      00075 
+0173   0BC7           00076                 DECFSZ  LOCKFLASH1,F
+0174   0008           00077                 RETURN
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 15
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0175   0BC9           00078                 DECFSZ  LOCKFLASH3,F
+0176   0008           00079                 RETURN
+                      00080                 
+0177   3007           00081                 MOVLW   LOCK_NUM
+0178   00C9           00082                 MOVWF   LOCKFLASH3
+0179   01C7           00083                 CLRF    LOCKFLASH1
+017A   3001           00084                 MOVLW   1
+017B   06DA           00085                 XORWF   AES_DIS,F
+                      00086 
+017C   1C5A           00087                 BTFSS   AES_DIS,0
+017D   299A           00088                 GOTO    AES_LOCK
+                      00089 
+017E   30CE           00090                 MOVLW   CHARN
+017F   00AA           00091                 MOVWF   DIS2
+0180   30CC           00092                 MOVLW   CHARL
+0181   00A9           00093                 MOVWF   DIS1
+0182   30A0           00094                 MOVLW   CHARBLANK
+0183   00AB           00095                 MOVWF   DIS3
+0184   00A8           00096                 MOVWF   DIS0
+0185   0008           00097                 RETURN
+0186                  00098 MUTE_AES
+0186   0BCC           00099                 DECFSZ  LOCKFLASH6,F
+0187   0008           00100                 RETURN
+0188   0BCD           00101                 DECFSZ  LOCKFLASH7,F
+0189   0008           00102                 RETURN
+                      00103 
+018A   3007           00104                 MOVLW   LOCK_NUM
+018B   00CD           00105                 MOVWF   LOCKFLASH7
+018C   01CC           00106                 CLRF    LOCKFLASH6
+                      00107 
+018D   3001           00108                 MOVLW   1
+018E   06DA           00109                 XORWF   AES_DIS,F
+                      00110                 
+018F   1C5A           00111                 BTFSS   AES_DIS,0
+0190   299A           00112                 GOTO    AES_LOCK
+                      00113 
+0191   30CD           00114                 MOVLW   CHARM
+0192   00AB           00115                 MOVWF   DIS3
+0193   30D5           00116                 MOVLW   CHARU
+0194   00AA           00117                 MOVWF   DIS2
+0195   30D4           00118                 MOVLW   CHART
+0196   00A9           00119                 MOVWF   DIS1
+0197   30C5           00120                 MOVLW   CHARE
+0198   00A8           00121                 MOVWF   DIS0
+0199   0008           00122                 RETURN
+                      00123 
+019A                  00124 AES_LOCK
+019A   1827           00125                 BTFSC   MUTE_FLAG,0
+019B   223A           00126                 CALL    DIGITAL_MUTE
+                      00127 
+019C   1827           00128                 BTFSC   MUTE_FLAG,0
+019D   29A0           00129                 GOTO    DISPLAY_AES
+                      00130 
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 16
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+019E   1DD8           00131                 BTFSS   DISCTL,3
+019F   223C           00132                 CALL    DIGITAL_NORM
+                      00133 
+01A0                  00134 DISPLAY_AES
+01A0   30C4           00135                 MOVLW   CHARD
+01A1   00AA           00136                 MOVWF   DIS2
+01A2   30B1           00137                 MOVLW   CHAR1
+01A3   18AD           00138                 BTFSC   SOURCED,1
+01A4   30B2           00139                 MOVLW   CHAR2
+01A5   192D           00140                 BTFSC   SOURCED,2
+01A6   30B3           00141                 MOVLW   CHAR3
+01A7   19AD           00142                 BTFSC   SOURCED,3
+01A8   30B4           00143                 MOVLW   CHAR4
+01A9   00A9           00144                 MOVWF   DIS1
+01AA   30A0           00145                 MOVLW   CHARBLANK
+01AB   00AB           00146                 MOVWF   DIS3
+01AC   00A8           00147                 MOVWF   DIS0
+                      00148                 
+01AD   3080           00149                 MOVLW   B'10000000'
+01AE   05F4           00150                 ANDWF   EE_DATA,F
+                      00151 
+01AF   1374           00152                 BCF     EE_DATA,6
+01B0   16F4           00153                 BSF     EE_DATA,5       ;5,6 = 01 for digital mode
+01B1   182D           00154                 BTFSC   SOURCED,0
+01B2   1474           00155                 BSF     EE_DATA,0       ;store port 1
+01B3   18AD           00156                 BTFSC   SOURCED,1
+01B4   14F4           00157                 BSF     EE_DATA,1       ;store port 2
+01B5   192D           00158                 BTFSC   SOURCED,2
+01B6   1574           00159                 BSF     EE_DATA,2       ;store port 3
+01B7   19AD           00160                 BTFSC   SOURCED,3
+01B8   15F4           00161                 BSF     EE_DATA,3       ;store port 4           
+01B9   0008           00162                 RETURN
+                      00163 
+                      00164 ;************************************************************************
+01BA                  00165 SDI_MODE
+01BA   1D2C           00166                 BTFSS   MODE,2
+01BB   0008           00167                 RETURN
+                      00168 
+01BC   1827           00169                 BTFSC   MUTE_FLAG,0
+01BD   29ED           00170                 GOTO    MUTE_SDI
+01BE   18D8           00171                 BTFSC   DISCTL,1        ;test for carrier lock
+01BF   29C3           00172                 GOTO    SDI_NOLOCK
+01C0   1858           00173                 BTFSC   DISCTL,0        ;test for aes lock
+01C1   29D8           00174                 GOTO    SDI_NOAUDIO
+01C2   2A01           00175                 GOTO    SDI_LOCK
+01C3                  00176 SDI_NOLOCK
+01C3   19D8           00177                 BTFSC   DISCTL,3
+01C4   223A           00178                 CALL    DIGITAL_MUTE
+                      00179 
+01C5   0BC6           00180                 DECFSZ  LOCKFLASH0,F
+01C6   0008           00181                 RETURN
+01C7   0BC8           00182                 DECFSZ  LOCKFLASH2,F
+01C8   0008           00183                 RETURN
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 17
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00184 
+01C9   3007           00185                 MOVLW   LOCK_NUM
+01CA   00C8           00186                 MOVWF   LOCKFLASH2
+01CB   01C6           00187                 CLRF    LOCKFLASH0
+01CC   3001           00188                 MOVLW   1
+01CD   06D9           00189                 XORWF   SDI_DIS,F
+                      00190 
+01CE   1C59           00191                 BTFSS   SDI_DIS,0
+01CF   2A01           00192                 GOTO    SDI_LOCK
+                      00193 
+01D0   30CE           00194                 MOVLW   CHARN
+01D1   00AA           00195                 MOVWF   DIS2
+01D2   30CC           00196                 MOVLW   CHARL
+01D3   00A9           00197                 MOVWF   DIS1
+01D4   30A0           00198                 MOVLW   CHARBLANK
+01D5   00AB           00199                 MOVWF   DIS3
+01D6   00A8           00200                 MOVWF   DIS0
+01D7   0008           00201                 RETURN
+                      00202 
+01D8                  00203 SDI_NOAUDIO
+01D8   19D8           00204                 BTFSC   DISCTL,3
+01D9   223A           00205                 CALL    DIGITAL_MUTE
+                      00206 
+01DA   0BCB           00207                 DECFSZ  LOCKFLASH5,F
+01DB   0008           00208                 RETURN
+01DC   0BCA           00209                 DECFSZ  LOCKFLASH4,F
+01DD   0008           00210                 RETURN
+                      00211 
+01DE   3007           00212                 MOVLW   LOCK_NUM
+01DF   00CA           00213                 MOVWF   LOCKFLASH4
+01E0   01CB           00214                 CLRF    LOCKFLASH5
+01E1   3001           00215                 MOVLW   1
+01E2   06D9           00216                 XORWF   SDI_DIS,F
+                      00217 
+01E3   1C59           00218                 BTFSS   SDI_DIS,0
+01E4   2A01           00219                 GOTO    SDI_LOCK
+                      00220 
+01E5   30D3           00221                 MOVLW   CHARS
+01E6   00AB           00222                 MOVWF   DIS3
+01E7   30C4           00223                 MOVLW   CHARD
+01E8   00AA           00224                 MOVWF   DIS2
+01E9   30A0           00225                 MOVLW   CHARBLANK
+01EA   00A9           00226                 MOVWF   DIS1
+01EB   00A8           00227                 MOVWF   DIS0
+01EC   0008           00228                 RETURN
+                      00229 
+01ED                  00230 MUTE_SDI
+01ED   0BCE           00231                 DECFSZ  LOCKFLASH8,F
+01EE   0008           00232                 RETURN
+01EF   0BCF           00233                 DECFSZ  LOCKFLASH9,F
+01F0   0008           00234                 RETURN
+                      00235 
+01F1   3007           00236                 MOVLW   LOCK_NUM
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 18
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+01F2   00CF           00237                 MOVWF   LOCKFLASH9
+01F3   01CE           00238                 CLRF    LOCKFLASH8
+01F4   3001           00239                 MOVLW   1
+01F5   06D9           00240                 XORWF   SDI_DIS,F
+                      00241 
+01F6   1C59           00242                 BTFSS   SDI_DIS,0
+01F7   2A01           00243                 GOTO    SDI_LOCK
+                      00244 
+01F8   30CD           00245                 MOVLW   CHARM
+01F9   00AB           00246                 MOVWF   DIS3
+01FA   30D5           00247                 MOVLW   CHARU
+01FB   00AA           00248                 MOVWF   DIS2
+01FC   30D4           00249                 MOVLW   CHART
+01FD   00A9           00250                 MOVWF   DIS1
+01FE   30C5           00251                 MOVLW   CHARE
+01FF   00A8           00252                 MOVWF   DIS0
+0200   0008           00253                 RETURN
+                      00254 
+0201                  00255 SDI_LOCK
+0201   1827           00256                 BTFSC   MUTE_FLAG,0
+0202   223A           00257                 CALL    DIGITAL_MUTE
+                      00258 
+0203   1827           00259                 BTFSC   MUTE_FLAG,0
+0204   2A07           00260                 GOTO    DISPLAY_SDI
+                      00261 
+0205   1DD8           00262                 BTFSS   DISCTL,3
+0206   223C           00263                 CALL    DIGITAL_NORM
+0207                  00264 DISPLAY_SDI
+0207   30D3           00265                 MOVLW   CHARS
+0208   00AB           00266                 MOVWF   DIS3
+0209   30C4           00267                 MOVLW   CHARD
+020A   00AA           00268                 MOVWF   DIS2
+020B   30B1           00269                 MOVLW   CHAR1
+020C   18AE           00270                 BTFSC   SOURCES,1
+020D   30B2           00271                 MOVLW   CHAR2
+020E   192E           00272                 BTFSC   SOURCES,2
+020F   30B3           00273                 MOVLW   CHAR3
+0210   19AE           00274                 BTFSC   SOURCES,3
+0211   30B4           00275                 MOVLW   CHAR4
+0212   1A2E           00276                 BTFSC   SOURCES,4
+0213   30B5           00277                 MOVLW   CHAR5
+0214   1AAE           00278                 BTFSC   SOURCES,5
+0215   30B6           00279                 MOVLW   CHAR6
+0216   1B2E           00280                 BTFSC   SOURCES,6
+0217   30B7           00281                 MOVLW   CHAR7
+0218   1BAE           00282                 BTFSC   SOURCES,7
+0219   30B8           00283                 MOVLW   CHAR8
+021A   00A9           00284                 MOVWF   DIS1
+021B   30A0           00285                 MOVLW   CHARBLANK
+021C   00A8           00286                 MOVWF   DIS0
+                      00287 
+021D   3080           00288                 MOVLW   B'10000000'
+021E   05F4           00289                 ANDWF   EE_DATA,F
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 19
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00290 
+021F   12F4           00291                 BCF     EE_DATA,5
+0220   1774           00292                 BSF     EE_DATA,6       ;5,6 = 10 for sdi mode
+0221   182E           00293                 BTFSC   SOURCES,0
+0222   1474           00294                 BSF     EE_DATA,0       ;store port 1
+0223   18AE           00295                 BTFSC   SOURCES,1
+0224   14F4           00296                 BSF     EE_DATA,1       ;store port 2
+0225   192E           00297                 BTFSC   SOURCES,2
+0226   1574           00298                 BSF     EE_DATA,2       ;store port 3
+0227   19AE           00299                 BTFSC   SOURCES,3
+0228   15F4           00300                 BSF     EE_DATA,3       ;store port 4           
+                      00301                 
+0229   1A2E           00302                 BTFSC   SOURCES,4
+022A   1474           00303                 BSF     EE_DATA,0       ;store port 5
+022B   1AAE           00304                 BTFSC   SOURCES,5
+022C   14F4           00305                 BSF     EE_DATA,1       ;store port 6
+022D   1B2E           00306                 BTFSC   SOURCES,6
+022E   1574           00307                 BSF     EE_DATA,2       ;store port 7
+022F   1BAE           00308                 BTFSC   SOURCES,7
+0230   15F4           00309                 BSF     EE_DATA,3       ;store port 8           
+                      00310                 
+0231   1A2E           00311                 BTFSC   SOURCES,4
+0232   1674           00312                 BSF     EE_DATA,4       ;store *2 for second group of 4
+0233   1AAE           00313                 BTFSC   SOURCES,5
+0234   1674           00314                 BSF     EE_DATA,4       ;store *2 for second group of 4
+0235   1B2E           00315                 BTFSC   SOURCES,6
+0236   1674           00316                 BSF     EE_DATA,4       ;store *2 for second group of 4
+0237   1BAE           00317                 BTFSC   SOURCES,7
+0238   1674           00318                 BSF     EE_DATA,4       ;store *2 for second group of 4
+0239   0008           00319                 RETURN
+                      00320 ;*****************************************************
+023A                  00321 DIGITAL_MUTE
+023A   1505           00322                 BSF     PORTA,XPTAES
+023B   0008           00323                 RETURN
+                      00324 
+023C                  00325 DIGITAL_NORM
+023C   1105           00326                 BCF     PORTA,XPTAES
+023D   0008           00327                 RETURN
+                      00328 
+                      00047         #INCLUDE "8420us~1.asm"
+                      00001 
+023E                  00002 DISABLE_DE
+023E   14EF           00003                 BSF     CS8420REG19,1           ;DETUI=1 disable DtoE transfers
+023F   2268           00004                 CALL    REG19
+0240   0008           00005                 RETURN
+                      00006 
+0241                  00007 DISABLE_EF
+0241   146F           00008                 BSF     CS8420REG19,0           ;EFTUI=1 disable EtoF transfers
+0242   2268           00009                 CALL    REG19
+0243   0008           00010                 RETURN
+                      00011 
+0244                  00012 ENABLE_DE
+0244   10EF           00013                 BCF     CS8420REG19,1           ;DETUI=0 enable DtoE transfers
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 20
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0245   2268           00014                 CALL    REG19
+0246   0008           00015                 RETURN  
+                      00016                 
+0247                  00017 ENABLE_EF
+0247   106F           00018                 BCF     CS8420REG19,0           ;EFTUI=0 enable EtoF transfers
+0248   2268           00019                 CALL    REG19
+0249   0008           00020                 RETURN
+                      00021 
+024A                  00022 E_BUFFER_READ                                   ;wait for DtoE interrupt occurs
+                      00023                 ;btfss  cs8415reg8,3            ;wait for DtoE transfer to occur
+                      00024                 ;return
+                      00025 
+024A   223E           00026                 CALL    DISABLE_DE
+                      00027                 ;call   read8420
+024B   2254           00028                 CALL    READ_E
+024C   2244           00029                 CALL    ENABLE_DE
+024D   0008           00030                 RETURN
+                      00031 
+024E                  00032 E_BUFFER_WRITE                                  ;wait for EtoF interrupt occurs
+                      00033                 ;btfss  cs8415reg8,2            ;wait for EtoF transfer to occur
+                      00034                 ;return
+                      00035 
+024E   2241           00036                 CALL    DISABLE_EF
+024F   223E           00037                 CALL    DISABLE_DE
+0250   225A           00038                 CALL    WRITE_E
+0251   2247           00039                 CALL    ENABLE_EF
+                      00040 
+                      00041                 ;btfss  cs8415reg8,2            ;wait for EtoF transfer to occur
+                      00042                 ;return
+                      00043 
+0252   2244           00044                 CALL    ENABLE_DE
+0253   0008           00045                 RETURN
+                      00046 
+0254                  00047 READ_E
+0254   2287           00048                 CALL    READ8420
+0255   086B           00049                 MOVF    TEMP3,W
+0256   00F2           00050                 MOVWF   CS8420REG32A
+0257   083A           00051                 MOVF    TEMP2,W
+0258   00F3           00052                 MOVWF   CS8420REG32B
+0259   0008           00053                 RETURN
+                      00054 
+025A                  00055 WRITE_E
+025A   2270           00056                 CALL    REG38
+025B   30F0           00057                 MOVLW   B'11110000'
+025C   00F2           00058                 MOVWF   CS8420REG32A
+025D   300F           00059                 MOVLW   B'00001111'
+025E   00F2           00060                 MOVWF   CS8420REG32A
+025F   0008           00061                 RETURN
+                      00062 
+                      00063 
+0260                  00064 REG18
+0260   3020           00065                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0261   00B8           00066                 MOVWF   TEMP0
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 21
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0262   3012           00067                 MOVLW   18              ;address
+0263   00B9           00068                 MOVWF   TEMP1
+0264   086E           00069                 MOVF    CS8420REG18,W
+0265   00BA           00070                 MOVWF   TEMP2
+0266   2549           00071                 CALL    WR8415REG
+0267   0008           00072                 RETURN
+0268                  00073 REG19
+0268   3020           00074                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0269   00B8           00075                 MOVWF   TEMP0
+026A   3013           00076                 MOVLW   19              ;address
+026B   00B9           00077                 MOVWF   TEMP1
+026C   086F           00078                 MOVF    CS8420REG19,W
+026D   00BA           00079                 MOVWF   TEMP2
+026E   227A           00080                 CALL    WR8420REG
+026F   0008           00081                 RETURN
+0270                  00082 REG38
+0270   3020           00083                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0271   00B8           00084                 MOVWF   TEMP0
+0272   3020           00085                 MOVLW   32              ;address
+0273   00B9           00086                 MOVWF   TEMP1
+0274   0872           00087                 MOVF    CS8420REG32A,W
+0275   00BA           00088                 MOVWF   TEMP2
+0276   0873           00089                 MOVF    CS8420REG32B,W
+0277   00EB           00090                 MOVWF   TEMP3
+0278   227A           00091                 CALL    WR8420REG
+0279   0008           00092                 RETURN
+                      00093 
+                      00094 
+027A                  00095 WR8420REG       ;write  data into cs8420 control register
+                      00096                 ;on entry temp0=address, temp1=map and temp2=data
+                      00097 
+027A   1106           00098                 BCF     PORTB,2         ;cs8420 chip select = 0
+027B   2553           00099                 CALL    SHIFTOUT        ;send address first
+027C   0839           00100                 MOVF    TEMP1,W
+027D   00B8           00101                 MOVWF   TEMP0
+027E   2553           00102                 CALL    SHIFTOUT        ;send map second
+027F   083A           00103                 MOVF    TEMP2,W
+0280   00B8           00104                 MOVWF   TEMP0
+0281   2553           00105                 CALL    SHIFTOUT        ;send data first U byte
+0282   086B           00106                 MOVF    TEMP3,W
+0283   00B8           00107                 MOVWF   TEMP0
+0284   2553           00108                 CALL    SHIFTOUT        ;send data second U byte
+0285   1506           00109                 BSF     PORTB,2         ;cs8420 chip select = 1
+0286   0008           00110                 RETURN
+                      00111 
+0287                  00112 READ8420        
+0287   1106           00113                 BCF     PORTB,2         ;cs8420 chip select = 0
+0288   3020           00114                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0289   00B8           00115                 MOVWF   TEMP0
+028A   2553           00116                 CALL    SHIFTOUT
+028B   3020           00117                 MOVLW   32              ;address of receive error register
+028C   00B8           00118                 MOVWF   TEMP0
+028D   2553           00119                 CALL    SHIFTOUT
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 22
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+028E   1506           00120                 BSF     PORTB,2         ;cs8420 chip select = 1
+028F   0000           00121                 NOP
+0290   0000           00122                 NOP
+0291   1106           00123                 BCF     PORTB,2         ;cs8420 chip select = 0
+0292   3021           00124                 MOVLW   B'00100001'     ; address + write bit (bit0=0 for write)
+0293   00B8           00125                 MOVWF   TEMP0
+0294   2553           00126                 CALL    SHIFTOUT        ;set read mode
+                      00127 
+0295   229B           00128                 CALL    SHIFTIN1        ;read data into temp
+0296   083A           00129                 MOVF    TEMP2,W                 
+0297   00EB           00130                 MOVWF   TEMP3           ;first byte
+                      00131                 
+0298   229B           00132                 CALL    SHIFTIN1        ;second byte
+                      00133 
+0299   1506           00134                 BSF     PORTB,2         ;cs8420 chip select = 1
+029A   0008           00135                 RETURN
+029B                  00136 SHIFTIN1        
+                      00137 ;shift 8 bits into temp2
+                      00138 CLK8415         MACRO                   ;clock pulse
+                      00139                 BSF     PORTB,4
+                      00140                 BCF     PORTB,4
+                      00141                 ENDM
+                      00142 
+029B   01BA           00143                 CLRF    TEMP2
+029C   1806           00144                 BTFSC   PORTB,0 ;msb first
+029D   143A           00145                 BSF     TEMP2,0 ;data out
+                      00146         
+                      00147                 CLK8415
+029E   1606               M                 BSF     PORTB,4
+029F   1206               M                 BCF     PORTB,4
+02A0   1806           00148                 BTFSC   PORTB,0 ;msb first
+02A1   14BA           00149                 BSF     TEMP2,1 ;data out
+                      00150 
+                      00151                 CLK8415
+02A2   1606               M                 BSF     PORTB,4
+02A3   1206               M                 BCF     PORTB,4
+02A4   1806           00152                 BTFSC   PORTB,0 ;msb first
+02A5   153A           00153                 BSF     TEMP2,2 ;data out
+                      00154 
+                      00155                 CLK8415
+02A6   1606               M                 BSF     PORTB,4
+02A7   1206               M                 BCF     PORTB,4
+02A8   1806           00156                 BTFSC   PORTB,0 ;msb first
+02A9   15BA           00157                 BSF     TEMP2,3 ;data out
+                      00158         
+                      00159                 CLK8415
+02AA   1606               M                 BSF     PORTB,4
+02AB   1206               M                 BCF     PORTB,4
+02AC   1806           00160                 BTFSC   PORTB,0 ;msb first
+02AD   163A           00161                 BSF     TEMP2,4 ;data out
+                      00162         
+                      00163                 CLK8415
+02AE   1606               M                 BSF     PORTB,4
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 23
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+02AF   1206               M                 BCF     PORTB,4
+02B0   1806           00164                 BTFSC   PORTB,0 ;msb first
+02B1   16BA           00165                 BSF     TEMP2,5 ;data out
+                      00166         
+                      00167                 CLK8415
+02B2   1606               M                 BSF     PORTB,4
+02B3   1206               M                 BCF     PORTB,4
+02B4   1806           00168                 BTFSC   PORTB,0 ;msb first
+02B5   173A           00169                 BSF     TEMP2,6 ;data out
+                      00170         
+                      00171                 CLK8415
+02B6   1606               M                 BSF     PORTB,4
+02B7   1206               M                 BCF     PORTB,4
+02B8   1806           00172                 BTFSC   PORTB,0 ;msb first
+02B9   17BA           00173                 BSF     TEMP2,7 ;data out
+                      00174                 
+                      00175                 CLK8415
+02BA   1606               M                 BSF     PORTB,4
+02BB   1206               M                 BCF     PORTB,4
+                      00176                 
+02BC   0008           00177                 RETURN
+                      00178 
+                      00048 
+                      00049 ;***********************************************
+02BD                  00050 PROGRAM
+02BD   0064           00051                 CLRWDT
+02BE   01E7           00052                 CLRF    TEMP
+02BF   0BE7           00053 PDELAY1         DECFSZ  TEMP,F
+02C0   2ABF           00054                 GOTO    PDELAY1
+                      00055 
+02C1                  00056 PROGRAM1
+02C1   0064           00057                 CLRWDT
+02C2   22F6           00058                 CALL    SEND
+                      00059                 BANK0
+02C3   1283               M                 BCF STATUS,5
+02C4   1303               M                 BCF STATUS,6
+                      00060 
+02C5   231A           00061                 CALL    RECEIVE
+02C6   1CE8           00062                 BTFSS   COMOUT,1        ;finished sdi check
+02C7   2AC1           00063                 GOTO    PROGRAM1
+                      00064 
+02C8   2343           00065                 CALL    OPENING_WINDOW
+                      00066 
+02C9   1686           00067                 BSF     PORTB,5         ;take 8415 out of reset
+                      00068                 
+02CA   20FA           00069                 CALL    TRANSLATE
+02CB   23C1           00070                 CALL    DISPLAY_SETUP
+02CC   2521           00071                 CALL    REG1
+02CD   2529           00072                 CALL    REG2
+02CE   2531           00073                 CALL    REG4
+02CF   2539           00074                 CALL    REG6
+02D0   2541           00075                 CALL    REG17
+02D1   2260           00076                 CALL    REG18
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 24
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00077                 
+02D2   0064           00078 MAIN            CLRWDT
+                      00079 
+02D3   2352           00080                 CALL    INPUT_ROUTINE
+02D4   235A           00081                 CALL    DEBOUNCE
+02D5   2377           00082                 CALL    READ8415
+02D6   239E           00083                 CALL    AUTO_DETECT
+02D7   23C1           00084                 CALL    DISPLAY_SETUP
+02D8   2402           00085                 CALL    UNLOCK_SOURCE
+                      00086                 
+02D9   2139           00087                 CALL    ANALOG_MODE
+02DA   216B           00088                 CALL    AES_MODE
+02DB   21BA           00089                 CALL    SDI_MODE
+                      00090 
+02DC   2409           00091                 CALL    REFRESH
+02DD   2426           00092                 CALL    OUTPUT_CONTROL
+                      00093                 
+02DE   0064           00094                 CLRWDT
+                      00095 
+02DF   2461           00096                 CALL    PHASE
+02E0   2471           00097                 CALL    DIGITAL_OUTPUT
+02E1   24AB           00098                 CALL    MUTE_CHECK
+02E2   24B9           00099                 CALL    PROCESSDATA
+02E3   24EE           00100                 CALL    LOCK_COUNT
+02E4   2529           00101                 CALL    REG2
+02E5   2531           00102                 CALL    REG4
+02E6   20E0           00103                 CALL    EEWRITE
+                      00104                 
+                      00105                 ;call   reg19
+                      00106                 ;call   reg38
+                      00107                 ;call   E_buffer_write
+                      00108                 ;call   read8420
+02E7   224A           00109                 CALL    E_BUFFER_READ
+02E8   1C68           00110                 BTFSS   COMOUT,0
+02E9   2AD2           00111                 GOTO    MAIN
+                      00112                 
+02EA   0064           00113                 CLRWDT
+02EB   259C           00114                 CALL    COMMUNICATION_CONTROL
+02EC   25A4           00115                 CALL    POLE            ;if in digital mode pole for lock status
+02ED   25B0           00116                 CALL    SCANUART                
+02EE   25CA           00117                 CALL    LOSS_OF_COM
+02EF   25D5           00118                 CALL    TX_SETUP
+02F0   24B9           00119                 CALL    PROCESSDATA
+02F1   2616           00120                 CALL    SETTXDATA       ;set transmit data registers and flags
+02F2   262C           00121                 CALL    TXUART          ;transmit status to mother board must call after processing.
+                      00122                 BANK0   
+02F3   1283               M                 BCF STATUS,5
+02F4   1303               M                 BCF STATUS,6
+02F5   2AD2           00123                 GOTO    MAIN
+                      00124 
+                      00125 ;***********************************************
+                      00126 ;comout,5 - sent 00000000
+                      00127 ;comout,4 - wait for response
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 25
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00128 ;comout,3 - sent 11101000
+                      00129 ;comout,2 - send data 11101000
+                      00130 ;comout,1 - sdi check complete
+                      00131 ;comout,0 - data recieved correctly from sdi
+                      00132 
+02F6                  00133 SEND
+02F6   1968           00134                 BTFSC   COMOUT,2        ;test busy flag, is a transmission in progress
+02F7   0008           00135                 RETURN
+                      00136 
+                      00137                 BANK1
+02F8   1683               M                 BSF STATUS,5
+02F9   1303               M                 BCF STATUS,6
+02FA   1C98           00138                 BTFSS   TXSTA,1         ;is tsr empty
+02FB   0008           00139                 RETURN
+                      00140                 BANK0
+02FC   1283               M                 BCF STATUS,5
+02FD   1303               M                 BCF STATUS,6
+                      00141                 
+02FE   19E8           00142                 BTFSC   COMOUT,3        ;has tx0 been set
+02FF   2B05           00143                 GOTO    TXUART_2        ;yes
+0300   1487           00144                 BSF     PORTC,1         ;enable tx
+0301   30E8           00145                 MOVLW   B'11101000'
+0302   0099           00146                 MOVWF   TXREG           ;send tx0
+0303   15E8           00147                 BSF     COMOUT,3
+0304   0008           00148                 RETURN
+0305                  00149 TXUART_2
+0305   1AE8           00150                 BTFSC   COMOUT,5
+0306   2B0B           00151                 GOTO    TXUART_1
+0307   3055           00152                 MOVLW   B'01010101'
+0308   0099           00153                 MOVWF   TXREG
+0309   16E8           00154                 BSF     COMOUT,5
+030A   0008           00155                 RETURN
+                      00156 
+030B                  00157 TXUART_1
+                      00158                 BANK1
+030B   1683               M                 BSF STATUS,5
+030C   1303               M                 BCF STATUS,6
+030D   1C98           00159                 BTFSS   TXSTA,1         ;is tsr empty
+030E   0008           00160                 RETURN
+                      00161                 BANK0
+030F   1283               M                 BCF STATUS,5
+0310   1303               M                 BCF STATUS,6
+                      00162 
+0311   1087           00163                 BCF     PORTC,1         ;disable tx
+0312   1568           00164                 BSF     COMOUT,2        ;transmission complete
+0313   1668           00165                 BSF     COMOUT,4        ;wait for response
+0314   11E8           00166                 BCF     COMOUT,3
+0315   12E8           00167                 BCF     COMOUT,5
+                      00168 
+0316   0BE9           00169                 DECFSZ  COUNT,F
+0317   0008           00170                 RETURN
+                      00171 
+0318   14E8           00172                 BSF     COMOUT,1
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 26
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0319   0008           00173                 RETURN
+                      00174 ;***********************************************
+031A                  00175 RECEIVE
+031A   1E68           00176                 BTFSS   COMOUT,4
+031B   0008           00177                 RETURN
+                      00178 
+031C   1918           00179                 BTFSC   RCSTA,2         ;framing error
+031D   2B41           00180                 GOTO    RESTART4
+031E   1898           00181                 BTFSC   RCSTA,1         ;overrun error
+031F   2B3A           00182                 GOTO    RESTART3
+                      00183                 
+0320   1A8C           00184                 BTFSC   PIR1,5          ;is RX buffer full
+0321   2B2C           00185                 GOTO    SCANU
+                      00186         
+0322   0FC4           00187                 INCFSZ  COMOUT2,F
+0323   0008           00188                 RETURN
+0324   0FC5           00189                 INCFSZ  COMOUT3,F
+0325   0008           00190                 RETURN
+                      00191 
+0326   30E6           00192                 MOVLW   230
+0327   00C5           00193                 MOVWF   COMOUT3
+0328   01C4           00194                 CLRF    COMOUT2
+0329   1168           00195                 BCF     COMOUT,2
+032A   1268           00196                 BCF     COMOUT,4
+032B   0008           00197                 RETURN
+                      00198 
+032C                  00199 SCANU
+032C   081A           00200                 MOVF    RCREG,W         ;yes, read received data
+032D   39C0           00201                 ANDLW   B'11000000'
+032E   00C3           00202                 MOVWF   UART2
+032F   30C0           00203                 MOVLW   B'11000000'
+0330   02C3           00204                 SUBWF   UART2,F
+0331   1903           00205                 BTFSC   STATUS,Z
+0332   1468           00206                 BSF     COMOUT,0        ;data correct from sdi
+0333   1868           00207                 BTFSC   COMOUT,0
+0334   14E8           00208                 BSF     COMOUT,1        ;sdi check complete
+0335   30FA           00209                 MOVLW   250
+0336   00C5           00210                 MOVWF   COMOUT3
+0337   01C4           00211                 CLRF    COMOUT2
+0338   01C3           00212                 CLRF    UART2
+0339   0008           00213                 RETURN
+                      00214 
+033A                  00215 RESTART3
+033A   081A           00216                 MOVF    RCREG,W
+033B   081A           00217                 MOVF    RCREG,W         ;clear buffer
+033C   1218           00218                 BCF     RCSTA,4
+033D   0000           00219                 NOP
+033E   0000           00220                 NOP
+033F   1618           00221                 BSF     RCSTA,4
+0340   0008           00222                 RETURN
+                      00223 
+0341                  00224 RESTART4
+0341   081A           00225                 MOVF    RCREG,W
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 27
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0342   0008           00226                 RETURN
+                      00227 
+                      00228 ;***********************************************
+0343                  00229 OPENING_WINDOW
+0343                  00230 DISPLAY_VERSION
+0343   0064           00231                 CLRWDT
+0344   30D4           00232                 MOVLW   CHART
+0345   00AB           00233                 MOVWF   DIS3
+0346   30C5           00234                 MOVLW   CHARE
+0347   00AA           00235                 MOVWF   DIS2
+0348   30D3           00236                 MOVLW   CHARS
+0349   00A9           00237                 MOVWF   DIS1
+034A   30D4           00238                 MOVLW   CHART
+034B   00A8           00239                 MOVWF   DIS0
+034C   2409           00240                 CALL    REFRESH
+034D   0BD6           00241                 DECFSZ  WINDOW_COUNTER,F
+034E   2B43           00242                 GOTO    DISPLAY_VERSION
+034F   0BD7           00243                 DECFSZ  WINDOW_COUNTER1,F
+0350   2B43           00244                 GOTO    DISPLAY_VERSION
+0351   0008           00245                 RETURN
+                      00246 
+                      00247 ;***********************************************
+0352   1827           00248 INPUT_ROUTINE   BTFSC   MUTE_FLAG,0
+0353   0008           00249                 RETURN
+                      00250 
+0354   01A2           00251                 CLRF    INPUT
+0355   1F86           00252                 BTFSS   PORTB,7
+0356   14A2           00253                 BSF     INPUT,1
+0357   1F06           00254                 BTFSS   PORTB,6
+0358   1522           00255                 BSF     INPUT,2
+0359   0008           00256                 RETURN
+                      00257 
+                      00258 ;***********************************************
+035A   1826           00259 DEBOUNCE        BTFSC   BOUNCE_FLAG,0
+035B   2B6C           00260                 GOTO    RELEASE
+035C   0822           00261                 MOVF    INPUT,W
+035D   1903           00262                 BTFSC   STATUS,Z
+035E   2B69           00263                 GOTO    RESET_COUNT
+035F   0823           00264                 MOVF    BOUNCE_REG,W
+0360   0222           00265                 SUBWF   INPUT,W
+0361   1D03           00266                 BTFSS   STATUS,Z
+0362   2B74           00267                 GOTO    SET_DEBOUNCE
+0363   0BA4           00268                 DECFSZ  BOUNCE_COUNT,1
+0364   0008           00269                 RETURN
+0365   1426           00270                 BSF     BOUNCE_FLAG,0
+0366   1425           00271                 BSF     INPUT_FLAG,0
+0367   143C           00272                 BSF     TXFLAGS,0
+0368   1166           00273                 BCF     PRESS_FLAG,2
+                      00274                 ;bank1
+                      00275                 ;bcf    trisb,6 ;set direction for mute tally output (protection)
+                      00276                 ;bank0
+                      00277 
+0369   300A           00278 RESET_COUNT     MOVLW   BOUNCE_NUM
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 28
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+036A   00A4           00279                 MOVWF   BOUNCE_COUNT
+036B   0008           00280                 RETURN
+036C   0822           00281 RELEASE         MOVF    INPUT,W
+036D   1D03           00282                 BTFSS   STATUS,Z
+036E   2B69           00283                 GOTO    RESET_COUNT
+036F   0BA4           00284                 DECFSZ  BOUNCE_COUNT,1
+0370   0008           00285                 RETURN
+0371   1026           00286                 BCF     BOUNCE_FLAG,0
+0372   1566           00287                 BSF     PRESS_FLAG,2
+0373   2B69           00288                 GOTO    RESET_COUNT
+0374   0822           00289 SET_DEBOUNCE    MOVF    INPUT,W
+0375   00A3           00290                 MOVWF   BOUNCE_REG
+0376   2B69           00291                 GOTO    RESET_COUNT
+                      00292 
+                      00293 ;****************  read cs8415 *****************************
+                      00294 ;set address 16 to read lock bit
+                      00295 ;test for lock
+                      00296 ;return
+0377                  00297 READ8415        
+0377   1106           00298                 BCF     PORTB,2                 ;cs8415 chip select = 0
+0378   3020           00299                 MOVLW   B'00100000'             ; address + write bit (bit0=0 for write)
+0379   00B8           00300                 MOVWF   TEMP0
+037A   2553           00301                 CALL    SHIFTOUT
+037B   3007           00302                 MOVLW   7                       ;address of receive error register
+037C   00B8           00303                 MOVWF   TEMP0
+037D   2553           00304                 CALL    SHIFTOUT
+037E   1506           00305                 BSF     PORTB,2                 ;cs8415 chip select = 1
+037F   0000           00306                 NOP
+0380   0000           00307                 NOP
+0381   1106           00308                 BCF     PORTB,2                 ;cs8415 chip select = 0
+0382   3021           00309                 MOVLW   B'00100001'             ; address + write bit (bit0=0 for write)
+0383   00B8           00310                 MOVWF   TEMP0
+0384   2553           00311                 CALL    SHIFTOUT                ;set read mode
+                      00312                 
+0385   257C           00313                 CALL    SHIFTIN                 ;read data into temp
+0386   1506           00314                 BSF     PORTB,2                 ;cs8415 chip select = 1
+0387   083A           00315                 MOVF    TEMP2,W
+0388   00EC           00316                 MOVWF   CS8415REG8      
+                      00317 
+0389   1106           00318                 BCF     PORTB,2                 ;cs8415 chip select = 0
+038A   3020           00319                 MOVLW   B'00100000'             ; address + write bit (bit0=0 for write)
+038B   00B8           00320                 MOVWF   TEMP0
+038C   2553           00321                 CALL    SHIFTOUT
+038D   3010           00322                 MOVLW   16                      ;address of receive error register
+038E   00B8           00323                 MOVWF   TEMP0
+038F   2553           00324                 CALL    SHIFTOUT
+0390   1506           00325                 BSF     PORTB,2                 ;cs8415 chip select = 1
+0391   0000           00326                 NOP
+0392   0000           00327                 NOP
+0393   1106           00328                 BCF     PORTB,2                 ;cs8415 chip select = 0
+0394   3021           00329                 MOVLW   B'00100001'             ; address + write bit (bit0=0 for write)
+0395   00B8           00330                 MOVWF   TEMP0
+0396   2553           00331                 CALL    SHIFTOUT                ;set read mode
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 29
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00332 
+0397   257C           00333                 CALL    SHIFTIN                 ;read data into temp
+0398   1506           00334                 BSF     PORTB,2                 ;cs8415 chip select = 1
+0399   083A           00335                 MOVF    TEMP2,W
+039A   1030           00336                 BCF     CS8415_16,0
+039B   1A3A           00337                 BTFSC   TEMP2,4                 ;
+039C   1430           00338                 BSF     CS8415_16,0     
+                      00339                 
+039D   0008           00340                 RETURN
+                      00341 
+                      00342 ;*********************************************
+039E                  00343 AUTO_DETECT
+039E   1CAC           00344                 BTFSS   MODE,1
+039F   0008           00345                 RETURN
+                      00346 
+03A0   1858           00347                 BTFSC   DISCTL,0        ;check if is locked
+03A1   2BB0           00348                 GOTO    NO_LOCK
+03A2   2BA3           00349                 GOTO    SIG_LOCK
+                      00350 
+03A3                  00351 SIG_LOCK
+03A3   185C           00352                 BTFSC   LOCK,0          ;check if already locked
+03A4   2BA9           00353                 GOTO    SWITCH_STATE    ;if not goto switch state
+                      00354 
+03A5   300F           00355                 MOVLW   0X0F
+03A6   00E0           00356                 MOVWF   BCOUNT
+03A7   00E1           00357                 MOVWF   BCOUNT1
+03A8   0008           00358                 RETURN
+03A9                  00359 SWITCH_STATE
+03A9   0BE1           00360                 DECFSZ  BCOUNT1,F       
+03AA   0008           00361                 RETURN
+                      00362 
+03AB   300F           00363                 MOVLW   0X0F
+03AC   00E1           00364                 MOVWF   BCOUNT1
+03AD   00E0           00365                 MOVWF   BCOUNT
+03AE   105C           00366                 BCF     LOCK,0          ;if locked change state to lock
+03AF   0008           00367                 RETURN
+03B0                  00368 NO_LOCK
+03B0   0BE0           00369                 DECFSZ  BCOUNT,F
+03B1   0008           00370                 RETURN
+                      00371         
+03B2   3080           00372                 MOVLW   B'10000000'     ;if not locked change xlr and bnc
+03B3   06F4           00373                 XORWF   EE_DATA,F
+03B4   300F           00374                 MOVLW   0X0F
+03B5   00E0           00375                 MOVWF   BCOUNT
+03B6   00E1           00376                 MOVWF   BCOUNT1
+03B7   145C           00377                 BSF     LOCK,0          ;state is unlocked
+                      00378                 
+03B8   1FF4           00379                 BTFSS   EE_DATA,7               ;75 or 110
+03B9   1007           00380                 BCF     PORTC,0
+03BA   1FF4           00381                 BTFSS   EE_DATA,7
+03BB   1485           00382                 BSF     PORTA,1
+                      00383 
+03BC   1BF4           00384                 BTFSC   EE_DATA,7
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 30
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+03BD   1407           00385                 BSF     PORTC,0
+03BE   1BF4           00386                 BTFSC   EE_DATA,7
+03BF   1085           00387                 BCF     PORTA,1
+                      00388                 
+03C0   0008           00389                 RETURN
+                      00390 
+                      00391 ;*********************************************
+03C1   1C25           00392 DISPLAY_SETUP   BTFSS   INPUT_FLAG,0
+03C2   0008           00393                 RETURN
+03C3   1025           00394                 BCF     INPUT_FLAG,0
+03C4   14A5           00395                 BSF     INPUT_FLAG,1    ;allow output control
+03C5   1725           00396                 BSF     INPUT_FLAG,6    ;unlock first
+                      00397 
+03C6   3007           00398                 MOVLW   LOCK_NUM
+03C7   00C8           00399                 MOVWF   LOCKFLASH2
+03C8   00C9           00400                 MOVWF   LOCKFLASH3
+03C9   00CA           00401                 MOVWF   LOCKFLASH4
+03CA   01C6           00402                 CLRF    LOCKFLASH0
+03CB   01C7           00403                 CLRF    LOCKFLASH1
+03CC   01CB           00404                 CLRF    LOCKFLASH5
+03CD   105A           00405                 BCF     AES_DIS,0
+03CE   1059           00406                 BCF     SDI_DIS,0
+                      00407                 
+03CF   1058           00408                 BCF     DISCTL,0
+03D0   10D8           00409                 BCF     DISCTL,1
+                      00410                 
+03D1   18A2           00411                 BTFSC   INPUT,1
+03D2   2BD6           00412                 GOTO    SW_MODE 
+03D3   1922           00413                 BTFSC   INPUT,2
+03D4   2BE3           00414                 GOTO    SW_SOURCE
+03D5   0008           00415                 RETURN
+                      00416 
+03D6                  00417 SW_MODE 
+03D6   1C68           00418                 BTFSS   COMOUT,0
+03D7   2BE0           00419                 GOTO    NO_SDI
+                      00420 
+03D8   192C           00421                 BTFSC   MODE,2
+03D9   2BDD           00422                 GOTO    BACK_TO_ANALOG
+03DA   1003           00423                 BCF     STATUS,C
+03DB   0DAC           00424                 RLF     MODE,F          ;goto next format
+03DC   0008           00425                 RETURN
+03DD                  00426 BACK_TO_ANALOG
+03DD   01AC           00427                 CLRF    MODE
+03DE   142C           00428                 BSF     MODE,0
+03DF   0008           00429                 RETURN
+03E0                  00430 NO_SDI
+03E0   3003           00431                 MOVLW   B'00000011'
+03E1   06AC           00432                 XORWF   MODE,F
+03E2   0008           00433                 RETURN
+                      00434 
+03E3                  00435 SW_SOURCE       
+03E3   182C           00436                 BTFSC   MODE,0
+03E4   2BEA           00437                 GOTO    ANALOG
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 31
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+03E5   18AC           00438                 BTFSC   MODE,1
+03E6   2BF2           00439                 GOTO    DIGITAL
+03E7   192C           00440                 BTFSC   MODE,2
+03E8   2BFA           00441                 GOTO    SDI
+03E9   0008           00442                 RETURN
+03EA                  00443 ANALOG
+03EA   19AF           00444                 BTFSC   SOURCEA,3       ;check if source 4
+03EB   2BEF           00445                 GOTO    RESET_ANALOG
+03EC   1003           00446                 BCF     STATUS,C
+03ED   0DAF           00447                 RLF     SOURCEA,F
+03EE   0008           00448                 RETURN
+03EF                  00449 RESET_ANALOG
+03EF   01AF           00450                 CLRF    SOURCEA
+03F0   142F           00451                 BSF     SOURCEA,0
+03F1   0008           00452                 RETURN
+                      00453 
+03F2                  00454 DIGITAL
+03F2   19AD           00455                 BTFSC   SOURCED,3       ;check if source 4
+03F3   2BF7           00456                 GOTO    RESET_DIGITAL
+03F4   1003           00457                 BCF     STATUS,C
+03F5   0DAD           00458                 RLF     SOURCED,F
+03F6   0008           00459                 RETURN
+03F7                  00460 RESET_DIGITAL
+03F7   01AD           00461                 CLRF    SOURCED
+03F8   142D           00462                 BSF     SOURCED,0
+03F9   0008           00463                 RETURN
+                      00464 
+03FA                  00465 SDI
+03FA   1BAE           00466                 BTFSC   SOURCES,7       ;check if source 8
+03FB   2BFF           00467                 GOTO    RESET_SDI
+03FC   1003           00468                 BCF     STATUS,C
+03FD   0DAE           00469                 RLF     SOURCES,F
+03FE   0008           00470                 RETURN
+03FF                  00471 RESET_SDI
+03FF   01AE           00472                 CLRF    SOURCES
+0400   142E           00473                 BSF     SOURCES,0
+0401   0008           00474                 RETURN
+                      00475 
+                      00476 ;*********************************************  
+0402                  00477 UNLOCK_SOURCE
+0402   1F25           00478                 BTFSS   INPUT_FLAG,6
+0403   0008           00479                 RETURN
+                      00480 
+0404   1558           00481                 BSF     DISCTL,2
+0405   15D8           00482                 BSF     DISCTL,3
+0406   17A5           00483                 BSF     INPUT_FLAG,7
+0407   1325           00484                 BCF     INPUT_FLAG,6
+0408   0008           00485                 RETURN
+                      00486 
+                      00487 ;**************   refresh   **************************
+                      00488 ;REFRESH DISPLAY.
+                      00489 ;WRITE REGISTERS DIS0-DIS7 TO DISPLAY.
+0409                  00490 REFRESH
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 32
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00491                 ADDRESS0        ;MACRO ADDRESS SET
+0409   1089               M                 BCF PORTE,1     ;a1 = 0 set for char ram digit0
+040A   1009               M                 BCF PORTE,0     ;a0 = 0
+040B   0828           00492                 MOVF DIS0,W
+040C   0088           00493                 MOVWF PORTD
+                      00494                 WRITE           ;MACRO WRITE PULSE
+040D   1109               M                 BCF PORTE,2     ;DISPLAY write pulse
+040E   0000               M                 NOP
+040F   1509               M                 BSF PORTE,2
+                      00495                 ADDRESS1
+0410   1489               M                 BSF PORTE,1     ;a1 = 0 set for char ram digit1
+0411   1009               M                 BCF PORTE,0     ;a0 = 1
+0412   0829           00496                 MOVF DIS1,W
+0413   0088           00497                 MOVWF PORTD
+                      00498                 WRITE   
+0414   1109               M                 BCF PORTE,2     ;DISPLAY write pulse
+0415   0000               M                 NOP
+0416   1509               M                 BSF PORTE,2
+                      00499                 ADDRESS2
+0417   1089               M                 BCF PORTE,1     ;a1 = 1 set for char ram digit2
+0418   1409               M                 BSF PORTE,0     ;a0 = 0
+0419   082A           00500                 MOVF DIS2,W
+041A   0088           00501                 MOVWF PORTD
+                      00502                 WRITE
+041B   1109               M                 BCF PORTE,2     ;DISPLAY write pulse
+041C   0000               M                 NOP
+041D   1509               M                 BSF PORTE,2
+                      00503                 ADDRESS3
+041E   1489               M                 BSF PORTE,1     ;a1 = 1 set for char ram digit3
+041F   1409               M                 BSF PORTE,0     ;a0 = 1
+0420   082B           00504                 MOVF DIS3,W
+0421   0088           00505                 MOVWF PORTD
+                      00506                 WRITE
+0422   1109               M                 BCF PORTE,2     ;DISPLAY write pulse
+0423   0000               M                 NOP
+0424   1509               M                 BSF PORTE,2
+0425   0008           00507                 RETURN
+                      00508 
+                      00509 ;**************************************************
+0426   1CA5           00510 OUTPUT_CONTROL  BTFSS   INPUT_FLAG,1
+0427   0008           00511                 RETURN
+0428   10A5           00512                 BCF     INPUT_FLAG,1
+0429   15A5           00513                 BSF     INPUT_FLAG,3            ;if in mute do not update digital output
+                      00514 
+042A   1C2C           00515                 BTFSS   MODE,0
+042B   2C58           00516                 GOTO    AES
+                      00517 
+042C                  00518 IN1
+042C   1C2F           00519                 BTFSS   SOURCEA,0               ;analog input 1
+042D   2C37           00520                 GOTO    IN2
+042E   1587           00521                 BSF     PORTC,XPT2
+042F   1607           00522                 BSF     PORTC,XPT3
+0430   1687           00523                 BSF     PORTC,XPT4
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 33
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0431   1C27           00524                 BTFSS   MUTE_FLAG,0
+0432   1107           00525                 BCF     PORTC,XPT1
+0433   1827           00526                 BTFSC   MUTE_FLAG,0
+0434   1507           00527                 BSF     PORTC,XPT1
+0435   1505           00528                 BSF     PORTA,XPTAES
+0436   0008           00529                 RETURN
+                      00530 
+0437                  00531 IN2             
+0437   1CAF           00532                 BTFSS   SOURCEA,1               ;analog input 2
+0438   2C42           00533                 GOTO    IN3
+0439   1507           00534                 BSF     PORTC,XPT1
+043A   1607           00535                 BSF     PORTC,XPT3
+043B   1687           00536                 BSF     PORTC,XPT4
+043C   1C27           00537                 BTFSS   MUTE_FLAG,0
+043D   1187           00538                 BCF     PORTC,XPT2
+043E   1827           00539                 BTFSC   MUTE_FLAG,0
+043F   1587           00540                 BSF     PORTC,XPT2
+0440   1505           00541                 BSF     PORTA,XPTAES
+0441   0008           00542                 RETURN
+                      00543 
+0442                  00544 IN3             
+0442   1D2F           00545                 BTFSS   SOURCEA,2               ;analog input 3
+0443   2C4D           00546                 GOTO    IN4
+0444   1507           00547                 BSF     PORTC,XPT1
+0445   1587           00548                 BSF     PORTC,XPT2
+0446   1687           00549                 BSF     PORTC,XPT4
+0447   1C27           00550                 BTFSS   MUTE_FLAG,0
+0448   1207           00551                 BCF     PORTC,XPT3
+0449   1827           00552                 BTFSC   MUTE_FLAG,0
+044A   1607           00553                 BSF     PORTC,XPT3
+044B   1505           00554                 BSF     PORTA,XPTAES
+044C   0008           00555                 RETURN
+                      00556 
+044D                  00557 IN4             
+044D   1DAF           00558                 BTFSS   SOURCEA,3               ;analog input 4
+044E   0008           00559                 RETURN
+044F   1507           00560                 BSF     PORTC,XPT1
+0450   1587           00561                 BSF     PORTC,XPT2
+0451   1607           00562                 BSF     PORTC,XPT3
+0452   1C27           00563                 BTFSS   MUTE_FLAG,0
+0453   1287           00564                 BCF     PORTC,XPT4
+0454   1827           00565                 BTFSC   MUTE_FLAG,0
+0455   1687           00566                 BSF     PORTC,XPT4
+0456   1505           00567                 BSF     PORTA,XPTAES
+0457   0008           00568                 RETURN
+                      00569 
+0458                  00570 AES
+0458   1507           00571                 BSF     PORTC,XPT1
+0459   1587           00572                 BSF     PORTC,XPT2
+045A   1607           00573                 BSF     PORTC,XPT3
+045B   1687           00574                 BSF     PORTC,XPT4
+045C   1505           00575                 BSF     PORTA,XPTAES
+                      00576                 ;bcf    PORTA,xptaes
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 34
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+045D   1C27           00577                 BTFSS   MUTE_FLAG,0
+045E   0008           00578                 RETURN
+045F   1505           00579                 BSF     PORTA,XPTAES
+0460   0008           00580                 RETURN
+                      00581 
+                      00582 ;**********  phase meter ********************
+                      00583 ;adcon0,2 -a '1' starts conversion and a '0' indicates conversion complete
+                      00584 
+0461                  00585 PHASE
+0461   191F           00586                 BTFSC   ADCON0,2        ;is conversion complete
+0462   0008           00587                 RETURN                  ;no
+                      00588                 ;bank1
+                      00589                 BANK0
+0463   1283               M                 BCF STATUS,5
+0464   1303               M                 BCF STATUS,6
+                      00590                 ;movf   ADRESL,W
+0465   081E           00591                 MOVF    ADRESH,W
+                      00592                 BANK0
+0466   1283               M                 BCF STATUS,5
+0467   1303               M                 BCF STATUS,6
+0468   00BB           00593                 MOVWF   TEMP4
+                      00594                 ;movlw  200
+0469   3064           00595                 MOVLW   100             ;phase threshold
+046A   023B           00596                 SUBWF   TEMP4,W
+046B   1803           00597                 BTFSC   STATUS,C
+046C   1585           00598                 BSF     PORTA,3         ;turn on RED 
+046D   1C03           00599                 BTFSS   STATUS,C
+046E   1185           00600                 BCF     PORTA,3         ;turn on GREEN
+046F   151F           00601                 BSF     ADCON0,2        ;start conversion
+0470   0008           00602                 RETURN
+                      00603 
+                      00604 
+                      00605 ;*********************************************
+0471                  00606 DIGITAL_OUTPUT  
+0471   1DA5           00607                 BTFSS   INPUT_FLAG,3
+0472   0008           00608                 RETURN
+0473   11A5           00609                 BCF     INPUT_FLAG,3
+                      00610                 
+0474   182C           00611                 BTFSC   MODE,0          ;not in analog mode
+0475   0008           00612                 RETURN
+                      00613 
+0476                  00614 UN_MUTE
+0476   192C           00615                 BTFSC   MODE,2          ;check if in sdi mode
+0477   2C95           00616                 GOTO    SDI_OUTPUT
+                      00617 
+0478   182D           00618                 BTFSC   SOURCED,0
+0479   2C81           00619                 GOTO    SOURCE1
+047A   18AD           00620                 BTFSC   SOURCED,1
+047B   2C86           00621                 GOTO    SOURCE2
+047C   192D           00622                 BTFSC   SOURCED,2
+047D   2C8B           00623                 GOTO    SOURCE3
+047E   19AD           00624                 BTFSC   SOURCED,3
+047F   2C90           00625                 GOTO    SOURCE4
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 35
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0480   0008           00626                 RETURN
+0481                  00627 SOURCE1
+0481   3043           00628                 MOVLW   CS8415REG2S3
+0482   00B2           00629                 MOVWF   CS8415REG2      ;digital 1
+0483   3041           00630                 MOVLW   CS8415REG4DEF
+0484   00B4           00631                 MOVWF   CS8415REG4
+0485   0008           00632                 RETURN
+0486                  00633 SOURCE2
+                      00634                                         ;digital 2
+0486   3044           00635                 MOVLW   CS8415REG2S4
+0487   00B2           00636                 MOVWF   CS8415REG2
+0488   3041           00637                 MOVLW   CS8415REG4DEF
+0489   00B4           00638                 MOVWF   CS8415REG4
+048A   0008           00639                 RETURN
+048B                  00640 SOURCE3
+                      00641                                         ;digital 3
+048B   3041           00642                 MOVLW   CS8415REG2S1
+048C   00B2           00643                 MOVWF   CS8415REG2
+048D   3041           00644                 MOVLW   CS8415REG4DEF
+048E   00B4           00645                 MOVWF   CS8415REG4
+048F   0008           00646                 RETURN
+0490                  00647 SOURCE4
+0490   3042           00648                 MOVLW   CS8415REG2S2    ;digital 4
+0491   00B2           00649                 MOVWF   CS8415REG2
+0492   3041           00650                 MOVLW   CS8415REG4DEF
+0493   00B4           00651                 MOVWF   CS8415REG4
+0494   0008           00652                 RETURN  
+0495                  00653 SDI_OUTPUT
+                      00654                 ;movlw  cs8415reg2def   ;digital 0
+                      00655                 ;movwf  cs8415reg2
+0495   3041           00656                 MOVLW   CS8415REG4DEF
+0496   00B4           00657                 MOVWF   CS8415REG4
+                      00658                 
+0497   1407           00659                 BSF     PORTC,0         ;75
+0498   1485           00660                 BSF     PORTA,1         ;110
+                      00661                 
+0499   182E           00662                 BTFSC   SOURCES,0
+049A   3045           00663                 MOVLW   CS8415REG2S5
+049B   18AE           00664                 BTFSC   SOURCES,1
+049C   3046           00665                 MOVLW   CS8415REG2S6
+049D   192E           00666                 BTFSC   SOURCES,2
+049E   3045           00667                 MOVLW   CS8415REG2S5
+049F   19AE           00668                 BTFSC   SOURCES,3
+04A0   3046           00669                 MOVLW   CS8415REG2S6
+04A1   1A2E           00670                 BTFSC   SOURCES,4
+04A2   3045           00671                 MOVLW   CS8415REG2S5
+04A3   1AAE           00672                 BTFSC   SOURCES,5
+04A4   3046           00673                 MOVLW   CS8415REG2S6
+04A5   1B2E           00674                 BTFSC   SOURCES,6
+04A6   3045           00675                 MOVLW   CS8415REG2S5
+04A7   1BAE           00676                 BTFSC   SOURCES,7
+04A8   3046           00677                 MOVLW   CS8415REG2S6
+04A9   00B2           00678                 MOVWF   CS8415REG2
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 36
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+04AA   0008           00679                 RETURN
+                      00680 ;*********************************************
+04AB                  00681 MUTE_CHECK      
+04AB   1A05           00682                 BTFSC   PORTA,4
+04AC   2CB2           00683                 GOTO    MUTE_BEFORE?
+04AD   1427           00684                 BSF     MUTE_FLAG,0     ;mute
+04AE   1685           00685                 BSF     PORTA,5
+04AF   14A5           00686                 BSF     INPUT_FLAG,1
+04B0   1625           00687                 BSF     INPUT_FLAG,4
+04B1   0008           00688                 RETURN
+04B2                  00689 MUTE_BEFORE?
+04B2   1C27           00690                 BTFSS   MUTE_FLAG,0
+04B3   0008           00691                 RETURN
+04B4   14A5           00692                 BSF     INPUT_FLAG,1    ;update outputs
+04B5   1225           00693                 BCF     INPUT_FLAG,4
+04B6   1027           00694                 BCF     MUTE_FLAG,0     ;un-mute
+04B7   1285           00695                 BCF     PORTA,5
+04B8   0008           00696                 RETURN
+                      00697 
+                      00698 ;**************process lock status from scanu *****************
+                      00699 ;use disctl,0 to indicate aes lock in digital mode
+                      00700 ;use disctl,1 to indicate carrier lock in sdi mode
+                      00701 
+04B9                  00702 PROCESSDATA
+04B9   192C           00703                 BTFSC   MODE,2          ;is it in sdi mode
+04BA   2CBE           00704                 GOTO    CHECK_SDI_LOCK
+04BB   18AC           00705                 BTFSC   MODE,1          ;is it in aes mode
+04BC   2CE4           00706                 GOTO    CHECK_AES_LOCK
+04BD   0008           00707                 RETURN
+                      00708 
+04BE                  00709 CHECK_SDI_LOCK
+04BE   1C6A           00710                 BTFSS   READ,0          ;data has been recieved from sdi board
+04BF   0008           00711                 RETURN
+04C0   106A           00712                 BCF     READ,0
+                      00713 
+04C1   10D8           00714                 BCF     DISCTL,1
+04C2   18C2           00715                 BTFSC   UART0,1         ;is it in carrier lock
+04C3   14D8           00716                 BSF     DISCTL,1
+                      00717         
+04C4   1058           00718                 BCF     DISCTL,0
+04C5   1830           00719                 BTFSC   CS8415_16,0     ;is it in audio lock 8415
+04C6   1458           00720                 BSF     DISCTL,0
+                      00721 
+04C7   1BD8           00722                 BTFSC   DISCTL,7        ;odd number source
+04C8   2CCE           00723                 GOTO    ODD_CHANNEL_LOCK ;then it is even number source
+                      00724                 
+04C9   1E42           00725                 BTFSS   UART0,4         ;ch3 audio lock, lock=0
+04CA   2CD3           00726                 GOTO    SIG_LOCK1
+04CB   1EC2           00727                 BTFSS   UART0,5         ;ch4 audio lock, lock=0
+04CC   2CD3           00728                 GOTO    SIG_LOCK1
+04CD   2CD8           00729                 GOTO    NO_LOCK1
+                      00730 
+04CE                  00731 ODD_CHANNEL_LOCK
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 37
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+04CE   1D42           00732                 BTFSS   UART0,2         ;ch1 audio lock, lock=0
+04CF   2CD3           00733                 GOTO    SIG_LOCK1
+04D0   1DC2           00734                 BTFSS   UART0,3         ;ch2 audio lock, lock=0
+04D1   2CD3           00735                 GOTO    SIG_LOCK1
+04D2   2CD8           00736                 GOTO    NO_LOCK1
+                      00737                 
+04D3                  00738 SIG_LOCK1       
+04D3   3005           00739                 MOVLW   0X05
+04D4   00E3           00740                 MOVWF   BCOUNT3
+04D5   1058           00741                 BCF     DISCTL,0
+04D6   105C           00742                 BCF     LOCK,0
+04D7   2CDE           00743                 GOTO    AUDIO_CHECK
+04D8                  00744 NO_LOCK1
+04D8   3005           00745                 MOVLW   0X05
+04D9   00E3           00746                 MOVWF   BCOUNT3
+04DA   185C           00747                 BTFSC   LOCK,0
+04DB   1458           00748                 BSF     DISCTL,0
+04DC   145C           00749                 BSF     LOCK,0
+04DD   2CDE           00750                 GOTO    AUDIO_CHECK
+                      00751                 
+04DE                  00752 AUDIO_CHECK
+04DE   1158           00753                 BCF     DISCTL,2
+04DF   0858           00754                 MOVF    DISCTL,W
+04E0   3903           00755                 ANDLW   B'00000011'
+04E1   1D03           00756                 BTFSS   STATUS,Z
+04E2   1558           00757                 BSF     DISCTL,2
+04E3   0008           00758                 RETURN
+                      00759 
+04E4                  00760 CHECK_AES_LOCK
+04E4   1058           00761                 BCF     DISCTL,0
+04E5   1830           00762                 BTFSC   CS8415_16,0     ;is it in lock
+04E6   1458           00763                 BSF     DISCTL,0
+                      00764                 
+04E7   10D8           00765                 BCF     DISCTL,1
+                      00766                 
+04E8   1158           00767                 BCF     DISCTL,2
+04E9   0858           00768                 MOVF    DISCTL,W
+04EA   3903           00769                 ANDLW   B'00000011'
+04EB   1D03           00770                 BTFSS   STATUS,Z
+04EC   1558           00771                 BSF     DISCTL,2
+04ED   0008           00772                 RETURN
+                      00773 
+                      00774 ;*********************************************  
+04EE                  00775 LOCK_COUNT
+04EE   1A25           00776                 BTFSC   INPUT_FLAG,4    ;if in mute don't check
+04EF   0008           00777                 RETURN
+                      00778 
+04F0   1FA5           00779                 BTFSS   INPUT_FLAG,7    ;source has been refreshed?
+04F1   2D10           00780                 GOTO    REGULAR_MODE    ;yes
+                      00781 
+                      00782         ;no, then update source in lock/unlock delay    
+                      00783 
+04F2   1958           00784                 BTFSC   DISCTL,2        ;if set shut off crosspoint
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 38
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+04F3   2D02           00785                 GOTO    UNLOCK          
+                      00786 
+04F4                  00787 LOCKED
+04F4   3004           00788                 MOVLW   LOCK_NUM2
+04F5   00D5           00789                 MOVWF   LOCK_COUNTER3
+04F6   01D4           00790                 CLRF    LOCK_COUNTER2
+                      00791 
+04F7   0BD2           00792                 DECFSZ  LOCK_COUNTER,F
+04F8   0008           00793                 RETURN
+04F9   0BD3           00794                 DECFSZ  LOCK_COUNTER1,F
+04FA   0008           00795                 RETURN
+                      00796 
+04FB   300A           00797                 MOVLW   LOCK_NUM1               ;change this for aes delay on.
+04FC   00D3           00798                 MOVWF   LOCK_COUNTER1
+04FD   01D2           00799                 CLRF    LOCK_COUNTER
+                      00800                 
+04FE   16A5           00801                 BSF     INPUT_FLAG,5            ;signal is currently locked
+04FF   11D8           00802                 BCF     DISCTL,3                ;signal is currently locked
+0500   13A5           00803                 BCF     INPUT_FLAG,7            ;check regular lock/unlock conditions
+0501   0008           00804                 RETURN
+                      00805 
+0502                  00806 UNLOCK
+0502   300A           00807                 MOVLW   LOCK_NUM1
+0503   00D3           00808                 MOVWF   LOCK_COUNTER1
+0504   01D2           00809                 CLRF    LOCK_COUNTER
+                      00810                         
+0505   0BD4           00811                 DECFSZ  LOCK_COUNTER2,F
+0506   0008           00812                 RETURN
+                      00813                 
+0507   0BD5           00814                 DECFSZ  LOCK_COUNTER3,F
+0508   0008           00815                 RETURN
+                      00816 
+0509   3004           00817                 MOVLW   LOCK_NUM2
+050A   00D5           00818                 MOVWF   LOCK_COUNTER3
+050B   01D4           00819                 CLRF    LOCK_COUNTER2
+                      00820 
+050C   12A5           00821                 BCF     INPUT_FLAG,5            ;signal is currently unlocked
+050D   15D8           00822                 BSF     DISCTL,3                ;signal is currently unlocked
+050E   13A5           00823                 BCF     INPUT_FLAG,7            ;check regular lock/unlock conditions
+050F   0008           00824                 RETURN
+                      00825 
+0510                  00826 REGULAR_MODE
+0510   1EA5           00827                 BTFSS   INPUT_FLAG,5            ;check if the signal was previously locked
+0511   2D17           00828                 GOTO    REG_UNLOCKED            ;the signal was previously unlocked
+                      00829                 
+0512   1D58           00830                 BTFSS   DISCTL,2                ;check if the updated signal is unlocked
+0513   0008           00831                 RETURN
+                      00832 
+0514   1505           00833                 BSF     PORTA,XPTAES            ;shut off the crosspoint slowly
+                      00834 
+0515   17A5           00835                 BSF     INPUT_FLAG,7            ;refresh lock/unlock conditions
+0516   0008           00836                 RETURN
+                      00837 
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 39
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0517                  00838 REG_UNLOCKED
+0517   1958           00839                 BTFSC   DISCTL,2                ;check if the updated signal is locked
+0518   0008           00840                 RETURN
+                      00841                 
+0519   1105           00842                 BCF     PORTA,XPTAES            ;turn on the crosspoint slowly
+                      00843         
+051A   17A5           00844                 BSF     INPUT_FLAG,7            ;refresh lock/unlock conditions
+051B   0008           00845                 RETURN
+                      00846                 
+                      00847 ;****************  refresh cs8415 control registers *****************************
+                      00848 ;this routine will refresh control registers 1-6,9 and 17
+                      00849 ;values are stored in file registers 'cs8415regxx'
+                      00850 ;using spi port on 8415
+                      00851 ;
+                      00852 
+                      00853 
+                      00854 
+051C                  00855 REFRESH8415
+051C   2521           00856                 CALL    REG1
+051D   2529           00857                 CALL    REG2
+051E   2531           00858                 CALL    REG4
+051F   2539           00859                 CALL    REG6
+0520   2541           00860                 CALL    REG17
+                      00861 
+0521                  00862 REG1
+0521   3020           00863                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0522   00B8           00864                 MOVWF   TEMP0
+0523   3001           00865                 MOVLW   1               ;address
+0524   00B9           00866                 MOVWF   TEMP1
+0525   0831           00867                 MOVF    CS8415REG1,W
+0526   00BA           00868                 MOVWF   TEMP2
+0527   2549           00869                 CALL    WR8415REG
+0528   0008           00870                 RETURN
+                      00871 
+0529                  00872 REG2
+0529   3020           00873                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+052A   00B8           00874                 MOVWF   TEMP0
+052B   3002           00875                 MOVLW   2               ;address
+052C   00B9           00876                 MOVWF   TEMP1
+052D   0832           00877                 MOVF    CS8415REG2,W
+052E   00BA           00878                 MOVWF   TEMP2
+052F   2549           00879                 CALL    WR8415REG
+0530   0008           00880                 RETURN
+                      00881 
+0531                  00882 REG4
+0531   3020           00883                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0532   00B8           00884                 MOVWF   TEMP0
+0533   3004           00885                 MOVLW   4               ;address
+0534   00B9           00886                 MOVWF   TEMP1
+0535   0834           00887                 MOVF    CS8415REG4,W
+0536   00BA           00888                 MOVWF   TEMP2
+0537   2549           00889                 CALL    WR8415REG
+0538   0008           00890                 RETURN
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 40
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00891 
+0539                  00892 REG6
+0539   3020           00893                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+053A   00B8           00894                 MOVWF   TEMP0
+053B   3006           00895                 MOVLW   6               ;address
+053C   00B9           00896                 MOVWF   TEMP1
+053D   0835           00897                 MOVF    CS8415REG6,W
+053E   00BA           00898                 MOVWF   TEMP2
+053F   2549           00899                 CALL    WR8415REG
+0540   0008           00900                 RETURN
+                      00901 
+0541                  00902 REG17
+0541   3020           00903                 MOVLW   B'00100000'     ; address + write bit (bit0=0 for write)
+0542   00B8           00904                 MOVWF   TEMP0
+0543   3011           00905                 MOVLW   17              ;address
+0544   00B9           00906                 MOVWF   TEMP1
+0545   0837           00907                 MOVF    CS8415REG17,W
+0546   00BA           00908                 MOVWF   TEMP2
+0547   2549           00909                 CALL    WR8415REG
+0548   0008           00910                 RETURN
+                      00911 
+0549                  00912 WR8415REG       ;write  data into cs8415 control register
+                      00913                 ;on entry temp0=address, temp1=map and temp2=data
+                      00914 
+0549   1106           00915                 BCF     PORTB,2         ;cs8415 chip select = 0
+054A   2553           00916                 CALL    SHIFTOUT                ;send address first
+054B   0839           00917                 MOVF    TEMP1,W
+054C   00B8           00918                 MOVWF   TEMP0
+054D   2553           00919                 CALL    SHIFTOUT                ;send map second
+054E   083A           00920                 MOVF    TEMP2,W
+054F   00B8           00921                 MOVWF   TEMP0
+0550   2553           00922                 CALL    SHIFTOUT                ;send data third
+0551   1506           00923                 BSF     PORTB,2         ;cs8415 chip select = 1
+0552   0008           00924                 RETURN
+                      00925 
+0553                  00926 SHIFTOUT        ;shift 8 bits in temp0 to cs8415
+                      00927 
+0553   1086           00928                 BCF     PORTB,1 ;data out
+0554   1BB8           00929                 BTFSC   TEMP0,7 ;msb first
+0555   1486           00930                 BSF     PORTB,1
+                      00931                 CLK8415
+0556   1606               M                 BSF     PORTB,4
+0557   1206               M                 BCF     PORTB,4
+                      00932 
+0558   1086           00933                 BCF     PORTB,1 ;data out
+0559   1B38           00934                 BTFSC   TEMP0,6 ;msb first
+055A   1486           00935                 BSF     PORTB,1
+                      00936                 CLK8415
+055B   1606               M                 BSF     PORTB,4
+055C   1206               M                 BCF     PORTB,4
+                      00937 
+055D   1086           00938                 BCF     PORTB,1 ;data out
+055E   1AB8           00939                 BTFSC   TEMP0,5 ;msb first
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 41
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+055F   1486           00940                 BSF     PORTB,1
+                      00941                 CLK8415
+0560   1606               M                 BSF     PORTB,4
+0561   1206               M                 BCF     PORTB,4
+                      00942 
+0562   1086           00943                 BCF     PORTB,1 ;data out
+0563   1A38           00944                 BTFSC   TEMP0,4 ;msb first
+0564   1486           00945                 BSF     PORTB,1
+                      00946                 CLK8415
+0565   1606               M                 BSF     PORTB,4
+0566   1206               M                 BCF     PORTB,4
+                      00947 
+0567   1086           00948                 BCF     PORTB,1 ;data out
+0568   19B8           00949                 BTFSC   TEMP0,3 ;msb first
+0569   1486           00950                 BSF     PORTB,1
+                      00951                 CLK8415
+056A   1606               M                 BSF     PORTB,4
+056B   1206               M                 BCF     PORTB,4
+                      00952 
+056C   1086           00953                 BCF     PORTB,1 ;data out
+056D   1938           00954                 BTFSC   TEMP0,2 ;msb first
+056E   1486           00955                 BSF     PORTB,1
+                      00956                 CLK8415
+056F   1606               M                 BSF     PORTB,4
+0570   1206               M                 BCF     PORTB,4
+                      00957 
+0571   1086           00958                 BCF     PORTB,1 ;data out
+0572   18B8           00959                 BTFSC   TEMP0,1 ;msb first
+0573   1486           00960                 BSF     PORTB,1
+                      00961                 CLK8415
+0574   1606               M                 BSF     PORTB,4
+0575   1206               M                 BCF     PORTB,4
+                      00962 
+0576   1086           00963                 BCF     PORTB,1 ;data out
+0577   1838           00964                 BTFSC   TEMP0,0 ;msb first
+0578   1486           00965                 BSF     PORTB,1
+                      00966                 CLK8415
+0579   1606               M                 BSF     PORTB,4
+057A   1206               M                 BCF     PORTB,4
+057B   0008           00967                 RETURN
+                      00968 
+057C                  00969 SHIFTIN 
+                      00970 ;shift 8 bits into temp2
+                      00971 
+057C   01BA           00972                 CLRF    TEMP2
+057D   1806           00973                 BTFSC   PORTB,0 ;msb first
+057E   17BA           00974                 BSF     TEMP2,7 ;data out
+                      00975         
+                      00976                 CLK8415
+057F   1606               M                 BSF     PORTB,4
+0580   1206               M                 BCF     PORTB,4
+0581   1806           00977                 BTFSC   PORTB,0 ;msb first
+0582   173A           00978                 BSF     TEMP2,6 ;data out
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 42
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00979 
+                      00980                 CLK8415
+0583   1606               M                 BSF     PORTB,4
+0584   1206               M                 BCF     PORTB,4
+0585   1806           00981                 BTFSC   PORTB,0 ;msb first
+0586   16BA           00982                 BSF     TEMP2,5 ;data out
+                      00983 
+                      00984                 CLK8415
+0587   1606               M                 BSF     PORTB,4
+0588   1206               M                 BCF     PORTB,4
+0589   1806           00985                 BTFSC   PORTB,0 ;msb first
+058A   163A           00986                 BSF     TEMP2,4 ;data out
+                      00987         
+                      00988                 CLK8415
+058B   1606               M                 BSF     PORTB,4
+058C   1206               M                 BCF     PORTB,4
+058D   1806           00989                 BTFSC   PORTB,0 ;msb first
+058E   15BA           00990                 BSF     TEMP2,3 ;data out
+                      00991         
+                      00992                 CLK8415
+058F   1606               M                 BSF     PORTB,4
+0590   1206               M                 BCF     PORTB,4
+0591   1806           00993                 BTFSC   PORTB,0 ;msb first
+0592   153A           00994                 BSF     TEMP2,2 ;data out
+                      00995         
+                      00996                 CLK8415
+0593   1606               M                 BSF     PORTB,4
+0594   1206               M                 BCF     PORTB,4
+0595   1806           00997                 BTFSC   PORTB,0 ;msb first
+0596   14BA           00998                 BSF     TEMP2,1 ;data out
+                      00999         
+                      01000                 CLK8415
+0597   1606               M                 BSF     PORTB,4
+0598   1206               M                 BCF     PORTB,4
+0599   1806           01001                 BTFSC   PORTB,0 ;msb first
+059A   143A           01002                 BSF     TEMP2,0 ;data out
+059B   0008           01003                 RETURN
+                      01004 
+                      01005 ;**************** communication control ************
+                      01006 ;this is used to avoid data collisions on the data bus
+                      01007 
+059C                  01008 COMMUNICATION_CONTROL
+059C   1C3C           01009                 BTFSS TXFLAGS,0
+059D   0008           01010                 RETURN
+                      01011 
+059E   0BBF           01012                 DECFSZ POLECOUNT2,F
+059F   0008           01013                 RETURN
+                      01014 
+05A0   3032           01015                 MOVLW 50
+05A1   00BF           01016                 MOVWF POLECOUNT2
+05A2   173C           01017                 BSF TXFLAGS,6           ;set flag for transmission
+                      01018 
+05A3   0008           01019                 RETURN
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 43
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      01020 
+                      01021 ;**************** pole *****************************
+                      01022 ;if in aes mode pole for lock
+05A4                  01023 POLE
+05A4   19BC           01024                 BTFSC TXFLAGS,3         ;test busy flag, is a transmision in progress
+05A5   0008           01025                 RETURN  
+                      01026 
+05A6   1A3C           01027                 BTFSC TXFLAGS,4         ;has response been rec'd?
+05A7   0008           01028                 RETURN                  ;no,wait
+                      01029 
+05A8   0BBD           01030                 DECFSZ POLECOUNT0,F
+05A9   0008           01031                 RETURN
+                      01032 
+05AA   0BBE           01033                 DECFSZ POLECOUNT1,F
+05AB   0008           01034                 RETURN
+                      01035 
+05AC   3002           01036                 MOVLW 2
+05AD   00BE           01037                 MOVWF POLECOUNT1
+05AE   143C           01038                 BSF TXFLAGS,0           ;set flag for transmission
+05AF   0008           01039                 RETURN
+                      01040 ;**************** scanuart ****************
+                      01041 ;
+05B0   1A3C           01042 SCANUART        BTFSC   TXFLAGS,4
+05B1   2DB3           01043                 GOTO    CHECK           ;is a reception expected
+05B2   0008           01044                 RETURN
+                      01045 
+05B3   1918           01046 CHECK           BTFSC   RCSTA,2         ;framing error
+05B4   2DC8           01047                 GOTO    RESTART2
+05B5   1898           01048                 BTFSC   RCSTA,1         ;overrun error
+05B6   2DC1           01049                 GOTO    RESTART
+05B7   1E8C           01050                 BTFSS   PIR1,5          ;is RX buffer full
+05B8   0008           01051                 RETURN
+                      01052 
+05B9   081A           01053 SCANUART0       MOVF    RCREG,W         ;yes, read received data
+05BA   00C2           01054                 MOVWF   UART0
+05BB   123C           01055                 BCF     TXFLAGS,4
+05BC   30E6           01056                 MOVLW   230
+05BD   00C5           01057                 MOVWF   COMOUT3
+05BE   01C4           01058                 CLRF    COMOUT2
+                      01059                 
+05BF   146A           01060                 BSF     READ,0          ;data received from sdi board
+05C0   0008           01061                 RETURN
+                      01062 
+05C1   081A           01063 RESTART         MOVF    RCREG,W         ;clear buffer
+05C2   081A           01064                 MOVF    RCREG,W
+05C3   1218           01065                 BCF     RCSTA,4         
+05C4   0000           01066                 NOP
+05C5   0000           01067                 NOP
+05C6   1618           01068                 BSF     RCSTA,4
+05C7   0008           01069                 RETURN
+                      01070 
+05C8   081A           01071 RESTART2        MOVF    RCREG,W
+05C9   0008           01072                 RETURN
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 44
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      01073 ;***************** loss of communications ********************
+                      01074 ;if no reply in allotted time then re_transmit
+                      01075 
+05CA                  01076 LOSS_OF_COM
+05CA   1E3C           01077                 BTFSS   TXFLAGS,4       ;has response been rec'd?
+05CB   0008           01078                 RETURN                  ;yes,transmit
+                      01079         
+05CC   0FC4           01080                 INCFSZ  COMOUT2,F
+05CD   0008           01081                 RETURN
+05CE   0FC5           01082                 INCFSZ  COMOUT3,F
+05CF   0008           01083                 RETURN
+                      01084 
+05D0   30FA           01085                 MOVLW   250
+05D1   00C5           01086                 MOVWF   COMOUT3
+05D2   01C4           01087                 CLRF    COMOUT2
+05D3   17BC           01088                 BSF     TXFLAGS,7
+05D4   0008           01089                 RETURN
+                      01090 
+                      01091 
+                      01092 ;***********************************************************
+                      01093 ;this is the setup for sdi source following the format for
+                      01094 ;all demux boards
+                      01095 ;disctl,7=1 means that ch1/2 are to be checked for lock
+                      01096 ;disctl,6=1 means that ch3/4 are to be checked for lock
+05D5                  01097 TX_SETUP
+05D5   182E           01098                 BTFSC   SOURCES,0
+05D6   2DE6           01099                 GOTO    SOURCE_1
+05D7   18AE           01100                 BTFSC   SOURCES,1
+05D8   2DEC           01101                 GOTO    SOURCE_2
+05D9   192E           01102                 BTFSC   SOURCES,2
+05DA   2DF2           01103                 GOTO    SOURCE_3
+05DB   19AE           01104                 BTFSC   SOURCES,3
+05DC   2DF8           01105                 GOTO    SOURCE_4
+05DD   1A2E           01106                 BTFSC   SOURCES,4
+05DE   2DFE           01107                 GOTO    SOURCE_5
+05DF   1AAE           01108                 BTFSC   SOURCES,5
+05E0   2E04           01109                 GOTO    SOURCE_6
+05E1   1B2E           01110                 BTFSC   SOURCES,6
+05E2   2E0A           01111                 GOTO    SOURCE_7
+05E3   1BAE           01112                 BTFSC   SOURCES,7
+05E4   2E10           01113                 GOTO    SOURCE_8
+05E5   0008           01114                 RETURN
+                      01115 
+05E6                  01116 SOURCE_1
+05E6   1040           01117                 BCF     TX0,0
+05E7   10C0           01118                 BCF     TX0,1
+05E8   1140           01119                 BCF     TX0,2
+                      01120                 
+05E9   17D8           01121                 BSF     DISCTL,7
+05EA   1358           01122                 BCF     DISCTL,6
+05EB   0008           01123                 RETURN
+                      01124 
+05EC                  01125 SOURCE_2
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 45
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+05EC   1440           01126                 BSF     TX0,0
+05ED   10C0           01127                 BCF     TX0,1
+05EE   1140           01128                 BCF     TX0,2
+                      01129                 
+05EF   13D8           01130                 BCF     DISCTL,7
+05F0   1758           01131                 BSF     DISCTL,6
+05F1   0008           01132                 RETURN
+                      01133 
+05F2                  01134 SOURCE_3
+05F2   1040           01135                 BCF     TX0,0
+05F3   14C0           01136                 BSF     TX0,1
+05F4   1140           01137                 BCF     TX0,2
+                      01138                 
+                      01139         
+05F5   17D8           01140                 BSF     DISCTL,7
+05F6   1358           01141                 BCF     DISCTL,6
+05F7   0008           01142                 RETURN
+                      01143 
+05F8                  01144 SOURCE_4
+05F8   1440           01145                 BSF     TX0,0
+05F9   14C0           01146                 BSF     TX0,1
+05FA   1140           01147                 BCF     TX0,2
+                      01148                 
+                      01149                 
+05FB   13D8           01150                 BCF     DISCTL,7
+05FC   1758           01151                 BSF     DISCTL,6
+05FD   0008           01152                 RETURN
+                      01153 
+05FE                  01154 SOURCE_5
+05FE   1040           01155                 BCF     TX0,0
+05FF   10C0           01156                 BCF     TX0,1
+0600   1540           01157                 BSF     TX0,2
+                      01158                 
+                      01159         
+0601   17D8           01160                 BSF     DISCTL,7
+0602   1358           01161                 BCF     DISCTL,6
+0603   0008           01162                 RETURN
+                      01163 
+0604                  01164 SOURCE_6
+0604   1440           01165                 BSF     TX0,0
+0605   10C0           01166                 BCF     TX0,1
+0606   1540           01167                 BSF     TX0,2
+                      01168                 
+                      01169         
+0607   13D8           01170                 BCF     DISCTL,7
+0608   1758           01171                 BSF     DISCTL,6
+0609   0008           01172                 RETURN
+                      01173 
+060A                  01174 SOURCE_7
+060A   1040           01175                 BCF     TX0,0
+060B   14C0           01176                 BSF     TX0,1
+060C   1540           01177                 BSF     TX0,2
+                      01178                 
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 46
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      01179                 
+060D   17D8           01180                 BSF     DISCTL,7
+060E   1358           01181                 BCF     DISCTL,6
+060F   0008           01182                 RETURN
+                      01183 
+0610                  01184 SOURCE_8
+0610   1440           01185                 BSF     TX0,0
+0611   14C0           01186                 BSF     TX0,1
+0612   1540           01187                 BSF     TX0,2
+                      01188                 
+                      01189                 
+0613   13D8           01190                 BCF     DISCTL,7
+0614   1758           01191                 BSF     DISCTL,6
+0615   0008           01192                 RETURN
+                      01193 ;****************  settxdata  ***********************************
+                      01194 ;this routin interrogates status and initiates transmission
+                      01195 ;transmision is activated by a push button closure or a pole time out
+                      01196 ; txflags,0=1 indicates time to setup transmission
+                      01197         
+0616                  01198 SETTXDATA
+0616   1BBC           01199                 BTFSC   TXFLAGS,7               ;system crash in scanuart or initial transmission
+0617   2E1E           01200                 GOTO    RE_TRANSMIT
+                      01201         
+0618   19BC           01202                 BTFSC   TXFLAGS,3               ;is there a transmission in progress?
+0619   0008           01203                 RETURN                          ;yes,wait
+                      01204                 
+061A   1A3C           01205                 BTFSC   TXFLAGS,4               ;has response been rec'd?
+061B   0008           01206                 RETURN                          ;no,wait
+                      01207         
+061C   1F3C           01208                 BTFSS   TXFLAGS,6               ;set up tx routine,set in scan/debounce or pole
+061D   0008           01209                 RETURN
+                      01210         
+                      01211 ;set up transmision
+061E                  01212 RE_TRANSMIT
+061E   3002           01213                 MOVLW   2
+061F   00BE           01214                 MOVWF   POLECOUNT1
+                      01215         
+0620   3055           01216                 MOVLW   B'01010101'
+0621   00C1           01217                 MOVWF   TX1                     ;level byte
+                      01218                 
+0622   17C0           01219                 BSF     TX0,7                   ;set address bit
+0623   1740           01220                 BSF     TX0,6                   ;set sdi mode
+0624   16C0           01221                 BSF     TX0,5
+                      01222 
+0625   1240           01223                 BCF     TX0,4
+0626   192C           01224                 BTFSC   MODE,2
+0627   1640           01225                 BSF     TX0,4                   ;set source on
+                      01226 
+0628   13C1           01227                 BCF     TX1,7
+                      01228         
+0629   300E           01229                 MOVLW   B'00001110'
+062A   00BC           01230                 MOVWF   TXFLAGS                 ;set transmit flag
+062B   0008           01231                 RETURN
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 47
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      01232 
+                      01233 ;****************  transmit uart *****************************
+                      01234 ;this routine transmits a 2 byte protocol stored in tx0 and tx1
+                      01235 ;
+                      01236 ;tx0=(framing bit=1,a1,a0,term,hp,s2,s1,s0)
+                      01237 ;a1,a0=00=analog mode 01=digital aes mode 10=sdi mode 11=spare
+                      01238 ;hp=0=high pass filter off 1=on
+                      01239 ;term=0=hiz for analog mode 1=600r/0=xlr for aes 1=bnc
+                      01240 ;s2,s1,s0=0,0,0=front jacks for analog and aes/1=rear panel
+                      01241 ;
+                      01242 ;tx1=(framing bit=0,l6,l5,l4,l3,l2,l1,l0)
+                      01243 ;level-0-90 for analog/0-60 for aes
+                      01244 ;
+                      01245 ;txflags(x,x,x,wait,busy,tx1,tx0,set)
+                      01246 ;busy=transmision not complete
+                      01247 ;clear busy flag in when transmission complete
+                      01248 ;set 'wait' for scanu when t
+                      01249 
+                      01250 
+062C                  01251 TXUART
+062C   1DBC           01252                 BTFSS   TXFLAGS,3       ;test busy flag, is a transmision in progress
+062D   0008           01253                 RETURN  
+                      01254 
+                      01255                 BANK1
+062E   1683               M                 BSF STATUS,5
+062F   1303               M                 BCF STATUS,6
+0630   1C98           01256                 BTFSS   TXSTA,1         ;is tsr empty
+0631   0008           01257                 RETURN
+                      01258                 BANK0   
+0632   1283               M                 BCF STATUS,5
+0633   1303               M                 BCF STATUS,6
+                      01259                 
+0634   1CBC           01260                 BTFSS   TXFLAGS,1       ;has tx0 been set       
+0635   2E3B           01261                 GOTO    TXUART1         ;yes
+0636   1487           01262                 BSF     PORTC,1         ;enable tx
+0637   0840           01263                 MOVF    TX0,W
+0638   0099           01264                 MOVWF   TXREG           ;send tx0
+0639   10BC           01265                 BCF     TXFLAGS,1       
+063A   0008           01266                 RETURN
+063B                  01267 TXUART1
+063B   1D3C           01268                 BTFSS   TXFLAGS,2       ;has tx1 been set 
+063C   2E47           01269                 GOTO    TXUART2         ;yes
+                      01270                 
+                      01271                 BANK1
+063D   1683               M                 BSF STATUS,5
+063E   1303               M                 BCF STATUS,6
+063F   1C98           01272                 BTFSS   TXSTA,1         ;is tsr empty
+0640   0008           01273                 RETURN
+                      01274                 BANK0   
+0641   1283               M                 BCF STATUS,5
+0642   1303               M                 BCF STATUS,6
+                      01275                 
+0643   0841           01276                 MOVF    TX1,W
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 48
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0644   0099           01277                 MOVWF   TXREG           ;send tx1
+0645   113C           01278                 BCF     TXFLAGS,2       
+0646   0008           01279                 RETURN
+0647                  01280 TXUART2
+                      01281                 BANK1
+0647   1683               M                 BSF STATUS,5
+0648   1303               M                 BCF STATUS,6
+0649   1C98           01282                 BTFSS   TXSTA,1         ;is tsr empty
+064A   0008           01283                 RETURN
+                      01284                 BANK0   
+064B   1283               M                 BCF STATUS,5
+064C   1303               M                 BCF STATUS,6
+                      01285                 
+064D   11BC           01286                 BCF     TXFLAGS,3       ;transmision complete
+064E   1087           01287                 BCF     PORTC,1         ;disable tx
+064F   163C           01288                 BSF     TXFLAGS,4       ;wait for response
+0650   0008           01289                 RETURN
+                      01290                 END
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 49
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ACKDT                             00000005
+ACKEN                             00000004
+ACKSTAT                           00000006
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADDEN                             00000003
+ADDRESS0                          
+ADDRESS1                          
+ADDRESS2                          
+ADDRESS3                          
+ADFM                              00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRESH                            0000001E
+ADRESL                            0000009E
+AES                               00000458
+AES_DIS                           0000005A
+AES_LOCK                          0000019A
+AES_MODE                          0000016B
+AES_NOLOCK                        00000171
+ANALOG                            000003EA
+ANALOG_DIS                        0000005B
+ANALOG_LOCK                       0000013D
+ANALOG_MODE                       00000139
+AUDIO_CHECK                       000004DE
+AUTO_DETECT                       0000039E
+BACK_TO_ANALOG                    000003DD
+BANK0                             
+BANK1                             
+BANK2                             
+BANK3                             
+BCLIE                             00000003
+BCLIF                             00000003
+BCOUNT                            00000060
+BCOUNT1                           00000061
+BCOUNT2                           00000062
+BCOUNT3                           00000063
+BF                                00000000
+BINIT                             0000004F
+BOUNCE_COUNT                      00000024
+BOUNCE_FLAG                       00000026
+BOUNCE_NUM                        0000000A
+BOUNCE_REG                        00000023
+BRGH                              00000002
+C                                 00000000
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 50
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2H                            0000001C
+CCPR2L                            0000001B
+CHAR0                             000000B0
+CHAR1                             000000B1
+CHAR2                             000000B2
+CHAR3                             000000B3
+CHAR4                             000000B4
+CHAR5                             000000B5
+CHAR6                             000000B6
+CHAR7                             000000B7
+CHAR8                             000000B8
+CHARA                             000000C1
+CHARBLANK                         000000A0
+CHARD                             000000C4
+CHARE                             000000C5
+CHARG                             000000C7
+CHARI                             000000C9
+CHARL                             000000CC
+CHARM                             000000CD
+CHARN                             000000CE
+CHARS                             000000D3
+CHART                             000000D4
+CHARU                             000000D5
+CHARV                             000000D6
+CHECK                             000005B3
+CHECK_AES_LOCK                    000004E4
+CHECK_SDI_LOCK                    000004BE
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CKE                               00000006
+CKP                               00000004
+CLK8415                           
+COMMUNICATION_CONTROL             0000059C
+COMOUT                            00000068
+COMOUT2                           00000044
+COMOUT3                           00000045
+COUNT                             00000069
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 51
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CREN                              00000004
+CS8415REG1                        00000031
+CS8415REG17                       00000037
+CS8415REG17DEF                    00000010
+CS8415REG1DEF                     00000000
+CS8415REG1MUTE                    00000020
+CS8415REG2                        00000032
+CS8415REG2DEF                     00000040
+CS8415REG2MUTE                    00000040
+CS8415REG2OFF                     00000047
+CS8415REG2S1                      00000041
+CS8415REG2S2                      00000042
+CS8415REG2S3                      00000043
+CS8415REG2S4                      00000044
+CS8415REG2S5                      00000045
+CS8415REG2S6                      00000046
+CS8415REG3                        00000033
+CS8415REG4                        00000034
+CS8415REG4DEF                     00000041
+CS8415REG4STOP                    00000001
+CS8415REG6                        00000035
+CS8415REG6DEF                     00000080
+CS8415REG8                        0000006C
+CS8415REG9                        00000036
+CS8415_16                         00000030
+CS8420REG12                       0000006D
+CS8420REG18                       0000006E
+CS8420REG19                       0000006F
+CS8420REG32A                      00000072
+CS8420REG32B                      00000073
+CSRC                              00000007
+D                                 00000005
+DATA_ADDRESS                      00000005
+DC                                00000001
+DEBOUNCE                          0000035A
+DELAY1                            00000020
+DELAY2                            00000021
+DIGITAL                           000003F2
+DIGITAL_MUTE                      0000023A
+DIGITAL_NORM                      0000023C
+DIGITAL_OUTPUT                    00000471
+DIS0                              00000028
+DIS1                              00000029
+DIS2                              0000002A
+DIS3                              0000002B
+DISABLE_DE                        0000023E
+DISABLE_EF                        00000241
+DISCTL                            00000058
+DISPLAY_AES                       000001A0
+DISPLAY_SDI                       00000207
+DISPLAY_SETUP                     000003C1
+DISPLAY_VERSION                   00000343
+D_A                               00000005
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 52
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+EEADDRESS                         00000064
+EEADR                             0000010D
+EEADRH                            0000010F
+EECHECK                           00000083
+EECON1                            0000018C
+EECON2                            0000018D
+EEDATA                            0000010C
+EEDATH                            0000010E
+EEIE                              00000004
+EEIF                              00000004
+EEPGD                             00000007
+EER                               000000B4
+EEW                               000000C3
+EEWRITE                           000000E0
+EE_DATA                           00000074
+ENABLE_DE                         00000244
+ENABLE_EF                         00000247
+E_BUFFER_READ                     0000024A
+E_BUFFER_WRITE                    0000024E
+F                                 00000001
+FERR                              00000002
+FIRST_GROUP                       00000124
+FSR                               00000004
+GCEN                              00000007
+GIE                               00000007
+GO                                00000002
+GO_DONE                           00000002
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+IBF                               00000007
+IBOV                              00000005
+IN1                               0000042C
+IN2                               00000437
+IN3                               00000442
+IN4                               0000044D
+INDF                              00000000
+INIT                              00000005
+INPUT                             00000022
+INPUT_FLAG                        00000025
+INPUT_ROUTINE                     00000352
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+LOCK                              0000005C
+LOCKED                            000004F4
+LOCKFLASH0                        00000046
+LOCKFLASH1                        00000047
+LOCKFLASH10                       00000050
+LOCKFLASH11                       00000051
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 53
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+LOCKFLASH2                        00000048
+LOCKFLASH3                        00000049
+LOCKFLASH4                        0000004A
+LOCKFLASH5                        0000004B
+LOCKFLASH6                        0000004C
+LOCKFLASH7                        0000004D
+LOCKFLASH8                        0000004E
+LOCKFLASH9                        0000004F
+LOCK_COUNT                        000004EE
+LOCK_COUNTER                      00000052
+LOCK_COUNTER1                     00000053
+LOCK_COUNTER2                     00000054
+LOCK_COUNTER3                     00000055
+LOCK_NUM                          00000007
+LOCK_NUM1                         0000000A
+LOCK_NUM2                         00000004
+LOSS_OF_COM                       000005CA
+MAIN                              000002D2
+MODE                              0000002C
+MUTE_AES                          00000186
+MUTE_ANALOG                       00000157
+MUTE_BEFORE?                      000004B2
+MUTE_CHECK                        000004AB
+MUTE_FLAG                         00000027
+MUTE_SDI                          000001ED
+NOMATCH                           00000095
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+NOT_WRITE                         00000002
+NO_LOCK                           000003B0
+NO_LOCK1                          000004D8
+NO_SDI                            000003E0
+OBF                               00000006
+ODD_CHANNEL_LOCK                  000004CE
+OERR                              00000001
+OPENING_WINDOW                    00000343
+OPTION_REG                        00000081
+OUTPUT_CONTROL                    00000426
+P                                 00000004
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 54
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PCFG3                             00000003
+PCL                               00000002
+PCLATH                            0000000A
+PCON                              0000008E
+PDELAY1                           000002BF
+PEIE                              00000006
+PEN                               00000002
+PHASE                             00000461
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+POLE                              000005A4
+POLECOUNT0                        0000003D
+POLECOUNT1                        0000003E
+POLECOUNT2                        0000003F
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PORTD                             00000008
+PORTE                             00000009
+PR2                               00000092
+PRESS_FLAG                        00000066
+PROCESSDATA                       000004B9
+PROGRAM                           000002BD
+PROGRAM1                          000002C1
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+PSPIE                             00000007
+PSPIF                             00000007
+PSPMODE                           00000004
+R                                 00000002
+RBIE                              00000003
+RBIF                              00000000
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCEN                              00000003
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+RD                                00000000
+READ                              0000006A
+READ8415                          00000377
+READ8420                          00000287
+READ_E                            00000254
+READ_WRITE                        00000002
+RECEIVE                           0000031A
+REFRESH                           00000409
+REFRESH8415                       0000051C
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 55
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+REG1                              00000521
+REG17                             00000541
+REG18                             00000260
+REG19                             00000268
+REG2                              00000529
+REG38                             00000270
+REG4                              00000531
+REG6                              00000539
+REGULAR_MODE                      00000510
+REG_UNLOCKED                      00000517
+RELEASE                           0000036C
+REM2                              0000005D
+REM3                              0000005E
+REM4                              0000005F
+REMEMBER5                         000000E9
+RESET                             00000000
+RESET_ANALOG                      000003EF
+RESET_COUNT                       00000369
+RESET_DIGITAL                     000003F7
+RESET_SDI                         000003FF
+RESTART                           000005C1
+RESTART2                          000005C8
+RESTART3                          0000033A
+RESTART4                          00000341
+RE_TRANSMIT                       0000061E
+RP0                               00000005
+RP1                               00000006
+RSEN                              00000001
+RX9                               00000006
+RX9D                              00000000
+R_W                               00000002
+S                                 00000003
+SCANU                             0000032C
+SCANUART                          000005B0
+SCANUART0                         000005B9
+SDI                               000003FA
+SDI_DIS                           00000059
+SDI_LOCK                          00000201
+SDI_MODE                          000001BA
+SDI_NOAUDIO                       000001D8
+SDI_NOLOCK                        000001C3
+SDI_OUTPUT                        00000495
+SECOND_GROUP                      0000011B
+SEN                               00000000
+SEND                              000002F6
+SETTXDATA                         00000616
+SETUP1                            00000065
+SET_ANALOG                        0000012D
+SET_DEBOUNCE                      00000374
+SET_DIGITAL                       00000107
+SET_SDI                           00000113
+SHIFTIN                           0000057C
+SHIFTIN1                          0000029B
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 56
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SHIFTOUT                          00000553
+SIG_LOCK                          000003A3
+SIG_LOCK1                         000004D3
+SMP                               00000007
+SOURCE1                           00000481
+SOURCE2                           00000486
+SOURCE3                           0000048B
+SOURCE4                           00000490
+SOURCEA                           0000002F
+SOURCED                           0000002D
+SOURCES                           0000002E
+SOURCE_1                          000005E6
+SOURCE_2                          000005EC
+SOURCE_3                          000005F2
+SOURCE_4                          000005F8
+SOURCE_5                          000005FE
+SOURCE_6                          00000604
+SOURCE_7                          0000060A
+SOURCE_8                          00000610
+SPBRG                             00000099
+SPEN                              00000007
+SREN                              00000005
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPCON2                           00000091
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000094
+STATUS                            00000003
+SWITCH_STATE                      000003A9
+SW_MODE                           000003D6
+SW_SOURCE                         000003E3
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T1SYNC                            00000002
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 57
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TEMP                              00000067
+TEMP0                             00000038
+TEMP1                             00000039
+TEMP2                             0000003A
+TEMP3                             0000006B
+TEMP4                             0000003B
+TMR0                              00000001
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRANSLATE                         000000FA
+TRISA                             00000085
+TRISB                             00000086
+TRISC                             00000087
+TRISD                             00000088
+TRISE                             00000089
+TRISE0                            00000000
+TRISE1                            00000001
+TRISE2                            00000002
+TRMT                              00000001
+TX0                               00000040
+TX1                               00000041
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXD8                              00000000
+TXEN                              00000005
+TXFLAGS                           0000003C
+TXIE                              00000004
+TXIF                              00000004
+TXREG                             00000019
+TXSTA                             00000098
+TXUART                            0000062C
+TXUART1                           0000063B
+TXUART2                           00000647
+TXUART_1                          0000030B
+TXUART_2                          00000305
+TX_SETUP                          000005D5
+UA                                00000001
+UART0                             00000042
+UART2                             00000043
+UNLOCK                            00000502
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 58
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+UNLOCK_SOURCE                     00000402
+UN_MUTE                           00000476
+W                                 00000000
+WAIT                              000000C5
+WCOL                              00000007
+WINDOW_COUNTER                    00000056
+WINDOW_COUNTER1                   00000057
+WR                                00000001
+WR8415REG                         00000549
+WR8420REG                         0000027A
+WREN                              00000002
+WRERR                             00000003
+WRITE                             
+WRITE_E                           0000025A
+XPT1                              00000002
+XPT2                              00000003
+XPT3                              00000004
+XPT4                              00000005
+XPTAES                            00000002
+Z                                 00000002
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_CPD_OFF                          00003FFF
+_CPD_ON                           00003EFF
+_CP_ALL                           00000FCF
+_CP_HALF                          00001FDF
+_CP_OFF                           00003FFF
+_CP_UPPER_256                     00002FEF
+_DEBUG_OFF                        00003FFF
+_DEBUG_ON                         000037FF
+_HS_OSC                           00003FFE
+_LP_OSC                           00003FFC
+_LVP_OFF                          00003F7F
+_LVP_ON                           00003FFF
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_WRT_ENABLE_OFF                   00003DFF
+_WRT_ENABLE_ON                    00003FFF
+_XT_OSC                           00003FFD
+__16F874                          00000001
+MPASM 02.70 Released             TEST.ASM   8-22-2002  9:13:39         PAGE 59
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+
+0000 : XX--XXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0100 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0140 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0180 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+01C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0200 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0240 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0280 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+02C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0300 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0340 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0380 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+03C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0400 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0440 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0480 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+04C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0500 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0540 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0580 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+05C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0600 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0640 : XXXXXXXXXXXXXXXX X--------------- ---------------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Words Used:  1615
+Program Memory Words Free:  2481
+
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     0 reported,    31 suppressed
+
+

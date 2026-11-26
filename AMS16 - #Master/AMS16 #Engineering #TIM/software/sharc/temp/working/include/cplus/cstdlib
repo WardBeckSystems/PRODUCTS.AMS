@@ -1,0 +1,52 @@
+/************************************************************************
+ *
+ * cstdlib
+ *
+ * (c) Copyright 2001-2004 Analog Devices, Inc.  All rights reserved.
+ * (c) Copyright 1992-2001 by P.J. Plauger.  ALL RIGHTS RESERVED.
+ * $Revision: 1.10 $
+ ************************************************************************/
+
+#pragma once
+#ifndef __NO_BUILTIN
+#pragma system_header /* cstdlib */
+#endif
+
+#ifndef _CSTDLIB_
+#define _CSTDLIB_
+#include <yvals.h>
+
+#ifdef _STD_USING
+ #undef _STD_USING
+  #include <stdlib.h>
+ #define _STD_USING
+#else /* _STD_USING */
+ #include <stdlib.h>
+
+ #ifdef _GLOBAL_USING
+_STD_BEGIN
+using ::size_t; using ::div_t; using ::ldiv_t;
+using ::abort; using ::abs; using ::atexit;
+using ::atof; using ::atoi; using ::atol;
+using ::bsearch; using ::calloc; using ::div;
+using ::exit; using ::free; using ::getenv;
+using ::labs; using ::ldiv; using ::malloc;
+#ifdef _USING_DINKUM_C_LIBRARY
+using ::mblen; using ::mbstowcs; using ::mbtowc;
+#endif /* _USING_DINKUM_C_LIBRARY */
+using ::qsort; using ::rand; using ::realloc;
+using ::srand; using ::strtod; using ::strtol;
+using ::strtoul; using ::system;
+#ifdef _USING_DINKUM_C_LIBRARY
+using ::wcstombs; using ::wctomb;
+#endif /* _USING_DINKUM_C_LIBRARY */
+_STD_END
+ #endif /* _GLOBAL_USING */
+#endif /* _STD_USING */
+#endif /* _CSTDLIB_ */
+
+/*
+ * Copyright (c) 1992-2001 by P.J. Plauger.  ALL RIGHTS RESERVED.
+ * Consult your license regarding permissions and restrictions.
+ * V3.10:1134 
+ */

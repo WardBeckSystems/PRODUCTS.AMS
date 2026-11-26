@@ -1,0 +1,70 @@
+/*
+ * Copyright (C) 2001, 2002 Analog Devices, Inc. All Rights Reserved.
+ */
+
+#error "This file cannot be compiled: it provides an IDL definition for the built-in interface VCSE::IBase"
+
+namespace VCSE {
+   /**
+    * Every VCSE interface is a direct or indirect extension of the root interface 
+    * IBase. The base interface provides a single very important method called 
+    * GetInterface that allows you to acquire a pointer to any interface supported by 
+    * a component. Since every interface is an extension of IBase, it follows that 
+    * every interface provides the GetInterface method.  
+    * <p>
+    * GetInterface is a very powerful facility because it allows an application to 
+    * dynamically determine which interfaces a component provides. If the interface 
+    * identifier id that is passed to GetInterface specifies an interface name that is 
+    * not recognized, it simply returns a VCSE error code that means "interface not 
+    * supported". This means of course, that an application must be careful to check 
+    * the result from GetInterface before attempting to use the interface.  But it also 
+    * means that an application can fail gracefully, or adapt its behaviour 
+    * dynamically according to whether a required interface is supported or not. 
+    * <p>
+    * One difficulty with the arrangement we have just described is that you need an 
+    * interface pointer in order to call the GetInterface method to get another 
+    * interface. An application obtains its first interface pointer for a component  
+    * when it  creates an instance of the component. 
+    */
+   [iid("c22d56a1-452cd611-bf1400b0-d05cf7d9")]
+   interface  IBase {
+
+      /** 
+       * The GetInterface method is used to obtain an interface pointer for a 
+       * specified interface. Given one interface pointer, the GetInterface metrhod can 
+       * be used to obtain pointers to all interfaces that are supported by the instance of 
+       * a component. If a requested for an interface fails, then a NULL pointer is 
+       * returned via the second parameter.
+       *
+       * @param id    Specifies the unique interface identifier whose interface pointer 
+       *              is required.
+       *
+       * @param iptr  Supplies a pointer to the location that will receive the requested 
+       *              interface pointer.
+       *  
+       * @return      Indicates if the operation was successful. If the requested interface 
+       *              pointer could not be returned then the returned value 
+       *              will be negative. The return value can be tested using 
+       *              the macros <code>MR_SUCCESS</code> and <code>MR_FAILURE</code>. 
+       *              <p>
+       *              The MRESULT values that are returned most frequently are
+       *              <TABLE>
+       *              <tr>
+       *              <td>MR_NOT_SUPPORTED</td>
+       *              <td>The requested interface is not supported</td>
+       *              </tr>
+       *              <tr>
+       *              <td>MR_NO_MEMORY</td>
+       *              <td>The requested action could not be completed due to insufficient memory</td>
+       *              </tr>
+       *              </TABLE>
+       *              <p>
+       *              Other failure codes may be returned.
+       */ 
+      MRESULT GetInterface(
+                [in]  RefIID  id,
+                [out] IBase   iptr);
+
+   };
+};
+

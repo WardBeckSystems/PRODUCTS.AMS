@@ -1,0 +1,705 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : sans-serif;
+			color : white;
+			background-color : #21489e;
+			padding: 0.3em;
+		}
+		body {
+			font-family : verdana;
+		}
+		td, th {
+			padding: 0.5em;
+			text-align : center;
+			width : 18%;
+		}
+		th {
+			background-color : #A6CAF0;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+		}
+		
+		.DRC_summary_header {							
+			padding-bottom : 0.1em;
+			border : 0px solid black;							
+			width: 100%;
+                        align: right;
+                        
+		}
+
+		.DRC_summary_header_col1, 
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3
+		{
+			color : black;
+			font-size:150%;
+                        padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2: 0em;
+			border : 0px solid black;
+			width : auto;
+			vertical-align: top;
+			font-weight: bold;				
+		}
+		
+		.DRC_summary_header_col1 	
+		{		                       
+			text-align: right;
+                        width: auto;	
+		}
+
+		.DRC_summary_header_col2 	
+		{		
+			text-align: center;	
+		}
+
+		.DRC_summary_header_col3 	
+		{		
+			text-align: left;	
+		}
+
+
+		
+		.header_holder
+		{
+		Width = 100%;
+		border = 0px solid green;
+		padding = 0;
+		}
+		
+		
+		
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+			left:0;
+			top:0;
+			padding-top : 0.1em;			
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top
+
+		}
+		.front_matter {	
+			
+			margin-top: 5px;
+ 			margin-left: 0px;					 			
+ 			horizontal-align: left;
+		}
+				
+		
+		.front_matter_column1 {
+			width : 10em;	
+			text-align  : right;
+			padding-right:0.1em;
+			
+		}
+		
+		.front_matter_column2 {
+                        width: 0.1em;
+			align: center;
+			text-align : center;
+			margin-right  : 0.1em;	
+			margin-left   : 0.1em;
+		}
+		.front_matter_column3 {
+			width         : auto;  
+			text-align    : left;	
+			margin-right  : 0.5em;				
+		}
+		
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : right;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #EEEEE0 
+		}
+		tr.onmouseout_even { 
+			background-color : #F3F3E3   
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : lightYellow
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #008000 
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script></head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\PROGRAM FILES\ALTIUM DESIGNER WINTER 09\Templates\AD-rgb_logo_223x64.gif
+		"><a href="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports" class="customize"><acronym title="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports">customize</acronym></a><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td Style="width:70%">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">21/08/2009</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">12:30:20 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3"><a href="file:///H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC" class="file"><acronym title="H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC">H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC</acronym></a></td>
+</tr>
+</table>
+</td>
+<td Style="Width:30%">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings</td>
+<td class="DRC_summary_header_col2">:</td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations</td>
+<td class="DRC_summary_header_col2">:</td>
+<td class="DRC_summary_header_col3" style="color : red">80</td></tr>
+</table>
+</td>
+</table>
+<hr><a name="IDATAWHR"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAFBWHR">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">21</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAIHWHR">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">25</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAHUWHR">Clearance Constraint (Gap=8mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDANUWHR">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDATUWHR">Width Constraint (Min=10mil) (Max=80mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAZUWHR">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA5UWHR">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">6</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAJWWHR">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAPWWHR">Minimum Solder Mask Sliver (Gap=4mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAVWWHR">Silkscreen Over Component Pads (Clearance=1mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA1WWHR">Silk to Silk (Clearance=1mil) (All),(All)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA2XWHR">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAXAXHR">Clearance Constraint (Gap=13mil) ((IsVia Or IsThruPin)),((IsVia Or IsThruPin))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA3AXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsVia),(ExistsOnLayer('Bottom') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDADBXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsVia),(ExistsOnLayer('Bottom') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAJBXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsVia),(ExistsOnLayer('Bottom') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAPBXHR">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Bottom') And IsWire),(ExistsOnLayer('Bottom') And IsWire)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAQCXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsPad),(ExistsOnLayer('Bottom') And IsWire)</a></td>
+<td class="column2">5</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDADEXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsPad),(ExistsOnLayer('Bottom') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAJEXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsVia),(ExistsOnLayer('Top') And IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAPEXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsVia),(ExistsOnLayer('Top') And IsWire)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAVEXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsVia),(ExistsOnLayer('Top') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA1EXHR">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Top') And IsWire),(ExistsOnLayer('Top') And IsWire)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDA2FXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsPad),(ExistsOnLayer('Top') And IsWire)</a></td>
+<td class="column2">11</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAIRXHR">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsPad),(ExistsOnLayer('Top') And IsPad)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">80</td>
+</tr>
+</table><br><hr><a name="IDAFBWHR"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Short-Circuit Constraint (Allowed=No) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12333mil|Location2.X=12393mil|Location1.Y=18403mil|Location2.Y=18417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12333mil|Location2.X=12393mil|Location1.Y=18403mil|Location2.Y=18417mil|Absolute=True">Track (12340mil,18410mil)(12386mil,18410mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18376mil|Location2.Y=18444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18376mil|Location2.Y=18444mil|Absolute=True">Pad R71-2(12386mil,18410mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12258mil|Location2.X=12393mil|Location1.Y=18513mil|Location2.Y=18527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12258mil|Location2.X=12393mil|Location1.Y=18513mil|Location2.Y=18527mil|Absolute=True">Track (12265mil,18520mil)(12386mil,18520mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18486mil|Location2.Y=18554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18486mil|Location2.Y=18554mil|Absolute=True">Pad R75-2(12386mil,18520mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True">Track (11930mil,19005mil)(12015mil,18920mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-2(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-2(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-2(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11821mil|Location2.X=11839mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11821mil|Location2.X=11839mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-1(11830mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True">Track (11930mil,19005mil)(12015mil,18920mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-3(11930mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True">Track (11930mil,19005mil)(12015mil,18920mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-3(11930mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11837mil|Location1.Y=18998mil|Location2.Y=19047mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11837mil|Location1.Y=18998mil|Location2.Y=19047mil|Absolute=True">Track (11830mil,19005mil)(11830mil,19040mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11796mil|Location2.X=11864mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11796mil|Location2.X=11864mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-2(11830mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-3(11930mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True">Pad JUMP1-1(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True">Pad JUMP1-1(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11946.561mil|Location2.X=11972.017mil|Location1.Y=18921.561mil|Location2.Y=18947.017mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11946.561mil|Location2.X=11972.017mil|Location1.Y=18921.561mil|Location2.Y=18947.017mil|Absolute=True">Pad JUMP1-2(11959.289mil,18934.289mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=11967mil|Location1.Y=18926.579mil|Location2.Y=18941.289mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=11967mil|Location1.Y=18926.579mil|Location2.Y=18941.289mil|Absolute=True">Track (11959.289mil,18934.289mil)(11960mil,18933.579mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-4(12030mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11953mil|Location2.X=11967mil|Location1.Y=18878mil|Location2.Y=18940.579mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11953mil|Location2.X=11967mil|Location1.Y=18878mil|Location2.Y=18940.579mil|Absolute=True">Track (11960mil,18885mil)(11960mil,18933.579mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-4(12030mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDAIHWHR"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11295mil|Location1.Y=20935mil|Location2.Y=19240mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11295mil|Location1.Y=20935mil|Location2.Y=19240mil|Absolute=True">Un-Routed Net Constraint: Net NET00000 Between Pad H1-1 (11290,20935mil) And Pad P109-1 (11295,19240mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10765mil|Location2.X=11295mil|Location1.Y=19085mil|Location2.Y=19240mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10765mil|Location2.X=11295mil|Location1.Y=19085mil|Location2.Y=19240mil|Absolute=True">Un-Routed Net Constraint: Net NET00000 Between Pad SW1-4 (10765,19085mil) And Pad P109-1 (11295,19240mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11295mil|Location2.X=11390mil|Location1.Y=19340mil|Location2.Y=20935mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11295mil|Location2.X=11390mil|Location1.Y=19340mil|Location2.Y=20935mil|Absolute=True">Un-Routed Net Constraint: Net NET00001 Between Pad P109-2 (11295,19340mil) And Pad H1-2 (11390,20935mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10765mil|Location2.X=11295mil|Location1.Y=18985mil|Location2.Y=19340mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10765mil|Location2.X=11295mil|Location1.Y=18985mil|Location2.Y=19340mil|Absolute=True">Un-Routed Net Constraint: Net NET00001 Between Pad SW1-3 (10765,18985mil) And Pad P109-2 (11295,19340mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10665mil|Location2.X=10840mil|Location1.Y=18985mil|Location2.Y=19535mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10665mil|Location2.X=10840mil|Location1.Y=18985mil|Location2.Y=19535mil|Absolute=True">Un-Routed Net Constraint: Net NET00003 Between Pad SW1-1 (10665,18985mil) And Pad RV1-2 (10840,19535mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10665mil|Location2.X=10840mil|Location1.Y=19085mil|Location2.Y=19435mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10665mil|Location2.X=10840mil|Location1.Y=19085mil|Location2.Y=19435mil|Absolute=True">Un-Routed Net Constraint: Net NET00004 Between Pad SW1-2 (10665,19085mil) And Pad RV1-1 (10840,19435mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11295mil|Location2.X=11390mil|Location1.Y=19540mil|Location2.Y=20735mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11295mil|Location2.X=11390mil|Location1.Y=19540mil|Location2.Y=20735mil|Absolute=True">Un-Routed Net Constraint: Net NET00008 Between Pad P109-4 (11295,19540mil) And Pad H1-6 (11390,20735mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10940mil|Location2.X=11295mil|Location1.Y=19535mil|Location2.Y=19540mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10940mil|Location2.X=11295mil|Location1.Y=19535mil|Location2.Y=19540mil|Absolute=True">Un-Routed Net Constraint: Net NET00008 Between Pad RV1-5 (10940,19535mil) And Pad P109-4 (11295,19540mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11295mil|Location1.Y=20735mil|Location2.Y=19440mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11295mil|Location1.Y=20735mil|Location2.Y=19440mil|Absolute=True">Un-Routed Net Constraint: Net NET00009 Between Pad H1-5 (11290,20735mil) And Pad P109-3 (11295,19440mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10940mil|Location2.X=11295mil|Location1.Y=19435mil|Location2.Y=19440mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10940mil|Location2.X=11295mil|Location1.Y=19435mil|Location2.Y=19440mil|Absolute=True">Un-Routed Net Constraint: Net NET00009 Between Pad RV1-4 (10940,19435mil) And Pad P109-3 (11295,19440mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11295mil|Location1.Y=20335mil|Location2.Y=19640mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11295mil|Location1.Y=20335mil|Location2.Y=19640mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-13 (11290,20335mil) And Pad P109-5 (11295,19640mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10800mil|Location2.X=11290mil|Location1.Y=20960mil|Location2.Y=20835mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10800mil|Location2.X=11290mil|Location1.Y=20960mil|Location2.Y=20835mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad RV2-3 (10800,20960mil) And Pad H1-3 (11290,20835mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11290mil|Location1.Y=20635mil|Location2.Y=20835mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11290mil|Location1.Y=20635mil|Location2.Y=20835mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-7 (11290,20635mil) And Pad H1-3 (11290,20835mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11290mil|Location1.Y=20335mil|Location2.Y=20535mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11290mil|Location1.Y=20335mil|Location2.Y=20535mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-13 (11290,20335mil) And Pad H1-9 (11290,20535mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11290mil|Location1.Y=20535mil|Location2.Y=20635mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11290mil|Location1.Y=20535mil|Location2.Y=20635mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-9 (11290,20535mil) And Pad H1-7 (11290,20635mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11295mil|Location2.X=11940mil|Location1.Y=19640mil|Location2.Y=19640mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11295mil|Location2.X=11940mil|Location1.Y=19640mil|Location2.Y=19640mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad P109-5 (11295,19640mil) And Pad P101-5 (11940,19640mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10800mil|Location2.X=10800mil|Location1.Y=20960mil|Location2.Y=21060mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10800mil|Location2.X=10800mil|Location1.Y=20960mil|Location2.Y=21060mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad RV2-3 (10800,20960mil) And Pad RV2-6 (10800,21060mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20535mil|Location2.Y=20535mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20535mil|Location2.Y=20535mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-9 (11290,20535mil) And Pad H1-10 (11390,20535mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20335mil|Location2.Y=20335mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20335mil|Location2.Y=20335mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-13 (11290,20335mil) And Pad H1-14 (11390,20335mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20835mil|Location2.Y=20835mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20835mil|Location2.Y=20835mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-3 (11290,20835mil) And Pad H1-4 (11390,20835mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20635mil|Location2.Y=20635mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11290mil|Location2.X=11390mil|Location1.Y=20635mil|Location2.Y=20635mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad H1-7 (11290,20635mil) And Pad H1-8 (11390,20635mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10865mil|Location2.X=10900mil|Location1.Y=18985mil|Location2.Y=20960mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10865mil|Location2.X=10900mil|Location1.Y=18985mil|Location2.Y=20960mil|Absolute=True">Un-Routed Net Constraint: Net NET00006 Between Pad SW1-5 (10865,18985mil) And Pad RV2-2 (10900,20960mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10865mil|Location2.X=11000mil|Location1.Y=19085mil|Location2.Y=20960mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10865mil|Location2.X=11000mil|Location1.Y=19085mil|Location2.Y=20960mil|Absolute=True">Un-Routed Net Constraint: Net NET00007 Between Pad SW1-6 (10865,19085mil) And Pad RV2-1 (11000,20960mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11930mil|Location2.X=12386mil|Location1.Y=19005mil|Location2.Y=18520mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11930mil|Location2.X=12386mil|Location1.Y=19005mil|Location2.Y=18520mil|Absolute=True">Un-Routed Net Constraint: Net NET00038 Between Pad P106-3 (11930,19005mil) And Pad R75-2 (12386,18520mil)</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12030mil|Location2.X=12386mil|Location1.Y=19005mil|Location2.Y=18410mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12030mil|Location2.X=12386mil|Location1.Y=19005mil|Location2.Y=18410mil|Absolute=True">Un-Routed Net Constraint: Net NET00092 Between Pad P106-4 (12030,19005mil) And Pad R71-2 (12386,18410mil)</acronym></a><br></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDA5UWHR"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11575.5mil|Location2.X=11704.5mil|Location1.Y=19270.5mil|Location2.Y=19399.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11575.5mil|Location2.X=11704.5mil|Location1.Y=19270.5mil|Location2.Y=19399.5mil|Absolute=True">Hole Size Constraint: Pad Free-0(11640mil,19335mil)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11575.5mil|Location2.X=11704.5mil|Location1.Y=17745.5mil|Location2.Y=17874.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11575.5mil|Location2.X=11704.5mil|Location1.Y=17745.5mil|Location2.Y=17874.5mil|Absolute=True">Hole Size Constraint: Pad Free-0(11640mil,17810mil)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10800.5mil|Location2.X=10929.5mil|Location1.Y=18615.5mil|Location2.Y=18744.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10800.5mil|Location2.X=10929.5mil|Location1.Y=18615.5mil|Location2.Y=18744.5mil|Absolute=True">Hole Size Constraint: Pad Free-0(10865mil,18680mil)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10351mil|Location2.X=10479mil|Location1.Y=17971mil|Location2.Y=18099mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10351mil|Location2.X=10479mil|Location1.Y=17971mil|Location2.Y=18099mil|Absolute=True">Hole Size Constraint: Pad TRS1-1(10415mil,18035mil)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10851mil|Location2.X=10979mil|Location1.Y=17971mil|Location2.Y=18099mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=10851mil|Location2.X=10979mil|Location1.Y=17971mil|Location2.Y=18099mil|Absolute=True">Hole Size Constraint: Pad TRS1-2(10915mil,18035mil)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11051mil|Location2.X=11179mil|Location1.Y=17971mil|Location2.Y=18099mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11051mil|Location2.X=11179mil|Location1.Y=17971mil|Location2.Y=18099mil|Absolute=True">Hole Size Constraint: Pad TRS1-3(11115mil,18035mil)  Multi-Layer</acronym></a><br></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDA1WWHR"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Silk to Silk (Clearance=1mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12045mil|Location2.X=12212.899mil|Location1.Y=18285mil|Location2.Y=18360.462mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12045mil|Location2.X=12212.899mil|Location1.Y=18285mil|Location2.Y=18360.462mil|Absolute=True">Text "C68" (12055mil,18295mil)  Top Silk</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12085mil|Location2.X=12595mil|Location1.Y=17825mil|Location2.Y=18335mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12085mil|Location2.X=12595mil|Location1.Y=17825mil|Location2.Y=18335mil|Absolute=True">Arc (12340mil,18080mil)  Top Silk</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12180mil|Location2.X=12327.639mil|Location1.Y=18815mil|Location2.Y=18882.864mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12180mil|Location2.X=12327.639mil|Location1.Y=18815mil|Location2.Y=18882.864mil|Absolute=True">Text "R66" (12190mil,18825mil)  Top Silk</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11675mil|Location2.X=12185mil|Location1.Y=18850mil|Location2.Y=18860mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11675mil|Location2.X=12185mil|Location1.Y=18850mil|Location2.Y=18860mil|Absolute=True">Track (11680mil,18855mil)(12180mil,18855mil)  Top Silk</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12180mil|Location2.X=12327.639mil|Location1.Y=18815mil|Location2.Y=18882.864mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12180mil|Location2.X=12327.639mil|Location1.Y=18815mil|Location2.Y=18882.864mil|Absolute=True">Text "R66" (12190mil,18825mil)  Top Silk</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12175mil|Location2.X=12185mil|Location1.Y=18850mil|Location2.Y=19160mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12175mil|Location2.X=12185mil|Location1.Y=18850mil|Location2.Y=19160mil|Absolute=True">Track (12180mil,18855mil)(12180mil,19155mil)  Top Silk</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDA2XWHR"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12375.5mil|Location2.X=12403.442mil|Location1.Y=18509.5mil|Location2.Y=18550.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12375.5mil|Location2.X=12403.442mil|Location1.Y=18509.5mil|Location2.Y=18550.88mil|Absolute=True">Net Antennae: Track (12265mil,18520mil)(12386mil,18520mil)  Top</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12375.5mil|Location2.X=12403.442mil|Location1.Y=18399.5mil|Location2.Y=18440.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12375.5mil|Location2.X=12403.442mil|Location1.Y=18399.5mil|Location2.Y=18440.88mil|Absolute=True">Net Antennae: Track (12340mil,18410mil)(12386mil,18410mil)  Top</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12019.5mil|Location2.X=12047.442mil|Location1.Y=18994.5mil|Location2.Y=19035.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12019.5mil|Location2.X=12047.442mil|Location1.Y=18994.5mil|Location2.Y=19035.88mil|Absolute=True">Net Antennae: Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a><br></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDAPBXHR"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Bottom') And IsWire),(ExistsOnLayer('Bottom') And IsWire)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=11967mil|Location1.Y=18926.579mil|Location2.Y=18941.289mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=11967mil|Location1.Y=18926.579mil|Location2.Y=18941.289mil|Absolute=True">Track (11959.289mil,18934.289mil)(11960mil,18933.579mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11953mil|Location2.X=11967mil|Location1.Y=18878mil|Location2.Y=18940.579mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11953mil|Location2.X=11967mil|Location1.Y=18878mil|Location2.Y=18940.579mil|Absolute=True">Track (11960mil,18885mil)(11960mil,18933.579mil)  Bottom</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDAQCXHR"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Bottom') And IsPad),(ExistsOnLayer('Bottom') And IsWire)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True">Pad JUMP1-1(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12017.272mil|Location2.X=12042.728mil|Location1.Y=18992.272mil|Location2.Y=19017.728mil|Absolute=True">Pad JUMP1-1(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11946.561mil|Location2.X=11972.017mil|Location1.Y=18921.561mil|Location2.Y=18947.017mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11946.561mil|Location2.X=11972.017mil|Location1.Y=18921.561mil|Location2.Y=18947.017mil|Absolute=True">Pad JUMP1-2(11959.289mil,18934.289mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-4(12030mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11996mil|Location2.X=12064mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-4(12030mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11952.289mil|Location2.X=12037mil|Location1.Y=18927.289mil|Location2.Y=19012mil|Absolute=True">Track (11959.289mil,18934.289mil)(12030mil,19005mil)  Bottom</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDA1EXHR"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Clearance Constraint (Gap=8mil) (ExistsOnLayer('Top') And IsWire),(ExistsOnLayer('Top') And IsWire)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True">Track (11930mil,19005mil)(12015mil,18920mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11837mil|Location1.Y=18998mil|Location2.Y=19047mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11837mil|Location1.Y=18998mil|Location2.Y=19047mil|Absolute=True">Track (11830mil,19005mil)(11830mil,19040mil)  Top</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="IDA2FXHR"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Clearance Constraint (Gap=10mil) (ExistsOnLayer('Top') And IsPad),(ExistsOnLayer('Top') And IsWire)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12333mil|Location2.X=12393mil|Location1.Y=18403mil|Location2.Y=18417mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12333mil|Location2.X=12393mil|Location1.Y=18403mil|Location2.Y=18417mil|Absolute=True">Track (12340mil,18410mil)(12386mil,18410mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18376mil|Location2.Y=18444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18376mil|Location2.Y=18444mil|Absolute=True">Pad R71-2(12386mil,18410mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11953mil|Location2.X=12347mil|Location1.Y=18403mil|Location2.Y=18797mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11953mil|Location2.X=12347mil|Location1.Y=18403mil|Location2.Y=18797mil|Absolute=True">Track (11960mil,18790mil)(12340mil,18410mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18376mil|Location2.Y=18444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18376mil|Location2.Y=18444mil|Absolute=True">Pad R71-2(12386mil,18410mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12258mil|Location2.X=12393mil|Location1.Y=18513mil|Location2.Y=18527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12258mil|Location2.X=12393mil|Location1.Y=18513mil|Location2.Y=18527mil|Absolute=True">Track (12265mil,18520mil)(12386mil,18520mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18486mil|Location2.Y=18554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=12352mil|Location2.X=12420mil|Location1.Y=18486mil|Location2.Y=18554mil|Absolute=True">Pad R75-2(12386mil,18520mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True">Track (11930mil,19005mil)(12015mil,18920mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-2(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-2(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11921mil|Location2.X=11939mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-2(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11821mil|Location2.X=11839mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11821mil|Location2.X=11839mil|Location1.Y=18996mil|Location2.Y=19014mil|Absolute=True">Pad JUMP2-1(11830mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-3(11930mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11923mil|Location2.X=12022mil|Location1.Y=18913mil|Location2.Y=19012mil|Absolute=True">Track (11930mil,19005mil)(12015mil,18920mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-3(11930mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11796mil|Location2.X=11864mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11796mil|Location2.X=11864mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-2(11830mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11896mil|Location2.X=11964mil|Location1.Y=18971mil|Location2.Y=19039mil|Absolute=True">Pad P106-3(11930mil,19005mil)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=H:\AMS4A\PCB\Imported AMS4Apower-ampl.PRJPCB\AMS4Apower-ampl.PCBDOC;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=11823mil|Location2.X=11937mil|Location1.Y=18998mil|Location2.Y=19012mil|Absolute=True">Track (11830mil,19005mil)(11930mil,19005mil)  Top</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br></body>
+</html>

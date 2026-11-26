@@ -1,0 +1,421 @@
+                        .module SIEMENS8-3.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\Adam\AMS8-A~2\AMS82\V040000\SIEMENS8-3.c
+ 0000                   .dbfunc e SIEMENS8_lcd_initialization _SIEMENS8_lcd_initialization fV
+                        .even
+ 0000           _SIEMENS8_lcd_initialization::
+ 0000                   .dbline -1
+ 0000                   .dbline 52
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; #define DISPLAY_MASK           0xF8
+ 0000           ; 
+ 0000           ; #define UDC1                                          0x10
+ 0000           ; #define UDC2                                          0x18
+ 0000           ; #define UDC3                                          0x1C
+ 0000           ; #define UDC4                                          0x1E
+ 0000           ; #define UDC5                                          0x1F
+ 0000           ; 
+ 0000           ; #define NOT_SIEMENS_FLASH                     PORTD &= ~0x80
+ 0000           ; #define SIEMENS_FLASH                         PORTD |= 0x80
+ 0000           ; 
+ 0000           ; #define NOT_SIEMENS_RESET                     PORTD &= ~0x40
+ 0000           ; #define SIEMENS_RESET                         PORTD |= 0x40
+ 0000           ; 
+ 0000           ; #define NOT_SIEMENS_WRITE                     PORTE &= ~0x40
+ 0000           ; #define SIEMENS_WRITE                         PORTE |= 0x40
+ 0000           ; 
+ 0000           ; //#define NOT_SIEMENS_CHIPENABLE              PORTE &= ~0x20
+ 0000           ; //#define SIEMENS_CHIPENABLE                  PORTE |= 0x20
+ 0000           ; 
+ 0000           ; #define NOT_SIEMENS_READ                      PORTE &= ~0x80
+ 0000           ; #define SIEMENS_READ                          PORTE |= 0x80
+ 0000           ; 
+ 0000           ; #define SIEMENS_CHIPENABLE1                   PORTE |= 0x20
+ 0000           ; #define NOT_SIEMENS_CHIPENABLE1               PORTE &= ~0x20
+ 0000           ; 
+ 0000           ; #define SIEMENS_CHIPENABLE2                   PORTE |= 0x10
+ 0000           ; #define NOT_SIEMENS_CHIPENABLE2               PORTE &= ~0x10
+ 0000           ; 
+ 0000           ; #define SIEMENS_CHIPENABLE3                   PORTD |= 0x10
+ 0000           ; #define NOT_SIEMENS_CHIPENABLE3               PORTD &= ~0x10
+ 0000           ; 
+ 0000           ; void SIEMENS8_lcd_initialization(void);
+ 0000           ; void SIEMENS8_lcd_display1(char *data1);
+ 0000           ; void SIEMENS8_lcd_display2(char *data1);
+ 0000           ; void SIEMENS8_lcd_display3(char *data1);
+ 0000           ; void SIEMENS8_lcd_write_data(unsigned char data, unsigned char address_counter);
+ 0000           ; 
+ 0000           ; // from common.c
+ 0000           ; 
+ 0000           ; extern void watchdog_init(void);
+ 0000           ; extern void wait_ms(int time);
+ 0000           ; extern void wait_us(int time);
+ 0000           ; extern void EEPROM_initialization(void);
+ 0000           ; 
+ 0000           ; /****************************************************************/
+ 0000           ; void SIEMENS8_lcd_initialization(void)
+ 0000           ; {
+ 0000                   .dbline 53
+ 0000           ;        SIEMENS_RESET;         // RESET is high                                          
+ 0000 969A              sbi 0x12,6
+ 0002                   .dbline 55
+ 0002           ;        
+ 0002           ;        NOT_SIEMENS_CHIPENABLE1;       // CE is high                                     
+ 0002 1D98              cbi 0x3,5
+ 0004                   .dbline 56
+ 0004           ;        NOT_SIEMENS_CHIPENABLE2;       // CE is high                                     
+ 0004 1C98              cbi 0x3,4
+ 0006                   .dbline 57
+ 0006           ;        NOT_SIEMENS_CHIPENABLE3;       // CE is high                                     
+ 0006 9498              cbi 0x12,4
+ 0008                   .dbline 58
+ 0008           ;        SIEMENS_WRITE;
+ 0008 1E9A              sbi 0x3,6
+ 000A                   .dbline 59
+ 000A           ;        SIEMENS_READ;
+ 000A 1F9A              sbi 0x3,7
+ 000C                   .dbline 60
+ 000C           ;        SIEMENS_FLASH;
+ 000C 979A              sbi 0x12,7
+ 000E                   .dbline 61
+ 000E           ;        NOT_SIEMENS_RESET;     // RESET is high                                          
+ 000E 9698              cbi 0x12,6
+ 0010                   .dbline 63
+ 0010           ;        
+ 0010           ;        wait_ms(10);
+ 0010 0AE0              ldi R16,10
+ 0012 10E0              ldi R17,0
+ 0014 0E940000          xcall _wait_ms
+ 0018                   .dbline 65
+ 0018           ;        
+ 0018           ;        SIEMENS_RESET;         // RESET is high        
+ 0018 969A              sbi 0x12,6
+ 001A                   .dbline 67
+ 001A           ;        
+ 001A           ;        wait_ms(1);                              
+ 001A 01E0              ldi R16,1
+ 001C 10E0              ldi R17,0
+ 001E 0E940000          xcall _wait_ms
+ 0022                   .dbline 69
+ 0022           ;        
+ 0022           ;        NOT_SIEMENS_CHIPENABLE1;               // CE is low
+ 0022 1D98              cbi 0x3,5
+ 0024                   .dbline 70
+ 0024           ;        NOT_SIEMENS_CHIPENABLE2;               // CE is low
+ 0024 1C98              cbi 0x3,4
+ 0026                   .dbline 71
+ 0026           ;        NOT_SIEMENS_CHIPENABLE3;               // CE is low     
+ 0026 9498              cbi 0x12,4
+ 0028                   .dbline 73
+ 0028           ;                                                 
+ 0028           ;        PORTG |= 0x10;         // G4 is high                                     
+ 0028 80916500          lds R24,101
+ 002C 8061              ori R24,16
+ 002E 80936500          sts 101,R24
+ 0032                   .dbline 74
+ 0032           ;        PORTG &= ~0x08;        // G3 is low                                      
+ 0032 80916500          lds R24,101
+ 0036 877F              andi R24,247
+ 0038 80936500          sts 101,R24
+ 003C                   .dbline 76
+ 003C           ;        
+ 003C           ;        PORTC = 0x00;                  // Control word
+ 003C 2224              clr R2
+ 003E 25BA              out 0x15,R2
+ 0040                   .dbline 78
+ 0040           ; 
+ 0040           ;        NOT_SIEMENS_WRITE;     // WR is low                                      
+ 0040 1E98              cbi 0x3,6
+ 0042                   .dbline 79
+ 0042           ;        NOP();
+ 0042 0000              nop
+ 0044                   .dbline 80
+ 0044           ;        SIEMENS_WRITE;         // WR is high                                     
+ 0044 1E9A              sbi 0x3,6
+ 0046                   .dbline 82
+ 0046           ; 
+ 0046           ;        SIEMENS_CHIPENABLE1;           // CE is low
+ 0046 1D9A              sbi 0x3,5
+ 0048                   .dbline 83
+ 0048           ;        SIEMENS_CHIPENABLE2;           // CE is low
+ 0048 1C9A              sbi 0x3,4
+ 004A                   .dbline 84
+ 004A           ;        SIEMENS_CHIPENABLE3;           // CE is low
+ 004A 949A              sbi 0x12,4
+ 004C                   .dbline -2
+ 004C           L1:
+ 004C                   .dbline 0 ; func end
+ 004C 0895              ret
+ 004E                   .dbend
+ 004E                   .dbfunc e SIEMENS8_lcd_display1 _SIEMENS8_lcd_display1 fV
+ 004E           ; address_counter1 -> R10
+ 004E           ;          data1 -> R20,R21
+                        .even
+ 004E           _SIEMENS8_lcd_display1::
+ 004E 0E940000          xcall push_xgset300C
+ 0052 A801              movw R20,R16
+ 0054                   .dbline -1
+ 0054                   .dbline 92
+ 0054           ;        
+ 0054           ; }
+ 0054           ; 
+ 0054           ; /****************************************************************/
+ 0054           ; /*    This is the section for the SIEMENS display subroutines  */
+ 0054           ; /****************************************************************/
+ 0054           ; void SIEMENS8_lcd_display1(char *data1)
+ 0054           ; {
+ 0054                   .dbline 93
+ 0054           ;  unsigned char address_counter1=0;
+ 0054 AA24              clr R10
+ 0056                   .dbline 96
+ 0056           ;  
+ 0056           ;       // insert lcd_display here
+ 0056           ;        NOT_SIEMENS_CHIPENABLE1;       // CE is high                                     
+ 0056 1D98              cbi 0x3,5
+ 0058 07C0              xjmp L4
+ 005A           L3:
+ 005A                   .dbline 98
+ 005A           ;        
+ 005A           ;        while (*data1) {
+ 005A                   .dbline 99
+ 005A           ;                SIEMENS8_lcd_write_data(*data1, address_counter1);             //write to DD RAM
+ 005A 2A2D              mov R18,R10
+ 005C FA01              movw R30,R20
+ 005E 0081              ldd R16,z+0
+ 0060 32D0              xcall _SIEMENS8_lcd_write_data
+ 0062                   .dbline 100
+ 0062           ;                data1++;
+ 0062 4F5F              subi R20,255  ; offset = 1
+ 0064 5F4F              sbci R21,255
+ 0066                   .dbline 101
+ 0066           ;                address_counter1++;
+ 0066 A394              inc R10
+ 0068                   .dbline 102
+ 0068           ;                }
+ 0068           L4:
+ 0068                   .dbline 98
+ 0068 FA01              movw R30,R20
+ 006A 2080              ldd R2,z+0
+ 006C 2220              tst R2
+ 006E A9F7              brne L3
+ 0070           X0:
+ 0070                   .dbline 104
+ 0070           ;       
+ 0070           ;        SIEMENS_CHIPENABLE1;           // CE is low                                      
+ 0070 1D9A              sbi 0x3,5
+ 0072                   .dbline -2
+ 0072           L2:
+ 0072                   .dbline 0 ; func end
+ 0072 0C940000          xjmp pop_xgset300C
+ 0076                   .dbsym r address_counter1 10 c
+ 0076                   .dbsym r data1 20 pc
+ 0076                   .dbend
+ 0076                   .dbfunc e SIEMENS8_lcd_display2 _SIEMENS8_lcd_display2 fV
+ 0076           ; address_counter1 -> R10
+ 0076           ;          data1 -> R20,R21
+                        .even
+ 0076           _SIEMENS8_lcd_display2::
+ 0076 0E940000          xcall push_xgset300C
+ 007A A801              movw R20,R16
+ 007C                   .dbline -1
+ 007C                   .dbline 109
+ 007C           ; 
+ 007C           ; }
+ 007C           ; /*********************************************************/
+ 007C           ; void SIEMENS8_lcd_display2(char *data1)
+ 007C           ; {
+ 007C                   .dbline 110
+ 007C           ;  unsigned char address_counter1=0;
+ 007C AA24              clr R10
+ 007E                   .dbline 113
+ 007E           ;  
+ 007E           ;       // insert lcd_display here
+ 007E           ;        NOT_SIEMENS_CHIPENABLE2;       // CE is high                                     
+ 007E 1C98              cbi 0x3,4
+ 0080 07C0              xjmp L8
+ 0082           L7:
+ 0082                   .dbline 115
+ 0082           ;        
+ 0082           ;        while (*data1) {
+ 0082                   .dbline 116
+ 0082           ;                SIEMENS8_lcd_write_data(*data1, address_counter1);             //write to DD RAM
+ 0082 2A2D              mov R18,R10
+ 0084 FA01              movw R30,R20
+ 0086 0081              ldd R16,z+0
+ 0088 1ED0              xcall _SIEMENS8_lcd_write_data
+ 008A                   .dbline 117
+ 008A           ;                data1++;
+ 008A 4F5F              subi R20,255  ; offset = 1
+ 008C 5F4F              sbci R21,255
+ 008E                   .dbline 118
+ 008E           ;                address_counter1++;
+ 008E A394              inc R10
+ 0090                   .dbline 119
+ 0090           ;                }
+ 0090           L8:
+ 0090                   .dbline 115
+ 0090 FA01              movw R30,R20
+ 0092 2080              ldd R2,z+0
+ 0094 2220              tst R2
+ 0096 A9F7              brne L7
+ 0098           X1:
+ 0098                   .dbline 121
+ 0098           ;       
+ 0098           ;        SIEMENS_CHIPENABLE2;           // CE is low                                      
+ 0098 1C9A              sbi 0x3,4
+ 009A                   .dbline -2
+ 009A           L6:
+ 009A                   .dbline 0 ; func end
+ 009A 0C940000          xjmp pop_xgset300C
+ 009E                   .dbsym r address_counter1 10 c
+ 009E                   .dbsym r data1 20 pc
+ 009E                   .dbend
+ 009E                   .dbfunc e SIEMENS8_lcd_display3 _SIEMENS8_lcd_display3 fV
+ 009E           ; address_counter1 -> R10
+ 009E           ;          data1 -> R20,R21
+                        .even
+ 009E           _SIEMENS8_lcd_display3::
+ 009E 0E940000          xcall push_xgset300C
+ 00A2 A801              movw R20,R16
+ 00A4                   .dbline -1
+ 00A4                   .dbline 126
+ 00A4           ; 
+ 00A4           ; }
+ 00A4           ; /*********************************************************/
+ 00A4           ; void SIEMENS8_lcd_display3(char *data1)
+ 00A4           ; {
+ 00A4                   .dbline 127
+ 00A4           ;  unsigned char address_counter1=0;
+ 00A4 AA24              clr R10
+ 00A6                   .dbline 130
+ 00A6           ;  
+ 00A6           ;       // insert lcd_display here
+ 00A6           ;        NOT_SIEMENS_CHIPENABLE3;       // CE is high                                     
+ 00A6 9498              cbi 0x12,4
+ 00A8 07C0              xjmp L12
+ 00AA           L11:
+ 00AA                   .dbline 132
+ 00AA           ;        
+ 00AA           ;        while (*data1) {
+ 00AA                   .dbline 133
+ 00AA           ;                SIEMENS8_lcd_write_data(*data1, address_counter1);             //write to DD RAM
+ 00AA 2A2D              mov R18,R10
+ 00AC FA01              movw R30,R20
+ 00AE 0081              ldd R16,z+0
+ 00B0 0AD0              xcall _SIEMENS8_lcd_write_data
+ 00B2                   .dbline 134
+ 00B2           ;                data1++;
+ 00B2 4F5F              subi R20,255  ; offset = 1
+ 00B4 5F4F              sbci R21,255
+ 00B6                   .dbline 135
+ 00B6           ;                address_counter1++;
+ 00B6 A394              inc R10
+ 00B8                   .dbline 136
+ 00B8           ;                }
+ 00B8           L12:
+ 00B8                   .dbline 132
+ 00B8 FA01              movw R30,R20
+ 00BA 2080              ldd R2,z+0
+ 00BC 2220              tst R2
+ 00BE A9F7              brne L11
+ 00C0           X2:
+ 00C0                   .dbline 138
+ 00C0           ;       
+ 00C0           ;        SIEMENS_CHIPENABLE3;           // CE is low                                      
+ 00C0 949A              sbi 0x12,4
+ 00C2                   .dbline -2
+ 00C2           L10:
+ 00C2                   .dbline 0 ; func end
+ 00C2 0C940000          xjmp pop_xgset300C
+ 00C6                   .dbsym r address_counter1 10 c
+ 00C6                   .dbsym r data1 20 pc
+ 00C6                   .dbend
+ 00C6                   .dbfunc e SIEMENS8_lcd_write_data _SIEMENS8_lcd_write_data fV
+ 00C6           ; address_counter -> R18
+ 00C6           ;           data -> R16
+                        .even
+ 00C6           _SIEMENS8_lcd_write_data::
+ 00C6                   .dbline -1
+ 00C6                   .dbline 143
+ 00C6           ; 
+ 00C6           ; }      
+ 00C6           ; /***************************************************************/
+ 00C6           ; void SIEMENS8_lcd_write_data(unsigned char data, unsigned char address_counter)
+ 00C6           ; {
+ 00C6                   .dbline 146
+ 00C6           ;        
+ 00C6           ;        //PORTG = DISPLAY_MASK; 
+ 00C6           ;        PORTG = address_counter | DISPLAY_MASK; //RAM address
+ 00C6 822F              mov R24,R18
+ 00C8 886F              ori R24,248
+ 00CA 80936500          sts 101,R24
+ 00CE                   .dbline 148
+ 00CE           ;        
+ 00CE           ;        PORTC = data;          // DATA word
+ 00CE 05BB              out 0x15,R16
+ 00D0                   .dbline 150
+ 00D0           ; 
+ 00D0           ;        NOT_SIEMENS_WRITE;     // WR is low                                      
+ 00D0 1E98              cbi 0x3,6
+ 00D2                   .dbline 151
+ 00D2           ;        NOP();
+ 00D2 0000              nop
+ 00D4                   .dbline 152
+ 00D4           ;        SIEMENS_WRITE;         // WR is high                                     
+ 00D4 1E9A              sbi 0x3,6
+ 00D6                   .dbline -2
+ 00D6           L14:
+ 00D6                   .dbline 0 ; func end
+ 00D6 0895              ret
+ 00D8                   .dbsym r address_counter 18 c
+ 00D8                   .dbsym r data 16 c
+ 00D8                   .dbend
+ 00D8           ;        
+ 00D8           ; }
+ 00D8           ; /***************************************************************
+ 00D8           ; void SIEMENS8_UDC_CREATOR(unsigned char udc_number, unsigned char udc_row)
+ 00D8           ; {
+ 00D8           ;  SIEMENS_RESET;                       // RESET HIGH
+ 00D8           ;  SIEMENS_FLASH;                       // FLASH HIGH
+ 00D8           ;  NOT_SIEMENS_CHIPENABLE; // CE is low
+ 00D8           ;  
+ 00D8           ;  PORTG = 0x00;                    // A4=0, A3=0                                         
+ 00D8           ;  
+ 00D8           ;  PORTC = udc_number;  // SELECT UDC-X
+ 00D8           ;  
+ 00D8           ;  NOT_SIEMENS_WRITE;           // WR is low                                      
+ 00D8           ;  NOP();
+ 00D8           ;  SIEMENS_WRITE;                       // WR is high                                     
+ 00D8           ; 
+ 00D8           ;  SIEMENS_CHIPENABLE;  // CE is high
+ 00D8           ;  
+ 00D8           ;  SIEMENS8_ROW_CREATOR(udc_row); // create 7 numbers
+ 00D8           ; }
+ 00D8           ; /*****************************************************************
+ 00D8           ; void SIEMENS8_ROW_CREATOR(unsigned char udc_row_data)
+ 00D8           ; {
+ 00D8           ;  unsigned char i = 0;
+ 00D8           ;  
+ 00D8           ;  while (i < 7){
+ 00D8           ;          SIEMENS_RESET;                       // RESET HIGH
+ 00D8           ;          SIEMENS_FLASH;                       // FLASH HIGH
+ 00D8           ;          NOT_SIEMENS_CHIPENABLE;         // CE is low
+ 00D8           ;  
+ 00D8           ;          PORTG = 0x08 + i;               // A4=0, A3=1
+ 00D8           ;          
+ 00D8           ;          PORTC = udc_row_data;           // SELECT UDC-1
+ 00D8           ;  
+ 00D8           ;          NOT_SIEMENS_WRITE;              // WR is low                                   
+ 00D8           ;          NOP();
+ 00D8           ;          SIEMENS_WRITE;                          // WR is high                                          
+ 00D8           ; 
+ 00D8           ;          SIEMENS_CHIPENABLE;             // CE is high
+ 00D8           ;          i++;
+ 00D8           ;          }
+ 00D8           ; }
+ 00D8           ; 
+ 00D8           ; /*** THIS IS THE END OF THE SIEMENS LCD DISPLAY SUBROUTINES ******/
+ 00D8           ; 

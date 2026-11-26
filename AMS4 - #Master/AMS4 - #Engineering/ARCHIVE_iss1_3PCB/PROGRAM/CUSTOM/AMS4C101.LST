@@ -1,0 +1,667 @@
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001 ;Audio Monitor Switcher(AMS4)
+                    00002 ;custom software for rogers
+                    00003 ;version c101 based on ams4 version 101.
+                    00004 ;the customization keeps input one on all the time ,digital inputs are disabled/ and digital chips are rem
+                          oved
+                    00005 ;
+Warning[215]: Processor superceded by command line.  Verify processor symbol.
+                    00006         LIST    P=16C73A
+                    00007         #INCLUDE "P16C73A.INC"
+                    00001         LIST
+                    00002 ; P16C73A.INC  Standard Header File, Version 1.02    Microchip Technology, Inc.
+Message[301]: MESSAGE: (Processor-header file mismatch.  Verify selected processor.)
+                    00309         LIST
+                    00008 ;************ CPU CONTROL MACROS **********
+                    00009 
+                    00010 BANK0   MACRO
+                    00011         BCF STATUS,5
+                    00012         ENDM
+                    00013 
+                    00014 BANK1   MACRO
+                    00015         BSF STATUS,5
+                    00016         ENDM
+                    00017 
+  0000004F          00018 BINIT           EQU     0X4F
+  00000005          00019 BOUNCE_NUM      EQU     0X05
+  00000002          00020 XPT1            EQU     0X02
+  00000000          00021 XPT2            EQU     0X00
+  00000001          00022 XPT3            EQU     0X01
+  00000007          00023 XPT4            EQU     0X07
+  00000003          00024 DIGITAL         EQU     0X03
+  00000005          00025 ANALOG          EQU     0X05
+  00000003          00026 E0              EQU     0X03
+  00000002          00027 E1              EQU     0X02
+  00000001          00028 E2              EQU     0X01
+  00000030          00029 MUTE_NUM        EQU     0X30
+                    00030 
+                    00031 
+0000                00032                 ORG     0
+0000 2005           00033 RESET           CALL    INIT
+0001 281F           00034                 GOTO    MAIN
+                    00035         
+0020                00036                 ORG     20H
+0020                00037 DELAY1          RES     1       ;TEMP REG FOR DELAY ROUTINES
+0021                00038 DELAY2          RES     1       ;TEMP REG FOR DELAY ROUTINES
+0022                00039 INPUT           RES     1
+0023                00040 OUTPUT          RES     1
+0024                00041 BOUNCE_REG      RES     1
+0025                00042 BOUNCE_COUNT    RES     1
+0026                00043 MUTE_COUNT      RES     1
+0027                00044 MUTE_LED        RES     1
+0028                00045 INPUT_FLAG      RES     1
+0029                00046 BOUNCE_FLAG     RES     1
+002A                00047 MUTE_FLAG       RES     1
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00048 
+0004                00049                 ORG     4H              
+0004 0009           00050                 RETFIE
+                    00051 ;***********************************************
+                    00052 INIT            BANK1
+0005 1683               M         BSF STATUS,5
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0006 151F           00053                 BSF     ADCON1,PCFG2    ;porta is digital i/o
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0007 149F           00054                 BSF     ADCON1,PCFG1
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0008 1381           00055                 BCF     OPTION_REG,7    ;ENABLE PORT B WEAK PULL-UPS
+0009 300F           00056                 MOVLW   0X0F
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+000A 0086           00057                 MOVWF   TRISB
+000B 300E           00058                 MOVLW   0X0E
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+000C 0085           00059                 MOVWF   TRISA
+000D 3040           00060                 MOVLW   0X40
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+000E 0087           00061                 MOVWF   TRISC
+                    00062                 BANK0
+000F 1283               M         BCF STATUS,5
+0010 3010           00063                 MOVLW   0X10
+0011 0086           00064                 MOVWF   PORTB
+0012 00A7           00065                 MOVWF   MUTE_LED
+0013 0187           00066                 CLRF    PORTC
+0014 1407           00067                 BSF     PORTC,XPT2
+0015 1487           00068                 BSF     PORTC,XPT3
+0016 1787           00069                 BSF     PORTC,XPT4
+0017 1687           00070                 BSF     PORTC,ANALOG
+0018 1587           00071                 BSF     PORTC,DIGITAL
+0019 1605           00072                 BSF     PORTA,4
+001A 3030           00073                 MOVLW   MUTE_NUM
+001B 00A6           00074                 MOVWF   MUTE_COUNT
+001C 01A8           00075                 CLRF    INPUT_FLAG
+001D 01AA           00076                 CLRF    MUTE_FLAG
+001E 0008           00077                 RETURN
+                    00078                 
+                    00079 ;***********************************************
+001F 0064           00080 MAIN            CLRWDT
+0020 2026           00081                 CALL    INPUT_ROUTINE
+0021 202B           00082                 CALL    DEBOUNCE
+                    00083                 ;call   control
+0022 2083           00084                 CALL    CONTROL1
+0023 20F3           00085                 CALL    DELAY
+                    00086                 ;call   digital_check
+0024 20D6           00087                 CALL    MUTE_CHECK
+0025 281F           00088                 GOTO    MAIN
+                    00089 
+                    00090 ;***********************************************
+0026 0806           00091 INPUT_ROUTINE   MOVF    PORTB,W
+0027 00A2           00092                 MOVWF   INPUT
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0028 30F0           00093                 MOVLW   0XF0
+0029 04A2           00094                 IORWF   INPUT,1
+002A 0008           00095                 RETURN
+                    00096 ;***********************************************
+002B 1829           00097 DEBOUNCE        BTFSC   BOUNCE_FLAG,0
+002C 283C           00098                 GOTO    RELEASE
+002D 30FF           00099                 MOVLW   0XFF
+002E 0222           00100                 SUBWF   INPUT,W
+002F 1903           00101                 BTFSC   STATUS,Z
+0030 2839           00102                 GOTO    RESET_COUNT
+0031 0824           00103                 MOVF    BOUNCE_REG,W
+0032 0222           00104                 SUBWF   INPUT,W
+0033 1D03           00105                 BTFSS   STATUS,Z
+0034 2844           00106                 GOTO    SET_DEBOUNCE
+0035 0BA5           00107                 DECFSZ  BOUNCE_COUNT,1
+0036 0008           00108                 RETURN
+0037 1429           00109                 BSF     BOUNCE_FLAG,0
+0038 1428           00110                 BSF     INPUT_FLAG,0
+0039 3005           00111 RESET_COUNT     MOVLW   BOUNCE_NUM
+003A 00A5           00112                 MOVWF   BOUNCE_COUNT
+003B 0008           00113                 RETURN
+003C 30FF           00114 RELEASE         MOVLW   0XFF
+003D 0222           00115                 SUBWF   INPUT,W
+003E 1D03           00116                 BTFSS   STATUS,Z
+003F 2839           00117                 GOTO    RESET_COUNT
+0040 0BA5           00118                 DECFSZ  BOUNCE_COUNT,1
+0041 0008           00119                 RETURN
+0042 1029           00120                 BCF     BOUNCE_FLAG,0
+0043 2839           00121                 GOTO    RESET_COUNT
+0044 0822           00122 SET_DEBOUNCE    MOVF    INPUT,W
+0045 00A4           00123                 MOVWF   BOUNCE_REG
+0046 2839           00124                 GOTO    RESET_COUNT
+                    00125 
+                    00126 ;*********************************************
+0047                00127 CONTROL 
+0047 1C28           00128                 BTFSS   INPUT_FLAG,0
+0048 0008           00129                 RETURN
+0049 1028           00130                 BCF     INPUT_FLAG,0
+004A 01A7           00131                 CLRF    MUTE_LED
+004B 1822           00132                 BTFSC   INPUT,0
+004C 2859           00133                 GOTO    SW2
+004D 1407           00134                 BSF     PORTC,XPT2
+004E 1487           00135                 BSF     PORTC,XPT3
+004F 1787           00136                 BSF     PORTC,XPT4
+0050 1107           00137                 BCF     PORTC,XPT1
+0051 1A06           00138                 BTFSC   PORTB,4
+0052 0008           00139                 RETURN
+0053 0186           00140                 CLRF    PORTB
+0054 1606           00141                 BSF     PORTB,4
+0055 1627           00142                 BSF     MUTE_LED,4
+0056 1287           00143                 BCF     PORTC,ANALOG
+0057 1587           00144                 BSF     PORTC,DIGITAL
+0058 0008           00145                 RETURN
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0059 18A2           00146 SW2             BTFSC   INPUT,1
+005A 2867           00147                 GOTO    SW3
+005B 1507           00148                 BSF     PORTC,XPT1
+005C 1087           00149                 BCF     PORTC,XPT3
+005D 1787           00150                 BSF     PORTC,XPT4
+005E 1407           00151                 BSF     PORTC,XPT2
+005F 1B06           00152                 BTFSC   PORTB,6
+0060 0008           00153                 RETURN
+0061 0186           00154                 CLRF    PORTB
+0062 1706           00155                 BSF     PORTB,6
+0063 1727           00156                 BSF     MUTE_LED,6
+0064 1287           00157                 BCF     PORTC,ANALOG
+0065 1587           00158                 BSF     PORTC,DIGITAL
+0066 0008           00159                 RETURN
+0067 1922           00160 SW3             BTFSC   INPUT,2
+0068 2875           00161                 GOTO    SW4
+0069 1507           00162                 BSF     PORTC,XPT1
+006A 1007           00163                 BCF     PORTC,XPT2
+006B 1787           00164                 BSF     PORTC,XPT4
+006C 1487           00165                 BSF     PORTC,XPT3
+006D 1A86           00166                 BTFSC   PORTB,5
+006E 0008           00167                 RETURN
+006F 0186           00168                 CLRF    PORTB
+0070 1686           00169                 BSF     PORTB,5
+0071 16A7           00170                 BSF     MUTE_LED,5              
+0072 1287           00171                 BCF     PORTC,ANALOG
+0073 1587           00172                 BSF     PORTC,DIGITAL
+0074 0008           00173                 RETURN
+0075 19A2           00174 SW4             BTFSC   INPUT,3
+0076 2800           00175                 GOTO    RESET
+0077 1507           00176                 BSF     PORTC,XPT1
+0078 1407           00177                 BSF     PORTC,XPT2
+0079 1487           00178                 BSF     PORTC,XPT3
+007A 1387           00179                 BCF     PORTC,XPT4
+007B 1B86           00180                 BTFSC   PORTB,7
+007C 0008           00181                 RETURN
+007D 0186           00182                 CLRF    PORTB
+007E 1786           00183                 BSF     PORTB,7
+007F 17A7           00184                 BSF     MUTE_LED,7
+0080 1287           00185                 BCF     PORTC,ANALOG
+0081 1587           00186                 BSF     PORTC,DIGITAL
+0082 0008           00187                 RETURN
+                    00188 ;*********************************************
+0083 1F07           00189 CONTROL1        BTFSS   PORTC,6
+0084 0008           00190                 RETURN
+0085 1005           00191                 BCF PORTA,0
+0086 1C28           00192                 BTFSS   INPUT_FLAG,0
+0087 0008           00193                 RETURN
+0088 1028           00194                 BCF     INPUT_FLAG,0
+0089 01A7           00195                 CLRF    MUTE_LED
+008A 1822           00196                 BTFSC   INPUT,0
+008B 2894           00197                 GOTO    SW21
+008C 1107           00198                 BCF     PORTC,XPT1
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+008D 1407           00199                 BSF     PORTC,XPT2
+008E 1487           00200                 BSF     PORTC,XPT3
+008F 1787           00201                 BSF     PORTC,XPT4
+                    00202         ;       btfsc   PORTB,4
+                    00203         ;       return
+0090 0186           00204                 CLRF    PORTB
+0091 1606           00205                 BSF     PORTB,4
+0092 1627           00206                 BSF     MUTE_LED,4
+                    00207         ;       bsf     PORTC,analog
+                    00208         ;       bsf     PORTC,digital
+0093 0008           00209                 RETURN
+0094 18A2           00210 SW21            BTFSC   INPUT,1
+0095 28A2           00211                 GOTO    SW31
+0096 1107           00212                 BCF     PORTC,XPT1
+0097 1087           00213                 BCF     PORTC,XPT3
+0098 1787           00214                 BSF     PORTC,XPT4
+0099 1407           00215                 BSF     PORTC,XPT2
+009A 1B06           00216                 BTFSC   PORTB,6
+009B 0008           00217                 RETURN
+009C 0186           00218                 CLRF    PORTB
+009D 1606           00219                 BSF     PORTB,4
+009E 1706           00220                 BSF     PORTB,6
+009F 1727           00221                 BSF     MUTE_LED,6
+00A0 1627           00222         BSF     MUTE_LED,4
+                    00223         ;       bsf     PORTC,analog
+                    00224         ;       bsf     PORTC,digital
+00A1 0008           00225                 RETURN
+00A2 1922           00226 SW31            BTFSC   INPUT,2
+00A3 28B0           00227                 GOTO    SW41
+00A4 1107           00228                 BCF     PORTC,XPT1
+00A5 1007           00229                 BCF     PORTC,XPT2
+00A6 1787           00230                 BSF     PORTC,XPT4
+00A7 1487           00231                 BSF     PORTC,XPT3
+00A8 1A86           00232                 BTFSC   PORTB,5
+00A9 0008           00233                 RETURN
+00AA 0186           00234                 CLRF    PORTB
+00AB 1606           00235                 BSF     PORTB,4
+00AC 1686           00236                 BSF     PORTB,5
+00AD 16A7           00237                 BSF     MUTE_LED,5      
+00AE 1627           00238         BSF     MUTE_LED,4      
+                    00239         ;       bsf     PORTC,analog
+                    00240         ;       bsf     PORTC,digital
+00AF 0008           00241                 RETURN
+00B0 19A2           00242 SW41            BTFSC   INPUT,3
+00B1 2800           00243                 GOTO    RESET
+00B2 1107           00244                 BCF     PORTC,XPT1
+00B3 1407           00245                 BSF     PORTC,XPT2
+00B4 1487           00246                 BSF     PORTC,XPT3
+00B5 1387           00247                 BCF     PORTC,XPT4
+00B6 1B86           00248                 BTFSC   PORTB,7
+00B7 0008           00249                 RETURN
+00B8 0186           00250                 CLRF    PORTB
+00B9 1606           00251                 BSF     PORTB,4
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00BA 1786           00252                 BSF     PORTB,7
+00BB 17A7           00253                 BSF     MUTE_LED,7
+00BC 1627           00254         BSF     MUTE_LED,4
+                    00255         ;       bsf     PORTC,analog
+                    00256         ;       bsf     PORTC,digital
+00BD 0008           00257                 RETURN
+                    00258 ;*********************************************
+00BE                00259 DIGITAL_CHECK   
+00BE 1D85           00260                 BTFSS   PORTA,E0
+00BF 28CD           00261                 GOTO    GOT_LOCK
+00C0 1D05           00262                 BTFSS   PORTA,E1
+00C1 28CD           00263                 GOTO    GOT_LOCK
+00C2 1C85           00264                 BTFSS   PORTA,E2
+00C3 28CD           00265                 GOTO    GOT_LOCK
+00C4 1005           00266                 BCF     PORTA,0
+00C5 1C2A           00267                 BTFSS   MUTE_FLAG,0
+00C6 1587           00268                 BSF     PORTC,DIGITAL
+00C7 1C2A           00269                 BTFSS   MUTE_FLAG,0
+00C8 1687           00270                 BSF     PORTC,ANALOG
+00C9 1605           00271                 BSF     PORTA,4
+00CA 0000           00272                 NOP
+00CB 1205           00273                 BCF     PORTA,4
+00CC 0008           00274                 RETURN
+00CD 1405           00275 GOT_LOCK        BSF     PORTA,0
+00CE 1C2A           00276                 BTFSS   MUTE_FLAG,0
+00CF 1187           00277                 BCF     PORTC,DIGITAL
+00D0 1C2A           00278                 BTFSS   MUTE_FLAG,0
+00D1 1287           00279                 BCF     PORTC,ANALOG
+00D2 1605           00280                 BSF     PORTA,4
+00D3 0000           00281                 NOP
+00D4 1205           00282                 BCF     PORTA,4
+00D5 0008           00283                 RETURN
+                    00284 ;*********************************************
+00D6                00285 MUTE_CHECK
+00D6 1B07           00286                 BTFSC   PORTC,6
+00D7 28E9           00287                 GOTO    MUTE_BEFORE?
+00D8 142A           00288                 BSF     MUTE_FLAG,0
+00D9 1587           00289                 BSF     PORTC,DIGITAL
+00DA 1287           00290                 BCF     PORTC,ANALOG
+00DB 1607           00291                 BSF     PORTC,4
+00DC 0BA6           00292                 DECFSZ  MUTE_COUNT,1
+00DD 0008           00293                 RETURN
+00DE 3030           00294                 MOVLW   MUTE_NUM
+00DF 00A6           00295                 MOVWF   MUTE_COUNT              
+00E0 1CAA           00296                 BTFSS   MUTE_FLAG,1
+00E1 28E6           00297                 GOTO    LED_OFF
+00E2 10AA           00298                 BCF     MUTE_FLAG,1
+00E3 0827           00299                 MOVF    MUTE_LED,W
+00E4 0086           00300                 MOVWF   PORTB
+00E5 0008           00301                 RETURN
+00E6 0186           00302 LED_OFF         CLRF    PORTB
+00E7 14AA           00303                 BSF     MUTE_FLAG,1
+00E8 0008           00304                 RETURN
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00E9 1C2A           00305 MUTE_BEFORE?    BTFSS   MUTE_FLAG,0
+00EA 0008           00306                 RETURN
+00EB 1207           00307                 BCF     PORTC,4
+00EC 01AA           00308                 CLRF    MUTE_FLAG
+00ED 0827           00309                 MOVF    MUTE_LED,W
+00EE 0086           00310                 MOVWF   PORTB
+00EF 1587           00311                 BSF     PORTC,DIGITAL
+00F0 1687           00312                 BSF     PORTC,ANALOG
+00F1 1028           00313                 BCF     INPUT_FLAG,0
+00F2 0008           00314                 RETURN
+                    00315 ;*********************************************  
+00F3 3007           00316 DELAY           MOVLW 0X07
+00F4 00A0           00317 DEL1            MOVWF DELAY1
+00F5 0064           00318 DEC1            CLRWDT
+00F6 0BA0           00319                 DECFSZ DELAY1,F
+00F7 28F5           00320                 GOTO DEC1
+00F8 0BA1           00321                 DECFSZ DELAY2,F
+00F9 28F4           00322                 GOTO DEL1
+00FA 0008           00323                 RETURN
+                    00324                 END
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  8
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRES                             0000001E
+ANALOG                            00000005
+BANK0                             
+BANK1                             
+BF                                00000000
+BINIT                             0000004F
+BOUNCE_COUNT                      00000025
+BOUNCE_FLAG                       00000029
+BOUNCE_NUM                        00000005
+BOUNCE_REG                        00000024
+BRGH                              00000002
+C                                 00000000
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2H                            0000001C
+CCPR2L                            0000001B
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CKP                               00000004
+CONTROL                           00000047
+CONTROL1                          00000083
+CREN                              00000004
+CSRC                              00000007
+D                                 00000005
+DATA_ADDRESS                      00000005
+DC                                00000001
+DEBOUNCE                          0000002B
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE  9
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+DEC1                              000000F5
+DEL1                              000000F4
+DELAY                             000000F3
+DELAY1                            00000020
+DELAY2                            00000021
+DIGITAL                           00000003
+DIGITAL_CHECK                     000000BE
+D_A                               00000005
+E0                                00000003
+E1                                00000002
+E2                                00000001
+F                                 00000001
+FERR                              00000002
+FSR                               00000004
+GIE                               00000007
+GO                                00000002
+GOT_LOCK                          000000CD
+GO_DONE                           00000002
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+INDF                              00000000
+INIT                              00000005
+INPUT                             00000022
+INPUT_FLAG                        00000028
+INPUT_ROUTINE                     00000026
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+LED_OFF                           000000E6
+MAIN                              0000001F
+MUTE_BEFORE?                      000000E9
+MUTE_CHECK                        000000D6
+MUTE_COUNT                        00000026
+MUTE_FLAG                         0000002A
+MUTE_LED                          00000027
+MUTE_NUM                          00000030
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE 10
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+NOT_WRITE                         00000002
+OERR                              00000001
+OPTION_REG                        00000081
+OUTPUT                            00000023
+P                                 00000004
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCL                               00000002
+PCLATH                            0000000A
+PCON                              0000008E
+PEIE                              00000006
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PR2                               00000092
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+R                                 00000002
+RBIE                              00000003
+RBIF                              00000000
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+READ_WRITE                        00000002
+RELEASE                           0000003C
+RESET                             00000000
+RESET_COUNT                       00000039
+RP0                               00000005
+RP1                               00000006
+RX9                               00000006
+RX9D                              00000000
+R_W                               00000002
+S                                 00000003
+SET_DEBOUNCE                      00000044
+SPBRG                             00000099
+SPEN                              00000007
+SREN                              00000005
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPEN                             00000005
+SSPIE                             00000003
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE 11
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000094
+STATUS                            00000003
+SW2                               00000059
+SW21                              00000094
+SW3                               00000067
+SW31                              000000A2
+SW4                               00000075
+SW41                              000000B0
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+TMR0                              00000001
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000085
+TRISB                             00000086
+TRISC                             00000087
+TRMT                              00000001
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXD8                              00000000
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+MPASM 02.20 Released         AMS4C101.ASM   6-15-2000  16:27:27         PAGE 12
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TXREG                             00000019
+TXSTA                             00000098
+UA                                00000001
+W                                 00000000
+WCOL                              00000007
+XPT1                              00000002
+XPT2                              00000000
+XPT3                              00000001
+XPT4                              00000007
+Z                                 00000002
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_CP_50                            00002AEF
+_CP_75                            000015DF
+_CP_ALL                           000000CF
+_CP_OFF                           00003FFF
+_HS_OSC                           00003FFE
+_LP_OSC                           00003FFC
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_XT_OSC                           00003FFD
+__16C62B                          00000001
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : XX--XXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXX-----
+
+All other memory blocks unused.
+
+Program Memory Words Used:   249
+Program Memory Words Free:  1799
+
+
+Errors   :     0
+Warnings :     1 reported,     0 suppressed
+Messages :     7 reported,     0 suppressed
+
+

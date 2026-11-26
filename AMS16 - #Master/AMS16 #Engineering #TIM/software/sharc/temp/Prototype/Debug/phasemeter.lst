@@ -1,0 +1,171 @@
+Page 1  .\phasemeter.asm
+ADI ADSP-211xx Family Elf Assembler (2.4.3.4) 21 Feb 2005 07:02:54
+
+offset           opcode  line
+======           ======  ====
+                            1 // ------------------------------------------------------------------------
+                            2 // This phase meter module measures the relative phase of two signals
+                            3 // and returns a value indicating whether the signals are in-phase or
+                            4 // out-of-phase and by how much.
+                            5 // ------------------------------------------------------------------------
+                            6 
+                            7 #include    "phasemeter.h"
+                            8 
+                            9 #define PHMETER_ALPHA       0.9999      // Controls averaging time.
+                           10 #define SIGNAL_THRES        1e-4        // If sumAVE+diffAVE is less than this value, 
+                           11                                         // the meter output is forced to mid value (128)
+                           12 
+                           13 .extern MathDiv;                                        
+     0                     14 .section/pm seg_pmco;
+                           15 
+                           16 // ---------------------------------------------------------------------
+                           17 // 0:ROUTINE - void PhaseMeterCalc(PhaseMeter *info)
+                           18 //                                      R4
+                           19 //
+                           20 // This is the real-time calculation routine. It calculates the average
+                           21 // absolute value of the sum and difference of each input pair. This
+                           22 // routine must be called once each sample period.
+                           23 //
+                           24 // Calculations:
+                           25 //
+                           26 //  sumAVE = AVE( abs(input(1) + input(2)) )
+                           27 //  diffAVE= AVE( abs(input(1) - input(2)) )
+                           28 //
+                           29 // The averages are computed using a single pole IIR:
+                           30 //
+                           31 //  new_ave = alpha*old_ave + (1-alpha)*new_val
+                           32 //
+                           33 // ---------------------------------------------------------------------
+                           34 #define LN0_R9      1
+                           35 #define LN0_I0      2
+                           36 #define LN0_R5      3
+                           37 #define LN0_R6      4
+                           38 #define LN0_LOCALS  4
+                           39 .global _PhaseMeterCalc;
+     0                     40 _PhaseMeterCalc:
+                           41     leaf_entry;
+     0     1607fffffffc    42     alter(-LN0_LOCALS);
+     1     af0900000001    43     pushr(r9,LN0_R9);
+     2     713e01000000    44     pushi(i0,LN0_I0);
+     3     af0200000002    44 
+     4     af0500000003    45     pushr(r5,LN0_R5);
+     5     af0600000004    46     pushr(r6,LN0_R6);
+                           47 
+                           48     // ---------------------------------------------
+                           49     // Get parameters from PhaseMeter structure.
+                           50     // ---------------------------------------------
+     6     707e0a000000    51     i4 = r4;
+     7     0f053f7ff972    52     f5 = PHMETER_ALPHA;
+     8     a80000000000    53     r0 = dm(PHMETER_INPUTS,i4);
+     9     a80400000001    54     r4 = dm(PHMETER_NUM_INPUTS,i4);
+     a     a80200000002    55     r2 = dm(PHMETER_WSPACE,i4);
+     b     703f0a000000    56     i4 = r2;
+     c     703e08000000    57     i0 = r0;
+     d     0f2400000002    58     m4 = 2;
+     e     0f0338d1b717    59     f3 = 1.0-PHMETER_ALPHA;
+                           60     
+                           61     // -----------------------------------------
+                           62     // Adjust loop count to num_inputs/2
+                           63     // and do first sum/diff calc
+                           64     // -----------------------------------------
+     f     81be7800ff44    65     r4 = lshift r4 by -1, f0 = dm(i0,m6);       // Get in(0)
+    10     51be00800000    66     f1 = dm(i0,m6);                             // Get in(1)
+    11     59be010f9801    67     f8 = f0+f1, f9=f0-f1, f2 = dm(i4,m6);       // in0+in1, in0-in1,   F2=SumAVE
+                           68 
+                           69     // ------------------------------------------------
+                           70     // Loop for each pair of inputs
+                           71     // ------------------------------------------------
+    12     0d0400000000    72     lcntr=r4, do n0_lp until lce;
+    13     59fe015d8490    73         f8 = f2*f5, f4=abs f8,  f2=dm(i4,m7);   // SumAVE*alpha,       abs(sum),      F1=DiffAVE
+    14     51be005dc4c4    74         f12= f3*f4, f4=abs f9,  f0=dm(i0,m6);   // (1-alpha)*abs(sum), abs(diff),     F0=in(k) 
+    15     51be00d88290    75         f8 = f2*f5, f2=f8+f12,  f1=dm(i0,m6);   // DiffAVE*alpha,      SumAVE*alpha+(1-alpha)*abs(sum), F1=in(k+1)
+    16     59be81130c34    76         f12= f3*f4,             dm(i4,m6)=f2;   // (1-alpha)*abs(diff),               SumAVE=F0
+    17     49be0108188c    77         f8 = f8+f12,            f2=dm(m6,i4);   // DiffAVE*alpha+(1-alpha)*abs(diff), F0=SumAVE
+    18                     78 n0_lp:  f8 = f0+f1, f9=f0-f1,   dm(i4,m4)=f8;   // in0+in1,            in0-in1,       DiffAVE=F8    
+    18     593e840f9801    78 
+                           79 
+    19     ae0500000003    80     popr(r5,LN0_R5);
+    1a     ae0600000004    81     popr(r6,LN0_R6);
+    1b     ae0200000002    82     popi(i0,LN0_I0);
+    1c     703f08000000    82 
+    1d     ae0900000001    83     popr(r9,LN0_R9);
+    1e     160700000004    84     alter(LN0_LOCALS);
+    1f     4dfe0e000000    85     leaf_exit;
+    20     083f34000000    85 
+    21     000000000000    85 
+    22     190000000000    85 
+    23                     86 _PhaseMeterCalc.end:
+                           87 
+                           88 // --------------------------------------------------------------------
+                           89 // 1:ROUTINE - ushort PhaseMeterGet(PhaseMeter *info,ushort input);
+                           90 //                                        R4            R8
+                           91 //
+                           92 // This routine is called in the background whenever a new phasemeter
+                           93 // value is required. The return value is a 0-255 integer. 
+                           94 //
+                           95 // CALLING PARAMETERS:
+                           96 //      info = Pointer to PhaseMeter structure.
+                           97 //     input = Input (channel) number (zero-based)
+                           98 //
+                           99 // RETURNS: 0-255       
+                          100 //    0-127   = 100% Out-of-phase
+                          101 //        128 = 50% in/out of phase or no valid signal.
+                          102 //    129-255 = 100% In-phase
+                          103 //
+                          104 // CALCULATIONS:
+                          105 //      This routine calculates:
+                          106 //
+                          107 //          y = (sumAVE-diffAVE)/(sumAVE+diffAVE)
+                          108 //      
+                          109 // this number will be (-1.0, 1.0) and is scaled and converted
+                          110 // to a 0-255 integer return value. Note: If the denominator is
+                          111 // less than SIGNAL_THRES, the result is forced to mid-range (128).
+                          112 // --------------------------------------------------------------------
+                          113 .global _PhaseMeterGet;
+    23                    114 _PhaseMeterGet:
+                          115     leaf_entry;
+                          116 
+    23     707e0a000000   117     i4 = r4;
+    24     023e00310088   118     r8 = bclr r8 by 0;          // Convert to even input number   
+    25     a80000000002   119     r0 = dm(PHMETER_WSPACE,i4);
+    26     013e00001008   120     r0 = r0+r8;
+    27     703e0a000000   121     i4 = r0;                    // I4 = wspace[(input&0xfe)*2]
+                          122 
+                          123     // -------------------------------------------------------
+                          124     // Compute: y = (sumAVE-diffAVE)/(sumAVE+diffAVE)
+                          125     // -------------------------------------------------------
+    28     59be00000000   126     f0 = dm(i4,m6);             // Get sumAVE
+    29     59be00800000   127     f1 = dm(i4,m6);             // Get diffAVE
+    2a     013e000f4801   128     f8 = f0+f1, f4=f0-f1;       // Compute sum and diff
+                          129 
+                          130     // ----------------------------------------------------
+                          131     // If sumAVE+diffAVE < SIGNAL_THRES, force y to 0.0
+                          132     // otherwise, do the division.
+                          133     // ----------------------------------------------------
+    2b     0f0c38d1b717   134     f12= SIGNAL_THRES;           
+    2c     0f0000000000   135     f0 = 0.0;
+    2d     013e0008a08c   136     comp(f8,f12);
+    2e     06a200000000   137     if ge call MathDiv;
+                          138 
+                          139     // ------------------------------------------------------------
+                          140     // Now convert y (-1.0 to 1.0) to a 0-255 fixed-point number.
+                          141     // ------------------------------------------------------------
+    2f     0f013f800000   142     f1 = 1.0;
+    30     013e000e3001   143     f0 = clip f0 by f1;     // Limit to -1.0 to 1.0
+    31     0f0143000000   144     f1 = 128.0;                  
+    32     013e00130001   145     f0 = f0*f1;
+    33     013e00081001   146     f0 = f0+f1;
+    34     013e000cd000   147     r0 = trunc f0;          // Return R0 = FIX[ 128*y + 128 ]
+                          148 
+    35     4dfe0e000000   149     leaf_exit;
+    36     083f34000000   149 
+    37     000000000000   149 
+    38     190000000000   149 
+    39                    150 _PhaseMeterGet.end:
+                          151 
+                          152 
+                          153 
+                          154 
+                          155 
+                          156 
+                          157 

@@ -1,0 +1,105 @@
+/*
+ * Copyright (C) 2001, 2002 Analog Devices, Inc. All Rights Reserved.
+ */
+
+/*
+ * VCSE_IError.idl defines:  - the standard interface VCSE::IError,
+ *                           - and the type enum ErrorLevel.
+ */
+
+#ifndef __VCSE_IError_IDL__
+#define __VCSE_IError_IDL__
+
+namespace VCSE {
+
+   enum ErrorLevel {
+          ErrorSyslog   = 1,
+          ErrorDebug    = 2,
+          ErrorWarning  = 4,
+          ErrorFatal    = 8
+        };
+
+   /**
+    * The VCSE::IError interface defines a standard mechanism that allows an 
+    * instance of a component to report errors it detects or pass other information 
+    * regarding its operation to its client. The use of a standard interface whose 
+    * implementation is provided (directly or indirectly) by the controlling 
+    * application allows a standard error handling procedure to be used by the 
+    * application. An application can use the interface to provide as simple 
+    * or as complex an error process as it requires.
+    * <p>
+    * One of the interfaces implemented by a component that requires 
+    * error handling services must include a method that allows the 
+    * user to pass in an IError instance to be used for that purpose.
+    * If a non-NULL IError interface has been supplied to an instance of a 
+    * component that accepts one, then it must use the Error method of 
+    * the interface to report any detected errors or other events that fall 
+    * into the categories requested by the user of the instance. If there was 
+    * no mechanism for the user to specify the categories of interest then the 
+    * component must report at least fatal errors. 
+    */
+   [iid("c32d56a1-452cd611-bf1400b0-d05cf7d9")]
+   interface IError extends IBase {
+
+      /**
+       * The single method in this interface, Error,  is called by code that 
+       * wishes to report an error or record other information about its 
+       * functioning. The arguments to Error allow its implementation to discover 
+       * the severity of the event that is being reported and to receive arbitrary 
+       * information about the event.
+       * <p>
+       * IError also contains a bit-significant enumeration of the various 
+       * severity levels that may be reported to the Error method. Although 
+       * any call of the method can supply only one specific level, the values 
+       * are presented as bit-significant so that components that are handed an 
+       * IError instance for reporting errors may also be handed a bitmask 
+       * specifying the severities that the client is interested in receiving. 
+       * See the VCSE::IAlgorithm documentation for an example.
+       *
+       * @param RepInterface  Provides the IBase interface of the component 
+       *                      instance that is reporting the error. May be NULL 
+       *                      if no interface is available or if the calling code
+       *                      is not a component instance.
+       * 
+       * @param Level         Specifies the seriousness of the error being reported. 
+       *                      The available levels are
+       *                      <dl>
+       *                      <dt>ErrorSyslog
+       *                      <dd>Miscellaneous messages that the component wishes to record.
+       *                      <dt>ErrorDebug
+       *                      <dd>Debugging information which helps to diagnose problems.
+       *                      <dt>ErrorWarning
+       *                      <dd>Error condition which is not fatal but which may 
+       *                          impact the performance of the component.
+       *                      <dt>ErrorFatal
+       *                      <dd>Fatal error which implies that the component instance 
+       *                          may be compromised.
+       *                      </dl>
+       *
+       * @param Code          An integer value specifying the specific error encountered. 
+       *                      Error codes are specific to each component.
+       * 
+       * @param Length        Specifies the length of data provided with the ErrInfo parameter. 
+       *                      A value of 0 implies that no additional information is available.
+       * 
+       * @param ErrInfo       Supplies additional information associated with the error that 
+       *                      is being reported. One common use of this parameter is to supply 
+       *                      a string describing the error.
+       *  
+       * @return   MRESULT    Indicates if the length of component name was successful returned. 
+       *                      If the length of the name could not be returned succesfully then 
+       *                      the return value will be negative. The return value can be tested 
+       *                      using the macros <code>MR_SUCCESS</code> and <code>MR_FAILURE</code>.
+       */
+      MRESULT Error(
+                [in] IBase RepInterface, 
+                [in] ErrorLevel Level,
+                [in] int Code,
+                [in] unsigned int Length,
+                [in, size_is(Length)] unsigned char ErrInfo[]);
+   };
+
+};
+
+#endif
+

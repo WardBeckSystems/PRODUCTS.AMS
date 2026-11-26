@@ -1,0 +1,1210 @@
+__text_start:
+__start:
+    006B EFCF      LDI	R28,0xFF
+    006C E1D0      LDI	R29,0x10
+    006D BFCD      OUT	0x3D,R28
+    006E BFDE      OUT	0x3E,R29
+    006F 51CE      SUBI	R28,0x1E
+    0070 40D0      SBCI	R29,0
+    0071 EA0A      LDI	R16,0xAA
+    0072 8308      STD	Y+0,R16
+    0073 2400      CLR	R0
+    0074 E4EA      LDI	R30,0x4A
+    0075 E0F1      LDI	R31,1
+    0076 E011      LDI	R17,1
+    0077 35E3      CPI	R30,0x53
+    0078 07F1      CPC	R31,R17
+    0079 F011      BEQ	0x007C
+    007A 9201      ST	R0,Z+
+    007B CFFB      RJMP	0x0077
+    007C 8300      STD	Z+0,R16
+    007D E8EC      LDI	R30,0x8C
+    007E E0F0      LDI	R31,0
+    007F E0A0      LDI	R26,0
+    0080 E0B1      LDI	R27,1
+    0081 E010      LDI	R17,0
+    0082 3DE6      CPI	R30,0xD6
+    0083 07F1      CPC	R31,R17
+    0084 F021      BEQ	0x0089
+    0085 95C8      LPM
+    0086 9631      ADIW	R30,1
+    0087 920D      ST	R0,X+
+    0088 CFF9      RJMP	0x0082
+    0089 940E02F7  CALL	_main
+_exit:
+    008B CFFF      RJMP	_exit
+_wait_ms:
+  i                    --> R20
+  time                 --> R16
+    008C 940E0329  CALL	push_gset1
+FILE: H:\ams4e\Software\TimerInterrupt\Timer.c
+(0001) //This is a clock program using the ATMEL (ATMEGA128).
+(0002) //This is written in C language.
+(0003) 
+(0004) //Timer V1.00
+(0005) //July 12, 2004
+(0006) 
+(0007) 
+(0008) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0009) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0010) 
+(0011) /*******************************************************************/
+(0012) /*	These are declarations of Constants 			   			   */
+(0013) /*******************************************************************/
+(0014) /* number of characters per line in display 16 CHARACTERS PLUS NULL*/
+(0015) 
+(0016) #define N 	 				 17	   
+(0017) #define COLON				 0x3A
+(0018) #define SPACE				 0x20
+(0019) #define A					 0x41
+(0020) #define M					 0x4D
+(0021) #define P					 0x50
+(0022) 
+(0023) /* offsets used for displays */
+(0024) 
+(0025) #define Volume_Offset 		 12
+(0026) #define Audio_Offset 		 2
+(0027) #define Clock_Offset		 4
+(0028) #define Com_Offset			 7
+(0029) #define Type_Offset		 	 8
+(0030) #define Video_Offset	 	 10
+(0031) #define Error_Offset	 	 12
+(0032) #define NoLock_Offset	 	 14
+(0033) 
+(0034) /* parameters for encoders and backlight and uart */
+(0035) 
+(0036) #define Volume_Max 		   100
+(0037) #define Volume_Min 		   0
+(0038) #define Audio_Status_Max   3
+(0039) #define Audio_Status_Min   0
+(0040) #define backlight_on	   5
+(0041) #define backlight_off	   5
+(0042) #define SWITCH1_DEBOUNCE   255
+(0043) #define SWITCH2_DEBOUNCE   255
+(0044) #define ENCODER_MAX		   254
+(0045) #define ENCODER_COUNTER	   20
+(0046) #define FINE_THRESHOLD	   10
+(0047) #define Communication_Counter 3000
+(0048) #define Transmit_Counter	  500
+(0049) #define Transmit_Counter1	  250
+(0050) //#define Audio_Level_Offset 119
+(0051) //#define Audio_Level_Step   1
+(0052) #define Audio_Level_Offset 0
+(0053) #define Audio_Level_Step   2.55
+(0054) #define UP				   1
+(0055) #define DOWN			   2
+(0056) 
+(0057) /*******************************************************************/
+(0058) /*	These are declarations of Variables		   	   				   */
+(0059) /*******************************************************************/
+(0060) unsigned char hour=0, min=00, sec=0, display;
+(0061) int ms = 0; //159 is equivalent to volume 30 (-18dB)
+(0062) unsigned char backlight=0, backlight_counter;
+(0063) unsigned char Timer1_interrupt, sec_flag, min_flag, hour_flag, temp;
+(0064) unsigned char BusyFlag;
+(0065) 
+(0066) unsigned char sec_change=0, sec_ch2=0x30, sec_ch1=0x30;
+(0067) unsigned char min_change=0, min_ch2=0x30, min_ch1=0x30;
+(0068) unsigned char hour_change=0, hour_ch2=0x30, hour_ch1=0x30;
+(0069) unsigned char day, time_of_day_ch2 = A, time_of_day_ch1 = M;
+(0070) char *line1 = "WARDBECK SYSTEMS";
+(0071) char *line2 = "WBS CLOCK V1.00 ";
+(0072) char *line3 = "    00:00:00    ";
+(0073) 
+(0074) /*******************************************************************/
+(0075) /*	These are declarations of the Subroutines 		 			   */
+(0076) /*	going to be used in the AMS4E				   				   */
+(0077) /*******************************************************************/
+(0078) 
+(0079) void initialization(void);
+(0080) void port_init(void);
+(0081) void timer1_init(void);
+(0082) void watchdog_init(void);
+(0083) void wait_ms(int time);
+(0084) void wait_us(int time);
+(0085) 
+(0086) 
+(0087) // these are the subroutines pertaining to the OPTREX LCD
+(0088) 
+(0089) void OPTREX_lcd_initialization(void);
+(0090) void OPTREX_lcd_display(char *data1,char *data2);
+(0091) void OPTREX_lcd_write_init(unsigned char data);
+(0092) void OPTREX_lcd_write_address(unsigned char data);
+(0093) void OPTREX_lcd_write_data(unsigned char data);
+(0094) unsigned char OPTREX_lcd_read(void);
+(0095) unsigned char OPTREX_busy_check(void);
+(0096) 
+(0097) // these are the subroutines pertaining to data translation
+(0098) 
+(0099) void duty_cycle(void);
+(0100) void update_display(void);
+(0101) unsigned char update_ms(void);
+(0102) unsigned char update_sec(unsigned char sec_change);
+(0103) unsigned char update_minute(unsigned char min_change);
+(0104) unsigned char update_hour(unsigned char hour_change);
+(0105) 
+(0106) /****************************************************************/
+(0107) /*	This section for initialization and useful subroutines  	*/
+(0108) /****************************************************************/
+(0109) void wait_ms(int time)
+(0110) {
+    008E C00B      RJMP	0x009A
+(0111) 	int i;
+(0112) 	
+(0113) 	while(time){
+(0114) 	 		  for(i=0;i<100;i++)
+    008F 2744      CLR	R20
+    0090 2755      CLR	R21
+(0115) 			  	  WDR();		  // this loop equals one ms
+    0091 95A8      WDR
+    0092 5F4F      SUBI	R20,0xFF
+    0093 4F5F      SBCI	R21,0xFF
+    0094 3644      CPI	R20,0x64
+    0095 E0E0      LDI	R30,0
+    0096 075E      CPC	R21,R30
+    0097 F3CC      BLT	0x0091
+(0116) 	 		  
+(0117) 			  --time;
+    0098 5001      SUBI	R16,1
+    0099 4010      SBCI	R17,0
+    009A 3000      CPI	R16,0
+    009B 0701      CPC	R16,R17
+    009C F791      BNE	0x008F
+    009D 940E032C  CALL	pop_gset1
+    009F 9508      RET
+_wait_us:
+  i                    --> R20
+  time                 --> R16
+    00A0 940E0329  CALL	push_gset1
+(0118) 			  }
+(0119) 			  
+(0120) }	 
+(0121) /*************************************************************/
+(0122) void wait_us(int time)
+(0123) {
+    00A2 C00C      RJMP	0x00AF
+(0124) 	int i;
+(0125) 	
+(0126) 	while(time){
+(0127) 	 		  for(i=0;i<=1;i++)
+    00A3 2744      CLR	R20
+    00A4 2755      CLR	R21
+(0128) 			  	  WDR();		  // this loop equals one us
+    00A5 95A8      WDR
+    00A6 5F4F      SUBI	R20,0xFF
+    00A7 4F5F      SBCI	R21,0xFF
+    00A8 E081      LDI	R24,1
+    00A9 E090      LDI	R25,0
+    00AA 1784      CP	R24,R20
+    00AB 0795      CPC	R25,R21
+    00AC F7C4      BGE	0x00A5
+(0129) 	 		  
+(0130) 			  --time;
+    00AD 5001      SUBI	R16,1
+    00AE 4010      SBCI	R17,0
+    00AF 3000      CPI	R16,0
+    00B0 0701      CPC	R16,R17
+    00B1 F789      BNE	0x00A3
+    00B2 940E032C  CALL	pop_gset1
+    00B4 9508      RET
+(0131) 			  }
+(0132) 			  
+(0133) }	
+(0134) 
+(0135) /************************************************************/
+(0136) //TIMER1 initialisation - prescale:1
+(0137) // desired value: 1mSec
+(0138) // actual value:  1.000mSec (0.0%)
+(0139) void timer1_init(void)
+(0140) {
+(0141)  TCCR1B = 0x00; //stop
+_timer1_init:
+    00B5 2422      CLR	R2
+    00B6 BC2E      OUT	0x2E,R2
+(0142)  TCNT1H = 0xEC; //setup
+    00B7 EE8C      LDI	R24,0xEC
+    00B8 BD8D      OUT	0x2D,R24
+(0143)  TCNT1L = 0xCD;
+    00B9 EC8D      LDI	R24,0xCD
+    00BA BD8C      OUT	0x2C,R24
+(0144)  OCR1AH = 0x13;
+    00BB E183      LDI	R24,0x13
+    00BC BD8B      OUT	0x2B,R24
+(0145)  OCR1AL = 0x33;
+    00BD E383      LDI	R24,0x33
+    00BE BD8A      OUT	0x2A,R24
+(0146)  OCR1BH = 0x13;
+    00BF E183      LDI	R24,0x13
+    00C0 BD89      OUT	0x29,R24
+(0147)  OCR1BL = 0x33;
+    00C1 E383      LDI	R24,0x33
+    00C2 BD88      OUT	0x28,R24
+(0148)  OCR1CH = 0x13;
+    00C3 E183      LDI	R24,0x13
+    00C4 93800079  STS	0x79,R24
+(0149)  OCR1CL = 0x33;
+    00C6 E383      LDI	R24,0x33
+    00C7 93800078  STS	0x78,R24
+(0150)  ICR1H  = 0x13;
+    00C9 E183      LDI	R24,0x13
+    00CA BD87      OUT	0x27,R24
+(0151)  ICR1L  = 0x33;
+    00CB E383      LDI	R24,0x33
+    00CC BD86      OUT	0x26,R24
+(0152)  TCCR1A = 0x00;
+    00CD BC2F      OUT	0x2F,R2
+(0153)  TCCR1B = 0x01; //start Timer
+    00CE E081      LDI	R24,1
+    00CF BD8E      OUT	0x2E,R24
+    00D0 9508      RET
+_timer1_ovf_isr:
+    00D1 938A      ST	R24,-Y
+    00D2 939A      ST	R25,-Y
+    00D3 B78F      IN	R24,0x3F
+    00D4 938A      ST	R24,-Y
+(0154) }
+(0155) 
+(0156) #pragma interrupt_handler timer1_ovf_isr:15
+(0157) void timer1_ovf_isr(void)
+(0158) {
+(0159)  //TIMER1 has overflowed
+(0160)  //use counter for interrupt occurence incase multiple interrupts occur before
+(0161)  //decision making process
+(0162)  
+(0163)  Timer1_interrupt++;
+    00D5 91800150  LDS	R24,_Timer1_interrupt
+    00D7 5F8F      SUBI	R24,0xFF
+    00D8 93800150  STS	_Timer1_interrupt,R24
+(0164)  TCNT1H = 0xEC; //reload counter high value
+    00DA EE8C      LDI	R24,0xEC
+    00DB BD8D      OUT	0x2D,R24
+(0165)  TCNT1L = 0xCD; //reload counter low value
+    00DC EC8D      LDI	R24,0xCD
+    00DD BD8C      OUT	0x2C,R24
+    00DE 9189      LD	R24,Y+
+    00DF BF8F      OUT	0x3F,R24
+    00E0 9199      LD	R25,Y+
+    00E1 9189      LD	R24,Y+
+    00E2 9518      RETI
+(0166) }
+(0167) 
+(0168) /****************************************************************/
+(0169) void initialization(void)
+(0170) {
+(0171) 	 //call this routine to initialise all peripherals
+(0172) 	 //stop errant interrupts until set up
+(0173)  	 
+(0174) 	 CLI(); 	   			  //disable all interrupts
+_initialization:
+    00E3 94F8      BCLR	7
+(0175)  	 XDIV  = 0x00; 			  //xtal divider
+    00E4 2422      CLR	R2
+    00E5 BE2C      OUT	0x3C,R2
+(0176)  	 XMCRA = 0x00; 			  //external memory
+    00E6 9220006D  STS	0x6D,R2
+(0177)  	 port_init();
+    00E8 D010      RCALL	_port_init
+(0178)  	 watchdog_init();
+    00E9 D02A      RCALL	_watchdog_init
+(0179) 	 timer1_init();
+    00EA DFCA      RCALL	_timer1_init
+(0180) 
+(0181)  	 MCUCR = 0x00;
+    00EB 2422      CLR	R2
+    00EC BE25      OUT	0x35,R2
+(0182) 	 MCUCSR = 0x00;	 		  //JTAG enabled
+    00ED BE24      OUT	0x34,R2
+(0183) 	 EICRA = 0x00; 	 		  //extended ext ints
+    00EE 9220006A  STS	0x6A,R2
+(0184)  	 EICRB = 0x00; 	 		  //extended ext ints
+    00F0 BE2A      OUT	0x3A,R2
+(0185)  	 EIMSK = 0x00;
+    00F1 BE29      OUT	0x39,R2
+(0186)  	 TIMSK = 0x04; 			  //timer interrupt sources
+    00F2 E084      LDI	R24,4
+    00F3 BF87      OUT	0x37,R24
+(0187)  	 ETIMSK = 0x00; 		  //extended timer interrupt sources
+    00F4 9220007D  STS	0x7D,R2
+(0188)  	 SEI();   				  //re-enable interrupts
+    00F6 9478      BSET	7
+(0189) 
+(0190)  	 //all peripherals are now initialised
+(0191) 	 
+(0192) 	 OPTREX_lcd_initialization();
+    00F7 D020      RCALL	_OPTREX_lcd_initialization
+    00F8 9508      RET
+(0193) 	 
+(0194) 	 // now the OPTREX is initialized
+(0195) 	 
+(0196) }
+(0197) /****************************************************************/
+(0198) 
+(0199) void port_init(void)
+(0200) {
+(0201) 
+(0202)  PORTA = 0xFF;
+_port_init:
+    00F9 EF8F      LDI	R24,0xFF
+    00FA BB8B      OUT	0x1B,R24
+(0203)  DDRA  = 0xFF;		//all outputs
+    00FB BB8A      OUT	0x1A,R24
+(0204)  PORTB = 0xFF;
+    00FC BB88      OUT	0x18,R24
+(0205)  DDRB  = 0xFF;		//msb outputs
+    00FD BB87      OUT	0x17,R24
+(0206)  PORTC = 0xFF; 		//m103 output only
+    00FE BB85      OUT	0x15,R24
+(0207)  DDRC  = 0x00;
+    00FF 2422      CLR	R2
+    0100 BA24      OUT	0x14,R2
+(0208)  PORTD = 0xFF;		
+    0101 BB82      OUT	0x12,R24
+(0209)  DDRD  = 0x04;		//RX0 is bit 2
+    0102 E084      LDI	R24,4
+    0103 BB81      OUT	0x11,R24
+(0210)  PORTE = 0xFF;
+    0104 EF8F      LDI	R24,0xFF
+    0105 B983      OUT	0x03,R24
+(0211)  DDRE  = 0x01;		//RX1 is bit 0
+    0106 E081      LDI	R24,1
+    0107 B982      OUT	0x02,R24
+(0212)  PORTF = 0xFF;
+    0108 EF8F      LDI	R24,0xFF
+    0109 93800062  STS	0x62,R24
+(0213)  DDRF  = 0xFF;
+    010B 93800061  STS	0x61,R24
+(0214)  PORTG = 0x1F;
+    010D E18F      LDI	R24,0x1F
+    010E 93800065  STS	0x65,R24
+(0215)  DDRG  = 0xFF;
+    0110 EF8F      LDI	R24,0xFF
+    0111 93800064  STS	0x64,R24
+    0113 9508      RET
+(0216)  
+(0217) }
+(0218) 
+(0219) /****************************************************************/
+(0220) //Watchdog initialisation
+(0221) // prescale: 16K cycles
+(0222) 
+(0223) void watchdog_init(void)
+(0224) {
+(0225)  	 WDR(); 				//this prevents a timeout on enabling
+_watchdog_init:
+    0114 95A8      WDR
+(0226)  	 WDTCR = 0x08; 			//WATCHDOG ENABLED - dont forget to issue WDRs
+    0115 E088      LDI	R24,0x8
+    0116 BD81      OUT	0x21,R24
+    0117 9508      RET
+(0227) }
+(0228) 
+(0229) /****************************************************************/
+(0230) void OPTREX_lcd_initialization(void)
+(0231) {
+(0232) 	 DDRA  = 0x00;		//ALL OUTPUTS
+_OPTREX_lcd_initialization:
+    0118 2422      CLR	R2
+    0119 BA2A      OUT	0x1A,R2
+(0233) 	 //DDRA  = 0xFF;		//ALL OUTPUTS
+(0234) 	 PORTB &= ~0x10;	// allow for the display backlight
+    011A 98C4      CBI	0x18,4
+(0235) 	 
+(0236)  	 // wait 25 ms
+(0237) 	 wait_ms(25);
+    011B E109      LDI	R16,0x19
+    011C E010      LDI	R17,0
+    011D DF6E      RCALL	_wait_ms
+(0238) 	 // Function set command RS=0, R/W=0, data=001110xx
+(0239) 	 OPTREX_lcd_write_init(0x30);	 //DL=1, N=1, F=0
+    011E E300      LDI	R16,0x30
+    011F D034      RCALL	_OPTREX_lcd_write_init
+(0240) 	 // wait 25 ms
+(0241) 	 wait_ms(25);
+    0120 E109      LDI	R16,0x19
+    0121 E010      LDI	R17,0
+    0122 DF69      RCALL	_wait_ms
+(0242) 	 // Function set command RS=0, R/W=0, data=001110xx
+(0243) 	 OPTREX_lcd_write_init(0x30);	 //DL=1, N=1, F=0
+    0123 E300      LDI	R16,0x30
+    0124 D02F      RCALL	_OPTREX_lcd_write_init
+(0244) 	 // wait 25ms
+(0245) 	 wait_ms(25);
+    0125 E109      LDI	R16,0x19
+    0126 E010      LDI	R17,0
+    0127 DF64      RCALL	_wait_ms
+(0246) 	 // Function set command RS=0, R/W=0, data=001110xx
+(0247) 	 OPTREX_lcd_write_init(0x30); 	 //DL=1, N=1, F=0
+    0128 E300      LDI	R16,0x30
+    0129 D02A      RCALL	_OPTREX_lcd_write_init
+(0248) 	 OPTREX_lcd_write_address(0x38);	 //DL=1, N=1, F=0
+    012A E308      LDI	R16,0x38
+    012B D031      RCALL	_OPTREX_lcd_write_address
+(0249) 	 OPTREX_lcd_write_address(0x08);	 //display off
+    012C E008      LDI	R16,0x8
+    012D D02F      RCALL	_OPTREX_lcd_write_address
+(0250) 	 OPTREX_lcd_write_address(0x01);	 //clear display
+    012E E001      LDI	R16,1
+    012F D02D      RCALL	_OPTREX_lcd_write_address
+(0251) 	 OPTREX_lcd_write_address(0x06);	 //increment address and shift cursor to right as writing to RAM
+    0130 E006      LDI	R16,6
+    0131 D02B      RCALL	_OPTREX_lcd_write_address
+(0252) 	 OPTREX_lcd_write_address(0x0C);	 //display on, no cursor, no blinking
+    0132 E00C      LDI	R16,0xC
+    0133 D029      RCALL	_OPTREX_lcd_write_address
+    0134 9508      RET
+_OPTREX_lcd_display:
+  data2                --> R20
+  data1                --> R22
+    0135 940E0340  CALL	push_gset2
+    0137 01A9      MOVW	R20,R18
+    0138 01B8      MOVW	R22,R16
+(0253) }
+(0254) 
+(0255) /*	 OPTREX_lcd_write_address(0x38);	 //DL=1, N=1, F=0
+(0256) 	 OPTREX_lcd_write_address(0x08);	 //display off
+(0257) 	 OPTREX_lcd_write_address(0x01);	 //clear display
+(0258) 	 OPTREX_lcd_write_address(0x06);	 //increment address and shift cursor to right as writing to RAM
+(0259) 	 OPTREX_lcd_write_address(0x0C);	 //display on, no cursor, no blinking
+(0260) }
+(0261) /**** THIS IS THE END OF THE INITIALIZATION SUBROUTINES *********/
+(0262) 
+(0263) /****************************************************************/
+(0264) /*	This is the section for the OPTREX display subroutines  */
+(0265) /****************************************************************/
+(0266) void OPTREX_lcd_display(char *data1,char *data2)
+(0267) {
+    0139 C005      RJMP	0x013F
+(0268) 	// insert lcd_display here
+(0269) 	 
+(0270) 	 while (*data1) {
+(0271) 	 	 OPTREX_lcd_write_data(*data1);			  //write to DD RAM
+    013A 01FB      MOVW	R30,R22
+    013B 8100      LDD	R16,Z+0
+    013C D03A      RCALL	_OPTREX_lcd_write_data
+(0272) 		 ++data1;
+    013D 5F6F      SUBI	R22,0xFF
+    013E 4F7F      SBCI	R23,0xFF
+    013F 01FB      MOVW	R30,R22
+    0140 8020      LDD	R2,Z+0
+    0141 2022      TST	R2
+    0142 F7B9      BNE	0x013A
+(0273) 		 }
+(0274) 		 
+(0275) 	 OPTREX_lcd_write_address(0xC0);				  //set cursor to 2nd line
+    0143 EC00      LDI	R16,0xC0
+    0144 D018      RCALL	_OPTREX_lcd_write_address
+    0145 C005      RJMP	0x014B
+(0276) 	 	 
+(0277) 	 while (*data2){
+(0278) 	 	 OPTREX_lcd_write_data(*data2);			  //write to DD RAM
+    0146 01FA      MOVW	R30,R20
+    0147 8100      LDD	R16,Z+0
+    0148 D02E      RCALL	_OPTREX_lcd_write_data
+(0279) 		 ++data2;
+    0149 5F4F      SUBI	R20,0xFF
+    014A 4F5F      SBCI	R21,0xFF
+    014B 01FA      MOVW	R30,R20
+    014C 8020      LDD	R2,Z+0
+    014D 2022      TST	R2
+    014E F7B9      BNE	0x0146
+(0280) 		 }
+(0281) 		 	 
+(0282) 	 OPTREX_lcd_write_address(0x80);				  //return to original position
+    014F E800      LDI	R16,0x80
+    0150 D00C      RCALL	_OPTREX_lcd_write_address
+    0151 940E0326  CALL	pop_gset2
+    0153 9508      RET
+(0283) }
+(0284) 	 
+(0285) /***************************************************************/
+(0286) void OPTREX_lcd_write_init(unsigned char data)
+(0287) {
+(0288)  // cannot check BF in this command
+(0289)  
+(0290)  	 PORTB = 0x00;	   // RS=0, R/W=0
+_OPTREX_lcd_write_init:
+  data                 --> R16
+    0154 2422      CLR	R2
+    0155 BA28      OUT	0x18,R2
+(0291) 	 
+(0292) 	 PORTA = data;	   //PORTA = data for lcd
+    0156 BB0B      OUT	0x1B,R16
+(0293) 	 PORTB = 0x20;	   // E=1
+    0157 E280      LDI	R24,0x20
+    0158 BB88      OUT	0x18,R24
+(0294) 	 
+(0295) 	 _NOP();
+    0159 0000      NOP
+(0296) 	 _NOP();
+    015A 0000      NOP
+(0297) 	 
+(0298) 	 PORTB = 0x00;	   // E=0
+    015B BA28      OUT	0x18,R2
+    015C 9508      RET
+_OPTREX_lcd_write_address:
+  data                 --> R20
+    015D 940E0329  CALL	push_gset1
+    015F 2F40      MOV	R20,R16
+(0299) 	 
+(0300) }
+(0301) /***************************************************************/
+(0302) void OPTREX_lcd_write_address(unsigned char data)
+(0303) {
+(0304)  	 BusyFlag = OPTREX_busy_check();
+    0160 D03B      RCALL	_OPTREX_busy_check
+    0161 9300014B  STS	_BusyFlag,R16
+    0163 C004      RJMP	0x0168
+(0305) 	 
+(0306) 	 while (BusyFlag == 1){
+(0307) 	 	   WDR();
+    0164 95A8      WDR
+(0308) 		   BusyFlag = OPTREX_busy_check();
+    0165 D036      RCALL	_OPTREX_busy_check
+    0166 9300014B  STS	_BusyFlag,R16
+    0168 9180014B  LDS	R24,_BusyFlag
+    016A 3081      CPI	R24,1
+    016B F3C1      BEQ	0x0164
+(0309) 		   }
+(0310) 		   	 
+(0311) 	 PORTB = 0x00;	   // RS=0, R/W=0
+    016C 2422      CLR	R2
+    016D BA28      OUT	0x18,R2
+(0312) 	 
+(0313) 	 PORTA = data;	   //PORTA = data for lcd
+    016E BB4B      OUT	0x1B,R20
+(0314) 	 
+(0315) 	 PORTB = 0x20;	   // E=1
+    016F E280      LDI	R24,0x20
+    0170 BB88      OUT	0x18,R24
+(0316) 	 _NOP();
+    0171 0000      NOP
+(0317) 	 _NOP();
+    0172 0000      NOP
+(0318) 	 PORTB = 0x00;	   // E=0
+    0173 BA28      OUT	0x18,R2
+    0174 940E032C  CALL	pop_gset1
+    0176 9508      RET
+_OPTREX_lcd_write_data:
+  data                 --> R20
+    0177 940E0329  CALL	push_gset1
+    0179 2F40      MOV	R20,R16
+(0319) 	    
+(0320) }
+(0321) /***************************************************************/
+(0322) void OPTREX_lcd_write_data(unsigned char data)
+(0323) {
+(0324)  	 BusyFlag = OPTREX_busy_check();
+    017A D021      RCALL	_OPTREX_busy_check
+    017B 9300014B  STS	_BusyFlag,R16
+    017D C004      RJMP	0x0182
+(0325) 	 
+(0326) 	 while (BusyFlag == 1){
+(0327) 	 	   WDR();
+    017E 95A8      WDR
+(0328) 		   BusyFlag = OPTREX_busy_check();
+    017F D01C      RCALL	_OPTREX_busy_check
+    0180 9300014B  STS	_BusyFlag,R16
+    0182 9180014B  LDS	R24,_BusyFlag
+    0184 3081      CPI	R24,1
+    0185 F3C1      BEQ	0x017E
+(0329) 		   }
+(0330) 	 
+(0331)  	 if (BusyFlag == 0){
+    0186 2388      TST	R24
+    0187 F449      BNE	0x0191
+(0332) 	 	PORTB = 0x80;	   // R/W=0,RS=1
+    0188 E880      LDI	R24,0x80
+    0189 BB88      OUT	0x18,R24
+(0333) 		
+(0334) 		PORTA = data;	   //PORTA = data for lcd
+    018A BB4B      OUT	0x1B,R20
+(0335) 
+(0336) 		PORTB = 0xA0;	   // E=1
+    018B EA80      LDI	R24,0xA0
+    018C BB88      OUT	0x18,R24
+(0337) 	    _NOP();
+    018D 0000      NOP
+(0338) 		_NOP();	 
+    018E 0000      NOP
+(0339) 	    PORTB = 0x80;	   // E=0
+    018F E880      LDI	R24,0x80
+    0190 BB88      OUT	0x18,R24
+(0340)         
+(0341) 		}
+    0191 940E032C  CALL	pop_gset1
+    0193 9508      RET
+(0342) 
+(0343) }
+(0344) 
+(0345) /***************************************************************/
+(0346) unsigned char OPTREX_lcd_read(void)
+(0347) {
+(0348)  unsigned char data;
+(0349)  
+(0350)  	 PORTB = 0x40;	   // RS=0, R/W=1
+_OPTREX_lcd_read:
+  data                 --> R16
+    0194 E480      LDI	R24,0x40
+    0195 BB88      OUT	0x18,R24
+(0351) 	 PORTB = 0x60;	   // E=1
+    0196 E680      LDI	R24,0x60
+    0197 BB88      OUT	0x18,R24
+(0352) 	 
+(0353) 	 data = PINA;	   // PINA = data from lcd
+    0198 B309      IN	R16,0x19
+(0354) 	 
+(0355) 	 PORTB = 0x40;	   // E=0
+    0199 E480      LDI	R24,0x40
+    019A BB88      OUT	0x18,R24
+(0356) 	 
+(0357) 	 return data;
+    019B 9508      RET
+(0358) }
+(0359) /***************************************************************/
+(0360) unsigned char OPTREX_busy_check(void)
+(0361) {
+(0362)  unsigned char i, BF;
+(0363)  
+(0364)  	 DDRA = 0x00;		  // for pinA,7
+_OPTREX_busy_check:
+  BF                   --> R16
+  i                    --> R16
+    019C 2422      CLR	R2
+    019D BA2A      OUT	0x1A,R2
+(0365) 	 
+(0366) 	 PORTB = 0x40;	   	   // RS=0, R/W=1
+    019E E480      LDI	R24,0x40
+    019F BB88      OUT	0x18,R24
+(0367) 	 PORTB = 0x60;	   	   // E=1
+    01A0 E680      LDI	R24,0x60
+    01A1 BB88      OUT	0x18,R24
+(0368) 
+(0369) 	 _NOP();
+    01A2 0000      NOP
+(0370) 	 _NOP();
+    01A3 0000      NOP
+(0371) 	 i = PINA;		   	   // PINA = data from lcd including BF
+    01A4 B309      IN	R16,0x19
+(0372) 	 
+(0373) 	 PORTB = 0x40;	   	   // E=0
+    01A5 E480      LDI	R24,0x40
+    01A6 BB88      OUT	0x18,R24
+(0374) 	 
+(0375) 	 if ((i & 0x80) == 0)
+    01A7 FD07      SBRC	R16,7
+    01A8 C002      RJMP	0x01AB
+(0376) 	 	   BF = 0;
+    01A9 2700      CLR	R16
+    01AA C001      RJMP	0x01AC
+(0377) 	 else
+(0378) 	 	   BF = 1;
+    01AB E001      LDI	R16,1
+(0379) 
+(0380) 	 DDRA = 0xFF;  	   	 //portA = outputs
+    01AC EF8F      LDI	R24,0xFF
+    01AD BB8A      OUT	0x1A,R24
+(0381) 	 
+(0382)  return BF;
+    01AE 9508      RET
+(0383) }
+(0384) /*** THIS IS THE END OF THE OPTREX LCD DISPLAY SUBROUTINES ******/
+(0385) 
+(0386) 
+(0387) /*************************************************************/
+(0388) /*	This is section is for AMS4E specific subroutines    */
+(0389) /*************************************************************/
+(0390) unsigned char update_ms(void)
+(0391) {
+(0392)  unsigned char sec_change = 0;
+_update_ms:
+  sec_change           --> R16
+    01AF 2700      CLR	R16
+(0393)  
+(0394)  if (Timer1_interrupt != 0){
+    01B0 90200150  LDS	R2,_Timer1_interrupt
+    01B2 2022      TST	R2
+    01B3 F0E9      BEQ	0x01D1
+(0395)  	Timer1_interrupt--;	 	//decrement the Timer1_interrupt counter, acknowledged interrupt
+    01B4 2D82      MOV	R24,R2
+    01B5 5081      SUBI	R24,1
+    01B6 93800150  STS	_Timer1_interrupt,R24
+(0396) 	if (ms == 999){
+    01B8 91800103  LDS	R24,0x103
+    01BA 91900104  LDS	R25,0x104
+    01BC 3E87      CPI	R24,0xE7
+    01BD E0E3      LDI	R30,3
+    01BE 079E      CPC	R25,R30
+    01BF F441      BNE	0x01C8
+(0397) 	   ms = 0;
+    01C0 2422      CLR	R2
+    01C1 2433      CLR	R3
+    01C2 92300104  STS	0x104,R3
+    01C4 92200103  STS	0x103,R2
+(0398) 	   sec_change = 1;		//change the seconds value
+    01C6 E001      LDI	R16,1
+(0399) 	   }
+    01C7 C009      RJMP	0x01D1
+(0400) 	else
+(0401) 	   ms++;
+    01C8 91800103  LDS	R24,0x103
+    01CA 91900104  LDS	R25,0x104
+    01CC 9601      ADIW	R24,1
+    01CD 93900104  STS	0x104,R25
+    01CF 93800103  STS	0x103,R24
+(0402) 	}
+(0403)  return sec_change;
+    01D1 9508      RET
+_update_sec:
+  min_change           --> R20
+  sec_change           --> R16
+    01D2 940E0329  CALL	push_gset1
+(0404) }
+(0405) /****************************************************/
+(0406) unsigned char update_sec(unsigned char sec_change)
+(0407) {
+(0408)  unsigned char min_change = 0;
+    01D4 2744      CLR	R20
+(0409)  
+(0410)  if (sec_flag != 0){
+    01D5 9020014F  LDS	R2,_sec_flag
+    01D7 2022      TST	R2
+    01D8 F199      BEQ	0x020C
+(0411)  	sec_flag = 0;		 //acknowledged the seconds increase
+    01D9 2422      CLR	R2
+    01DA 9220014F  STS	_sec_flag,R2
+(0412) 	display = 1;		 //LCD needs to be changed
+    01DC E081      LDI	R24,1
+    01DD 93800152  STS	_display,R24
+(0413) 	if (sec == 59){
+    01DF 91800102  LDS	R24,0x102
+    01E1 338B      CPI	R24,0x3B
+    01E2 F449      BNE	0x01EC
+(0414) 	   sec = 0;
+    01E3 92200102  STS	0x102,R2
+(0415) 	   min_change = 1;	 //change the minutes value
+    01E5 E041      LDI	R20,1
+(0416) 	   sec_ch1 = 0x30;
+    01E6 E380      LDI	R24,0x30
+    01E7 93800108  STS	0x108,R24
+(0417) 	   sec_ch2 = 0x30;
+    01E9 93800107  STS	0x107,R24
+(0418) 	   }
+    01EB C020      RJMP	0x020C
+(0419) 	else if (sec_ch1 == 0x39 && sec_ch2 != 0x35){
+    01EC 91800108  LDS	R24,0x108
+    01EE 3389      CPI	R24,0x39
+    01EF F481      BNE	0x0200
+    01F0 91800107  LDS	R24,0x107
+    01F2 3385      CPI	R24,0x35
+    01F3 F061      BEQ	0x0200
+(0420) 	   sec_ch2++;
+    01F4 5F8F      SUBI	R24,0xFF
+    01F5 93800107  STS	0x107,R24
+(0421) 	   sec_ch1 = 0x30;
+    01F7 E380      LDI	R24,0x30
+    01F8 93800108  STS	0x108,R24
+(0422) 	   sec++;
+    01FA 91800102  LDS	R24,0x102
+    01FC 5F8F      SUBI	R24,0xFF
+    01FD 93800102  STS	0x102,R24
+(0423) 	   }
+    01FF C00C      RJMP	0x020C
+(0424) 	else if (sec_ch1 != 0x39){
+    0200 91800108  LDS	R24,0x108
+    0202 3389      CPI	R24,0x39
+    0203 F041      BEQ	0x020C
+(0425) 	   sec_ch1++;
+    0204 5F8F      SUBI	R24,0xFF
+    0205 93800108  STS	0x108,R24
+(0426) 	   sec++;
+    0207 91800102  LDS	R24,0x102
+    0209 5F8F      SUBI	R24,0xFF
+    020A 93800102  STS	0x102,R24
+(0427) 	   }
+(0428)  	  }
+(0429)  return min_change;
+    020C 2F04      MOV	R16,R20
+    020D 940E032C  CALL	pop_gset1
+    020F 9508      RET
+_update_minute:
+  hour_change          --> R20
+  min_change           --> R16
+    0210 940E0329  CALL	push_gset1
+(0430)  }
+(0431) /*********************************************************/
+(0432) unsigned char update_minute(unsigned char min_change)
+(0433) {
+(0434)  unsigned char hour_change=0;
+    0212 2744      CLR	R20
+(0435)  
+(0436)  if (min_flag != 0){
+    0213 9020014E  LDS	R2,_min_flag
+    0215 2022      TST	R2
+    0216 F199      BEQ	0x024A
+(0437)  	min_flag = 0;			//acknowledged the minutes increase
+    0217 2422      CLR	R2
+    0218 9220014E  STS	_min_flag,R2
+(0438) 	display = 1;		 //LCD needs to be changed
+    021A E081      LDI	R24,1
+    021B 93800152  STS	_display,R24
+(0439) 	if (min == 59){
+    021D 91800101  LDS	R24,0x101
+    021F 338B      CPI	R24,0x3B
+    0220 F449      BNE	0x022A
+(0440) 	   min = 0;
+    0221 92200101  STS	0x101,R2
+(0441) 	   hour_change = 1;	 //change the hour value
+    0223 E041      LDI	R20,1
+(0442) 	   min_ch1 = 0x30;
+    0224 E380      LDI	R24,0x30
+    0225 9380010B  STS	0x10B,R24
+(0443) 	   min_ch2 = 0x30;
+    0227 9380010A  STS	0x10A,R24
+(0444) 	   }
+    0229 C020      RJMP	0x024A
+(0445) 	else if (min_ch1 == 0x39 && min_ch2 != 0x35){
+    022A 9180010B  LDS	R24,0x10B
+    022C 3389      CPI	R24,0x39
+    022D F481      BNE	0x023E
+    022E 9180010A  LDS	R24,0x10A
+    0230 3385      CPI	R24,0x35
+    0231 F061      BEQ	0x023E
+(0446) 	   min_ch2++;
+    0232 5F8F      SUBI	R24,0xFF
+    0233 9380010A  STS	0x10A,R24
+(0447) 	   min_ch1 = 0x30;
+    0235 E380      LDI	R24,0x30
+    0236 9380010B  STS	0x10B,R24
+(0448) 	   min++;
+    0238 91800101  LDS	R24,0x101
+    023A 5F8F      SUBI	R24,0xFF
+    023B 93800101  STS	0x101,R24
+(0449) 	   }
+    023D C00C      RJMP	0x024A
+(0450) 	else if (min_ch1 != 0x39){
+    023E 9180010B  LDS	R24,0x10B
+    0240 3389      CPI	R24,0x39
+    0241 F041      BEQ	0x024A
+(0451) 	   min_ch1++;
+    0242 5F8F      SUBI	R24,0xFF
+    0243 9380010B  STS	0x10B,R24
+(0452) 	   min++;
+    0245 91800101  LDS	R24,0x101
+    0247 5F8F      SUBI	R24,0xFF
+    0248 93800101  STS	0x101,R24
+(0453) 	   }
+(0454)  	  }
+(0455)  return hour_change;
+    024A 2F04      MOV	R16,R20
+    024B 940E032C  CALL	pop_gset1
+    024D 9508      RET
+_update_hour:
+  day_change           --> R20
+  hour_flag            --> R16
+    024E 940E0329  CALL	push_gset1
+(0456) }
+(0457) /*****************************************************/
+(0458) unsigned char update_hour(unsigned char hour_flag)
+(0459) {
+(0460)  unsigned char day_change=0;
+    0250 2744      CLR	R20
+(0461)  
+(0462)  if (hour_flag != 0){
+    0251 2300      TST	R16
+    0252 F101      BEQ	0x0273
+(0463)   	hour_flag = 0;	 	  //acknowledged the hours increase
+    0253 2700      CLR	R16
+(0464) 	display = 1;		 //LCD needs to be changed
+    0254 E081      LDI	R24,1
+    0255 93800152  STS	_display,R24
+(0465) 	/*if (hour == 12){
+(0466) 	  hour = 1;
+(0467) 	   hour_ch1 = 0x31;
+(0468) 	   hour_ch2 = 0x30;
+(0469) 	   if (day == 1){
+(0470) 	   	  day_change = 1;
+(0471) 		  day = 0;
+(0472) 		  time_of_day_ch2 = A;
+(0473) 		  time_of_day_ch1 = M;
+(0474) 		  }
+(0475) 	   else{
+(0476) 	   	  day = 1;
+(0477) 		  time_of_day_ch2 = P;
+(0478) 		  time_of_day_ch1 = M;
+(0479) 	   }
+(0480) 	  }*/
+(0481) 	/*else*/ if (hour_ch1 == 0x39 /*&& hour_ch2 != 0x32*/){
+    0257 9180010E  LDS	R24,0x10E
+    0259 3389      CPI	R24,0x39
+    025A F471      BNE	0x0269
+(0482) 	   hour_ch2++;
+    025B 9180010D  LDS	R24,0x10D
+    025D 5F8F      SUBI	R24,0xFF
+    025E 9380010D  STS	0x10D,R24
+(0483) 	   hour_ch1 = 0x30;
+    0260 E380      LDI	R24,0x30
+    0261 9380010E  STS	0x10E,R24
+(0484) 	   hour++;
+    0263 91800100  LDS	R24,0x100
+    0265 5F8F      SUBI	R24,0xFF
+    0266 93800100  STS	0x100,R24
+(0485) 	   }
+    0268 C00A      RJMP	0x0273
+(0486) 	else /*if (hour_ch1 != 0x39)*/{
+(0487) 	   hour_ch1++;
+    0269 9180010E  LDS	R24,0x10E
+    026B 5F8F      SUBI	R24,0xFF
+    026C 9380010E  STS	0x10E,R24
+(0488) 	   hour++;
+    026E 91800100  LDS	R24,0x100
+    0270 5F8F      SUBI	R24,0xFF
+    0271 93800100  STS	0x100,R24
+(0489) 	   }
+(0490) 	  }
+(0491) 
+(0492)  return day_change;
+    0273 2F04      MOV	R16,R20
+    0274 940E032C  CALL	pop_gset1
+    0276 9508      RET
+(0493) }
+(0494) /*************************************************************/
+(0495) void update_display(void)
+(0496) {
+(0497)  if (display != 0){
+_update_display:
+    0277 90200152  LDS	R2,_display
+    0279 2022      TST	R2
+    027A F409      BNE	0x027C
+    027B C04D      RJMP	0x02C9
+(0498)  	  *(line3 + Clock_Offset) = hour_ch2;
+    027C 9020010D  LDS	R2,0x10D
+    027E 91E00115  LDS	R30,0x115
+    0280 91F00116  LDS	R31,0x116
+    0282 8224      STD	Z+4,R2
+(0499) 	  *(line3 + Clock_Offset+1) = hour_ch1;
+    0283 9020010E  LDS	R2,0x10E
+    0285 91E00115  LDS	R30,0x115
+    0287 91F00116  LDS	R31,0x116
+    0289 8225      STD	Z+5,R2
+(0500) 	  *(line3 + Clock_Offset+2) = COLON;
+    028A E38A      LDI	R24,0x3A
+    028B 91E00115  LDS	R30,0x115
+    028D 91F00116  LDS	R31,0x116
+    028F 8386      STD	Z+6,R24
+(0501) 	  *(line3 + Clock_Offset+3) = min_ch2;
+    0290 9020010A  LDS	R2,0x10A
+    0292 91E00115  LDS	R30,0x115
+    0294 91F00116  LDS	R31,0x116
+    0296 8227      STD	Z+7,R2
+(0502) 	  *(line3 + Clock_Offset+4) = min_ch1;
+    0297 9020010B  LDS	R2,0x10B
+    0299 91E00115  LDS	R30,0x115
+    029B 91F00116  LDS	R31,0x116
+    029D 8620      STD	Z+8,R2
+(0503) 	  *(line3 + Clock_Offset+5) = COLON;
+    029E 91E00115  LDS	R30,0x115
+    02A0 91F00116  LDS	R31,0x116
+    02A2 8781      STD	Z+9,R24
+(0504) 	  *(line3 + Clock_Offset+6) = sec_ch2;
+    02A3 90200107  LDS	R2,0x107
+    02A5 91E00115  LDS	R30,0x115
+    02A7 91F00116  LDS	R31,0x116
+    02A9 8622      STD	Z+10,R2
+(0505) 	  *(line3 + Clock_Offset+7) = sec_ch1;
+    02AA 90200108  LDS	R2,0x108
+    02AC 91E00115  LDS	R30,0x115
+    02AE 91F00116  LDS	R31,0x116
+    02B0 8623      STD	Z+11,R2
+(0506) 	  *(line3 + Clock_Offset+8) = SPACE;
+    02B1 E280      LDI	R24,0x20
+    02B2 91E00115  LDS	R30,0x115
+    02B4 91F00116  LDS	R31,0x116
+    02B6 8784      STD	Z+12,R24
+(0507) 	  
+(0508) 	  OPTREX_lcd_display(line2,line3);
+    02B7 91200115  LDS	R18,0x115
+    02B9 91300116  LDS	R19,0x116
+    02BB 91000113  LDS	R16,0x113
+    02BD 91100114  LDS	R17,0x114
+    02BF DE75      RCALL	_OPTREX_lcd_display
+(0509) 	  //Reset all character update flags
+(0510) 	  display = 0;
+    02C0 2422      CLR	R2
+    02C1 92200152  STS	_display,R2
+(0511) 	  sec_change = 0;
+    02C3 92200106  STS	0x106,R2
+(0512) 	  min_change = 0;
+    02C5 92200109  STS	0x109,R2
+(0513) 	  hour_change =  0;
+    02C7 9220010C  STS	0x10C,R2
+(0514) 	  }
+    02C9 9508      RET
+(0515) }
+(0516) 
+(0517) /************************************************************/
+(0518) void duty_cycle(void)
+(0519) {
+(0520)  if (backlight == 0){
+_duty_cycle:
+    02CA 90200105  LDS	R2,0x105
+    02CC 2022      TST	R2
+    02CD F4A1      BNE	0x02E2
+(0521)  	if (backlight_counter != backlight_on){
+    02CE 91800151  LDS	R24,_backlight_counter
+    02D0 3085      CPI	R24,5
+    02D1 F041      BEQ	0x02DA
+(0522) 	   PORTB &= ~0x10;	  	 // allow for the display backlight
+    02D2 98C4      CBI	0x18,4
+(0523) 	   backlight = 0;
+    02D3 2422      CLR	R2
+    02D4 92200105  STS	0x105,R2
+(0524) 	   ++backlight_counter;
+    02D6 5F8F      SUBI	R24,0xFF
+    02D7 93800151  STS	_backlight_counter,R24
+(0525) 	   }
+    02D9 C01C      RJMP	0x02F6
+(0526) 	 else{
+(0527) 	   PORTB |= 0x10;	   	 // do not allow for the display backlight
+    02DA 9AC4      SBI	0x18,4
+(0528) 	   backlight = 1;
+    02DB E081      LDI	R24,1
+    02DC 93800105  STS	0x105,R24
+(0529) 	   backlight_counter = 0;
+    02DE 2422      CLR	R2
+    02DF 92200151  STS	_backlight_counter,R2
+(0530) 	   }
+(0531) 	}
+    02E1 C014      RJMP	0x02F6
+(0532)  else {
+(0533)  	if (backlight_counter != backlight_off){
+    02E2 91800151  LDS	R24,_backlight_counter
+    02E4 3085      CPI	R24,5
+    02E5 F051      BEQ	0x02F0
+(0534) 	   PORTB |= 0x10;	// do not allow for the display backlight
+    02E6 9AC4      SBI	0x18,4
+(0535) 	   backlight = 1;
+    02E7 E081      LDI	R24,1
+    02E8 93800105  STS	0x105,R24
+(0536) 	   ++backlight_counter;
+    02EA 91800151  LDS	R24,_backlight_counter
+    02EC 5F8F      SUBI	R24,0xFF
+    02ED 93800151  STS	_backlight_counter,R24
+(0537) 	   }
+    02EF C006      RJMP	0x02F6
+(0538) 	 else{
+(0539) 	   PORTB &= ~0x10;	// allow for the display backlight
+    02F0 98C4      CBI	0x18,4
+(0540) 	   backlight = 0;
+    02F1 2422      CLR	R2
+    02F2 92200105  STS	0x105,R2
+(0541) 	   backlight_counter = 0;
+    02F4 92200151  STS	_backlight_counter,R2
+(0542) 	   }
+(0543) 	}
+    02F6 9508      RET
+(0544) }
+(0545) /**** THIS IS THE END OF THE AMS4E SPECIFIC SUBROUTINES ******/
+(0546) /****************** THE END OF THE SUBROUTINES ***************/
+(0547) 
+(0548) /*************************************************************/
+(0549) /********************* THE MAIN PROGRAM **********************/
+(0550) /*************************************************************/
+(0551) void main()
+(0552) {
+(0553) 
+(0554)  	 wait_ms(500);					 // opening window delay
+_main:
+    02F7 EF04      LDI	R16,0xF4
+    02F8 E011      LDI	R17,1
+    02F9 DD92      RCALL	_wait_ms
+(0555) 
+(0556) 	 initialization();
+    02FA DDE8      RCALL	_initialization
+(0557)  	 OPTREX_lcd_display(line1,line2);
+    02FB 91200113  LDS	R18,0x113
+    02FD 91300114  LDS	R19,0x114
+    02FF 91000111  LDS	R16,0x111
+    0301 91100112  LDS	R17,0x112
+    0303 DE31      RCALL	_OPTREX_lcd_display
+(0558) 	 
+(0559) 	 wait_ms(500);					 // opening window delay
+    0304 EF04      LDI	R16,0xF4
+    0305 E011      LDI	R17,1
+    0306 DD85      RCALL	_wait_ms
+(0560) 	 wait_ms(500);
+    0307 EF04      LDI	R16,0xF4
+    0308 E011      LDI	R17,1
+    0309 DD82      RCALL	_wait_ms
+(0561) 	 		
+(0562) 	 OPTREX_lcd_display(line1,line3);
+    030A 91200115  LDS	R18,0x115
+    030C 91300116  LDS	R19,0x116
+    030E 91000111  LDS	R16,0x111
+    0310 91100112  LDS	R17,0x112
+    0312 DE22      RCALL	_OPTREX_lcd_display
+    0313 C010      RJMP	0x0324
+(0563) 	  
+(0564) 	 while(1)
+(0565) 	 		{		  //this is the program
+(0566) 
+(0567) 		  	WDR();				   			 //this prevents a timeout
+    0314 95A8      WDR
+(0568) 			 
+(0569) 			// insert program here
+(0570) 			
+(0571) 			duty_cycle();	   	   			 		 //turn the backlight on or off
+    0315 DFB4      RCALL	_duty_cycle
+(0572) 		
+(0573) 			WDR();
+    0316 95A8      WDR
+(0574) 			
+(0575) 			sec_flag = update_ms();
+    0317 DE97      RCALL	_update_ms
+    0318 9300014F  STS	_sec_flag,R16
+(0576) 			min_flag = update_sec(sec_flag);
+    031A DEB7      RCALL	_update_sec
+    031B 9300014E  STS	_min_flag,R16
+(0577) 			hour_flag = update_minute(min_flag);
+    031D DEF2      RCALL	_update_minute
+    031E 9300014D  STS	_hour_flag,R16
+(0578) 			temp = update_hour(hour_flag);
+    0320 DF2D      RCALL	_update_hour
+    0321 9300014C  STS	_temp,R16
+(0579) 			update_display();			
+FILE: <library>
+    0323 DF53      RCALL	_update_display
+    0324 CFEF      RJMP	0x0314
+    0325 9508      RET
+pop_gset2:
+    0326 E0E2      LDI	R30,2
+    0327 940C032D  JMP	pop
+push_gset1:
+    0329 935A      ST	R21,-Y
+    032A 934A      ST	R20,-Y
+    032B 9508      RET
+pop_gset1:
+    032C E0E1      LDI	R30,1
+pop:
+    032D 9149      LD	R20,Y+
+    032E 9159      LD	R21,Y+
+    032F FDE0      SBRC	R30,0
+    0330 9508      RET
+    0331 9169      LD	R22,Y+
+    0332 9179      LD	R23,Y+
+    0333 FDE1      SBRC	R30,1
+    0334 9508      RET
+    0335 90A9      LD	R10,Y+
+    0336 90B9      LD	R11,Y+
+    0337 FDE2      SBRC	R30,2
+    0338 9508      RET
+    0339 90C9      LD	R12,Y+
+    033A 90D9      LD	R13,Y+
+    033B FDE3      SBRC	R30,3
+    033C 9508      RET
+    033D 90E9      LD	R14,Y+
+    033E 90F9      LD	R15,Y+
+    033F 9508      RET
+push_gset2:
+    0340 937A      ST	R23,-Y
+    0341 936A      ST	R22,-Y
+    0342 940C0329  JMP	push_gset1

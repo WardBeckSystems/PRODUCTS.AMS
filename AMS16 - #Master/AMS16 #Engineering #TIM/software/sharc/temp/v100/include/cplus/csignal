@@ -1,0 +1,40 @@
+/************************************************************************
+ *
+ * csignal
+ *
+ * (c) Copyright 2001-2004 Analog Devices, Inc.  All rights reserved.
+ * (c) Copyright 1992-2001 by P.J. Plauger.  ALL RIGHTS RESERVED.
+ * $Revision: 1.10 $
+ ************************************************************************/
+
+#pragma once
+#ifndef __NO_BUILTIN
+#pragma system_header /* csignal */
+#endif
+
+#ifndef _CSIGNAL_
+#define _CSIGNAL_
+#include <yvals.h>
+
+#ifdef _STD_USING
+ #undef _STD_USING
+  #include <signal.h>
+ #define _STD_USING
+#else /* _STD_USING */
+ #include <signal.h>
+
+ #ifdef _GLOBAL_USING
+_STD_BEGIN
+#if !defined(__ADSPBLACKFIN__)
+using ::sig_atomic_t; using ::raise; using ::signal;
+#endif
+_STD_END
+ #endif /* _GLOBAL_USING */
+#endif /* _STD_USING */
+#endif /* _CSIGNAL_ */
+
+/*
+ * Copyright (c) 1992-2001 by P.J. Plauger.  ALL RIGHTS RESERVED.
+ * Consult your license regarding permissions and restrictions.
+ * V3.10:1134 
+ */

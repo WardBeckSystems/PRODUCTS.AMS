@@ -1,0 +1,136 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 7.641 ns
+From           : SD/HD_059
+To             : hd_demux16:inst6|reset_delay_V:inst70|counter[0]
+From Clock     : --
+To Clock       : pclk_in
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 25.729 ns
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[239]~latch
+To             : DAI_P10_SDATA1
+From Clock     : vco1
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 16.979 ns
+From           : SD/HD_059
+To             : PLL1705_out
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 4.095 ns
+From           : DAI_P17_DATA_IN1
+To             : tdmxI2S_10:inst15|tdm_i2sx5:inst2|inreg[0]
+From Clock     : --
+To Clock       : vco1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'pclk_in'
+Slack          : -0.797 ns
+Required Time  : 74.25 MHz ( period = 13.468 ns )
+Actual Time    : 66.39 MHz ( period = 15.062 ns )
+From           : demux16:inst13|SDdemux:inst1|group_detector:inst4|x5[4]
+To             : demux16:inst13|SDdemux:inst1|group_detector:inst4|audio_data[4]
+From Clock     : pclk_in
+To Clock       : pclk_in
+Failed Paths   : 298
+
+Type           : Clock Setup: 'SD/HD_059'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 38.15 MHz ( period = 26.214 ns )
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst1|counter[1]
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|inreg4[21]
+From Clock     : SD/HD_059
+To Clock       : SD/HD_059
+Failed Paths   : 0
+
+Type           : Clock Setup: 'vco1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 38.67 MHz ( period = 25.860 ns )
+From           : demux16:inst13|SDdemux:inst1|I2S_shifter:inst50|shift_count[2]
+To             : demux16:inst13|SDdemux:inst|I2S_shifter:inst68|audio_data_out
+From Clock     : vco1
+To Clock       : vco1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'clk1705'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 38.67 MHz ( period = 25.860 ns )
+From           : demux16:inst13|SDdemux:inst1|I2S_shifter:inst50|shift_count[2]
+To             : demux16:inst13|SDdemux:inst|I2S_shifter:inst68|audio_data_out
+From Clock     : clk1705
+To Clock       : clk1705
+Failed Paths   : 0
+
+Type           : Clock Hold: 'pclk_in'
+Slack          : -3.448 ns
+Required Time  : 74.25 MHz ( period = 13.468 ns )
+Actual Time    : N/A
+From           : hd_demux16:inst6|group_detectorHD4:inst|audio2[29]
+To             : hd_demux16:inst6|dcfifo0:inst82|dcfifo:dcfifo_component|dcfifo_luf1:auto_generated|altsyncram_9nu:fifo_ram|ram_block4a28~porta_datain_reg1
+From Clock     : pclk_in
+To Clock       : pclk_in
+Failed Paths   : 392
+
+Type           : Clock Hold: 'SD/HD_059'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : tdmxI2S_10:inst15|i2sx5_tdm:inst|inreg1[47]
+To             : tdmxI2S_10:inst15|i2sx5_tdm:inst|outreg[239]~latch
+From Clock     : SD/HD_059
+To Clock       : SD/HD_059
+Failed Paths   : 6250
+
+Type           : Clock Hold: 'clk1705'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst3|aes4_pt_t
+To             : i2sx4_aes:inst3|aes4_pt_t
+From Clock     : clk1705
+To Clock       : clk1705
+Failed Paths   : 5557
+
+Type           : Clock Hold: 'vco1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst3|aes4_pt_t
+To             : i2sx4_aes:inst3|aes4_pt_t
+From Clock     : vco1
+To Clock       : vco1
+Failed Paths   : 5557
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 18054
+
+--------------------------------------------------------------------------------------
+

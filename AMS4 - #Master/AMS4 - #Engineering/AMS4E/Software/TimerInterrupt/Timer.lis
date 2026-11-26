@@ -1,0 +1,1831 @@
+                        .module Timer.c
+                        .area data(ram, con, rel)
+ 0000           _hour::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0001                   .dbsym e hour _hour c
+ 0001           _min::
+ 0001                   .blkb 1
+                        .area idata
+ 0001 00                .byte 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0002                   .dbsym e min _min c
+ 0002           _sec::
+ 0002                   .blkb 1
+                        .area idata
+ 0002 00                .byte 0
+                        .area data(ram, con, rel)
+ 0003                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0003                   .dbsym e sec _sec c
+ 0003           _ms::
+ 0003                   .blkb 2
+                        .area idata
+ 0003 0000              .word 0
+                        .area data(ram, con, rel)
+ 0005                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0005                   .dbsym e ms _ms I
+ 0005           _backlight::
+ 0005                   .blkb 1
+                        .area idata
+ 0005 00                .byte 0
+                        .area data(ram, con, rel)
+ 0006                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0006                   .dbsym e backlight _backlight c
+ 0006           _sec_change::
+ 0006                   .blkb 1
+                        .area idata
+ 0006 00                .byte 0
+                        .area data(ram, con, rel)
+ 0007                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0007                   .dbsym e sec_change _sec_change c
+ 0007           _sec_ch2::
+ 0007                   .blkb 1
+                        .area idata
+ 0007 30                .byte 48
+                        .area data(ram, con, rel)
+ 0008                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0008                   .dbsym e sec_ch2 _sec_ch2 c
+ 0008           _sec_ch1::
+ 0008                   .blkb 1
+                        .area idata
+ 0008 30                .byte 48
+                        .area data(ram, con, rel)
+ 0009                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0009                   .dbsym e sec_ch1 _sec_ch1 c
+ 0009           _min_change::
+ 0009                   .blkb 1
+                        .area idata
+ 0009 00                .byte 0
+                        .area data(ram, con, rel)
+ 000A                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 000A                   .dbsym e min_change _min_change c
+ 000A           _min_ch2::
+ 000A                   .blkb 1
+                        .area idata
+ 000A 30                .byte 48
+                        .area data(ram, con, rel)
+ 000B                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 000B                   .dbsym e min_ch2 _min_ch2 c
+ 000B           _min_ch1::
+ 000B                   .blkb 1
+                        .area idata
+ 000B 30                .byte 48
+                        .area data(ram, con, rel)
+ 000C                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 000C                   .dbsym e min_ch1 _min_ch1 c
+ 000C           _hour_change::
+ 000C                   .blkb 1
+                        .area idata
+ 000C 00                .byte 0
+                        .area data(ram, con, rel)
+ 000D                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 000D                   .dbsym e hour_change _hour_change c
+ 000D           _hour_ch2::
+ 000D                   .blkb 1
+                        .area idata
+ 000D 30                .byte 48
+                        .area data(ram, con, rel)
+ 000E                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 000E                   .dbsym e hour_ch2 _hour_ch2 c
+ 000E           _hour_ch1::
+ 000E                   .blkb 1
+                        .area idata
+ 000E 30                .byte 48
+                        .area data(ram, con, rel)
+ 000F                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 000F                   .dbsym e hour_ch1 _hour_ch1 c
+ 000F           _time_of_day_ch2::
+ 000F                   .blkb 1
+                        .area idata
+ 000F 41                .byte 65
+                        .area data(ram, con, rel)
+ 0010                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0010                   .dbsym e time_of_day_ch2 _time_of_day_ch2 c
+ 0010           _time_of_day_ch1::
+ 0010                   .blkb 1
+                        .area idata
+ 0010 4D                .byte 77
+                        .area data(ram, con, rel)
+ 0011                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0011                   .dbsym e time_of_day_ch1 _time_of_day_ch1 c
+ 0011           _line1::
+ 0011                   .blkw 1
+                        .area idata
+ 0011 3900              .word L1
+                        .area data(ram, con, rel)
+ 0013                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0013                   .dbsym e line1 _line1 pc
+ 0013           _line2::
+ 0013                   .blkw 1
+                        .area idata
+ 0013 2800              .word L2
+                        .area data(ram, con, rel)
+ 0015                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0015                   .dbsym e line2 _line2 pc
+ 0015           _line3::
+ 0015                   .blkw 1
+                        .area idata
+ 0015 1700              .word L3
+                        .area data(ram, con, rel)
+ 0017                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0017                   .dbsym e line3 _line3 pc
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0000                   .dbfunc e wait_ms _wait_ms fV
+ 0000           ;              i -> R20,R21
+ 0000           ;           time -> R16,R17
+                        .even
+ 0000           _wait_ms::
+ 0000 0E940000          xcall push_gset1
+ 0004                   .dbline -1
+ 0004                   .dbline 110
+ 0004           ; //This is a clock program using the ATMEL (ATMEGA128).
+ 0004           ; //This is written in C language.
+ 0004           ; 
+ 0004           ; //Timer V1.00
+ 0004           ; //July 12, 2004
+ 0004           ; 
+ 0004           ; 
+ 0004           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0004           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0004           ; 
+ 0004           ; /*******************************************************************/
+ 0004           ; /*    These are declarations of Constants                                                */
+ 0004           ; /*******************************************************************/
+ 0004           ; /* number of characters per line in display 16 CHARACTERS PLUS NULL*/
+ 0004           ; 
+ 0004           ; #define N                                      17        
+ 0004           ; #define COLON                          0x3A
+ 0004           ; #define SPACE                          0x20
+ 0004           ; #define A                                      0x41
+ 0004           ; #define M                                      0x4D
+ 0004           ; #define P                                      0x50
+ 0004           ; 
+ 0004           ; /* offsets used for displays */
+ 0004           ; 
+ 0004           ; #define Volume_Offset                  12
+ 0004           ; #define Audio_Offset           2
+ 0004           ; #define Clock_Offset           4
+ 0004           ; #define Com_Offset                     7
+ 0004           ; #define Type_Offset                    8
+ 0004           ; #define Video_Offset           10
+ 0004           ; #define Error_Offset           12
+ 0004           ; #define NoLock_Offset          14
+ 0004           ; 
+ 0004           ; /* parameters for encoders and backlight and uart */
+ 0004           ; 
+ 0004           ; #define Volume_Max               100
+ 0004           ; #define Volume_Min               0
+ 0004           ; #define Audio_Status_Max   3
+ 0004           ; #define Audio_Status_Min   0
+ 0004           ; #define backlight_on     5
+ 0004           ; #define backlight_off    5
+ 0004           ; #define SWITCH1_DEBOUNCE   255
+ 0004           ; #define SWITCH2_DEBOUNCE   255
+ 0004           ; #define ENCODER_MAX              254
+ 0004           ; #define ENCODER_COUNTER          20
+ 0004           ; #define FINE_THRESHOLD           10
+ 0004           ; #define Communication_Counter 3000
+ 0004           ; #define Transmit_Counter        500
+ 0004           ; #define Transmit_Counter1       250
+ 0004           ; //#define Audio_Level_Offset 119
+ 0004           ; //#define Audio_Level_Step   1
+ 0004           ; #define Audio_Level_Offset 0
+ 0004           ; #define Audio_Level_Step   2.55
+ 0004           ; #define UP                               1
+ 0004           ; #define DOWN                     2
+ 0004           ; 
+ 0004           ; /*******************************************************************/
+ 0004           ; /*    These are declarations of Variables                                                        */
+ 0004           ; /*******************************************************************/
+ 0004           ; unsigned char hour=0, min=00, sec=0, display;
+ 0004           ; int ms = 0; //159 is equivalent to volume 30 (-18dB)
+ 0004           ; unsigned char backlight=0, backlight_counter;
+ 0004           ; unsigned char Timer1_interrupt, sec_flag, min_flag, hour_flag, temp;
+ 0004           ; unsigned char BusyFlag;
+ 0004           ; 
+ 0004           ; unsigned char sec_change=0, sec_ch2=0x30, sec_ch1=0x30;
+ 0004           ; unsigned char min_change=0, min_ch2=0x30, min_ch1=0x30;
+ 0004           ; unsigned char hour_change=0, hour_ch2=0x30, hour_ch1=0x30;
+ 0004           ; unsigned char day, time_of_day_ch2 = A, time_of_day_ch1 = M;
+ 0004           ; char *line1 = "WARDBECK SYSTEMS";
+ 0004           ; char *line2 = "WBS CLOCK V1.00 ";
+ 0004           ; char *line3 = "    00:00:00    ";
+ 0004           ; 
+ 0004           ; /*******************************************************************/
+ 0004           ; /*    These are declarations of the Subroutines                                          */
+ 0004           ; /*    going to be used in the AMS4E                                                              */
+ 0004           ; /*******************************************************************/
+ 0004           ; 
+ 0004           ; void initialization(void);
+ 0004           ; void port_init(void);
+ 0004           ; void timer1_init(void);
+ 0004           ; void watchdog_init(void);
+ 0004           ; void wait_ms(int time);
+ 0004           ; void wait_us(int time);
+ 0004           ; 
+ 0004           ; 
+ 0004           ; // these are the subroutines pertaining to the OPTREX LCD
+ 0004           ; 
+ 0004           ; void OPTREX_lcd_initialization(void);
+ 0004           ; void OPTREX_lcd_display(char *data1,char *data2);
+ 0004           ; void OPTREX_lcd_write_init(unsigned char data);
+ 0004           ; void OPTREX_lcd_write_address(unsigned char data);
+ 0004           ; void OPTREX_lcd_write_data(unsigned char data);
+ 0004           ; unsigned char OPTREX_lcd_read(void);
+ 0004           ; unsigned char OPTREX_busy_check(void);
+ 0004           ; 
+ 0004           ; // these are the subroutines pertaining to data translation
+ 0004           ; 
+ 0004           ; void duty_cycle(void);
+ 0004           ; void update_display(void);
+ 0004           ; unsigned char update_ms(void);
+ 0004           ; unsigned char update_sec(unsigned char sec_change);
+ 0004           ; unsigned char update_minute(unsigned char min_change);
+ 0004           ; unsigned char update_hour(unsigned char hour_change);
+ 0004           ; 
+ 0004           ; /****************************************************************/
+ 0004           ; /*    This section for initialization and useful subroutines          */
+ 0004           ; /****************************************************************/
+ 0004           ; void wait_ms(int time)
+ 0004           ; {
+ 0004 0BC0              xjmp L6
+ 0006           L5:
+ 0006                   .dbline 113
+ 0006           ;       int i;
+ 0006           ;       
+ 0006           ;       while(time){
+ 0006                   .dbline 114
+ 0006           ;                         for(i=0;i<100;i++)
+ 0006 4427              clr R20
+ 0008 5527              clr R21
+ 000A           L8:
+ 000A                   .dbline 115
+ 000A A895              wdr
+ 000C           L9:
+ 000C                   .dbline 114
+ 000C 4F5F              subi R20,255  ; offset = 1
+ 000E 5F4F              sbci R21,255
+ 0010                   .dbline 114
+ 0010 4436              cpi R20,100
+ 0012 E0E0              ldi R30,0
+ 0014 5E07              cpc R21,R30
+ 0016 CCF3              brlt L8
+ 0018                   .dbline 117
+ 0018 0150              subi R16,1
+ 001A 1040              sbci R17,0
+ 001C                   .dbline 118
+ 001C           L6:
+ 001C                   .dbline 113
+ 001C 0030              cpi R16,0
+ 001E 0107              cpc R16,R17
+ 0020 91F7              brne L5
+ 0022           X0:
+ 0022                   .dbline -2
+ 0022           L4:
+ 0022 0E940000          xcall pop_gset1
+ 0026                   .dbline 0 ; func end
+ 0026 0895              ret
+ 0028                   .dbsym r i 20 I
+ 0028                   .dbsym r time 16 I
+ 0028                   .dbend
+ 0028                   .dbfunc e wait_us _wait_us fV
+ 0028           ;              i -> R20,R21
+ 0028           ;           time -> R16,R17
+                        .even
+ 0028           _wait_us::
+ 0028 0E940000          xcall push_gset1
+ 002C                   .dbline -1
+ 002C                   .dbline 123
+ 002C           ;                                 WDR();                  // this loop equals one ms
+ 002C           ;                         
+ 002C           ;                         --time;
+ 002C           ;                         }
+ 002C           ;                         
+ 002C           ; }      
+ 002C           ; /*************************************************************/
+ 002C           ; void wait_us(int time)
+ 002C           ; {
+ 002C 0CC0              xjmp L14
+ 002E           L13:
+ 002E                   .dbline 126
+ 002E           ;       int i;
+ 002E           ;       
+ 002E           ;       while(time){
+ 002E                   .dbline 127
+ 002E           ;                         for(i=0;i<=1;i++)
+ 002E 4427              clr R20
+ 0030 5527              clr R21
+ 0032           L16:
+ 0032                   .dbline 128
+ 0032 A895              wdr
+ 0034           L17:
+ 0034                   .dbline 127
+ 0034 4F5F              subi R20,255  ; offset = 1
+ 0036 5F4F              sbci R21,255
+ 0038                   .dbline 127
+ 0038 81E0              ldi R24,1
+ 003A 90E0              ldi R25,0
+ 003C 8417              cp R24,R20
+ 003E 9507              cpc R25,R21
+ 0040 C4F7              brge L16
+ 0042                   .dbline 130
+ 0042 0150              subi R16,1
+ 0044 1040              sbci R17,0
+ 0046                   .dbline 131
+ 0046           L14:
+ 0046                   .dbline 126
+ 0046 0030              cpi R16,0
+ 0048 0107              cpc R16,R17
+ 004A 89F7              brne L13
+ 004C           X1:
+ 004C                   .dbline -2
+ 004C           L12:
+ 004C 0E940000          xcall pop_gset1
+ 0050                   .dbline 0 ; func end
+ 0050 0895              ret
+ 0052                   .dbsym r i 20 I
+ 0052                   .dbsym r time 16 I
+ 0052                   .dbend
+ 0052                   .dbfunc e timer1_init _timer1_init fV
+                        .even
+ 0052           _timer1_init::
+ 0052                   .dbline -1
+ 0052                   .dbline 140
+ 0052           ;                                 WDR();                  // this loop equals one us
+ 0052           ;                         
+ 0052           ;                         --time;
+ 0052           ;                         }
+ 0052           ;                         
+ 0052           ; }     
+ 0052           ; 
+ 0052           ; /************************************************************/
+ 0052           ; //TIMER1 initialisation - prescale:1
+ 0052           ; // desired value: 1mSec
+ 0052           ; // actual value:  1.000mSec (0.0%)
+ 0052           ; void timer1_init(void)
+ 0052           ; {
+ 0052                   .dbline 141
+ 0052           ;  TCCR1B = 0x00; //stop
+ 0052 2224              clr R2
+ 0054 2EBC              out 0x2e,R2
+ 0056                   .dbline 142
+ 0056           ;  TCNT1H = 0xEC; //setup
+ 0056 8CEE              ldi R24,236
+ 0058 8DBD              out 0x2d,R24
+ 005A                   .dbline 143
+ 005A           ;  TCNT1L = 0xCD;
+ 005A 8DEC              ldi R24,205
+ 005C 8CBD              out 0x2c,R24
+ 005E                   .dbline 144
+ 005E           ;  OCR1AH = 0x13;
+ 005E 83E1              ldi R24,19
+ 0060 8BBD              out 0x2b,R24
+ 0062                   .dbline 145
+ 0062           ;  OCR1AL = 0x33;
+ 0062 83E3              ldi R24,51
+ 0064 8ABD              out 0x2a,R24
+ 0066                   .dbline 146
+ 0066           ;  OCR1BH = 0x13;
+ 0066 83E1              ldi R24,19
+ 0068 89BD              out 0x29,R24
+ 006A                   .dbline 147
+ 006A           ;  OCR1BL = 0x33;
+ 006A 83E3              ldi R24,51
+ 006C 88BD              out 0x28,R24
+ 006E                   .dbline 148
+ 006E           ;  OCR1CH = 0x13;
+ 006E 83E1              ldi R24,19
+ 0070 80937900          sts 121,R24
+ 0074                   .dbline 149
+ 0074           ;  OCR1CL = 0x33;
+ 0074 83E3              ldi R24,51
+ 0076 80937800          sts 120,R24
+ 007A                   .dbline 150
+ 007A           ;  ICR1H  = 0x13;
+ 007A 83E1              ldi R24,19
+ 007C 87BD              out 0x27,R24
+ 007E                   .dbline 151
+ 007E           ;  ICR1L  = 0x33;
+ 007E 83E3              ldi R24,51
+ 0080 86BD              out 0x26,R24
+ 0082                   .dbline 152
+ 0082           ;  TCCR1A = 0x00;
+ 0082 2FBC              out 0x2f,R2
+ 0084                   .dbline 153
+ 0084           ;  TCCR1B = 0x01; //start Timer
+ 0084 81E0              ldi R24,1
+ 0086 8EBD              out 0x2e,R24
+ 0088                   .dbline -2
+ 0088           L20:
+ 0088                   .dbline 0 ; func end
+ 0088 0895              ret
+ 008A                   .dbend
+                        .area vector(rom, abs)
+                        .org 56
+ 0038 0C944500          jmp _timer1_ovf_isr
+                        .area text(rom, con, rel)
+ 008A                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 008A                   .dbfunc e timer1_ovf_isr _timer1_ovf_isr fV
+                        .even
+ 008A           _timer1_ovf_isr::
+ 008A 8A93              st -y,R24
+ 008C 9A93              st -y,R25
+ 008E 8FB7              in R24,0x3f
+ 0090 8A93              st -y,R24
+ 0092                   .dbline -1
+ 0092                   .dbline 158
+ 0092           ; }
+ 0092           ; 
+ 0092           ; #pragma interrupt_handler timer1_ovf_isr:15
+ 0092           ; void timer1_ovf_isr(void)
+ 0092           ; {
+ 0092                   .dbline 163
+ 0092           ;  //TIMER1 has overflowed
+ 0092           ;  //use counter for interrupt occurence incase multiple interrupts occur before
+ 0092           ;  //decision making process
+ 0092           ;  
+ 0092           ;  Timer1_interrupt++;
+ 0092 80910600          lds R24,_Timer1_interrupt
+ 0096 8F5F              subi R24,255    ; addi 1
+ 0098 80930600          sts _Timer1_interrupt,R24
+ 009C                   .dbline 164
+ 009C           ;  TCNT1H = 0xEC; //reload counter high value
+ 009C 8CEE              ldi R24,236
+ 009E 8DBD              out 0x2d,R24
+ 00A0                   .dbline 165
+ 00A0           ;  TCNT1L = 0xCD; //reload counter low value
+ 00A0 8DEC              ldi R24,205
+ 00A2 8CBD              out 0x2c,R24
+ 00A4                   .dbline -2
+ 00A4           L21:
+ 00A4 8991              ld R24,y+
+ 00A6 8FBF              out 0x3f,R24
+ 00A8 9991              ld R25,y+
+ 00AA 8991              ld R24,y+
+ 00AC                   .dbline 0 ; func end
+ 00AC 1895              reti
+ 00AE                   .dbend
+ 00AE                   .dbfunc e initialization _initialization fV
+                        .even
+ 00AE           _initialization::
+ 00AE                   .dbline -1
+ 00AE                   .dbline 170
+ 00AE           ; }
+ 00AE           ; 
+ 00AE           ; /****************************************************************/
+ 00AE           ; void initialization(void)
+ 00AE           ; {
+ 00AE                   .dbline 174
+ 00AE           ;        //call this routine to initialise all peripherals
+ 00AE           ;        //stop errant interrupts until set up
+ 00AE           ;        
+ 00AE           ;        CLI();                                   //disable all interrupts
+ 00AE F894              cli
+ 00B0                   .dbline 175
+ 00B0           ;        XDIV  = 0x00;                    //xtal divider
+ 00B0 2224              clr R2
+ 00B2 2CBE              out 0x3c,R2
+ 00B4                   .dbline 176
+ 00B4           ;        XMCRA = 0x00;                    //external memory
+ 00B4 20926D00          sts 109,R2
+ 00B8                   .dbline 177
+ 00B8           ;        port_init();
+ 00B8 10D0              xcall _port_init
+ 00BA                   .dbline 178
+ 00BA           ;        watchdog_init();
+ 00BA 2AD0              xcall _watchdog_init
+ 00BC                   .dbline 179
+ 00BC           ;        timer1_init();
+ 00BC CADF              xcall _timer1_init
+ 00BE                   .dbline 181
+ 00BE           ; 
+ 00BE           ;        MCUCR = 0x00;
+ 00BE 2224              clr R2
+ 00C0 25BE              out 0x35,R2
+ 00C2                   .dbline 182
+ 00C2           ;        MCUCSR = 0x00;                   //JTAG enabled
+ 00C2 24BE              out 0x34,R2
+ 00C4                   .dbline 183
+ 00C4           ;        EICRA = 0x00;                    //extended ext ints
+ 00C4 20926A00          sts 106,R2
+ 00C8                   .dbline 184
+ 00C8           ;        EICRB = 0x00;                    //extended ext ints
+ 00C8 2ABE              out 0x3a,R2
+ 00CA                   .dbline 185
+ 00CA           ;        EIMSK = 0x00;
+ 00CA 29BE              out 0x39,R2
+ 00CC                   .dbline 186
+ 00CC           ;        TIMSK = 0x04;                    //timer interrupt sources
+ 00CC 84E0              ldi R24,4
+ 00CE 87BF              out 0x37,R24
+ 00D0                   .dbline 187
+ 00D0           ;        ETIMSK = 0x00;                   //extended timer interrupt sources
+ 00D0 20927D00          sts 125,R2
+ 00D4                   .dbline 188
+ 00D4           ;        SEI();                                   //re-enable interrupts
+ 00D4 7894              sei
+ 00D6                   .dbline 192
+ 00D6           ; 
+ 00D6           ;        //all peripherals are now initialised
+ 00D6           ;        
+ 00D6           ;        OPTREX_lcd_initialization();
+ 00D6 20D0              xcall _OPTREX_lcd_initialization
+ 00D8                   .dbline -2
+ 00D8           L22:
+ 00D8                   .dbline 0 ; func end
+ 00D8 0895              ret
+ 00DA                   .dbend
+ 00DA                   .dbfunc e port_init _port_init fV
+                        .even
+ 00DA           _port_init::
+ 00DA                   .dbline -1
+ 00DA                   .dbline 200
+ 00DA           ;        
+ 00DA           ;        // now the OPTREX is initialized
+ 00DA           ;        
+ 00DA           ; }
+ 00DA           ; /****************************************************************/
+ 00DA           ; 
+ 00DA           ; void port_init(void)
+ 00DA           ; {
+ 00DA                   .dbline 202
+ 00DA           ; 
+ 00DA           ;  PORTA = 0xFF;
+ 00DA 8FEF              ldi R24,255
+ 00DC 8BBB              out 0x1b,R24
+ 00DE                   .dbline 203
+ 00DE           ;  DDRA  = 0xFF;                //all outputs
+ 00DE 8ABB              out 0x1a,R24
+ 00E0                   .dbline 204
+ 00E0           ;  PORTB = 0xFF;
+ 00E0 88BB              out 0x18,R24
+ 00E2                   .dbline 205
+ 00E2           ;  DDRB  = 0xFF;                //msb outputs
+ 00E2 87BB              out 0x17,R24
+ 00E4                   .dbline 206
+ 00E4           ;  PORTC = 0xFF;                //m103 output only
+ 00E4 85BB              out 0x15,R24
+ 00E6                   .dbline 207
+ 00E6           ;  DDRC  = 0x00;
+ 00E6 2224              clr R2
+ 00E8 24BA              out 0x14,R2
+ 00EA                   .dbline 208
+ 00EA           ;  PORTD = 0xFF;                
+ 00EA 82BB              out 0x12,R24
+ 00EC                   .dbline 209
+ 00EC           ;  DDRD  = 0x04;                //RX0 is bit 2
+ 00EC 84E0              ldi R24,4
+ 00EE 81BB              out 0x11,R24
+ 00F0                   .dbline 210
+ 00F0           ;  PORTE = 0xFF;
+ 00F0 8FEF              ldi R24,255
+ 00F2 83B9              out 0x3,R24
+ 00F4                   .dbline 211
+ 00F4           ;  DDRE  = 0x01;                //RX1 is bit 0
+ 00F4 81E0              ldi R24,1
+ 00F6 82B9              out 0x2,R24
+ 00F8                   .dbline 212
+ 00F8           ;  PORTF = 0xFF;
+ 00F8 8FEF              ldi R24,255
+ 00FA 80936200          sts 98,R24
+ 00FE                   .dbline 213
+ 00FE           ;  DDRF  = 0xFF;
+ 00FE 80936100          sts 97,R24
+ 0102                   .dbline 214
+ 0102           ;  PORTG = 0x1F;
+ 0102 8FE1              ldi R24,31
+ 0104 80936500          sts 101,R24
+ 0108                   .dbline 215
+ 0108           ;  DDRG  = 0xFF;
+ 0108 8FEF              ldi R24,255
+ 010A 80936400          sts 100,R24
+ 010E                   .dbline -2
+ 010E           L23:
+ 010E                   .dbline 0 ; func end
+ 010E 0895              ret
+ 0110                   .dbend
+ 0110                   .dbfunc e watchdog_init _watchdog_init fV
+                        .even
+ 0110           _watchdog_init::
+ 0110                   .dbline -1
+ 0110                   .dbline 224
+ 0110           ;  
+ 0110           ; }
+ 0110           ; 
+ 0110           ; /****************************************************************/
+ 0110           ; //Watchdog initialisation
+ 0110           ; // prescale: 16K cycles
+ 0110           ; 
+ 0110           ; void watchdog_init(void)
+ 0110           ; {
+ 0110                   .dbline 225
+ 0110           ;        WDR();                                 //this prevents a timeout on enabling
+ 0110 A895              wdr
+ 0112                   .dbline 226
+ 0112           ;        WDTCR = 0x08;                  //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0112 88E0              ldi R24,8
+ 0114 81BD              out 0x21,R24
+ 0116                   .dbline -2
+ 0116           L24:
+ 0116                   .dbline 0 ; func end
+ 0116 0895              ret
+ 0118                   .dbend
+ 0118                   .dbfunc e OPTREX_lcd_initialization _OPTREX_lcd_initialization fV
+                        .even
+ 0118           _OPTREX_lcd_initialization::
+ 0118                   .dbline -1
+ 0118                   .dbline 231
+ 0118           ; }
+ 0118           ; 
+ 0118           ; /****************************************************************/
+ 0118           ; void OPTREX_lcd_initialization(void)
+ 0118           ; {
+ 0118                   .dbline 232
+ 0118           ;        DDRA  = 0x00;          //ALL OUTPUTS
+ 0118 2224              clr R2
+ 011A 2ABA              out 0x1a,R2
+ 011C                   .dbline 234
+ 011C           ;        //DDRA  = 0xFF;                //ALL OUTPUTS
+ 011C           ;        PORTB &= ~0x10;        // allow for the display backlight
+ 011C C498              cbi 0x18,4
+ 011E                   .dbline 237
+ 011E           ;        
+ 011E           ;        // wait 25 ms
+ 011E           ;        wait_ms(25);
+ 011E 09E1              ldi R16,25
+ 0120 10E0              ldi R17,0
+ 0122 6EDF              xcall _wait_ms
+ 0124                   .dbline 239
+ 0124           ;        // Function set command RS=0, R/W=0, data=001110xx
+ 0124           ;        OPTREX_lcd_write_init(0x30);    //DL=1, N=1, F=0
+ 0124 00E3              ldi R16,48
+ 0126 34D0              xcall _OPTREX_lcd_write_init
+ 0128                   .dbline 241
+ 0128           ;        // wait 25 ms
+ 0128           ;        wait_ms(25);
+ 0128 09E1              ldi R16,25
+ 012A 10E0              ldi R17,0
+ 012C 69DF              xcall _wait_ms
+ 012E                   .dbline 243
+ 012E           ;        // Function set command RS=0, R/W=0, data=001110xx
+ 012E           ;        OPTREX_lcd_write_init(0x30);    //DL=1, N=1, F=0
+ 012E 00E3              ldi R16,48
+ 0130 2FD0              xcall _OPTREX_lcd_write_init
+ 0132                   .dbline 245
+ 0132           ;        // wait 25ms
+ 0132           ;        wait_ms(25);
+ 0132 09E1              ldi R16,25
+ 0134 10E0              ldi R17,0
+ 0136 64DF              xcall _wait_ms
+ 0138                   .dbline 247
+ 0138           ;        // Function set command RS=0, R/W=0, data=001110xx
+ 0138           ;        OPTREX_lcd_write_init(0x30);    //DL=1, N=1, F=0
+ 0138 00E3              ldi R16,48
+ 013A 2AD0              xcall _OPTREX_lcd_write_init
+ 013C                   .dbline 248
+ 013C           ;        OPTREX_lcd_write_address(0x38);         //DL=1, N=1, F=0
+ 013C 08E3              ldi R16,56
+ 013E 31D0              xcall _OPTREX_lcd_write_address
+ 0140                   .dbline 249
+ 0140           ;        OPTREX_lcd_write_address(0x08);         //display off
+ 0140 08E0              ldi R16,8
+ 0142 2FD0              xcall _OPTREX_lcd_write_address
+ 0144                   .dbline 250
+ 0144           ;        OPTREX_lcd_write_address(0x01);         //clear display
+ 0144 01E0              ldi R16,1
+ 0146 2DD0              xcall _OPTREX_lcd_write_address
+ 0148                   .dbline 251
+ 0148           ;        OPTREX_lcd_write_address(0x06);         //increment address and shift cursor to right as writing to RAM
+ 0148 06E0              ldi R16,6
+ 014A 2BD0              xcall _OPTREX_lcd_write_address
+ 014C                   .dbline 252
+ 014C           ;        OPTREX_lcd_write_address(0x0C);         //display on, no cursor, no blinking
+ 014C 0CE0              ldi R16,12
+ 014E 29D0              xcall _OPTREX_lcd_write_address
+ 0150                   .dbline -2
+ 0150           L25:
+ 0150                   .dbline 0 ; func end
+ 0150 0895              ret
+ 0152                   .dbend
+ 0152                   .dbfunc e OPTREX_lcd_display _OPTREX_lcd_display fV
+ 0152           ;          data2 -> R20,R21
+ 0152           ;          data1 -> R22,R23
+                        .even
+ 0152           _OPTREX_lcd_display::
+ 0152 0E940000          xcall push_gset2
+ 0156 A901              movw R20,R18
+ 0158 B801              movw R22,R16
+ 015A                   .dbline -1
+ 015A                   .dbline 267
+ 015A           ; }
+ 015A           ; 
+ 015A           ; /*     OPTREX_lcd_write_address(0x38);         //DL=1, N=1, F=0
+ 015A           ;        OPTREX_lcd_write_address(0x08);         //display off
+ 015A           ;        OPTREX_lcd_write_address(0x01);         //clear display
+ 015A           ;        OPTREX_lcd_write_address(0x06);         //increment address and shift cursor to right as writing to RAM
+ 015A           ;        OPTREX_lcd_write_address(0x0C);         //display on, no cursor, no blinking
+ 015A           ; }
+ 015A           ; /**** THIS IS THE END OF THE INITIALIZATION SUBROUTINES *********/
+ 015A           ; 
+ 015A           ; /****************************************************************/
+ 015A           ; /*    This is the section for the OPTREX display subroutines  */
+ 015A           ; /****************************************************************/
+ 015A           ; void OPTREX_lcd_display(char *data1,char *data2)
+ 015A           ; {
+ 015A 05C0              xjmp L28
+ 015C           L27:
+ 015C                   .dbline 270
+ 015C                   .dbline 271
+ 015C FB01              movw R30,R22
+ 015E 0081              ldd R16,z+0
+ 0160 3AD0              xcall _OPTREX_lcd_write_data
+ 0162                   .dbline 272
+ 0162 6F5F              subi R22,255  ; offset = 1
+ 0164 7F4F              sbci R23,255
+ 0166                   .dbline 273
+ 0166           L28:
+ 0166                   .dbline 270
+ 0166           ;       // insert lcd_display here
+ 0166           ;        
+ 0166           ;        while (*data1) {
+ 0166 FB01              movw R30,R22
+ 0168 2080              ldd R2,z+0
+ 016A 2220              tst R2
+ 016C B9F7              brne L27
+ 016E                   .dbline 275
+ 016E           ;                OPTREX_lcd_write_data(*data1);                   //write to DD RAM
+ 016E           ;                ++data1;
+ 016E           ;                }
+ 016E           ;                
+ 016E           ;        OPTREX_lcd_write_address(0xC0);                                  //set cursor to 2nd line
+ 016E 00EC              ldi R16,192
+ 0170 18D0              xcall _OPTREX_lcd_write_address
+ 0172 05C0              xjmp L31
+ 0174           L30:
+ 0174                   .dbline 277
+ 0174                   .dbline 278
+ 0174 FA01              movw R30,R20
+ 0176 0081              ldd R16,z+0
+ 0178 2ED0              xcall _OPTREX_lcd_write_data
+ 017A                   .dbline 279
+ 017A 4F5F              subi R20,255  ; offset = 1
+ 017C 5F4F              sbci R21,255
+ 017E                   .dbline 280
+ 017E           L31:
+ 017E                   .dbline 277
+ 017E           ;                
+ 017E           ;        while (*data2){
+ 017E FA01              movw R30,R20
+ 0180 2080              ldd R2,z+0
+ 0182 2220              tst R2
+ 0184 B9F7              brne L30
+ 0186                   .dbline 282
+ 0186           ;                OPTREX_lcd_write_data(*data2);                   //write to DD RAM
+ 0186           ;                ++data2;
+ 0186           ;                }
+ 0186           ;                        
+ 0186           ;        OPTREX_lcd_write_address(0x80);                                  //return to original position
+ 0186 00E8              ldi R16,128
+ 0188 0CD0              xcall _OPTREX_lcd_write_address
+ 018A                   .dbline -2
+ 018A           L26:
+ 018A 0E940000          xcall pop_gset2
+ 018E                   .dbline 0 ; func end
+ 018E 0895              ret
+ 0190                   .dbsym r data2 20 pc
+ 0190                   .dbsym r data1 22 pc
+ 0190                   .dbend
+ 0190                   .dbfunc e OPTREX_lcd_write_init _OPTREX_lcd_write_init fV
+ 0190           ;           data -> R16
+                        .even
+ 0190           _OPTREX_lcd_write_init::
+ 0190                   .dbline -1
+ 0190                   .dbline 287
+ 0190           ; }
+ 0190           ;        
+ 0190           ; /***************************************************************/
+ 0190           ; void OPTREX_lcd_write_init(unsigned char data)
+ 0190           ; {
+ 0190                   .dbline 290
+ 0190           ;  // cannot check BF in this command
+ 0190           ;  
+ 0190           ;        PORTB = 0x00;     // RS=0, R/W=0
+ 0190 2224              clr R2
+ 0192 28BA              out 0x18,R2
+ 0194                   .dbline 292
+ 0194           ;        
+ 0194           ;        PORTA = data;     //PORTA = data for lcd
+ 0194 0BBB              out 0x1b,R16
+ 0196                   .dbline 293
+ 0196           ;        PORTB = 0x20;     // E=1
+ 0196 80E2              ldi R24,32
+ 0198 88BB              out 0x18,R24
+ 019A                   .dbline 295
+ 019A           ;        
+ 019A           ;        _NOP();
+ 019A 0000              nop
+ 019C                   .dbline 296
+ 019C           ;        _NOP();
+ 019C 0000              nop
+ 019E                   .dbline 298
+ 019E           ;        
+ 019E           ;        PORTB = 0x00;     // E=0
+ 019E 28BA              out 0x18,R2
+ 01A0                   .dbline -2
+ 01A0           L33:
+ 01A0                   .dbline 0 ; func end
+ 01A0 0895              ret
+ 01A2                   .dbsym r data 16 c
+ 01A2                   .dbend
+ 01A2                   .dbfunc e OPTREX_lcd_write_address _OPTREX_lcd_write_address fV
+ 01A2           ;           data -> R20
+                        .even
+ 01A2           _OPTREX_lcd_write_address::
+ 01A2 0E940000          xcall push_gset1
+ 01A6 402F              mov R20,R16
+ 01A8                   .dbline -1
+ 01A8                   .dbline 303
+ 01A8           ;        
+ 01A8           ; }
+ 01A8           ; /***************************************************************/
+ 01A8           ; void OPTREX_lcd_write_address(unsigned char data)
+ 01A8           ; {
+ 01A8                   .dbline 304
+ 01A8           ;        BusyFlag = OPTREX_busy_check();
+ 01A8 3BD0              xcall _OPTREX_busy_check
+ 01AA 00930100          sts _BusyFlag,R16
+ 01AE 04C0              xjmp L36
+ 01B0           L35:
+ 01B0                   .dbline 306
+ 01B0                   .dbline 307
+ 01B0 A895              wdr
+ 01B2                   .dbline 308
+ 01B2 36D0              xcall _OPTREX_busy_check
+ 01B4 00930100          sts _BusyFlag,R16
+ 01B8                   .dbline 309
+ 01B8           L36:
+ 01B8                   .dbline 306
+ 01B8           ;        
+ 01B8           ;        while (BusyFlag == 1){
+ 01B8 80910100          lds R24,_BusyFlag
+ 01BC 8130              cpi R24,1
+ 01BE C1F3              breq L35
+ 01C0                   .dbline 311
+ 01C0           ;                  WDR();
+ 01C0           ;                  BusyFlag = OPTREX_busy_check();
+ 01C0           ;                  }
+ 01C0           ;                        
+ 01C0           ;        PORTB = 0x00;     // RS=0, R/W=0
+ 01C0 2224              clr R2
+ 01C2 28BA              out 0x18,R2
+ 01C4                   .dbline 313
+ 01C4           ;        
+ 01C4           ;        PORTA = data;     //PORTA = data for lcd
+ 01C4 4BBB              out 0x1b,R20
+ 01C6                   .dbline 315
+ 01C6           ;        
+ 01C6           ;        PORTB = 0x20;     // E=1
+ 01C6 80E2              ldi R24,32
+ 01C8 88BB              out 0x18,R24
+ 01CA                   .dbline 316
+ 01CA           ;        _NOP();
+ 01CA 0000              nop
+ 01CC                   .dbline 317
+ 01CC           ;        _NOP();
+ 01CC 0000              nop
+ 01CE                   .dbline 318
+ 01CE           ;        PORTB = 0x00;     // E=0
+ 01CE 28BA              out 0x18,R2
+ 01D0                   .dbline -2
+ 01D0           L34:
+ 01D0 0E940000          xcall pop_gset1
+ 01D4                   .dbline 0 ; func end
+ 01D4 0895              ret
+ 01D6                   .dbsym r data 20 c
+ 01D6                   .dbend
+ 01D6                   .dbfunc e OPTREX_lcd_write_data _OPTREX_lcd_write_data fV
+ 01D6           ;           data -> R20
+                        .even
+ 01D6           _OPTREX_lcd_write_data::
+ 01D6 0E940000          xcall push_gset1
+ 01DA 402F              mov R20,R16
+ 01DC                   .dbline -1
+ 01DC                   .dbline 323
+ 01DC           ;           
+ 01DC           ; }
+ 01DC           ; /***************************************************************/
+ 01DC           ; void OPTREX_lcd_write_data(unsigned char data)
+ 01DC           ; {
+ 01DC                   .dbline 324
+ 01DC           ;        BusyFlag = OPTREX_busy_check();
+ 01DC 21D0              xcall _OPTREX_busy_check
+ 01DE 00930100          sts _BusyFlag,R16
+ 01E2 04C0              xjmp L40
+ 01E4           L39:
+ 01E4                   .dbline 326
+ 01E4                   .dbline 327
+ 01E4 A895              wdr
+ 01E6                   .dbline 328
+ 01E6 1CD0              xcall _OPTREX_busy_check
+ 01E8 00930100          sts _BusyFlag,R16
+ 01EC                   .dbline 329
+ 01EC           L40:
+ 01EC                   .dbline 326
+ 01EC 80910100          lds R24,_BusyFlag
+ 01F0 8130              cpi R24,1
+ 01F2 C1F3              breq L39
+ 01F4                   .dbline 331
+ 01F4 8823              tst R24
+ 01F6 49F4              brne L42
+ 01F8                   .dbline 331
+ 01F8                   .dbline 332
+ 01F8 80E8              ldi R24,128
+ 01FA 88BB              out 0x18,R24
+ 01FC                   .dbline 334
+ 01FC 4BBB              out 0x1b,R20
+ 01FE                   .dbline 336
+ 01FE 80EA              ldi R24,160
+ 0200 88BB              out 0x18,R24
+ 0202                   .dbline 337
+ 0202 0000              nop
+ 0204                   .dbline 338
+ 0204 0000              nop
+ 0206                   .dbline 339
+ 0206 80E8              ldi R24,128
+ 0208 88BB              out 0x18,R24
+ 020A                   .dbline 341
+ 020A           L42:
+ 020A                   .dbline -2
+ 020A           L38:
+ 020A 0E940000          xcall pop_gset1
+ 020E                   .dbline 0 ; func end
+ 020E 0895              ret
+ 0210                   .dbsym r data 20 c
+ 0210                   .dbend
+ 0210                   .dbfunc e OPTREX_lcd_read _OPTREX_lcd_read fc
+ 0210           ;           data -> R16
+                        .even
+ 0210           _OPTREX_lcd_read::
+ 0210                   .dbline -1
+ 0210                   .dbline 347
+ 0210           ;        
+ 0210           ;        while (BusyFlag == 1){
+ 0210           ;                  WDR();
+ 0210           ;                  BusyFlag = OPTREX_busy_check();
+ 0210           ;                  }
+ 0210           ;        
+ 0210           ;        if (BusyFlag == 0){
+ 0210           ;               PORTB = 0x80;      // R/W=0,RS=1
+ 0210           ;               
+ 0210           ;               PORTA = data;      //PORTA = data for lcd
+ 0210           ; 
+ 0210           ;               PORTB = 0xA0;      // E=1
+ 0210           ;           _NOP();
+ 0210           ;               _NOP();  
+ 0210           ;           PORTB = 0x80;          // E=0
+ 0210           ;         
+ 0210           ;               }
+ 0210           ; 
+ 0210           ; }
+ 0210           ; 
+ 0210           ; /***************************************************************/
+ 0210           ; unsigned char OPTREX_lcd_read(void)
+ 0210           ; {
+ 0210                   .dbline 350
+ 0210           ;  unsigned char data;
+ 0210           ;  
+ 0210           ;        PORTB = 0x40;     // RS=0, R/W=1
+ 0210 80E4              ldi R24,64
+ 0212 88BB              out 0x18,R24
+ 0214                   .dbline 351
+ 0214           ;        PORTB = 0x60;     // E=1
+ 0214 80E6              ldi R24,96
+ 0216 88BB              out 0x18,R24
+ 0218                   .dbline 353
+ 0218           ;        
+ 0218           ;        data = PINA;      // PINA = data from lcd
+ 0218 09B3              in R16,0x19
+ 021A                   .dbline 355
+ 021A           ;        
+ 021A           ;        PORTB = 0x40;     // E=0
+ 021A 80E4              ldi R24,64
+ 021C 88BB              out 0x18,R24
+ 021E                   .dbline 357
+ 021E           ;        
+ 021E           ;        return data;
+ 021E                   .dbline -2
+ 021E           L44:
+ 021E                   .dbline 0 ; func end
+ 021E 0895              ret
+ 0220                   .dbsym r data 16 c
+ 0220                   .dbend
+ 0220                   .dbfunc e OPTREX_busy_check _OPTREX_busy_check fc
+ 0220           ;             BF -> R16
+ 0220           ;              i -> R16
+                        .even
+ 0220           _OPTREX_busy_check::
+ 0220                   .dbline -1
+ 0220                   .dbline 361
+ 0220           ; }
+ 0220           ; /***************************************************************/
+ 0220           ; unsigned char OPTREX_busy_check(void)
+ 0220           ; {
+ 0220                   .dbline 364
+ 0220           ;  unsigned char i, BF;
+ 0220           ;  
+ 0220           ;        DDRA = 0x00;             // for pinA,7
+ 0220 2224              clr R2
+ 0222 2ABA              out 0x1a,R2
+ 0224                   .dbline 366
+ 0224           ;        
+ 0224           ;        PORTB = 0x40;             // RS=0, R/W=1
+ 0224 80E4              ldi R24,64
+ 0226 88BB              out 0x18,R24
+ 0228                   .dbline 367
+ 0228           ;        PORTB = 0x60;             // E=1
+ 0228 80E6              ldi R24,96
+ 022A 88BB              out 0x18,R24
+ 022C                   .dbline 369
+ 022C           ; 
+ 022C           ;        _NOP();
+ 022C 0000              nop
+ 022E                   .dbline 370
+ 022E           ;        _NOP();
+ 022E 0000              nop
+ 0230                   .dbline 371
+ 0230           ;        i = PINA;                         // PINA = data from lcd including BF
+ 0230 09B3              in R16,0x19
+ 0232                   .dbline 373
+ 0232           ;        
+ 0232           ;        PORTB = 0x40;             // E=0
+ 0232 80E4              ldi R24,64
+ 0234 88BB              out 0x18,R24
+ 0236                   .dbline 375
+ 0236           ;        
+ 0236           ;        if ((i & 0x80) == 0)
+ 0236 07FD              sbrc R16,7
+ 0238 02C0              rjmp L46
+ 023A                   .dbline 376
+ 023A           ;                  BF = 0;
+ 023A 0027              clr R16
+ 023C 01C0              xjmp L47
+ 023E           L46:
+ 023E                   .dbline 378
+ 023E           ;        else
+ 023E           ;                  BF = 1;
+ 023E 01E0              ldi R16,1
+ 0240           L47:
+ 0240                   .dbline 380
+ 0240           ; 
+ 0240           ;        DDRA = 0xFF;            //portA = outputs
+ 0240 8FEF              ldi R24,255
+ 0242 8ABB              out 0x1a,R24
+ 0244                   .dbline 382
+ 0244           ;        
+ 0244           ;  return BF;
+ 0244                   .dbline -2
+ 0244           L45:
+ 0244                   .dbline 0 ; func end
+ 0244 0895              ret
+ 0246                   .dbsym r BF 16 c
+ 0246                   .dbsym r i 16 c
+ 0246                   .dbend
+ 0246                   .dbfunc e update_ms _update_ms fc
+ 0246           ;     sec_change -> R16
+                        .even
+ 0246           _update_ms::
+ 0246                   .dbline -1
+ 0246                   .dbline 391
+ 0246           ; }
+ 0246           ; /*** THIS IS THE END OF THE OPTREX LCD DISPLAY SUBROUTINES ******/
+ 0246           ; 
+ 0246           ; 
+ 0246           ; /*************************************************************/
+ 0246           ; /*    This is section is for AMS4E specific subroutines    */
+ 0246           ; /*************************************************************/
+ 0246           ; unsigned char update_ms(void)
+ 0246           ; {
+ 0246                   .dbline 392
+ 0246           ;  unsigned char sec_change = 0;
+ 0246 0027              clr R16
+ 0248                   .dbline 394
+ 0248           ;  
+ 0248           ;  if (Timer1_interrupt != 0){
+ 0248 20900600          lds R2,_Timer1_interrupt
+ 024C 2220              tst R2
+ 024E E9F0              breq L49
+ 0250                   .dbline 394
+ 0250                   .dbline 395
+ 0250           ;       Timer1_interrupt--;             //decrement the Timer1_interrupt counter, acknowledged interrupt
+ 0250 822D              mov R24,R2
+ 0252 8150              subi R24,1
+ 0254 80930600          sts _Timer1_interrupt,R24
+ 0258                   .dbline 396
+ 0258           ;       if (ms == 999){
+ 0258 80910300          lds R24,_ms
+ 025C 90910400          lds R25,_ms+1
+ 0260 873E              cpi R24,231
+ 0262 E3E0              ldi R30,3
+ 0264 9E07              cpc R25,R30
+ 0266 41F4              brne L51
+ 0268                   .dbline 396
+ 0268                   .dbline 397
+ 0268           ;          ms = 0;
+ 0268 2224              clr R2
+ 026A 3324              clr R3
+ 026C 30920400          sts _ms+1,R3
+ 0270 20920300          sts _ms,R2
+ 0274                   .dbline 398
+ 0274           ;          sec_change = 1;              //change the seconds value
+ 0274 01E0              ldi R16,1
+ 0276                   .dbline 399
+ 0276           ;          }
+ 0276 09C0              xjmp L52
+ 0278           L51:
+ 0278                   .dbline 401
+ 0278           ;       else
+ 0278           ;          ms++;
+ 0278 80910300          lds R24,_ms
+ 027C 90910400          lds R25,_ms+1
+ 0280 0196              adiw R24,1
+ 0282 90930400          sts _ms+1,R25
+ 0286 80930300          sts _ms,R24
+ 028A           L52:
+ 028A                   .dbline 402
+ 028A           ;       }
+ 028A           L49:
+ 028A                   .dbline 403
+ 028A           ;  return sec_change;
+ 028A                   .dbline -2
+ 028A           L48:
+ 028A                   .dbline 0 ; func end
+ 028A 0895              ret
+ 028C                   .dbsym r sec_change 16 c
+ 028C                   .dbend
+ 028C                   .dbfunc e update_sec _update_sec fc
+ 028C           ;     min_change -> R20
+ 028C           ;     sec_change -> R16
+                        .even
+ 028C           _update_sec::
+ 028C 0E940000          xcall push_gset1
+ 0290                   .dbline -1
+ 0290                   .dbline 407
+ 0290           ; }
+ 0290           ; /****************************************************/
+ 0290           ; unsigned char update_sec(unsigned char sec_change)
+ 0290           ; {
+ 0290                   .dbline 408
+ 0290           ;  unsigned char min_change = 0;
+ 0290 4427              clr R20
+ 0292                   .dbline 410
+ 0292           ;  
+ 0292           ;  if (sec_flag != 0){
+ 0292 20900500          lds R2,_sec_flag
+ 0296 2220              tst R2
+ 0298 99F1              breq L54
+ 029A                   .dbline 410
+ 029A                   .dbline 411
+ 029A           ;       sec_flag = 0;            //acknowledged the seconds increase
+ 029A 2224              clr R2
+ 029C 20920500          sts _sec_flag,R2
+ 02A0                   .dbline 412
+ 02A0           ;       display = 1;             //LCD needs to be changed
+ 02A0 81E0              ldi R24,1
+ 02A2 80930800          sts _display,R24
+ 02A6                   .dbline 413
+ 02A6           ;       if (sec == 59){
+ 02A6 80910200          lds R24,_sec
+ 02AA 8B33              cpi R24,59
+ 02AC 49F4              brne L56
+ 02AE                   .dbline 413
+ 02AE                   .dbline 414
+ 02AE           ;          sec = 0;
+ 02AE 20920200          sts _sec,R2
+ 02B2                   .dbline 415
+ 02B2           ;          min_change = 1;       //change the minutes value
+ 02B2 41E0              ldi R20,1
+ 02B4                   .dbline 416
+ 02B4           ;          sec_ch1 = 0x30;
+ 02B4 80E3              ldi R24,48
+ 02B6 80930800          sts _sec_ch1,R24
+ 02BA                   .dbline 417
+ 02BA           ;          sec_ch2 = 0x30;
+ 02BA 80930700          sts _sec_ch2,R24
+ 02BE                   .dbline 418
+ 02BE           ;          }
+ 02BE 20C0              xjmp L57
+ 02C0           L56:
+ 02C0                   .dbline 419
+ 02C0           ;       else if (sec_ch1 == 0x39 && sec_ch2 != 0x35){
+ 02C0 80910800          lds R24,_sec_ch1
+ 02C4 8933              cpi R24,57
+ 02C6 81F4              brne L58
+ 02C8 80910700          lds R24,_sec_ch2
+ 02CC 8533              cpi R24,53
+ 02CE 61F0              breq L58
+ 02D0                   .dbline 419
+ 02D0                   .dbline 420
+ 02D0           ;          sec_ch2++;
+ 02D0 8F5F              subi R24,255    ; addi 1
+ 02D2 80930700          sts _sec_ch2,R24
+ 02D6                   .dbline 421
+ 02D6           ;          sec_ch1 = 0x30;
+ 02D6 80E3              ldi R24,48
+ 02D8 80930800          sts _sec_ch1,R24
+ 02DC                   .dbline 422
+ 02DC           ;          sec++;
+ 02DC 80910200          lds R24,_sec
+ 02E0 8F5F              subi R24,255    ; addi 1
+ 02E2 80930200          sts _sec,R24
+ 02E6                   .dbline 423
+ 02E6           ;          }
+ 02E6 0CC0              xjmp L59
+ 02E8           L58:
+ 02E8                   .dbline 424
+ 02E8           ;       else if (sec_ch1 != 0x39){
+ 02E8 80910800          lds R24,_sec_ch1
+ 02EC 8933              cpi R24,57
+ 02EE 41F0              breq L60
+ 02F0                   .dbline 424
+ 02F0                   .dbline 425
+ 02F0           ;          sec_ch1++;
+ 02F0 8F5F              subi R24,255    ; addi 1
+ 02F2 80930800          sts _sec_ch1,R24
+ 02F6                   .dbline 426
+ 02F6           ;          sec++;
+ 02F6 80910200          lds R24,_sec
+ 02FA 8F5F              subi R24,255    ; addi 1
+ 02FC 80930200          sts _sec,R24
+ 0300                   .dbline 427
+ 0300           ;          }
+ 0300           L60:
+ 0300           L59:
+ 0300           L57:
+ 0300                   .dbline 428
+ 0300           ;         }
+ 0300           L54:
+ 0300                   .dbline 429
+ 0300           ;  return min_change;
+ 0300 042F              mov R16,R20
+ 0302                   .dbline -2
+ 0302           L53:
+ 0302 0E940000          xcall pop_gset1
+ 0306                   .dbline 0 ; func end
+ 0306 0895              ret
+ 0308                   .dbsym r min_change 20 c
+ 0308                   .dbsym r sec_change 16 c
+ 0308                   .dbend
+ 0308                   .dbfunc e update_minute _update_minute fc
+ 0308           ;    hour_change -> R20
+ 0308           ;     min_change -> R16
+                        .even
+ 0308           _update_minute::
+ 0308 0E940000          xcall push_gset1
+ 030C                   .dbline -1
+ 030C                   .dbline 433
+ 030C           ;  }
+ 030C           ; /*********************************************************/
+ 030C           ; unsigned char update_minute(unsigned char min_change)
+ 030C           ; {
+ 030C                   .dbline 434
+ 030C           ;  unsigned char hour_change=0;
+ 030C 4427              clr R20
+ 030E                   .dbline 436
+ 030E           ;  
+ 030E           ;  if (min_flag != 0){
+ 030E 20900400          lds R2,_min_flag
+ 0312 2220              tst R2
+ 0314 99F1              breq L63
+ 0316                   .dbline 436
+ 0316                   .dbline 437
+ 0316           ;       min_flag = 0;                   //acknowledged the minutes increase
+ 0316 2224              clr R2
+ 0318 20920400          sts _min_flag,R2
+ 031C                   .dbline 438
+ 031C           ;       display = 1;             //LCD needs to be changed
+ 031C 81E0              ldi R24,1
+ 031E 80930800          sts _display,R24
+ 0322                   .dbline 439
+ 0322           ;       if (min == 59){
+ 0322 80910100          lds R24,_min
+ 0326 8B33              cpi R24,59
+ 0328 49F4              brne L65
+ 032A                   .dbline 439
+ 032A                   .dbline 440
+ 032A           ;          min = 0;
+ 032A 20920100          sts _min,R2
+ 032E                   .dbline 441
+ 032E           ;          hour_change = 1;      //change the hour value
+ 032E 41E0              ldi R20,1
+ 0330                   .dbline 442
+ 0330           ;          min_ch1 = 0x30;
+ 0330 80E3              ldi R24,48
+ 0332 80930B00          sts _min_ch1,R24
+ 0336                   .dbline 443
+ 0336           ;          min_ch2 = 0x30;
+ 0336 80930A00          sts _min_ch2,R24
+ 033A                   .dbline 444
+ 033A           ;          }
+ 033A 20C0              xjmp L66
+ 033C           L65:
+ 033C                   .dbline 445
+ 033C           ;       else if (min_ch1 == 0x39 && min_ch2 != 0x35){
+ 033C 80910B00          lds R24,_min_ch1
+ 0340 8933              cpi R24,57
+ 0342 81F4              brne L67
+ 0344 80910A00          lds R24,_min_ch2
+ 0348 8533              cpi R24,53
+ 034A 61F0              breq L67
+ 034C                   .dbline 445
+ 034C                   .dbline 446
+ 034C           ;          min_ch2++;
+ 034C 8F5F              subi R24,255    ; addi 1
+ 034E 80930A00          sts _min_ch2,R24
+ 0352                   .dbline 447
+ 0352           ;          min_ch1 = 0x30;
+ 0352 80E3              ldi R24,48
+ 0354 80930B00          sts _min_ch1,R24
+ 0358                   .dbline 448
+ 0358           ;          min++;
+ 0358 80910100          lds R24,_min
+ 035C 8F5F              subi R24,255    ; addi 1
+ 035E 80930100          sts _min,R24
+ 0362                   .dbline 449
+ 0362           ;          }
+ 0362 0CC0              xjmp L68
+ 0364           L67:
+ 0364                   .dbline 450
+ 0364           ;       else if (min_ch1 != 0x39){
+ 0364 80910B00          lds R24,_min_ch1
+ 0368 8933              cpi R24,57
+ 036A 41F0              breq L69
+ 036C                   .dbline 450
+ 036C                   .dbline 451
+ 036C           ;          min_ch1++;
+ 036C 8F5F              subi R24,255    ; addi 1
+ 036E 80930B00          sts _min_ch1,R24
+ 0372                   .dbline 452
+ 0372           ;          min++;
+ 0372 80910100          lds R24,_min
+ 0376 8F5F              subi R24,255    ; addi 1
+ 0378 80930100          sts _min,R24
+ 037C                   .dbline 453
+ 037C           ;          }
+ 037C           L69:
+ 037C           L68:
+ 037C           L66:
+ 037C                   .dbline 454
+ 037C           ;         }
+ 037C           L63:
+ 037C                   .dbline 455
+ 037C           ;  return hour_change;
+ 037C 042F              mov R16,R20
+ 037E                   .dbline -2
+ 037E           L62:
+ 037E 0E940000          xcall pop_gset1
+ 0382                   .dbline 0 ; func end
+ 0382 0895              ret
+ 0384                   .dbsym r hour_change 20 c
+ 0384                   .dbsym r min_change 16 c
+ 0384                   .dbend
+ 0384                   .dbfunc e update_hour _update_hour fc
+ 0384           ;     day_change -> R20
+ 0384           ;      hour_flag -> R16
+                        .even
+ 0384           _update_hour::
+ 0384 0E940000          xcall push_gset1
+ 0388                   .dbline -1
+ 0388                   .dbline 459
+ 0388           ; }
+ 0388           ; /*****************************************************/
+ 0388           ; unsigned char update_hour(unsigned char hour_flag)
+ 0388           ; {
+ 0388                   .dbline 460
+ 0388           ;  unsigned char day_change=0;
+ 0388 4427              clr R20
+ 038A                   .dbline 462
+ 038A           ;  
+ 038A           ;  if (hour_flag != 0){
+ 038A 0023              tst R16
+ 038C 01F1              breq L72
+ 038E                   .dbline 462
+ 038E                   .dbline 463
+ 038E           ;       hour_flag = 0;            //acknowledged the hours increase
+ 038E 0027              clr R16
+ 0390                   .dbline 464
+ 0390           ;       display = 1;             //LCD needs to be changed
+ 0390 81E0              ldi R24,1
+ 0392 80930800          sts _display,R24
+ 0396                   .dbline 481
+ 0396           ;       /*if (hour == 12){
+ 0396           ;         hour = 1;
+ 0396           ;          hour_ch1 = 0x31;
+ 0396           ;          hour_ch2 = 0x30;
+ 0396           ;          if (day == 1){
+ 0396           ;                 day_change = 1;
+ 0396           ;                 day = 0;
+ 0396           ;                 time_of_day_ch2 = A;
+ 0396           ;                 time_of_day_ch1 = M;
+ 0396           ;                 }
+ 0396           ;          else{
+ 0396           ;                 day = 1;
+ 0396           ;                 time_of_day_ch2 = P;
+ 0396           ;                 time_of_day_ch1 = M;
+ 0396           ;          }
+ 0396           ;         }*/
+ 0396           ;       /*else*/ if (hour_ch1 == 0x39 /*&& hour_ch2 != 0x32*/){
+ 0396 80910E00          lds R24,_hour_ch1
+ 039A 8933              cpi R24,57
+ 039C 71F4              brne L74
+ 039E                   .dbline 481
+ 039E                   .dbline 482
+ 039E           ;          hour_ch2++;
+ 039E 80910D00          lds R24,_hour_ch2
+ 03A2 8F5F              subi R24,255    ; addi 1
+ 03A4 80930D00          sts _hour_ch2,R24
+ 03A8                   .dbline 483
+ 03A8           ;          hour_ch1 = 0x30;
+ 03A8 80E3              ldi R24,48
+ 03AA 80930E00          sts _hour_ch1,R24
+ 03AE                   .dbline 484
+ 03AE           ;          hour++;
+ 03AE 80910000          lds R24,_hour
+ 03B2 8F5F              subi R24,255    ; addi 1
+ 03B4 80930000          sts _hour,R24
+ 03B8                   .dbline 485
+ 03B8           ;          }
+ 03B8 0AC0              xjmp L75
+ 03BA           L74:
+ 03BA                   .dbline 486
+ 03BA           ;       else /*if (hour_ch1 != 0x39)*/{
+ 03BA                   .dbline 487
+ 03BA           ;          hour_ch1++;
+ 03BA 80910E00          lds R24,_hour_ch1
+ 03BE 8F5F              subi R24,255    ; addi 1
+ 03C0 80930E00          sts _hour_ch1,R24
+ 03C4                   .dbline 488
+ 03C4           ;          hour++;
+ 03C4 80910000          lds R24,_hour
+ 03C8 8F5F              subi R24,255    ; addi 1
+ 03CA 80930000          sts _hour,R24
+ 03CE                   .dbline 489
+ 03CE           ;          }
+ 03CE           L75:
+ 03CE                   .dbline 490
+ 03CE           ;         }
+ 03CE           L72:
+ 03CE                   .dbline 492
+ 03CE           ; 
+ 03CE           ;  return day_change;
+ 03CE 042F              mov R16,R20
+ 03D0                   .dbline -2
+ 03D0           L71:
+ 03D0 0E940000          xcall pop_gset1
+ 03D4                   .dbline 0 ; func end
+ 03D4 0895              ret
+ 03D6                   .dbsym r day_change 20 c
+ 03D6                   .dbsym r hour_flag 16 c
+ 03D6                   .dbend
+ 03D6                   .dbfunc e update_display _update_display fV
+                        .even
+ 03D6           _update_display::
+ 03D6                   .dbline -1
+ 03D6                   .dbline 496
+ 03D6                   .dbline 497
+ 03D6 20900800          lds R2,_display
+ 03DA 2220              tst R2
+ 03DC 09F4              brne X2
+ 03DE 4DC0              xjmp L77
+ 03E0           X2:
+ 03E0                   .dbline 497
+ 03E0                   .dbline 498
+ 03E0 20900D00          lds R2,_hour_ch2
+ 03E4 E0911500          lds R30,_line3
+ 03E8 F0911600          lds R31,_line3+1
+ 03EC 2482              std z+4,R2
+ 03EE                   .dbline 499
+ 03EE 20900E00          lds R2,_hour_ch1
+ 03F2 E0911500          lds R30,_line3
+ 03F6 F0911600          lds R31,_line3+1
+ 03FA 2582              std z+5,R2
+ 03FC                   .dbline 500
+ 03FC 8AE3              ldi R24,58
+ 03FE E0911500          lds R30,_line3
+ 0402 F0911600          lds R31,_line3+1
+ 0406 8683              std z+6,R24
+ 0408                   .dbline 501
+ 0408 20900A00          lds R2,_min_ch2
+ 040C E0911500          lds R30,_line3
+ 0410 F0911600          lds R31,_line3+1
+ 0414 2782              std z+7,R2
+ 0416                   .dbline 502
+ 0416 20900B00          lds R2,_min_ch1
+ 041A E0911500          lds R30,_line3
+ 041E F0911600          lds R31,_line3+1
+ 0422 2086              std z+8,R2
+ 0424                   .dbline 503
+ 0424 E0911500          lds R30,_line3
+ 0428 F0911600          lds R31,_line3+1
+ 042C 8187              std z+9,R24
+ 042E                   .dbline 504
+ 042E 20900700          lds R2,_sec_ch2
+ 0432 E0911500          lds R30,_line3
+ 0436 F0911600          lds R31,_line3+1
+ 043A 2286              std z+10,R2
+ 043C                   .dbline 505
+ 043C 20900800          lds R2,_sec_ch1
+ 0440 E0911500          lds R30,_line3
+ 0444 F0911600          lds R31,_line3+1
+ 0448 2386              std z+11,R2
+ 044A                   .dbline 506
+ 044A 80E2              ldi R24,32
+ 044C E0911500          lds R30,_line3
+ 0450 F0911600          lds R31,_line3+1
+ 0454 8487              std z+12,R24
+ 0456                   .dbline 508
+ 0456 20911500          lds R18,_line3
+ 045A 30911600          lds R19,_line3+1
+ 045E 00911300          lds R16,_line2
+ 0462 10911400          lds R17,_line2+1
+ 0466 75DE              xcall _OPTREX_lcd_display
+ 0468                   .dbline 510
+ 0468 2224              clr R2
+ 046A 20920800          sts _display,R2
+ 046E                   .dbline 511
+ 046E 20920600          sts _sec_change,R2
+ 0472                   .dbline 512
+ 0472 20920900          sts _min_change,R2
+ 0476                   .dbline 513
+ 0476 20920C00          sts _hour_change,R2
+ 047A                   .dbline 514
+ 047A           L77:
+ 047A                   .dbline -2
+ 047A           L76:
+ 047A                   .dbline 0 ; func end
+ 047A 0895              ret
+ 047C                   .dbend
+ 047C                   .dbfunc e duty_cycle _duty_cycle fV
+                        .even
+ 047C           _duty_cycle::
+ 047C                   .dbline -1
+ 047C                   .dbline 519
+ 047C           ; }
+ 047C           ; /*************************************************************/
+ 047C           ; void update_display(void)
+ 047C           ; {
+ 047C           ;  if (display != 0){
+ 047C           ;         *(line3 + Clock_Offset) = hour_ch2;
+ 047C           ;         *(line3 + Clock_Offset+1) = hour_ch1;
+ 047C           ;         *(line3 + Clock_Offset+2) = COLON;
+ 047C           ;         *(line3 + Clock_Offset+3) = min_ch2;
+ 047C           ;         *(line3 + Clock_Offset+4) = min_ch1;
+ 047C           ;         *(line3 + Clock_Offset+5) = COLON;
+ 047C           ;         *(line3 + Clock_Offset+6) = sec_ch2;
+ 047C           ;         *(line3 + Clock_Offset+7) = sec_ch1;
+ 047C           ;         *(line3 + Clock_Offset+8) = SPACE;
+ 047C           ;         
+ 047C           ;         OPTREX_lcd_display(line2,line3);
+ 047C           ;         //Reset all character update flags
+ 047C           ;         display = 0;
+ 047C           ;         sec_change = 0;
+ 047C           ;         min_change = 0;
+ 047C           ;         hour_change =  0;
+ 047C           ;         }
+ 047C           ; }
+ 047C           ; 
+ 047C           ; /************************************************************/
+ 047C           ; void duty_cycle(void)
+ 047C           ; {
+ 047C                   .dbline 520
+ 047C           ;  if (backlight == 0){
+ 047C 20900500          lds R2,_backlight
+ 0480 2220              tst R2
+ 0482 A1F4              brne L80
+ 0484                   .dbline 520
+ 0484                   .dbline 521
+ 0484           ;       if (backlight_counter != backlight_on){
+ 0484 80910700          lds R24,_backlight_counter
+ 0488 8530              cpi R24,5
+ 048A 41F0              breq L82
+ 048C                   .dbline 521
+ 048C                   .dbline 522
+ 048C           ;          PORTB &= ~0x10;               // allow for the display backlight
+ 048C C498              cbi 0x18,4
+ 048E                   .dbline 523
+ 048E           ;          backlight = 0;
+ 048E 2224              clr R2
+ 0490 20920500          sts _backlight,R2
+ 0494                   .dbline 524
+ 0494           ;          ++backlight_counter;
+ 0494 8F5F              subi R24,255    ; addi 1
+ 0496 80930700          sts _backlight_counter,R24
+ 049A                   .dbline 525
+ 049A           ;          }
+ 049A 1CC0              xjmp L81
+ 049C           L82:
+ 049C                   .dbline 526
+ 049C           ;        else{
+ 049C                   .dbline 527
+ 049C           ;          PORTB |= 0x10;                // do not allow for the display backlight
+ 049C C49A              sbi 0x18,4
+ 049E                   .dbline 528
+ 049E           ;          backlight = 1;
+ 049E 81E0              ldi R24,1
+ 04A0 80930500          sts _backlight,R24
+ 04A4                   .dbline 529
+ 04A4           ;          backlight_counter = 0;
+ 04A4 2224              clr R2
+ 04A6 20920700          sts _backlight_counter,R2
+ 04AA                   .dbline 530
+ 04AA           ;          }
+ 04AA                   .dbline 531
+ 04AA           ;       }
+ 04AA 14C0              xjmp L81
+ 04AC           L80:
+ 04AC                   .dbline 532
+ 04AC           ;  else {
+ 04AC                   .dbline 533
+ 04AC           ;       if (backlight_counter != backlight_off){
+ 04AC 80910700          lds R24,_backlight_counter
+ 04B0 8530              cpi R24,5
+ 04B2 51F0              breq L84
+ 04B4                   .dbline 533
+ 04B4                   .dbline 534
+ 04B4           ;          PORTB |= 0x10;       // do not allow for the display backlight
+ 04B4 C49A              sbi 0x18,4
+ 04B6                   .dbline 535
+ 04B6           ;          backlight = 1;
+ 04B6 81E0              ldi R24,1
+ 04B8 80930500          sts _backlight,R24
+ 04BC                   .dbline 536
+ 04BC           ;          ++backlight_counter;
+ 04BC 80910700          lds R24,_backlight_counter
+ 04C0 8F5F              subi R24,255    ; addi 1
+ 04C2 80930700          sts _backlight_counter,R24
+ 04C6                   .dbline 537
+ 04C6           ;          }
+ 04C6 06C0              xjmp L85
+ 04C8           L84:
+ 04C8                   .dbline 538
+ 04C8           ;        else{
+ 04C8                   .dbline 539
+ 04C8           ;          PORTB &= ~0x10;      // allow for the display backlight
+ 04C8 C498              cbi 0x18,4
+ 04CA                   .dbline 540
+ 04CA           ;          backlight = 0;
+ 04CA 2224              clr R2
+ 04CC 20920500          sts _backlight,R2
+ 04D0                   .dbline 541
+ 04D0           ;          backlight_counter = 0;
+ 04D0 20920700          sts _backlight_counter,R2
+ 04D4                   .dbline 542
+ 04D4           ;          }
+ 04D4           L85:
+ 04D4                   .dbline 543
+ 04D4           L81:
+ 04D4                   .dbline -2
+ 04D4           L79:
+ 04D4                   .dbline 0 ; func end
+ 04D4 0895              ret
+ 04D6                   .dbend
+ 04D6                   .dbfunc e main _main fV
+                        .even
+ 04D6           _main::
+ 04D6                   .dbline -1
+ 04D6                   .dbline 552
+ 04D6           ;       }
+ 04D6           ; }
+ 04D6           ; /**** THIS IS THE END OF THE AMS4E SPECIFIC SUBROUTINES ******/
+ 04D6           ; /****************** THE END OF THE SUBROUTINES ***************/
+ 04D6           ; 
+ 04D6           ; /*************************************************************/
+ 04D6           ; /********************* THE MAIN PROGRAM **********************/
+ 04D6           ; /*************************************************************/
+ 04D6           ; void main()
+ 04D6           ; {
+ 04D6                   .dbline 554
+ 04D6           ; 
+ 04D6           ;        wait_ms(500);                                   // opening window delay
+ 04D6 04EF              ldi R16,500
+ 04D8 11E0              ldi R17,1
+ 04DA 92DD              xcall _wait_ms
+ 04DC                   .dbline 556
+ 04DC           ; 
+ 04DC           ;        initialization();
+ 04DC E8DD              xcall _initialization
+ 04DE                   .dbline 557
+ 04DE           ;        OPTREX_lcd_display(line1,line2);
+ 04DE 20911300          lds R18,_line2
+ 04E2 30911400          lds R19,_line2+1
+ 04E6 00911100          lds R16,_line1
+ 04EA 10911200          lds R17,_line1+1
+ 04EE 31DE              xcall _OPTREX_lcd_display
+ 04F0                   .dbline 559
+ 04F0           ;        
+ 04F0           ;        wait_ms(500);                                   // opening window delay
+ 04F0 04EF              ldi R16,500
+ 04F2 11E0              ldi R17,1
+ 04F4 85DD              xcall _wait_ms
+ 04F6                   .dbline 560
+ 04F6           ;        wait_ms(500);
+ 04F6 04EF              ldi R16,500
+ 04F8 11E0              ldi R17,1
+ 04FA 82DD              xcall _wait_ms
+ 04FC                   .dbline 562
+ 04FC           ;                       
+ 04FC           ;        OPTREX_lcd_display(line1,line3);
+ 04FC 20911500          lds R18,_line3
+ 0500 30911600          lds R19,_line3+1
+ 0504 00911100          lds R16,_line1
+ 0508 10911200          lds R17,_line1+1
+ 050C 22DE              xcall _OPTREX_lcd_display
+ 050E 10C0              xjmp L88
+ 0510           L87:
+ 0510                   .dbline 565
+ 0510                   .dbline 567
+ 0510 A895              wdr
+ 0512                   .dbline 571
+ 0512 B4DF              xcall _duty_cycle
+ 0514                   .dbline 573
+ 0514 A895              wdr
+ 0516                   .dbline 575
+ 0516 97DE              xcall _update_ms
+ 0518 00930500          sts _sec_flag,R16
+ 051C                   .dbline 576
+ 051C B7DE              xcall _update_sec
+ 051E 00930400          sts _min_flag,R16
+ 0522                   .dbline 577
+ 0522 F2DE              xcall _update_minute
+ 0524 00930300          sts _hour_flag,R16
+ 0528                   .dbline 578
+ 0528 2DDF              xcall _update_hour
+ 052A 00930200          sts _temp,R16
+ 052E                   .dbline 579
+ 052E 53DF              xcall _update_display
+ 0530                   .dbline 581
+ 0530           L88:
+ 0530                   .dbline 564
+ 0530 EFCF              xjmp L87
+ 0532           X3:
+ 0532                   .dbline -2
+ 0532           L86:
+ 0532                   .dbline 0 ; func end
+ 0532 0895              ret
+ 0534                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0000           _day::
+ 0000                   .blkb 1
+ 0001                   .dbsym e day _day c
+ 0001           _BusyFlag::
+ 0001                   .blkb 1
+ 0002                   .dbsym e BusyFlag _BusyFlag c
+ 0002           _temp::
+ 0002                   .blkb 1
+ 0003                   .dbsym e temp _temp c
+ 0003           _hour_flag::
+ 0003                   .blkb 1
+ 0004                   .dbsym e hour_flag _hour_flag c
+ 0004           _min_flag::
+ 0004                   .blkb 1
+ 0005                   .dbsym e min_flag _min_flag c
+ 0005           _sec_flag::
+ 0005                   .blkb 1
+ 0006                   .dbsym e sec_flag _sec_flag c
+ 0006           _Timer1_interrupt::
+ 0006                   .blkb 1
+ 0007                   .dbsym e Timer1_interrupt _Timer1_interrupt c
+ 0007           _backlight_counter::
+ 0007                   .blkb 1
+ 0008                   .dbsym e backlight_counter _backlight_counter c
+ 0008           _display::
+ 0008                   .blkb 1
+ 0009                   .dbsym e display _display c
+                        .area data(ram, con, rel)
+ 0017                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0017           L3:
+ 0017                   .blkb 17
+                        .area idata
+ 0017 2020202030303A30303A303020202020  .byte 32,32,32,32,48,48,58,48,48,58,48,48,32,32,32,32
+ 0027 00                .byte 0
+                        .area data(ram, con, rel)
+ 0028                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0028           L2:
+ 0028                   .blkb 17
+                        .area idata
+ 0028 57425320434C4F434B2056312E303020  .byte 'W,'B,'S,32,'C,'L,'O,'C,'K,32,'V,49,46,48,48,32
+ 0038 00                .byte 0
+                        .area data(ram, con, rel)
+ 0039                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c
+ 0039           L1:
+ 0039                   .blkb 17
+                        .area idata
+ 0039 574152444245434B2053595354454D53  .byte 'W,'A,'R,'D,'B,'E,'C,'K,32,'S,'Y,'S,'T,'E,'M,'S
+ 0049 00                .byte 0
+                        .area data(ram, con, rel)
+ 004A                   .dbfile H:\ams4e\Software\TimerInterrupt\Timer.c

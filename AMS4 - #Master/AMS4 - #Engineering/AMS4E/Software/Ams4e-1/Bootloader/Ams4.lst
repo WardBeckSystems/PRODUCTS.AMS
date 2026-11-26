@@ -1,0 +1,5068 @@
+__text_start:
+__start:
+    00F4 EFCF      LDI	R28,0xFF
+    00F5 E1D0      LDI	R29,0x10
+    00F6 BFCD      OUT	0x3D,R28
+    00F7 BFDE      OUT	0x3E,R29
+    00F8 51CE      SUBI	R28,0x1E
+    00F9 40D0      SBCI	R29,0
+    00FA EA0A      LDI	R16,0xAA
+    00FB 8308      STD	Y+0,R16
+    00FC 2400      CLR	R0
+    00FD EAE1      LDI	R30,0xA1
+    00FE E0F1      LDI	R31,1
+    00FF E011      LDI	R17,1
+    0100 3CE9      CPI	R30,0xC9
+    0101 07F1      CPC	R31,R17
+    0102 F011      BEQ	0x0105
+    0103 9201      ST	R0,Z+
+    0104 CFFB      RJMP	0x0100
+    0105 8300      STD	Z+0,R16
+    0106 E4E6      LDI	R30,0x46
+    0107 E0F1      LDI	R31,1
+    0108 E0A0      LDI	R26,0
+    0109 E0B1      LDI	R27,1
+    010A E011      LDI	R17,1
+    010B 3EE7      CPI	R30,0xE7
+    010C 07F1      CPC	R31,R17
+    010D F021      BEQ	0x0112
+    010E 95C8      LPM
+    010F 9631      ADIW	R30,1
+    0110 920D      ST	R0,X+
+    0111 CFF9      RJMP	0x010B
+    0112 940E0ECA  CALL	_main
+_exit:
+    0114 CFFF      RJMP	_exit
+_wait_ms:
+  i                    --> R20
+  time                 --> R16
+    0115 940E0F54  CALL	push_gset1
+FILE: H:\ams4e\Software\Ams4e-1\Bootloader\ams4e.c
+(0001) //This is the first program using the ATMEL (ATMEGA128).
+(0002) //The clock is 4.9152 MHz and the 2 UARTS.
+(0003) //This is written in C language.
+(0004) 
+(0005) //Ams4e V2.00
+(0006) //August 17, 2004
+(0007) 
+(0008) //Modified 
+(0009) 
+(0010) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0011) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0012) 
+(0013) /*******************************************************************/
+(0014) /*	These are declarations of Constants 			   			   */
+(0015) /*******************************************************************/
+(0016) /* number of characters per line in display 16 CHARACTERS PLUS NULL*/
+(0017) 
+(0018) #define N 	 			17	   
+(0019) 
+(0020) /* offsets used for displays */
+(0021) 
+(0022) #define Volume_Offset 		 0
+(0023) #define Audio_Offset 		 8
+(0024) #define Com_Offset			 7
+(0025) #define Type_Offset		 	 8
+(0026) #define Video_Offset	 	 10
+(0027) #define Error_Offset	 	 12
+(0028) #define NoLock_Offset	 	 14
+(0029) 
+(0030) /* parameters for encoders and backlight and uart */
+(0031) 
+(0032) //#define Volume_Max 		   100
+(0033) #define Volume_Max		   255
+(0034) #define Volume_Min 		   0
+(0035) #define Audio_Status_Max   3
+(0036) #define Audio_Status_Min   0
+(0037) #define backlight_on	   5
+(0038) #define backlight_off	   5
+(0039) #define SWITCH1_DEBOUNCE   255
+(0040) #define SWITCH2_DEBOUNCE   255
+(0041) #define ENCODER_MAX		   254
+(0042) #define ENCODER_COUNTER	   20
+(0043) #define FINE_THRESHOLD	   10
+(0044) #define Communication_Counter 3000
+(0045) #define Transmit_Counter	  500
+(0046) #define Transmit_Counter1	  250
+(0047) //#define Audio_Level_Offset 119
+(0048) //#define Audio_Level_Step   1
+(0049) #define Audio_Level_Offset 0
+(0050) #define Audio_Level_Step   2.55
+(0051) #define UP				   1
+(0052) #define DOWN			   2
+(0053) #define NO_ACTIVITY_THRESHOLD   16000
+(0054) 
+(0055) 
+(0056) /* parameters for optrex characters */
+(0057) 
+(0058) #define chA	  	  		 			0x41
+(0059) #define chB	  	  		 			0x42
+(0060) #define chC	  	  		 			0x43
+(0061) #define chD	  	  		 			0x44
+(0062) #define chE  	  		 			0x45
+(0063) #define chF	  	  		 			0x46
+(0064) #define chG	  	  		 			0x47
+(0065) #define chH	  	  		 			0x48
+(0066) #define chI	  	  		 			0x49
+(0067) #define chJ	  	  		 			0x4A
+(0068) #define chK	  	  		 			0x4B
+(0069) #define chL	  	  		 			0x4C
+(0070) #define chM	  	  		 			0x4D
+(0071) #define chN	  	  		 			0x4E
+(0072) #define chO	  	  		 			0x4F
+(0073) #define chP  	  		 			0x50
+(0074) #define chQ	  	  		 			0x51
+(0075) #define chR	  	  		 			0x52
+(0076) #define chS	  	  		 			0x53
+(0077) #define chT	  	  		 			0x54
+(0078) #define chU	  	  		 			0x55
+(0079) #define chV	  	  		 			0x56
+(0080) #define chW	  	  		 			0x57
+(0081) #define chX	  	  		 			0x58
+(0082) #define chY	  	  		 			0x59
+(0083) #define chZ	  	  		 			0x5A
+(0084) 
+(0085) #define cha	  	  		 			0x61
+(0086) #define chb	  	  		 			0x62
+(0087) #define chc	  	  		 			0x63
+(0088) #define chd	  	  		 			0x64
+(0089) #define che	  	  		 			0x65
+(0090) #define chf	  	  		 			0x66
+(0091) #define chg	  	  		 			0x67
+(0092) #define chh	  	  		 			0x68
+(0093) #define chi	  	  		 			0x69
+(0094) #define chj	  	  		 			0x6A
+(0095) #define chk	  	  		 			0x6B
+(0096) #define chl	  	  		 			0x6C
+(0097) #define chm	  	  		 			0x6D
+(0098) #define chn	  	  		 			0x6E
+(0099) #define cho	  	  		 			0x6F
+(0100) #define chp	  	  		 			0x70
+(0101) #define chq	  	  		 			0x71
+(0102) #define chr	  	  		 			0x72
+(0103) #define chs	  	  		 			0x73
+(0104) #define cht	  	  		 			0x74
+(0105) #define chu	  	  		 			0x75
+(0106) #define chv	  	  		 			0x76
+(0107) #define chw	  	  		 			0x77
+(0108) #define chx	  	  		 			0x78
+(0109) #define chy	  	  		 			0x79
+(0110) #define chz	  	  		 			0x7A
+(0111) 
+(0112) #define NO0							0x30
+(0113) #define NO1							0x31
+(0114) #define NO2							0x32
+(0115) #define NO3							0x33
+(0116) #define NO4							0x34
+(0117) #define NO5							0x35
+(0118) #define NO6							0x36
+(0119) #define NO7							0x37
+(0120) #define NO8							0x38
+(0121) #define NO9							0x39
+(0122) 
+(0123) #define SPACE						0x20
+(0124) #define COLON						0x58
+(0125) #define PLUS						0x2B
+(0126) #define DOT							0x2E
+(0127) #define F_SLASH						0x2F
+(0128) #define DASH						0x2D
+(0129) #define NULL						0x00
+(0130) #define OPEN_BRACKET				0x28
+(0131) #define CLOSED_BRACKET				0x29
+(0132) #define POUND						0x26
+(0133) #define EQUAL						0x3D
+(0134) 
+(0135) #define VOLUME_BAR					0xFF
+(0136) 
+(0137) /*******************************************************************/
+(0138) /*	These are declarations of Variables		   	   				   */
+(0139) /*******************************************************************/
+(0140) unsigned int switch1, switch2;	  	  		// these hold the status of the encoder switches
+(0141) unsigned char encoder1_data, encoder2_data;	// these hold the status of all encoder I/O
+(0142) unsigned char shaft_encoder1, shaft_encoder2;  // these hold the status of the encoder shaft
+(0143) signed char encoder_action1, encoder_action2; // these hold the appropriate action as a result of the shaft encoder
+(0144) unsigned char encoder_state1 = 0, encoder_state2_large = 0, encoder_state2_fine = 0; // these hold the state machine status of the shaft encoder
+(0145) unsigned char counter = ENCODER_MAX, LARGE_change = 0, FINE_change = UP;	   	  // holds the data pertaining to the encoder counter which allows variance volume changing
+(0146) unsigned char FINE_counter = 0;		 //holds the data pertaining to how many volumes made in a time frame
+(0147) unsigned char BusyFlag;		   	  // holds the data pertaining to the LCD busy flag
+(0148) 
+(0149) unsigned int com_counter0, transmit_counter0;
+(0150) unsigned char uart_data0, uart_tx_data0, uart_received0 = 1, no_com, uart_valid0;
+(0151) unsigned char buffer_free0 = 1, uart_byte1 = 0;
+(0152) unsigned char uart_data1, buffer_free1 = 0, uart_received1 = 1, uart_valid1; //buffer_free1=0 for test only
+(0153) unsigned char uart_tx_data1, uart_byte2 = 0;
+(0154) unsigned int com_counter1, transmit_counter1;
+(0155) unsigned char level=30, audio=0, volume=30, display, mute_level;
+(0156) //int level = 76; //159 is equivalent to volume 30 (-18dB)
+(0157) unsigned char backlight=0, backlight_counter;
+(0158) 
+(0159) unsigned char analog=0, digital=1, embedded=0, release1, switch1_counter;
+(0160) unsigned char mute=0, release2, switch2_counter, screen=0;
+(0161) 
+(0162) unsigned char dolbydigital, dolbye, dolbydigital_display, dolbye_display, PCM=1, NO_LOCK=1;
+(0163) unsigned char volume_check;
+(0164) unsigned int activity_counter;
+(0165) 
+(0166) unsigned char test=0;
+(0167) 
+(0168) char op_line1[] = {chW, chA, chR, chD, chB, chE, chC, chK, SPACE , chS, chY, chS, chT, chE, chM, chS, NULL};
+(0169) char op_line2[] = {SPACE, SPACE, SPACE, chA, chM, chS, NO8, SPACE, chT,  NO1, DOT, NO0, NO0, SPACE, SPACE, SPACE, NULL};
+(0170) char line1[] =    {chA, chu, chd, chi, cho, SPACE, SPACE, SPACE, SPACE , SPACE, chV, cho, chl, chu, chm, che, NULL};
+(0171) char line2[] =    {SPACE, SPACE, SPACE, chD, chI, chS, chC, chO, chN, chN, chE, chC, chT, chE, chD, SPACE, NULL};
+(0172) char mute_temp[] ={SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, chM, chu, cht, che, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, NULL};
+(0173) char line3[] =    {SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, chP, chC, chM, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, NULL};
+(0174) char line4[] =    {SPACE, SPACE, SPACE, SPACE, SPACE, chV, cho, chl, chu, chm, che, SPACE, SPACE, SPACE, SPACE, SPACE, NULL};
+(0175) char line5[] =    {VOLUME_BAR, VOLUME_BAR, VOLUME_BAR, VOLUME_BAR, VOLUME_BAR, VOLUME_BAR, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, SPACE, NULL};
+(0176) 
+(0177) //char *av_line1 = "AUDIO     VOLUME";
+(0178) //char *av_line2 = " D1    VOL= 30  ";	 
+(0179) //char *temp 	   = "    ";	 
+(0180) //char *line3    = "       PCM      ";	 //PCM or DD or Dolby E or NoLock
+(0181) 
+(0182) /*******************************************************************/
+(0183) /*	These are declarations of the Subroutines 		 			   */
+(0184) /*	going to be used in the AMS4E				   				   */
+(0185) /*******************************************************************/
+(0186) 
+(0187) void initialization(void);
+(0188) void port_init(void);
+(0189) void watchdog_init(void);
+(0190) void wait_ms(int time);
+(0191) void wait_us(int time);
+(0192) 
+(0193) // these are the subroutines pertaining to the UART
+(0194) 
+(0195) void uart0_init(void);
+(0196) void uart1_init(void);
+(0197) void UART0_transmit(unsigned char data);
+(0198) void UART1_transmit(unsigned char data);
+(0199) unsigned char UART0_receive(void);
+(0200) unsigned char UART1_receive(void);
+(0201) void UART0_flush(void);
+(0202) void UART1_flush(void);
+(0203) unsigned char UART0_translate(void);
+(0204) void UART0_com_check(void);
+(0205) void UART0_setup(unsigned char audio_status, unsigned char volume_level);
+(0206) void UART0_trasmit_counter(void);
+(0207) void UART1_com_check(void);
+(0208) void UART1_setup(unsigned char volume_level);
+(0209) void UART1_trasmit_counter(void);
+(0210) //void Bootloader(void);
+(0211) 
+(0212) void success(void);
+(0213) 
+(0214) // these are the subroutines pertaining to the ENCODERS
+(0215) 
+(0216) unsigned char READ_ENCODER1(void);
+(0217) unsigned char READ_ENCODER2(void);
+(0218) void PROCESS_SHAFT_ENCODER1(unsigned char shaft);
+(0219) void PROCESS_SHAFT_ENCODER2_FINE(unsigned char shaft);
+(0220) void PROCESS_SHAFT_ENCODER2_LARGE(unsigned char shaft);
+(0221) void TRANSLATE_ENCODER1(unsigned char encoder1);
+(0222) void TRANSLATE_ENCODER2(unsigned char endcode2);
+(0223) signed char TEST_ENCODER1(signed char encoder_status);
+(0224) signed char TEST_ENCODER2(signed char encoder_status);
+(0225) void TRANSLATE_SHAFT_ENCODER1(unsigned char encoder1);
+(0226) void TRANSLATE_SHAFT_ENCODER2(unsigned char encoder2);
+(0227) 
+(0228) // these are the subroutines pertaining to the OPTREX LCD
+(0229) 
+(0230) void OPTREX_lcd_initialization(void);
+(0231) void OPTREX_lcd_display(char *data1,char *data2);
+(0232) void OPTREX_lcd_write_init(unsigned char data);
+(0233) void OPTREX_lcd_write_address(unsigned char data);
+(0234) void OPTREX_lcd_write_data(unsigned char data);
+(0235) unsigned char OPTREX_lcd_read(void);
+(0236) unsigned char OPTREX_busy_check(void);
+(0237) 
+(0238) // these are the subroutines pertaining to data translation
+(0239) 
+(0240) unsigned char audio_update(unsigned char audio_status);
+(0241) unsigned char volume_update(unsigned char volume_level);
+(0242) void duty_cycle(void);
+(0243) void activity_monitor(void);
+(0244) 
+(0245) //#pragma text:bootloader
+(0246) extern void loader(void); 			//function declaration
+(0247) //#pragma text:text			
+(0248) 
+(0249) /****************************************************************/
+(0250) /*	This section for initialization and useful subroutines  	*/
+(0251) /****************************************************************/
+(0252) void wait_ms(int time)
+(0253) {
+    0117 C00B      RJMP	0x0123
+(0254) 	int i;
+(0255) 	
+(0256) 	while(time){
+(0257) 	 		  for(i=0;i<100;i++)
+    0118 2744      CLR	R20
+    0119 2755      CLR	R21
+(0258) 			  	  WDR();		  // this loop equals one ms
+    011A 95A8      WDR
+    011B 5F4F      SUBI	R20,0xFF
+    011C 4F5F      SBCI	R21,0xFF
+    011D 3644      CPI	R20,0x64
+    011E E0E0      LDI	R30,0
+    011F 075E      CPC	R21,R30
+    0120 F3CC      BLT	0x011A
+(0259) 	 		  
+(0260) 			  --time;
+    0121 5001      SUBI	R16,1
+    0122 4010      SBCI	R17,0
+    0123 3000      CPI	R16,0
+    0124 0701      CPC	R16,R17
+    0125 F791      BNE	0x0118
+    0126 940E0F57  CALL	pop_gset1
+    0128 9508      RET
+_wait_us:
+  i                    --> R20
+  time                 --> R16
+    0129 940E0F54  CALL	push_gset1
+(0261) 			  }
+(0262) 			  
+(0263) }	 
+(0264) /*************************************************************/
+(0265) void wait_us(int time)
+(0266) {
+    012B C00C      RJMP	0x0138
+(0267) 	int i;
+(0268) 	
+(0269) 	while(time){
+(0270) 	 		  for(i=0;i<=1;i++)
+    012C 2744      CLR	R20
+    012D 2755      CLR	R21
+(0271) 			  	  WDR();		  // this loop equals one us
+    012E 95A8      WDR
+    012F 5F4F      SUBI	R20,0xFF
+    0130 4F5F      SBCI	R21,0xFF
+    0131 E081      LDI	R24,1
+    0132 E090      LDI	R25,0
+    0133 1784      CP	R24,R20
+    0134 0795      CPC	R25,R21
+    0135 F7C4      BGE	0x012E
+(0272) 	 		  
+(0273) 			  --time;
+    0136 5001      SUBI	R16,1
+    0137 4010      SBCI	R17,0
+    0138 3000      CPI	R16,0
+    0139 0701      CPC	R16,R17
+    013A F789      BNE	0x012C
+    013B 940E0F57  CALL	pop_gset1
+    013D 9508      RET
+(0274) 			  }
+(0275) 			  
+(0276) }	 		
+(0277) /****************************************************************/
+(0278) void initialization(void)
+(0279) {
+(0280) 	 //call this routine to initialise all peripherals
+(0281) 	 //stop errant interrupts until set up
+(0282)  	 
+(0283) 	 CLI(); 	   			  //disable all interrupts
+_initialization:
+    013E 94F8      BCLR	7
+(0284)  	 XDIV  = 0x00; 			  //xtal divider
+    013F 2422      CLR	R2
+    0140 BE2C      OUT	0x3C,R2
+(0285)  	 XMCRA = 0x00; 			  //external memory
+    0141 9220006D  STS	0x6D,R2
+(0286)  	 port_init();
+    0143 D010      RCALL	_port_init
+(0287)  	 watchdog_init();
+    0144 D02A      RCALL	_watchdog_init
+(0288)  	 uart0_init();
+    0145 D02D      RCALL	_uart0_init
+(0289)  	 uart1_init();
+    0146 D043      RCALL	_uart1_init
+(0290) 
+(0291)  	 MCUCR = 0x00;
+    0147 2422      CLR	R2
+    0148 BE25      OUT	0x35,R2
+(0292) 	 MCUCSR = 0x00;	 		  //JTAG enabled
+    0149 BE24      OUT	0x34,R2
+(0293) 	 EICRA = 0x00; 	 		  //extended ext ints
+    014A 9220006A  STS	0x6A,R2
+(0294)  	 EICRB = 0x00; 	 		  //extended ext ints
+    014C BE2A      OUT	0x3A,R2
+(0295)  	 EIMSK = 0x00;
+    014D BE29      OUT	0x39,R2
+(0296)  	 TIMSK = 0x00; 			  //timer interrupt sources
+    014E BE27      OUT	0x37,R2
+(0297)  	 ETIMSK = 0x00; 		  //extended timer interrupt sources
+    014F 9220007D  STS	0x7D,R2
+(0298)  	 SEI();   				  //re-enable interrupts
+    0151 9478      BSET	7
+(0299) 
+(0300)  	 //all peripherals are now initialised
+(0301) 	 
+(0302) 	 OPTREX_lcd_initialization();
+    0152 D052      RCALL	_OPTREX_lcd_initialization
+    0153 9508      RET
+(0303) 	 
+(0304) 	 // now the OPTREX is initialized
+(0305) 	 
+(0306) }
+(0307) /****************************************************************/
+(0308) 
+(0309) void port_init(void)
+(0310) {
+(0311) 
+(0312)  PORTA = 0xFF;
+_port_init:
+    0154 EF8F      LDI	R24,0xFF
+    0155 BB8B      OUT	0x1B,R24
+(0313)  DDRA  = 0x00;		//ALL OUTPUTS
+    0156 2422      CLR	R2
+    0157 BA2A      OUT	0x1A,R2
+(0314)  PORTB = 0xFF;
+    0158 BB88      OUT	0x18,R24
+(0315)  DDRB  = 0xFF;		//ALL INPUTS
+    0159 BB87      OUT	0x17,R24
+(0316)  PORTC = 0xFF; 		//m103 output only
+    015A BB85      OUT	0x15,R24
+(0317)  DDRC  = 0x00;
+    015B BA24      OUT	0x14,R2
+(0318)  PORTD = 0xFF;		
+    015C BB82      OUT	0x12,R24
+(0319)  DDRD  = 0x04;		//RX0 is bit 2
+    015D E084      LDI	R24,4
+    015E BB81      OUT	0x11,R24
+(0320)  PORTE = 0xFF;
+    015F EF8F      LDI	R24,0xFF
+    0160 B983      OUT	0x03,R24
+(0321)  DDRE  = 0x01;		//RX1 is bit 0
+    0161 E081      LDI	R24,1
+    0162 B982      OUT	0x02,R24
+(0322)  PORTF = 0xFF;
+    0163 EF8F      LDI	R24,0xFF
+    0164 93800062  STS	0x62,R24
+(0323)  DDRF  = 0xFF;
+    0166 93800061  STS	0x61,R24
+(0324)  PORTG = 0x1F;
+    0168 E18F      LDI	R24,0x1F
+    0169 93800065  STS	0x65,R24
+(0325)  DDRG  = 0xFF;
+    016B EF8F      LDI	R24,0xFF
+    016C 93800064  STS	0x64,R24
+    016E 9508      RET
+(0326)  
+(0327) }
+(0328) 
+(0329) /****************************************************************/
+(0330) //Watchdog initialisation
+(0331) // prescale: 16K cycles
+(0332) 
+(0333) void watchdog_init(void)
+(0334) {
+(0335)  	 WDR(); 				//this prevents a timeout on enabling
+_watchdog_init:
+    016F 95A8      WDR
+(0336)  	 WDTCR = 0x08; 			//WATCHDOG ENABLED - dont forget to issue WDRs
+    0170 E088      LDI	R24,0x8
+    0171 BD81      OUT	0x21,R24
+    0172 9508      RET
+(0337) }
+(0338) /***************************************************************/
+(0339) //UART0 initialisation
+(0340) // desired baud rate: 9600
+(0341) // actual: baud rate:9600 (0.0%)
+(0342) // char size: 8 bit
+(0343) // parity: Disabled
+(0344) 
+(0345) void uart0_init(void)
+(0346) {
+(0347)  UCSR0B = 0x00; //disable while setting baud rate
+_uart0_init:
+    0173 2422      CLR	R2
+    0174 B82A      OUT	0x0A,R2
+(0348)  UCSR0A = 0x00;
+    0175 B82B      OUT	0x0B,R2
+(0349)  UCSR0C = 0x06;
+    0176 E086      LDI	R24,6
+    0177 93800095  STS	0x95,R24
+(0350)  UBRR0L = 0x1F; //set baud rate lo
+    0179 E18F      LDI	R24,0x1F
+    017A B989      OUT	0x09,R24
+(0351)  UBRR0H = 0x00; //set baud rate hi
+    017B 92200090  STS	0x90,R2
+(0352)  UCSR0B = 0x18;
+    017D E188      LDI	R24,0x18
+    017E B98A      OUT	0x0A,R24
+(0353) 
+(0354)  PORTF |= 0x08; //set U2 to be TX
+    017F 91800062  LDS	R24,0x62
+    0181 6088      ORI	R24,0x8
+    0182 93800062  STS	0x62,R24
+(0355)  PORTF &= ~0x04; //set U3 to be RX
+    0184 91800062  LDS	R24,0x62
+    0186 7F8B      ANDI	R24,0xFB
+    0187 93800062  STS	0x62,R24
+    0189 9508      RET
+(0356)  
+(0357) }
+(0358) 
+(0359) /**************************************************************/
+(0360) //UART1 initialisation
+(0361) // desired baud rate:9600
+(0362) // actual baud rate:9600 (0.0%)
+(0363) // char size: 8 bit
+(0364) // parity: Disabled
+(0365) 
+(0366) void uart1_init(void)
+(0367) {
+(0368)  UCSR1B = 0x00; //disable while setting baud rate
+_uart1_init:
+    018A 2422      CLR	R2
+    018B 9220009A  STS	0x9A,R2
+(0369)  UCSR1A = 0x00;
+    018D 9220009B  STS	0x9B,R2
+(0370)  UCSR1C = 0x06;
+    018F E086      LDI	R24,6
+    0190 9380009D  STS	0x9D,R24
+(0371)  UBRR1L = 0x1F; //set baud rate lo
+    0192 E18F      LDI	R24,0x1F
+    0193 93800099  STS	0x99,R24
+(0372)  UBRR1H = 0x00; //set baud rate hi
+    0195 92200098  STS	0x98,R2
+(0373)  UCSR1B = 0x18;
+    0197 E188      LDI	R24,0x18
+    0198 9380009A  STS	0x9A,R24
+(0374)  
+(0375)  PORTF |= 0x02; //set U4 to be TX
+    019A 91800062  LDS	R24,0x62
+    019C 6082      ORI	R24,2
+    019D 93800062  STS	0x62,R24
+(0376)  PORTF &= ~0x01; //set U5 to be RX
+    019F 91800062  LDS	R24,0x62
+    01A1 7F8E      ANDI	R24,0xFE
+    01A2 93800062  STS	0x62,R24
+    01A4 9508      RET
+(0377)  
+(0378) }
+(0379) /****************************************************************/
+(0380) void OPTREX_lcd_initialization(void)
+(0381) {
+(0382) 	 DDRA  = 0x00;		//ALL OUTPUTS
+_OPTREX_lcd_initialization:
+    01A5 2422      CLR	R2
+    01A6 BA2A      OUT	0x1A,R2
+(0383) 	 //DDRA  = 0xFF;		//ALL OUTPUTS
+(0384) 	 PORTB &= ~0x10;	// allow for the display backlight
+    01A7 98C4      CBI	0x18,4
+(0385) 	 
+(0386)  	 // wait 15 ms
+(0387) 	 wait_ms(25);
+    01A8 E109      LDI	R16,0x19
+    01A9 E010      LDI	R17,0
+    01AA DF6A      RCALL	_wait_ms
+(0388) 	 // Function set command RS=0, R/W=0, data=001110xx
+(0389) 	 OPTREX_lcd_write_init(0x38);	 //DL=1, N=1, F=0
+    01AB E308      LDI	R16,0x38
+    01AC D034      RCALL	_OPTREX_lcd_write_init
+(0390) 	 // wait 4.1 ms
+(0391) 	 wait_ms(25);
+    01AD E109      LDI	R16,0x19
+    01AE E010      LDI	R17,0
+    01AF DF65      RCALL	_wait_ms
+(0392) 	 // Function set command RS=0, R/W=0, data=001110xx
+(0393) 	 OPTREX_lcd_write_init(0x38);	 //DL=1, N=1, F=0
+    01B0 E308      LDI	R16,0x38
+    01B1 D02F      RCALL	_OPTREX_lcd_write_init
+(0394) 	 // wait 100us
+(0395) 	 wait_ms(25);
+    01B2 E109      LDI	R16,0x19
+    01B3 E010      LDI	R17,0
+    01B4 DF60      RCALL	_wait_ms
+(0396) 	 // Function set command RS=0, R/W=0, data=001110xx
+(0397) 	 OPTREX_lcd_write_init(0x38); 	 //DL=1, N=1, F=0
+    01B5 E308      LDI	R16,0x38
+    01B6 D02A      RCALL	_OPTREX_lcd_write_init
+(0398) 	 OPTREX_lcd_write_address(0x38);	 //DL=1, N=1, F=0
+    01B7 E308      LDI	R16,0x38
+    01B8 D031      RCALL	_OPTREX_lcd_write_address
+(0399) 	 OPTREX_lcd_write_address(0x08);	 //display off
+    01B9 E008      LDI	R16,0x8
+    01BA D02F      RCALL	_OPTREX_lcd_write_address
+(0400) 	 OPTREX_lcd_write_address(0x01);	 //clear display
+    01BB E001      LDI	R16,1
+    01BC D02D      RCALL	_OPTREX_lcd_write_address
+(0401) 	 OPTREX_lcd_write_address(0x06);	 //increment address and shift cursor to right as writing to RAM
+    01BD E006      LDI	R16,6
+    01BE D02B      RCALL	_OPTREX_lcd_write_address
+(0402) 	 OPTREX_lcd_write_address(0x0C);	 //display on, no cursor, no blinking
+    01BF E00C      LDI	R16,0xC
+    01C0 D029      RCALL	_OPTREX_lcd_write_address
+    01C1 9508      RET
+_OPTREX_lcd_display:
+  data2                --> R20
+  data1                --> R22
+    01C2 940E0F6B  CALL	push_gset2
+    01C4 01A9      MOVW	R20,R18
+    01C5 01B8      MOVW	R22,R16
+(0403) }
+(0404) /**** THIS IS THE END OF THE INITIALIZATION SUBROUTINES *********/
+(0405) 
+(0406) /****************************************************************/
+(0407) /*	This is the section for the OPTREX display subroutines  */
+(0408) /****************************************************************/
+(0409) void OPTREX_lcd_display(char *data1,char *data2)
+(0410) {
+    01C6 C005      RJMP	0x01CC
+(0411) 	// insert lcd_display here
+(0412) 	 
+(0413) 	 while (*data1) {
+(0414) 	 	 OPTREX_lcd_write_data(*data1);			  //write to DD RAM
+    01C7 01FB      MOVW	R30,R22
+    01C8 8100      LDD	R16,Z+0
+    01C9 D03A      RCALL	_OPTREX_lcd_write_data
+(0415) 		 ++data1;
+    01CA 5F6F      SUBI	R22,0xFF
+    01CB 4F7F      SBCI	R23,0xFF
+    01CC 01FB      MOVW	R30,R22
+    01CD 8020      LDD	R2,Z+0
+    01CE 2022      TST	R2
+    01CF F7B9      BNE	0x01C7
+(0416) 		 }
+(0417) 		 
+(0418) 	 OPTREX_lcd_write_address(0xC0);				  //set cursor to 2nd line
+    01D0 EC00      LDI	R16,0xC0
+    01D1 D018      RCALL	_OPTREX_lcd_write_address
+    01D2 C005      RJMP	0x01D8
+(0419) 	 	 
+(0420) 	 while (*data2){
+(0421) 	 	 OPTREX_lcd_write_data(*data2);			  //write to DD RAM
+    01D3 01FA      MOVW	R30,R20
+    01D4 8100      LDD	R16,Z+0
+    01D5 D02E      RCALL	_OPTREX_lcd_write_data
+(0422) 		 ++data2;
+    01D6 5F4F      SUBI	R20,0xFF
+    01D7 4F5F      SBCI	R21,0xFF
+    01D8 01FA      MOVW	R30,R20
+    01D9 8020      LDD	R2,Z+0
+    01DA 2022      TST	R2
+    01DB F7B9      BNE	0x01D3
+(0423) 		 }
+(0424) 		 	 
+(0425) 	 OPTREX_lcd_write_address(0x80);				  //return to original position
+    01DC E800      LDI	R16,0x80
+    01DD D00C      RCALL	_OPTREX_lcd_write_address
+    01DE 940E0F4E  CALL	pop_gset2
+    01E0 9508      RET
+(0426) }
+(0427) 	 
+(0428) /***************************************************************/
+(0429) void OPTREX_lcd_write_init(unsigned char data)
+(0430) {
+(0431)  // cannot check BF in this command
+(0432)  
+(0433)  	 PORTB = 0x00;	   // RS=0, R/W=0
+_OPTREX_lcd_write_init:
+  data                 --> R16
+    01E1 2422      CLR	R2
+    01E2 BA28      OUT	0x18,R2
+(0434) 	 
+(0435) 	 PORTA = data;	   //PORTA = data for lcd
+    01E3 BB0B      OUT	0x1B,R16
+(0436) 	 PORTB = 0x20;	   // E=1
+    01E4 E280      LDI	R24,0x20
+    01E5 BB88      OUT	0x18,R24
+(0437) 	 
+(0438) 	 _NOP();
+    01E6 0000      NOP
+(0439) 	 _NOP();
+    01E7 0000      NOP
+(0440) 	 
+(0441) 	 PORTB = 0x00;	   // E=0
+    01E8 BA28      OUT	0x18,R2
+    01E9 9508      RET
+_OPTREX_lcd_write_address:
+  data                 --> R20
+    01EA 940E0F54  CALL	push_gset1
+    01EC 2F40      MOV	R20,R16
+(0442) }
+(0443) /***************************************************************/
+(0444) void OPTREX_lcd_write_address(unsigned char data)
+(0445) {
+(0446)  	 BusyFlag = OPTREX_busy_check();
+    01ED D03B      RCALL	_OPTREX_busy_check
+    01EE 930001BE  STS	_BusyFlag,R16
+    01F0 C004      RJMP	0x01F5
+(0447) 	 
+(0448) 	 while (BusyFlag == 1){
+(0449) 	 	   WDR();
+    01F1 95A8      WDR
+(0450) 		   BusyFlag = OPTREX_busy_check();
+    01F2 D036      RCALL	_OPTREX_busy_check
+    01F3 930001BE  STS	_BusyFlag,R16
+    01F5 918001BE  LDS	R24,_BusyFlag
+    01F7 3081      CPI	R24,1
+    01F8 F3C1      BEQ	0x01F1
+(0451) 		   }
+(0452) 		   	 
+(0453) 	 PORTB = 0x00;	   // RS=0, R/W=0
+    01F9 2422      CLR	R2
+    01FA BA28      OUT	0x18,R2
+(0454) 	 
+(0455) 	 PORTA = data;	   //PORTA = data for lcd
+    01FB BB4B      OUT	0x1B,R20
+(0456) 	 
+(0457) 	 PORTB = 0x20;	   // E=1
+    01FC E280      LDI	R24,0x20
+    01FD BB88      OUT	0x18,R24
+(0458) 	 _NOP();
+    01FE 0000      NOP
+(0459) 	 _NOP();
+    01FF 0000      NOP
+(0460) 	 PORTB = 0x00;	   // E=0
+    0200 BA28      OUT	0x18,R2
+    0201 940E0F57  CALL	pop_gset1
+    0203 9508      RET
+_OPTREX_lcd_write_data:
+  data                 --> R20
+    0204 940E0F54  CALL	push_gset1
+    0206 2F40      MOV	R20,R16
+(0461) 	    
+(0462) }
+(0463) /***************************************************************/
+(0464) void OPTREX_lcd_write_data(unsigned char data)
+(0465) {
+(0466)  	 BusyFlag = OPTREX_busy_check();
+    0207 D021      RCALL	_OPTREX_busy_check
+    0208 930001BE  STS	_BusyFlag,R16
+    020A C004      RJMP	0x020F
+(0467) 	 
+(0468) 	 while (BusyFlag == 1){
+(0469) 	 	   WDR();
+    020B 95A8      WDR
+(0470) 		   BusyFlag = OPTREX_busy_check();
+    020C D01C      RCALL	_OPTREX_busy_check
+    020D 930001BE  STS	_BusyFlag,R16
+    020F 918001BE  LDS	R24,_BusyFlag
+    0211 3081      CPI	R24,1
+    0212 F3C1      BEQ	0x020B
+(0471) 		   }
+(0472) 	 
+(0473)  	 if (BusyFlag == 0){
+    0213 2388      TST	R24
+    0214 F449      BNE	0x021E
+(0474) 	 	PORTB = 0x80;	   // R/W=0,RS=1
+    0215 E880      LDI	R24,0x80
+    0216 BB88      OUT	0x18,R24
+(0475) 		
+(0476) 		PORTA = data;	   //PORTA = data for lcd
+    0217 BB4B      OUT	0x1B,R20
+(0477) 
+(0478) 		PORTB = 0xA0;	   // E=1
+    0218 EA80      LDI	R24,0xA0
+    0219 BB88      OUT	0x18,R24
+(0479) 	    _NOP();
+    021A 0000      NOP
+(0480) 		_NOP();	 
+    021B 0000      NOP
+(0481) 	    PORTB = 0x80;	   // E=0
+    021C E880      LDI	R24,0x80
+    021D BB88      OUT	0x18,R24
+(0482)         
+(0483) 		}
+    021E 940E0F57  CALL	pop_gset1
+    0220 9508      RET
+(0484) 
+(0485) }
+(0486) 
+(0487) /***************************************************************/
+(0488) unsigned char OPTREX_lcd_read(void)
+(0489) {
+(0490)  unsigned char data;
+(0491)  
+(0492)  	 PORTB = 0x40;	   // RS=0, R/W=1
+_OPTREX_lcd_read:
+  data                 --> R16
+    0221 E480      LDI	R24,0x40
+    0222 BB88      OUT	0x18,R24
+(0493) 	 PORTB = 0x60;	   // E=1
+    0223 E680      LDI	R24,0x60
+    0224 BB88      OUT	0x18,R24
+(0494) 	 
+(0495) 	 data = PINA;	   // PINA = data from lcd
+    0225 B309      IN	R16,0x19
+(0496) 	 
+(0497) 	 PORTB = 0x40;	   // E=0
+    0226 E480      LDI	R24,0x40
+    0227 BB88      OUT	0x18,R24
+(0498) 	 
+(0499) 	 return data;
+    0228 9508      RET
+(0500) }
+(0501) /***************************************************************/
+(0502) unsigned char OPTREX_busy_check(void)
+(0503) {
+(0504)  unsigned char i, BF;
+(0505)  
+(0506)  	 DDRA = 0x00;		  // for pinA,7
+_OPTREX_busy_check:
+  BF                   --> R16
+  i                    --> R16
+    0229 2422      CLR	R2
+    022A BA2A      OUT	0x1A,R2
+(0507) 	 
+(0508) 	 PORTB = 0x40;	   	   // RS=0, R/W=1
+    022B E480      LDI	R24,0x40
+    022C BB88      OUT	0x18,R24
+(0509) 	 PORTB = 0x60;	   	   // E=1
+    022D E680      LDI	R24,0x60
+    022E BB88      OUT	0x18,R24
+(0510) 
+(0511) 	 _NOP();
+    022F 0000      NOP
+(0512) 	 _NOP();
+    0230 0000      NOP
+(0513) 	 i = PINA;		   	   // PINA = data from lcd including BF
+    0231 B309      IN	R16,0x19
+(0514) 	 
+(0515) 	 PORTB = 0x40;	   	   // E=0
+    0232 E480      LDI	R24,0x40
+    0233 BB88      OUT	0x18,R24
+(0516) 	 
+(0517) 	 if ((i & 0x80) == 0)
+    0234 FD07      SBRC	R16,7
+    0235 C002      RJMP	0x0238
+(0518) 	 	   BF = 0;
+    0236 2700      CLR	R16
+    0237 C001      RJMP	0x0239
+(0519) 	 else
+(0520) 	 	   BF = 1;
+    0238 E001      LDI	R16,1
+(0521) 
+(0522) 	 DDRA = 0xFF;  	   	 //portA = outputs
+    0239 EF8F      LDI	R24,0xFF
+    023A BB8A      OUT	0x1A,R24
+(0523) 	 
+(0524)  return BF;
+    023B 9508      RET
+(0525) }
+(0526) /*** THIS IS THE END OF THE OPTREX LCD DISPLAY SUBROUTINES ******/
+(0527) 
+(0528) 
+(0529) /****************************************************************/
+(0530) /*	This is for the UART0					*/
+(0531) /****************************************************************/
+(0532) void UART0_transmit(unsigned char data)
+(0533) {
+(0534) 	 //if (data != 0){
+(0535) 	 /* wait for empty transmit buffer */
+(0536) 	 if (buffer_free0 == 0){	// then data has been refreshed
+_UART0_transmit:
+  data                 --> R16
+    023C 90200108  LDS	R2,0x108
+    023E 2022      TST	R2
+    023F F431      BNE	0x0246
+(0537) 		if ((UCSR0A & 0x20) != 0){	  // UDRE0 is bit 5
+    0240 9B5D      SBIS	0x0B,5
+    0241 C004      RJMP	0x0246
+(0538) 	 	   /* Put data into buffer and send it*/
+(0539) 		   UDR0 = data;
+    0242 B90C      OUT	0x0C,R16
+(0540) 		   buffer_free0 = 1;	//data has been transmitted
+    0243 E081      LDI	R24,1
+    0244 93800108  STS	0x108,R24
+(0541) 		   }
+(0542) 	}
+    0246 9508      RET
+(0543) }
+(0544) /****************************************************************/
+(0545) unsigned char UART0_receive(void)
+(0546) {
+(0547)  unsigned char i;
+(0548)  unsigned char dummy;
+(0549)  
+(0550) 	/* wait for data to be recieved */
+(0551) 	//while (! (UCSR0A & (1<<RXC0)))
+(0552) 	if ((UCSR0A & 0x80) != 0){	//RXC0 is bit 7
+_UART0_receive:
+  dummy                --> R18
+  i                    --> R16
+    0247 9B5F      SBIS	0x0B,7
+    0248 C009      RJMP	0x0252
+(0553) 		/* get and return received data from buffer */
+(0554) 		if ((UCSR0A & 0x1C) == 0){ //Checking for Parity, Framing and Buffer Errors
+    0249 B18B      IN	R24,0x0B
+    024A 718C      ANDI	R24,0x1C
+    024B F429      BNE	0x0251
+(0555) 		   i = UDR0;
+    024C B10C      IN	R16,0x0C
+(0556) 		   uart_received0 = 1;
+    024D E081      LDI	R24,1
+    024E 93800107  STS	0x107,R24
+(0557) 		   }
+    0250 C001      RJMP	0x0252
+(0558) 		else
+(0559) 			dummy = UDR0;
+    0251 B12C      IN	R18,0x0C
+(0560) 	}
+(0561)  return i;
+    0252 9508      RET
+(0562) }
+(0563) /***************************************************************/
+(0564) void UART0_flush(void)
+(0565) {
+_UART0_flush:
+  dummy                --> R16
+    0253 C001      RJMP	0x0255
+(0566) 	 unsigned char dummy;
+(0567) 	 
+(0568) 	 /* if data is available in the receiver buffer empty it */
+(0569) 	 
+(0570) 	 while ((UCSR0A & 0x80) == 0) dummy = UDR0;		//RXC0 is bit 7
+    0254 B10C      IN	R16,0x0C
+    0255 9B5F      SBIS	0x0B,7
+    0256 CFFD      RJMP	0x0254
+    0257 9508      RET
+(0571) 	 	 
+(0572) }
+(0573) /***************************************************************/
+(0574) void Bootloader(void)
+(0575) {
+(0576)  test =1;
+_Bootloader:
+    0258 E081      LDI	R24,1
+    0259 93800118  STS	0x118,R24
+    025B 9508      RET
+_UART0_translate:
+  uartvalid            --> R20
+  i                    --> R10
+    025C 940E0F6F  CALL	push_gset3
+(0577)  
+(0578) }
+(0579) 
+(0580) /***************************************************************/
+(0581) unsigned char UART0_translate(void)
+(0582) {
+(0583)  int i;
+(0584)  unsigned char uartvalid;
+(0585)  
+(0586)  if (uart_received0 == 1){
+    025E 91800107  LDS	R24,0x107
+    0260 3081      CPI	R24,1
+    0261 F009      BEQ	0x0263
+    0262 C38C      RJMP	0x05EF
+(0587)  	if (uart_data0 == 0x50)
+    0263 918001B9  LDS	R24,_uart_data0
+    0265 3580      CPI	R24,0x50
+    0266 F409      BNE	0x0268
+(0588)  	   Bootloader();
+    0267 DFF0      RCALL	_Bootloader
+(0589) 	   
+(0590)  	//*(line2 + Com_Offset) = 0x43;	// if com is occurring place a C
+(0591) 	//*(line2 + Com_Offset + 1) = 0x20;	// if com is occurring place a <sp>
+(0592) 	uartvalid = 1;					// data received is valid
+    0268 E041      LDI	R20,1
+(0593) 	uart_received0 = 0;				// reset uart received flag
+    0269 2422      CLR	R2
+    026A 92200107  STS	0x107,R2
+(0594)     com_counter0 = 0;				// reset the no com counter
+    026C 2433      CLR	R3
+    026D 923001BD  STS	_com_counter0+1,R3
+    026F 922001BC  STS	_com_counter0,R2
+(0595) 	   
+(0596)  	//if ((uart_data0 & 0x01) == 1){
+(0597) 
+(0598) 	for (i=0;i<N;i++)
+    0271 24AA      CLR	R10
+    0272 24BB      CLR	R11
+(0599) 		*(line3 + i) = 0x20;			//clear line3
+    0273 E68E      LDI	R24,0x6E
+    0274 E091      LDI	R25,1
+    0275 01F5      MOVW	R30,R10
+    0276 0FE8      ADD	R30,R24
+    0277 1FF9      ADC	R31,R25
+    0278 E280      LDI	R24,0x20
+    0279 8380      STD	Z+0,R24
+    027A 01C5      MOVW	R24,R10
+    027B 9601      ADIW	R24,1
+    027C 015C      MOVW	R10,R24
+    027D 3181      CPI	R24,0x11
+    027E E0E0      LDI	R30,0
+    027F 079E      CPC	R25,R30
+    0280 F394      BLT	0x0273
+(0600) 
+(0601) 		PCM = 1;  	   					//in preparation for changing data
+    0281 E081      LDI	R24,1
+    0282 93800116  STS	0x116,R24
+(0602) 		
+(0603) 	switch(uart_data0 & 0x70){
+    0284 916001B9  LDS	R22,_uart_data0
+    0286 2777      CLR	R23
+    0287 7760      ANDI	R22,0x70
+    0288 7070      ANDI	R23,0
+    0289 3460      CPI	R22,0x40
+    028A E0E0      LDI	R30,0
+    028B 077E      CPC	R23,R30
+    028C F409      BNE	0x028E
+    028D C03D      RJMP	0x02CB
+    028E E480      LDI	R24,0x40
+    028F E090      LDI	R25,0
+    0290 1786      CP	R24,R22
+    0291 0797      CPC	R25,R23
+    0292 F024      BLT	0x0297
+    0293 3060      CPI	R22,0
+    0294 0767      CPC	R22,R23
+    0295 F081      BEQ	0x02A6
+    0296 C066      RJMP	0x02FD
+    0297 3560      CPI	R22,0x50
+    0298 E0E0      LDI	R30,0
+    0299 077E      CPC	R23,R30
+    029A F409      BNE	0x029C
+    029B C048      RJMP	0x02E4
+    029C 3560      CPI	R22,0x50
+    029D E0E0      LDI	R30,0
+    029E 077E      CPC	R23,R30
+    029F F40C      BGE	0x02A1
+    02A0 C05C      RJMP	0x02FD
+    02A1 3660      CPI	R22,0x60
+    02A2 E0E0      LDI	R30,0
+    02A3 077E      CPC	R23,R30
+    02A4 F069      BEQ	0x02B2
+    02A5 C057      RJMP	0x02FD
+(0604) 	   case 0:			 
+(0605) 	   	  *(line3 + 4) = 0x44; //D
+    02A6 E484      LDI	R24,0x44
+    02A7 93800172  STS	0x172,R24
+(0606) 		  *(line3 + 5) = 0x44; //D
+    02A9 93800173  STS	0x173,R24
+(0607) 		  dolbydigital = 1;	   //in dolby digital mode
+    02AB E081      LDI	R24,1
+    02AC 938001A7  STS	_dolbydigital,R24
+(0608) 		  dolbye = 0;  	 	   //not in dolby e mode
+    02AE 2422      CLR	R2
+    02AF 922001A6  STS	_dolbye,R2
+(0609) 		  break;
+    02B1 C0A8      RJMP	0x035A
+(0610) 	   case 0x60:
+(0611) 		  *(line3 + 1) = 0x44; //D
+    02B2 E484      LDI	R24,0x44
+    02B3 9380016F  STS	0x16F,R24
+(0612) 		  *(line3 + 2) = 0x4F; //O
+    02B5 E48F      LDI	R24,0x4F
+    02B6 93800170  STS	0x170,R24
+(0613) 		  *(line3 + 3) = 0x4C; //L
+    02B8 E48C      LDI	R24,0x4C
+    02B9 93800171  STS	0x171,R24
+(0614) 		  *(line3 + 4) = 0x42; //B
+    02BB E482      LDI	R24,0x42
+    02BC 93800172  STS	0x172,R24
+(0615) 		  *(line3 + 5) = 0x59; //Y
+    02BE E589      LDI	R24,0x59
+    02BF 93800173  STS	0x173,R24
+(0616) 		  *(line3 + 7) = 0x45; //E
+    02C1 E485      LDI	R24,0x45
+    02C2 93800175  STS	0x175,R24
+(0617) 		  dolbydigital = 0;	   //not in dolby digital mode
+    02C4 2422      CLR	R2
+    02C5 922001A7  STS	_dolbydigital,R2
+(0618) 		  dolbye = 1;  	 	   //in dolby e mode
+    02C7 E081      LDI	R24,1
+    02C8 938001A6  STS	_dolbye,R24
+(0619) 		  break;
+    02CA C08F      RJMP	0x035A
+(0620) 	   case 0x40:
+(0621) 		  *(line3 + 1) = 0x44; //D
+    02CB E484      LDI	R24,0x44
+    02CC 9380016F  STS	0x16F,R24
+(0622) 		  *(line3 + 2) = 0x4F; //O
+    02CE E48F      LDI	R24,0x4F
+    02CF 93800170  STS	0x170,R24
+(0623) 		  *(line3 + 3) = 0x4C; //L
+    02D1 E48C      LDI	R24,0x4C
+    02D2 93800171  STS	0x171,R24
+(0624) 		  *(line3 + 4) = 0x42; //B
+    02D4 E482      LDI	R24,0x42
+    02D5 93800172  STS	0x172,R24
+(0625) 		  *(line3 + 5) = 0x59; //Y
+    02D7 E589      LDI	R24,0x59
+    02D8 93800173  STS	0x173,R24
+(0626) 		  *(line3 + 7) = 0x45; //E
+    02DA E485      LDI	R24,0x45
+    02DB 93800175  STS	0x175,R24
+(0627) 		  dolbydigital = 0;	   //not in dolby digital mode
+    02DD 2422      CLR	R2
+    02DE 922001A7  STS	_dolbydigital,R2
+(0628) 		  dolbye = 1;  	 	   //in dolby e mode
+    02E0 E081      LDI	R24,1
+    02E1 938001A6  STS	_dolbye,R24
+(0629) 		  break;
+    02E3 C076      RJMP	0x035A
+(0630) 		case 0x50:
+(0631) 		  *(line3 + 1) = 0x44; //D
+    02E4 E484      LDI	R24,0x44
+    02E5 9380016F  STS	0x16F,R24
+(0632) 		  *(line3 + 2) = 0x4F; //O
+    02E7 E48F      LDI	R24,0x4F
+    02E8 93800170  STS	0x170,R24
+(0633) 		  *(line3 + 3) = 0x4C; //L
+    02EA E48C      LDI	R24,0x4C
+    02EB 93800171  STS	0x171,R24
+(0634) 		  *(line3 + 4) = 0x42; //B
+    02ED E482      LDI	R24,0x42
+    02EE 93800172  STS	0x172,R24
+(0635) 		  *(line3 + 5) = 0x59; //Y
+    02F0 E589      LDI	R24,0x59
+    02F1 93800173  STS	0x173,R24
+(0636) 		  *(line3 + 7) = 0x45; //E
+    02F3 E485      LDI	R24,0x45
+    02F4 93800175  STS	0x175,R24
+(0637) 		  dolbydigital = 0;	   //in dolby digital mode
+    02F6 2422      CLR	R2
+    02F7 922001A7  STS	_dolbydigital,R2
+(0638) 		  dolbye = 1;  	 	   //not in dolby e mode
+    02F9 E081      LDI	R24,1
+    02FA 938001A6  STS	_dolbye,R24
+(0639) 		  break;
+    02FC C05D      RJMP	0x035A
+(0640) 		default:
+(0641) 		  if ((uart_data0 & 0x01) == 0){
+    02FD 902001B9  LDS	R2,_uart_data0
+    02FF FC20      SBRC	R2,0
+    0300 C032      RJMP	0x0333
+(0642) 		   	   *(line3 + 4) = 0x4E; //N
+    0301 E48E      LDI	R24,0x4E
+    0302 93800172  STS	0x172,R24
+(0643) 		  	   *(line3 + 5) = 0x4F; //O
+    0304 E48F      LDI	R24,0x4F
+    0305 93800173  STS	0x173,R24
+(0644) 		  	   *(line3 + 7) = 0x4C; //L
+    0307 E48C      LDI	R24,0x4C
+    0308 93800175  STS	0x175,R24
+(0645) 		  	   *(line3 + 8) = 0x4F; //O
+    030A E48F      LDI	R24,0x4F
+    030B 93800176  STS	0x176,R24
+(0646) 		  	   *(line3 + 9) = 0x43; //C
+    030D E483      LDI	R24,0x43
+    030E 93800177  STS	0x177,R24
+(0647) 			   *(line3 + 10) = 0x4B; //K
+    0310 E48B      LDI	R24,0x4B
+    0311 93800178  STS	0x178,R24
+(0648) 		  	   
+(0649) 			   if (dolbydigital || dolbye || (!NO_LOCK))	  //only refresh display if new data
+    0313 902001A7  LDS	R2,_dolbydigital
+    0315 2022      TST	R2
+    0316 F441      BNE	0x031F
+    0317 902001A6  LDS	R2,_dolbye
+    0319 2022      TST	R2
+    031A F421      BNE	0x031F
+    031B 90200117  LDS	R2,0x117
+    031D 2022      TST	R2
+    031E F429      BNE	0x0324
+(0650) 		  	   	  OPTREX_lcd_display(line3,line2); //display PCM
+    031F E42C      LDI	R18,0x4C
+    0320 E031      LDI	R19,1
+    0321 E60E      LDI	R16,0x6E
+    0322 E011      LDI	R17,1
+    0323 DE9E      RCALL	_OPTREX_lcd_display
+(0651) 
+(0652) 			   dolbydigital = 0;	   			   //not in dolby digital mode
+    0324 2422      CLR	R2
+    0325 922001A7  STS	_dolbydigital,R2
+(0653) 		  	   dolbye = 0;  	 	   			   //not in dolby e mode
+    0327 922001A6  STS	_dolbye,R2
+(0654) 		  	   dolbydigital_display = 0;		   //not displaying DD 3/2L mode
+    0329 922001A5  STS	_dolbydigital_display,R2
+(0655) 		  	   dolbye_display = 0;	   			   //not displaying dolby e
+    032B 922001A4  STS	_dolbye_display,R2
+(0656) 		  	   PCM = 0;	 	  					   //used for updating DOLBY screens once locked after
+    032D 92200116  STS	0x116,R2
+(0657) 			   NO_LOCK = 1;						   //in NO LOCK status
+    032F E081      LDI	R24,1
+    0330 93800117  STS	0x117,R24
+(0658) 			   }
+    0332 C027      RJMP	0x035A
+(0659) 		  else{
+(0660) 		  	   *(line3 + 7) = 0x50; //P
+    0333 E580      LDI	R24,0x50
+    0334 93800175  STS	0x175,R24
+(0661) 		  	   *(line3 + 8) = 0x43; //C
+    0336 E483      LDI	R24,0x43
+    0337 93800176  STS	0x176,R24
+(0662) 		  	   *(line3 + 9) = 0x4D; //M
+    0339 E48D      LDI	R24,0x4D
+    033A 93800177  STS	0x177,R24
+(0663) 	   	 
+(0664) 		   	   if (dolbydigital || dolbye || NO_LOCK)	  //only refresh display if new data
+    033C 902001A7  LDS	R2,_dolbydigital
+    033E 2022      TST	R2
+    033F F441      BNE	0x0348
+    0340 902001A6  LDS	R2,_dolbye
+    0342 2022      TST	R2
+    0343 F421      BNE	0x0348
+    0344 90200117  LDS	R2,0x117
+    0346 2022      TST	R2
+    0347 F029      BEQ	0x034D
+(0665) 		  	   	  OPTREX_lcd_display(line3,line2); //display PCM
+    0348 E42C      LDI	R18,0x4C
+    0349 E031      LDI	R19,1
+    034A E60E      LDI	R16,0x6E
+    034B E011      LDI	R17,1
+    034C DE75      RCALL	_OPTREX_lcd_display
+(0666) 
+(0667) 		  		dolbydigital = 0;	   //not in dolby digital mode
+    034D 2422      CLR	R2
+    034E 922001A7  STS	_dolbydigital,R2
+(0668) 		  		dolbye = 0;  	 	   //not in dolby e mode
+    0350 922001A6  STS	_dolbye,R2
+(0669) 		  		dolbydigital_display = 0;	//not displaying DD 3/2L mode
+    0352 922001A5  STS	_dolbydigital_display,R2
+(0670) 		  		dolbye_display = 0;	   	//not displaying dolby e
+    0354 922001A4  STS	_dolbye_display,R2
+(0671) 		  		PCM = 0;		   			//now in PCM status
+    0356 92200116  STS	0x116,R2
+(0672) 				NO_LOCK = 0;	   			//was previously in no lock status
+    0358 92200117  STS	0x117,R2
+(0673) 				}
+(0674) 			}	
+(0675) 	switch(uart_data0 & 0x0E){
+    035A 916001B9  LDS	R22,_uart_data0
+    035C 2777      CLR	R23
+    035D 706E      ANDI	R22,0xE
+    035E 7070      ANDI	R23,0
+    035F 3060      CPI	R22,0
+    0360 0767      CPC	R22,R23
+    0361 F0F9      BEQ	0x0381
+    0362 3062      CPI	R22,2
+    0363 E0E0      LDI	R30,0
+    0364 077E      CPC	R23,R30
+    0365 F409      BNE	0x0367
+    0366 C067      RJMP	0x03CE
+    0367 3064      CPI	R22,4
+    0368 E0E0      LDI	R30,0
+    0369 077E      CPC	R23,R30
+    036A F409      BNE	0x036C
+    036B C0B2      RJMP	0x041E
+    036C 3066      CPI	R22,6
+    036D E0E0      LDI	R30,0
+    036E 077E      CPC	R23,R30
+    036F F409      BNE	0x0371
+    0370 C103      RJMP	0x0474
+    0371 3068      CPI	R22,0x8
+    0372 E0E0      LDI	R30,0
+    0373 077E      CPC	R23,R30
+    0374 F409      BNE	0x0376
+    0375 C148      RJMP	0x04BE
+    0376 306A      CPI	R22,0xA
+    0377 E0E0      LDI	R30,0
+    0378 077E      CPC	R23,R30
+    0379 F409      BNE	0x037B
+    037A C18D      RJMP	0x0508
+    037B 306C      CPI	R22,0xC
+    037C E0E0      LDI	R30,0
+    037D 077E      CPC	R23,R30
+    037E F409      BNE	0x0380
+    037F C1D2      RJMP	0x0552
+    0380 C21B      RJMP	0x059C
+(0676) 	   	case 0:			 
+(0677) 	   	  if (dolbydigital && PCM){
+    0381 902001A7  LDS	R2,_dolbydigital
+    0383 2022      TST	R2
+    0384 F111      BEQ	0x03A7
+    0385 90200116  LDS	R2,0x116
+    0387 2022      TST	R2
+    0388 F0F1      BEQ	0x03A7
+(0678) 		  	 *(line3 + 7) = 0x33; //3
+    0389 E383      LDI	R24,0x33
+    038A 93800175  STS	0x175,R24
+(0679) 		  	 *(line3 + 8) = 0x2F; ///
+    038C E28F      LDI	R24,0x2F
+    038D 93800176  STS	0x176,R24
+(0680) 			 *(line3 + 9) = 0x32; //2
+    038F E382      LDI	R24,0x32
+    0390 93800177  STS	0x177,R24
+(0681) 		  	 *(line3 + 10) = 0x4C; //L
+    0392 E48C      LDI	R24,0x4C
+    0393 93800178  STS	0x178,R24
+(0682) 			 NO_LOCK = 0;	   			//was previously in no lock status
+    0395 2422      CLR	R2
+    0396 92200117  STS	0x117,R2
+(0683) 			 if (dolbydigital_display != 1){  //only refresh display if new data
+    0398 918001A5  LDS	R24,_dolbydigital_display
+    039A 3081      CPI	R24,1
+    039B F059      BEQ	0x03A7
+(0684) 			  	OPTREX_lcd_display(line3,line2);
+    039C E42C      LDI	R18,0x4C
+    039D E031      LDI	R19,1
+    039E E60E      LDI	R16,0x6E
+    039F E011      LDI	R17,1
+    03A0 DE21      RCALL	_OPTREX_lcd_display
+(0685) 		  		dolbydigital_display = 1;		//display DD 3/2L mode
+    03A1 E081      LDI	R24,1
+    03A2 938001A5  STS	_dolbydigital_display,R24
+(0686) 				dolbye_display = 0;	   			//not displaying dolby e
+    03A4 2422      CLR	R2
+    03A5 922001A4  STS	_dolbye_display,R2
+(0687) 				}
+(0688) 			 }
+(0689) 		  if (dolbye && PCM){
+    03A7 902001A6  LDS	R2,_dolbye
+    03A9 2022      TST	R2
+    03AA F409      BNE	0x03AC
+    03AB C244      RJMP	0x05F0
+    03AC 90200116  LDS	R2,0x116
+    03AE 2022      TST	R2
+    03AF F409      BNE	0x03B1
+    03B0 C23F      RJMP	0x05F0
+(0690) 		  	 *(line3 + 11) = 0x35; //5
+    03B1 E385      LDI	R24,0x35
+    03B2 93800179  STS	0x179,R24
+(0691) 		  	 *(line3 + 12) = 0x2E; //.
+    03B4 E28E      LDI	R24,0x2E
+    03B5 9380017A  STS	0x17A,R24
+(0692) 			 *(line3 + 13) = 0x31; //1
+    03B7 E381      LDI	R24,0x31
+    03B8 9380017B  STS	0x17B,R24
+(0693) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    03BA 2422      CLR	R2
+    03BB 92200117  STS	0x117,R2
+(0694) 			 if (dolbye_display != 1){			//only refresh display if new data
+    03BD 918001A4  LDS	R24,_dolbye_display
+    03BF 3081      CPI	R24,1
+    03C0 F409      BNE	0x03C2
+    03C1 C22E      RJMP	0x05F0
+(0695) 			  	OPTREX_lcd_display(line3,line2);
+    03C2 E42C      LDI	R18,0x4C
+    03C3 E031      LDI	R19,1
+    03C4 E60E      LDI	R16,0x6E
+    03C5 E011      LDI	R17,1
+    03C6 DDFB      RCALL	_OPTREX_lcd_display
+(0696) 		  		dolbye_display = 1;				//display dolby e 5.1
+    03C7 E081      LDI	R24,1
+    03C8 938001A4  STS	_dolbye_display,R24
+(0697) 				dolbydigital_display = 0;		//not displaying DD
+    03CA 2422      CLR	R2
+    03CB 922001A5  STS	_dolbydigital_display,R2
+(0698) 				}
+(0699) 			}
+(0700) 		  break;
+    03CD C222      RJMP	0x05F0
+(0701) 	    case 0x02:
+(0702) 		  if (dolbydigital && PCM){
+    03CE 902001A7  LDS	R2,_dolbydigital
+    03D0 2022      TST	R2
+    03D1 F0F9      BEQ	0x03F1
+    03D2 90200116  LDS	R2,0x116
+    03D4 2022      TST	R2
+    03D5 F0D9      BEQ	0x03F1
+(0703) 		  	 *(line3 + 7) = 0x33; //3
+    03D6 E383      LDI	R24,0x33
+    03D7 93800175  STS	0x175,R24
+(0704) 		  	 *(line3 + 8) = 0x2F; ///
+    03D9 E28F      LDI	R24,0x2F
+    03DA 93800176  STS	0x176,R24
+(0705) 			 *(line3 + 9) = 0x32; //2
+    03DC E382      LDI	R24,0x32
+    03DD 93800177  STS	0x177,R24
+(0706) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    03DF 2422      CLR	R2
+    03E0 92200117  STS	0x117,R2
+(0707) 			 if (dolbydigital_display != 2){	//only refresh display if new data
+    03E2 918001A5  LDS	R24,_dolbydigital_display
+    03E4 3082      CPI	R24,2
+    03E5 F059      BEQ	0x03F1
+(0708) 			 	OPTREX_lcd_display(line3,line2);
+    03E6 E42C      LDI	R18,0x4C
+    03E7 E031      LDI	R19,1
+    03E8 E60E      LDI	R16,0x6E
+    03E9 E011      LDI	R17,1
+    03EA DDD7      RCALL	_OPTREX_lcd_display
+(0709) 		  		dolbydigital_display = 2;		//display DD 3/2 mode
+    03EB E082      LDI	R24,2
+    03EC 938001A5  STS	_dolbydigital_display,R24
+(0710) 				dolbye_display = 0;	   			//not displaying dolby e
+    03EE 2422      CLR	R2
+    03EF 922001A4  STS	_dolbye_display,R2
+(0711) 				}
+(0712) 			 }
+(0713) 		  if (dolbye && PCM){
+    03F1 902001A6  LDS	R2,_dolbye
+    03F3 2022      TST	R2
+    03F4 F409      BNE	0x03F6
+    03F5 C1FA      RJMP	0x05F0
+    03F6 90200116  LDS	R2,0x116
+    03F8 2022      TST	R2
+    03F9 F409      BNE	0x03FB
+    03FA C1F5      RJMP	0x05F0
+(0714) 		  	 *(line3 + 9) = 0x35; //5
+    03FB E385      LDI	R24,0x35
+    03FC 93800177  STS	0x177,R24
+(0715) 		  	 *(line3 + 10) = 0x2E; //.
+    03FE E28E      LDI	R24,0x2E
+    03FF 93800178  STS	0x178,R24
+(0716) 			 *(line3 + 11) = 0x31; //1
+    0401 E381      LDI	R24,0x31
+    0402 93800179  STS	0x179,R24
+(0717) 		  	 *(line3 + 12) = 0x2B; //+
+    0404 E28B      LDI	R24,0x2B
+    0405 9380017A  STS	0x17A,R24
+(0718) 			 *(line3 + 13) = 0x32; //2
+    0407 E382      LDI	R24,0x32
+    0408 9380017B  STS	0x17B,R24
+(0719) 			 NO_LOCK = 0;	   			//was previously in no lock status
+    040A 2422      CLR	R2
+    040B 92200117  STS	0x117,R2
+(0720) 			 if (dolbye_display != 2){			//only refresh display if new data
+    040D 918001A4  LDS	R24,_dolbye_display
+    040F 3082      CPI	R24,2
+    0410 F409      BNE	0x0412
+    0411 C1DE      RJMP	0x05F0
+(0721) 			  	OPTREX_lcd_display(line3,line2);
+    0412 E42C      LDI	R18,0x4C
+    0413 E031      LDI	R19,1
+    0414 E60E      LDI	R16,0x6E
+    0415 E011      LDI	R17,1
+    0416 DDAB      RCALL	_OPTREX_lcd_display
+(0722) 		  		dolbye_display = 2;				//display dolby e 5.1+2
+    0417 E082      LDI	R24,2
+    0418 938001A4  STS	_dolbye_display,R24
+(0723) 				dolbydigital_display = 0;		//not displaying DD
+    041A 2422      CLR	R2
+    041B 922001A5  STS	_dolbydigital_display,R2
+(0724) 				}
+(0725) 			}
+(0726) 		  break;
+    041D C1D2      RJMP	0x05F0
+(0727) 		case 0x04:
+(0728) 		  if (dolbydigital && PCM){
+    041E 902001A7  LDS	R2,_dolbydigital
+    0420 2022      TST	R2
+    0421 F0F9      BEQ	0x0441
+    0422 90200116  LDS	R2,0x116
+    0424 2022      TST	R2
+    0425 F0D9      BEQ	0x0441
+(0729) 		  	 *(line3 + 7) = 0x33; //3
+    0426 E383      LDI	R24,0x33
+    0427 93800175  STS	0x175,R24
+(0730) 		  	 *(line3 + 8) = 0x2F; ///
+    0429 E28F      LDI	R24,0x2F
+    042A 93800176  STS	0x176,R24
+(0731) 			 *(line3 + 9) = 0x31; //1
+    042C E381      LDI	R24,0x31
+    042D 93800177  STS	0x177,R24
+(0732) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    042F 2422      CLR	R2
+    0430 92200117  STS	0x117,R2
+(0733) 			 if (dolbydigital_display != 3){	//only refresh display if new data
+    0432 918001A5  LDS	R24,_dolbydigital_display
+    0434 3083      CPI	R24,3
+    0435 F059      BEQ	0x0441
+(0734) 			  	OPTREX_lcd_display(line3,line2);
+    0436 E42C      LDI	R18,0x4C
+    0437 E031      LDI	R19,1
+    0438 E60E      LDI	R16,0x6E
+    0439 E011      LDI	R17,1
+    043A DD87      RCALL	_OPTREX_lcd_display
+(0735) 		  		dolbydigital_display = 3;		//display DD 3/1 mode
+    043B E083      LDI	R24,3
+    043C 938001A5  STS	_dolbydigital_display,R24
+(0736) 				dolbye_display = 0;	   			//not displaying dolby e
+    043E 2422      CLR	R2
+    043F 922001A4  STS	_dolbye_display,R2
+(0737) 				}
+(0738) 			 }
+(0739) 		  if (dolbye && PCM){
+    0441 902001A6  LDS	R2,_dolbye
+    0443 2022      TST	R2
+    0444 F409      BNE	0x0446
+    0445 C1AA      RJMP	0x05F0
+    0446 90200116  LDS	R2,0x116
+    0448 2022      TST	R2
+    0449 F409      BNE	0x044B
+    044A C1A5      RJMP	0x05F0
+(0740) 		  	 *(line3 + 9) = 0x35; //5
+    044B E385      LDI	R24,0x35
+    044C 93800177  STS	0x177,R24
+(0741) 		  	 *(line3 + 10) = 0x2E; //.
+    044E E28E      LDI	R24,0x2E
+    044F 93800178  STS	0x178,R24
+(0742) 			 *(line3 + 11) = 0x31; //1
+    0451 E381      LDI	R24,0x31
+    0452 93800179  STS	0x179,R24
+(0743) 		  	 *(line3 + 12) = 0x2B; //+
+    0454 E28B      LDI	R24,0x2B
+    0455 9380017A  STS	0x17A,R24
+(0744) 			 *(line3 + 13) = 0x31; //1
+    0457 E381      LDI	R24,0x31
+    0458 9380017B  STS	0x17B,R24
+(0745) 			 *(line3 + 14) = 0x2B; //+
+    045A E28B      LDI	R24,0x2B
+    045B 9380017C  STS	0x17C,R24
+(0746) 			 *(line3 + 15) = 0x31; //1
+    045D E381      LDI	R24,0x31
+    045E 9380017D  STS	0x17D,R24
+(0747) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    0460 2422      CLR	R2
+    0461 92200117  STS	0x117,R2
+(0748) 			 if (dolbye_display != 3){			//only refresh display if new data
+    0463 918001A4  LDS	R24,_dolbye_display
+    0465 3083      CPI	R24,3
+    0466 F409      BNE	0x0468
+    0467 C188      RJMP	0x05F0
+(0749) 			  	OPTREX_lcd_display(line3,line2);
+    0468 E42C      LDI	R18,0x4C
+    0469 E031      LDI	R19,1
+    046A E60E      LDI	R16,0x6E
+    046B E011      LDI	R17,1
+    046C DD55      RCALL	_OPTREX_lcd_display
+(0750) 		  		dolbye_display = 3;				//display dolby e 5.1+1+1
+    046D E083      LDI	R24,3
+    046E 938001A4  STS	_dolbye_display,R24
+(0751) 				dolbydigital_display = 0;		//not displaying DD
+    0470 2422      CLR	R2
+    0471 922001A5  STS	_dolbydigital_display,R2
+(0752) 				}
+(0753) 			}
+(0754) 		  break;
+    0473 C17C      RJMP	0x05F0
+(0755) 		case 0x06:			 
+(0756) 	   	  if (dolbydigital && PCM){
+    0474 902001A7  LDS	R2,_dolbydigital
+    0476 2022      TST	R2
+    0477 F0F9      BEQ	0x0497
+    0478 90200116  LDS	R2,0x116
+    047A 2022      TST	R2
+    047B F0D9      BEQ	0x0497
+(0757) 		  	 *(line3 + 7) = 0x32; //2
+    047C E382      LDI	R24,0x32
+    047D 93800175  STS	0x175,R24
+(0758) 		  	 *(line3 + 8) = 0x2F; ///
+    047F E28F      LDI	R24,0x2F
+    0480 93800176  STS	0x176,R24
+(0759) 			 *(line3 + 9) = 0x30; //0
+    0482 E380      LDI	R24,0x30
+    0483 93800177  STS	0x177,R24
+(0760) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    0485 2422      CLR	R2
+    0486 92200117  STS	0x117,R2
+(0761) 			 if (dolbydigital_display != 4){  //only refresh display if new data
+    0488 918001A5  LDS	R24,_dolbydigital_display
+    048A 3084      CPI	R24,4
+    048B F059      BEQ	0x0497
+(0762) 			  	OPTREX_lcd_display(line3,line2);
+    048C E42C      LDI	R18,0x4C
+    048D E031      LDI	R19,1
+    048E E60E      LDI	R16,0x6E
+    048F E011      LDI	R17,1
+    0490 DD31      RCALL	_OPTREX_lcd_display
+(0763) 		  		dolbydigital_display = 4;		//display DD 2/0 mode
+    0491 E084      LDI	R24,4
+    0492 938001A5  STS	_dolbydigital_display,R24
+(0764) 				dolbye_display = 0;	   			//not displaying dolby e
+    0494 2422      CLR	R2
+    0495 922001A4  STS	_dolbye_display,R2
+(0765) 				}
+(0766) 			 }
+(0767) 		  if (dolbye && PCM){
+    0497 902001A6  LDS	R2,_dolbye
+    0499 2022      TST	R2
+    049A F409      BNE	0x049C
+    049B C154      RJMP	0x05F0
+    049C 90200116  LDS	R2,0x116
+    049E 2022      TST	R2
+    049F F409      BNE	0x04A1
+    04A0 C14F      RJMP	0x05F0
+(0768) 		  	 *(line3 + 11) = 0x34; //4
+    04A1 E384      LDI	R24,0x34
+    04A2 93800179  STS	0x179,R24
+(0769) 			 *(line3 + 12) = 0x78; //x
+    04A4 E788      LDI	R24,0x78
+    04A5 9380017A  STS	0x17A,R24
+(0770) 		  	 *(line3 + 13) = 0x32; //2
+    04A7 E382      LDI	R24,0x32
+    04A8 9380017B  STS	0x17B,R24
+(0771) 			 NO_LOCK = 0;	   			//was previously in no lock status
+    04AA 2422      CLR	R2
+    04AB 92200117  STS	0x117,R2
+(0772) 			 if (dolbye_display != 4){			//only refresh display if new data
+    04AD 918001A4  LDS	R24,_dolbye_display
+    04AF 3084      CPI	R24,4
+    04B0 F409      BNE	0x04B2
+    04B1 C13E      RJMP	0x05F0
+(0773) 			  	OPTREX_lcd_display(line3,line2);
+    04B2 E42C      LDI	R18,0x4C
+    04B3 E031      LDI	R19,1
+    04B4 E60E      LDI	R16,0x6E
+    04B5 E011      LDI	R17,1
+    04B6 DD0B      RCALL	_OPTREX_lcd_display
+(0774) 		  		dolbye_display = 4;				//display dolby e 2+2+2+2
+    04B7 E084      LDI	R24,4
+    04B8 938001A4  STS	_dolbye_display,R24
+(0775) 				dolbydigital_display = 0;		//not displaying DD
+    04BA 2422      CLR	R2
+    04BB 922001A5  STS	_dolbydigital_display,R2
+(0776) 				}
+(0777) 			}
+(0778) 		  break;
+    04BD C132      RJMP	0x05F0
+(0779) 	    case 0x08:
+(0780) 		  if (dolbydigital && PCM){
+    04BE 902001A7  LDS	R2,_dolbydigital
+    04C0 2022      TST	R2
+    04C1 F0F9      BEQ	0x04E1
+    04C2 90200116  LDS	R2,0x116
+    04C4 2022      TST	R2
+    04C5 F0D9      BEQ	0x04E1
+(0781) 		  	 *(line3 + 7) = 0x32; //2
+    04C6 E382      LDI	R24,0x32
+    04C7 93800175  STS	0x175,R24
+(0782) 		  	 *(line3 + 8) = 0x2F; ///
+    04C9 E28F      LDI	R24,0x2F
+    04CA 93800176  STS	0x176,R24
+(0783) 			 *(line3 + 9) = 0x30; //0
+    04CC E380      LDI	R24,0x30
+    04CD 93800177  STS	0x177,R24
+(0784) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    04CF 2422      CLR	R2
+    04D0 92200117  STS	0x117,R2
+(0785) 			 if (dolbydigital_display != 5){	//only refresh display if new data
+    04D2 918001A5  LDS	R24,_dolbydigital_display
+    04D4 3085      CPI	R24,5
+    04D5 F059      BEQ	0x04E1
+(0786) 			 	OPTREX_lcd_display(line3,line2);
+    04D6 E42C      LDI	R18,0x4C
+    04D7 E031      LDI	R19,1
+    04D8 E60E      LDI	R16,0x6E
+    04D9 E011      LDI	R17,1
+    04DA DCE7      RCALL	_OPTREX_lcd_display
+(0787) 		  		dolbydigital_display = 5;		//display DD 2/0 mode
+    04DB E085      LDI	R24,5
+    04DC 938001A5  STS	_dolbydigital_display,R24
+(0788) 				dolbye_display = 0;	   			//not displaying dolby e
+    04DE 2422      CLR	R2
+    04DF 922001A4  STS	_dolbye_display,R2
+(0789) 				}
+(0790) 			 }
+(0791) 		  if (dolbye && PCM){
+    04E1 902001A6  LDS	R2,_dolbye
+    04E3 2022      TST	R2
+    04E4 F409      BNE	0x04E6
+    04E5 C10A      RJMP	0x05F0
+    04E6 90200116  LDS	R2,0x116
+    04E8 2022      TST	R2
+    04E9 F409      BNE	0x04EB
+    04EA C105      RJMP	0x05F0
+(0792) 		  	 *(line3 + 11) = 0x33; //3
+    04EB E383      LDI	R24,0x33
+    04EC 93800179  STS	0x179,R24
+(0793) 			 *(line3 + 12) = 0x78; //x
+    04EE E788      LDI	R24,0x78
+    04EF 9380017A  STS	0x17A,R24
+(0794) 		  	 *(line3 + 13) = 0x32; //2
+    04F1 E382      LDI	R24,0x32
+    04F2 9380017B  STS	0x17B,R24
+(0795) 			 NO_LOCK = 0;	   			//was previously in no lock status
+    04F4 2422      CLR	R2
+    04F5 92200117  STS	0x117,R2
+(0796) 			 if (dolbye_display != 5){			//only refresh display if new data
+    04F7 918001A4  LDS	R24,_dolbye_display
+    04F9 3085      CPI	R24,5
+    04FA F409      BNE	0x04FC
+    04FB C0F4      RJMP	0x05F0
+(0797) 			  	OPTREX_lcd_display(line3,line2);
+    04FC E42C      LDI	R18,0x4C
+    04FD E031      LDI	R19,1
+    04FE E60E      LDI	R16,0x6E
+    04FF E011      LDI	R17,1
+    0500 DCC1      RCALL	_OPTREX_lcd_display
+(0798) 		  		dolbye_display = 5;				//display dolby e 3x2
+    0501 E085      LDI	R24,5
+    0502 938001A4  STS	_dolbye_display,R24
+(0799) 				dolbydigital_display = 0;		//not displaying DD
+    0504 2422      CLR	R2
+    0505 922001A5  STS	_dolbydigital_display,R2
+(0800) 				}
+(0801) 			}
+(0802) 		  break;
+    0507 C0E8      RJMP	0x05F0
+(0803) 		case 0x0A:
+(0804) 		  if (dolbydigital && PCM){
+    0508 902001A7  LDS	R2,_dolbydigital
+    050A 2022      TST	R2
+    050B F0F9      BEQ	0x052B
+    050C 90200116  LDS	R2,0x116
+    050E 2022      TST	R2
+    050F F0D9      BEQ	0x052B
+(0805) 		  	 *(line3 + 7) = 0x31; //1
+    0510 E381      LDI	R24,0x31
+    0511 93800175  STS	0x175,R24
+(0806) 		  	 *(line3 + 8) = 0x2B; //+
+    0513 E28B      LDI	R24,0x2B
+    0514 93800176  STS	0x176,R24
+(0807) 			 *(line3 + 9) = 0x31; //1
+    0516 E381      LDI	R24,0x31
+    0517 93800177  STS	0x177,R24
+(0808) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    0519 2422      CLR	R2
+    051A 92200117  STS	0x117,R2
+(0809) 			 if (dolbydigital_display != 6){	//only refresh display if new data
+    051C 918001A5  LDS	R24,_dolbydigital_display
+    051E 3086      CPI	R24,6
+    051F F059      BEQ	0x052B
+(0810) 			  	OPTREX_lcd_display(line3,line2);
+    0520 E42C      LDI	R18,0x4C
+    0521 E031      LDI	R19,1
+    0522 E60E      LDI	R16,0x6E
+    0523 E011      LDI	R17,1
+    0524 DC9D      RCALL	_OPTREX_lcd_display
+(0811) 		  		dolbydigital_display = 6;		//display DD 1+1 mode
+    0525 E086      LDI	R24,6
+    0526 938001A5  STS	_dolbydigital_display,R24
+(0812) 				dolbye_display = 0;	   			//not displaying dolby e
+    0528 2422      CLR	R2
+    0529 922001A4  STS	_dolbye_display,R2
+(0813) 				}
+(0814) 			 }
+(0815) 		  if (dolbye && PCM){
+    052B 902001A6  LDS	R2,_dolbye
+    052D 2022      TST	R2
+    052E F409      BNE	0x0530
+    052F C0C0      RJMP	0x05F0
+    0530 90200116  LDS	R2,0x116
+    0532 2022      TST	R2
+    0533 F409      BNE	0x0535
+    0534 C0BB      RJMP	0x05F0
+(0816) 		  	 *(line3 + 11) = 0x38; //8
+    0535 E388      LDI	R24,0x38
+    0536 93800179  STS	0x179,R24
+(0817) 		  	 *(line3 + 12) = 0x78; //x
+    0538 E788      LDI	R24,0x78
+    0539 9380017A  STS	0x17A,R24
+(0818) 			 *(line3 + 13) = 0x31; //1
+    053B E381      LDI	R24,0x31
+    053C 9380017B  STS	0x17B,R24
+(0819) 			 NO_LOCK = 0;	   			//was previously in no lock status
+    053E 2422      CLR	R2
+    053F 92200117  STS	0x117,R2
+(0820) 			 if (dolbye_display != 6){			//only refresh display if new data
+    0541 918001A4  LDS	R24,_dolbye_display
+    0543 3086      CPI	R24,6
+    0544 F409      BNE	0x0546
+    0545 C0AA      RJMP	0x05F0
+(0821) 			  	OPTREX_lcd_display(line3,line2);
+    0546 E42C      LDI	R18,0x4C
+    0547 E031      LDI	R19,1
+    0548 E60E      LDI	R16,0x6E
+    0549 E011      LDI	R17,1
+    054A DC77      RCALL	_OPTREX_lcd_display
+(0822) 		  		dolbye_display = 6;				//display dolby e 8x1
+    054B E086      LDI	R24,6
+    054C 938001A4  STS	_dolbye_display,R24
+(0823) 				dolbydigital_display = 0;		//not displaying DD
+    054E 2422      CLR	R2
+    054F 922001A5  STS	_dolbydigital_display,R2
+(0824) 				}
+(0825) 			}
+(0826) 		  break;
+    0551 C09E      RJMP	0x05F0
+(0827) 		case 0x0C:
+(0828) 		  if (dolbydigital && PCM){
+    0552 902001A7  LDS	R2,_dolbydigital
+    0554 2022      TST	R2
+    0555 F0F9      BEQ	0x0575
+    0556 90200116  LDS	R2,0x116
+    0558 2022      TST	R2
+    0559 F0D9      BEQ	0x0575
+(0829) 		  	 *(line3 + 7) = 0x31; //1
+    055A E381      LDI	R24,0x31
+    055B 93800175  STS	0x175,R24
+(0830) 		  	 *(line3 + 8) = 0x2F; ///
+    055D E28F      LDI	R24,0x2F
+    055E 93800176  STS	0x176,R24
+(0831) 			 *(line3 + 9) = 0x30; //0
+    0560 E380      LDI	R24,0x30
+    0561 93800177  STS	0x177,R24
+(0832) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    0563 2422      CLR	R2
+    0564 92200117  STS	0x117,R2
+(0833) 			 if (dolbydigital_display != 7){	//only refresh display if new data
+    0566 918001A5  LDS	R24,_dolbydigital_display
+    0568 3087      CPI	R24,7
+    0569 F059      BEQ	0x0575
+(0834) 			  	OPTREX_lcd_display(line3,line2);
+    056A E42C      LDI	R18,0x4C
+    056B E031      LDI	R19,1
+    056C E60E      LDI	R16,0x6E
+    056D E011      LDI	R17,1
+    056E DC53      RCALL	_OPTREX_lcd_display
+(0835) 		  		dolbydigital_display = 7;		//display DD 1/0 mode
+    056F E087      LDI	R24,7
+    0570 938001A5  STS	_dolbydigital_display,R24
+(0836) 				dolbye_display = 0;	   			//not displaying dolby e
+    0572 2422      CLR	R2
+    0573 922001A4  STS	_dolbye_display,R2
+(0837) 				}
+(0838) 			 }
+(0839) 		  if (dolbye && PCM){
+    0575 902001A6  LDS	R2,_dolbye
+    0577 2022      TST	R2
+    0578 F409      BNE	0x057A
+    0579 C076      RJMP	0x05F0
+    057A 90200116  LDS	R2,0x116
+    057C 2022      TST	R2
+    057D F409      BNE	0x057F
+    057E C071      RJMP	0x05F0
+(0840) 		  	 *(line3 + 11) = 0x36; //6
+    057F E386      LDI	R24,0x36
+    0580 93800179  STS	0x179,R24
+(0841) 		  	 *(line3 + 12) = 0x78; //x
+    0582 E788      LDI	R24,0x78
+    0583 9380017A  STS	0x17A,R24
+(0842) 			 *(line3 + 13) = 0x31; //1
+    0585 E381      LDI	R24,0x31
+    0586 9380017B  STS	0x17B,R24
+(0843) 			 NO_LOCK = 0;	   			//was previously in no lock status
+    0588 2422      CLR	R2
+    0589 92200117  STS	0x117,R2
+(0844) 			 if (dolbye_display != 7){			//only refresh display if new data
+    058B 918001A4  LDS	R24,_dolbye_display
+    058D 3087      CPI	R24,7
+    058E F409      BNE	0x0590
+    058F C060      RJMP	0x05F0
+(0845) 			  	OPTREX_lcd_display(line3,line2);
+    0590 E42C      LDI	R18,0x4C
+    0591 E031      LDI	R19,1
+    0592 E60E      LDI	R16,0x6E
+    0593 E011      LDI	R17,1
+    0594 DC2D      RCALL	_OPTREX_lcd_display
+(0846) 		  		dolbye_display = 7;				//display dolby e 6x1
+    0595 E087      LDI	R24,7
+    0596 938001A4  STS	_dolbye_display,R24
+(0847) 				dolbydigital_display = 0;		//not displaying DD
+    0598 2422      CLR	R2
+    0599 922001A5  STS	_dolbydigital_display,R2
+(0848) 				}
+(0849) 			}
+(0850) 		  break;
+    059B C054      RJMP	0x05F0
+(0851) 		default:
+(0852) 		  if (dolbydigital && PCM){
+    059C 902001A7  LDS	R2,_dolbydigital
+    059E 2022      TST	R2
+    059F F129      BEQ	0x05C5
+    05A0 90200116  LDS	R2,0x116
+    05A2 2022      TST	R2
+    05A3 F109      BEQ	0x05C5
+(0853) 		  	 *(line3 + 7) = 0x4F; //O
+    05A4 E48F      LDI	R24,0x4F
+    05A5 93800175  STS	0x175,R24
+(0854) 		  	 *(line3 + 8) = 0x54; //T
+    05A7 E584      LDI	R24,0x54
+    05A8 93800176  STS	0x176,R24
+(0855) 			 *(line3 + 9) = 0x48; //H
+    05AA E488      LDI	R24,0x48
+    05AB 93800177  STS	0x177,R24
+(0856) 		  	 *(line3 + 10) = 0x45; //E
+    05AD E485      LDI	R24,0x45
+    05AE 93800178  STS	0x178,R24
+(0857) 		  	 *(line3 + 11) = 0x52; //R
+    05B0 E582      LDI	R24,0x52
+    05B1 93800179  STS	0x179,R24
+(0858) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    05B3 2422      CLR	R2
+    05B4 92200117  STS	0x117,R2
+(0859) 			 if (dolbydigital_display != 8){  //only refresh display if new data
+    05B6 918001A5  LDS	R24,_dolbydigital_display
+    05B8 3088      CPI	R24,0x8
+    05B9 F059      BEQ	0x05C5
+(0860) 			  	OPTREX_lcd_display(line3,line2);
+    05BA E42C      LDI	R18,0x4C
+    05BB E031      LDI	R19,1
+    05BC E60E      LDI	R16,0x6E
+    05BD E011      LDI	R17,1
+    05BE DC03      RCALL	_OPTREX_lcd_display
+(0861) 		  		dolbydigital_display = 8;		//display DD other mode
+    05BF E088      LDI	R24,0x8
+    05C0 938001A5  STS	_dolbydigital_display,R24
+(0862) 				dolbye_display = 0;	   			//not displaying dolby e
+    05C2 2422      CLR	R2
+    05C3 922001A4  STS	_dolbye_display,R2
+(0863) 				}
+(0864) 			 }
+(0865) 		  if (dolbye && PCM){
+    05C5 902001A6  LDS	R2,_dolbye
+    05C7 2022      TST	R2
+    05C8 F139      BEQ	0x05F0
+    05C9 90200116  LDS	R2,0x116
+    05CB 2022      TST	R2
+    05CC F119      BEQ	0x05F0
+(0866) 		  	 *(line3 + 9) = 0x4F; //O
+    05CD E48F      LDI	R24,0x4F
+    05CE 93800177  STS	0x177,R24
+(0867) 		  	 *(line3 + 10) = 0x54; //T
+    05D0 E584      LDI	R24,0x54
+    05D1 93800178  STS	0x178,R24
+(0868) 		  	 *(line3 + 11) = 0x48; //H
+    05D3 E488      LDI	R24,0x48
+    05D4 93800179  STS	0x179,R24
+(0869) 		  	 *(line3 + 12) = 0x45; //E
+    05D6 E485      LDI	R24,0x45
+    05D7 9380017A  STS	0x17A,R24
+(0870) 			 *(line3 + 13) = 0x52; //R
+    05D9 E582      LDI	R24,0x52
+    05DA 9380017B  STS	0x17B,R24
+(0871) 		  	 NO_LOCK = 0;	   			//was previously in no lock status
+    05DC 2422      CLR	R2
+    05DD 92200117  STS	0x117,R2
+(0872) 			 if (dolbye_display != 8){			//only refresh display if new data
+    05DF 918001A4  LDS	R24,_dolbye_display
+    05E1 3088      CPI	R24,0x8
+    05E2 F069      BEQ	0x05F0
+(0873) 			  	OPTREX_lcd_display(line3,line2);
+    05E3 E42C      LDI	R18,0x4C
+    05E4 E031      LDI	R19,1
+    05E5 E60E      LDI	R16,0x6E
+    05E6 E011      LDI	R17,1
+    05E7 DBDA      RCALL	_OPTREX_lcd_display
+(0874) 		  		dolbye_display = 8;				//display dolby e other
+    05E8 E088      LDI	R24,0x8
+    05E9 938001A4  STS	_dolbye_display,R24
+(0875) 				dolbydigital_display = 0;		//not displaying DD
+    05EB 2422      CLR	R2
+    05EC 922001A5  STS	_dolbydigital_display,R2
+(0876) 				}
+(0877) 			}
+(0878) 		 }
+(0879) 	}
+    05EE C001      RJMP	0x05F0
+(0880) 	else //if (no_com == 1){				// was it no com mode, if yes update screen
+(0881) 	   //OPTREX_lcd_display(line1,line2);
+(0882) 	   //OPTREX_lcd_display(line3,line2);
+(0883) 	   //no_com = 0;			  		// reset the no com scenario
+(0884) 	   //com_counter = 0;				// reset the no com counter
+(0885) 	   uartvalid = 0;				// data received was not valid
+    05EF 2744      CLR	R20
+(0886) 	 //  }
+(0887) 	// }
+(0888)  return uartvalid;
+    05F0 2F04      MOV	R16,R20
+    05F1 940E0F51  CALL	pop_gset3
+    05F3 9508      RET
+(0889) }
+(0890) /***************************************************************/
+(0891) void UART0_com_check(void)
+(0892) {
+(0893)  if (uart_valid0 == 0){
+_UART0_com_check:
+    05F4 902001B6  LDS	R2,_uart_valid0
+    05F6 2022      TST	R2
+    05F7 F519      BNE	0x061B
+(0894)  	if (com_counter0 != Communication_Counter)
+    05F8 918001BC  LDS	R24,_com_counter0
+    05FA 919001BD  LDS	R25,_com_counter0+1
+    05FC 3B88      CPI	R24,0xB8
+    05FD E0EB      LDI	R30,0xB
+    05FE 079E      CPC	R25,R30
+    05FF F031      BEQ	0x0606
+(0895) 	   ++com_counter0;
+    0600 9601      ADIW	R24,1
+    0601 939001BD  STS	_com_counter0+1,R25
+    0603 938001BC  STS	_com_counter0,R24
+    0605 C015      RJMP	0x061B
+(0896) 	else{
+(0897) 	   com_counter0 = 0;	   //start the com counter
+    0606 2422      CLR	R2
+    0607 2433      CLR	R3
+    0608 923001BD  STS	_com_counter0+1,R3
+    060A 922001BC  STS	_com_counter0,R2
+(0898) 	   buffer_free0 = 1;	   // resend data
+    060C E081      LDI	R24,1
+    060D 93800108  STS	0x108,R24
+(0899) 	   uart_valid0 = 1;
+    060F 938001B6  STS	_uart_valid0,R24
+(0900) 	   uart_byte1 = 0;
+    0611 92200109  STS	0x109,R2
+(0901) 	   UART0_setup(audio, volume);
+    0613 9120010F  LDS	R18,0x10F
+    0615 9100010E  LDS	R16,0x10E
+    0617 D022      RCALL	_UART0_setup
+(0902) 	   uart_valid0 = 0;
+    0618 2422      CLR	R2
+    0619 922001B6  STS	_uart_valid0,R2
+(0903) 	  /* if (no_com == 0){   //was it in com mode, yes update screen
+(0904) 	   	  no_com = 1; 	 	   //their is no communication occurring
+(0905) 		  //*(line2 + Com_Offset) = 0x4E;	// if no com place a N
+(0906) 		  //*(line2 + Com_Offset + 1) = 0x43;	// if no com place a C
+(0907) 		  //OPTREX_lcd_display(line1,line2);
+(0908) 		  OPTREX_lcd_display(line3,line2);
+(0909) 		  
+(0910) 		  } */
+(0911) 	 	}
+(0912) 	}
+    061B 9508      RET
+(0913) } 
+(0914) /***************************************************************/
+(0915) void UART0_transmit_counter(void)
+(0916) {
+(0917)  if (buffer_free0 == 0){
+_UART0_transmit_counter:
+    061C 90200108  LDS	R2,0x108
+    061E 2022      TST	R2
+    061F F4C9      BNE	0x0639
+(0918)  	if (transmit_counter0 != Transmit_Counter)
+    0620 918001BA  LDS	R24,_transmit_counter0
+    0622 919001BB  LDS	R25,_transmit_counter0+1
+    0624 3F84      CPI	R24,0xF4
+    0625 E0E1      LDI	R30,1
+    0626 079E      CPC	R25,R30
+    0627 F031      BEQ	0x062E
+(0919) 	   ++transmit_counter0;
+    0628 9601      ADIW	R24,1
+    0629 939001BB  STS	_transmit_counter0+1,R25
+    062B 938001BA  STS	_transmit_counter0,R24
+    062D C00B      RJMP	0x0639
+(0920) 	else{
+(0921) 	   transmit_counter0 = 0;	   //start the transmit counter
+    062E 2422      CLR	R2
+    062F 2433      CLR	R3
+    0630 923001BB  STS	_transmit_counter0+1,R3
+    0632 922001BA  STS	_transmit_counter0,R2
+(0922) 	   uart_received0 = 0;		   //reset uart received flag
+    0634 92200107  STS	0x107,R2
+(0923) 	   UART0_transmit(uart_tx_data0);
+    0636 910001B8  LDS	R16,_uart_tx_data0
+    0638 DC03      RCALL	_UART0_transmit
+(0924) 		  }
+(0925) 	}
+    0639 9508      RET
+(0926) } 
+(0927) /***************************************************************/
+(0928) void UART0_setup(unsigned char audio_status, unsigned char volume_level)
+(0929) {
+(0930)  if (uart_byte1 == 0 && buffer_free0 == 1 && uart_valid0 == 1){
+_UART0_setup:
+  volume_level         --> R18
+  audio_status         --> R16
+    063A 90200109  LDS	R2,0x109
+    063C 2022      TST	R2
+    063D F559      BNE	0x0669
+    063E 91800108  LDS	R24,0x108
+    0640 3081      CPI	R24,1
+    0641 F539      BNE	0x0669
+    0642 918001B6  LDS	R24,_uart_valid0
+    0644 3081      CPI	R24,1
+    0645 F519      BNE	0x0669
+(0931)  	uart_tx_data0 = 0;			//reset uart data
+    0646 2422      CLR	R2
+    0647 922001B8  STS	_uart_tx_data0,R2
+(0932) 	uart_tx_data0 = uart_tx_data0 | audio_status;		  //audio data in the first byte
+    0649 2A20      OR	R2,R16
+    064A 922001B8  STS	_uart_tx_data0,R2
+(0933) 	if (digital == 1)
+    064C 91800112  LDS	R24,0x112
+    064E 3081      CPI	R24,1
+    064F F421      BNE	0x0654
+(0934) 	   uart_tx_data0 |= 0x10;	//set bit 4
+    0650 2D82      MOV	R24,R2
+    0651 6180      ORI	R24,0x10
+    0652 938001B8  STS	_uart_tx_data0,R24
+(0935) 	if (embedded == 1)
+    0654 91800113  LDS	R24,0x113
+    0656 3081      CPI	R24,1
+    0657 F429      BNE	0x065D
+(0936) 	   uart_tx_data0 |= 0x30;	//set bit 4 and 5
+    0658 918001B8  LDS	R24,_uart_tx_data0
+    065A 6380      ORI	R24,0x30
+    065B 938001B8  STS	_uart_tx_data0,R24
+(0937) 	 uart_tx_data0 |= 0xC0;		//set bit 6 and 7 for framing
+    065D 918001B8  LDS	R24,_uart_tx_data0
+    065F 6C80      ORI	R24,0xC0
+    0660 938001B8  STS	_uart_tx_data0,R24
+(0938) 	 buffer_free0 = 0;			//new data ready for transmission
+    0662 2422      CLR	R2
+    0663 92200108  STS	0x108,R2
+(0939) 	 uart_byte1 = 1;			//first byte is now ready for transmission
+    0665 E081      LDI	R24,1
+    0666 93800109  STS	0x109,R24
+(0940) 	 	
+(0941) 	 }
+    0668 C017      RJMP	0x0680
+(0942)  else if (uart_byte1 == 1 && buffer_free0 == 1 && uart_valid0== 1){
+    0669 91800109  LDS	R24,0x109
+    066B 3081      CPI	R24,1
+    066C F499      BNE	0x0680
+    066D 91800108  LDS	R24,0x108
+    066F 3081      CPI	R24,1
+    0670 F479      BNE	0x0680
+    0671 918001B6  LDS	R24,_uart_valid0
+    0673 3081      CPI	R24,1
+    0674 F459      BNE	0x0680
+(0943)  	 uart_tx_data0 = 0;	  	 	 //reset uart data
+    0675 2422      CLR	R2
+    0676 922001B8  STS	_uart_tx_data0,R2
+(0944) 	 uart_tx_data0 = uart_tx_data0 | volume_level;	//volume data in the second byte
+    0678 2A22      OR	R2,R18
+    0679 922001B8  STS	_uart_tx_data0,R2
+(0945) 	 buffer_free0 = 0;			 //new data ready for transmission
+    067B 2422      CLR	R2
+    067C 92200108  STS	0x108,R2
+(0946) 	 uart_byte1 = 0;			 //second byteis now ready for transmission
+    067E 92200109  STS	0x109,R2
+(0947) 	 	
+(0948) 	 }
+    0680 9508      RET
+(0949) }
+(0950) /******** THIS IS THE END OF THE UART0 SUBROUTINES ***************/
+(0951) 
+(0952) 
+(0953) /*****************************************************************/
+(0954) /*	This is for the UART1					 */
+(0955) /*****************************************************************/
+(0956) void UART1_transmit(unsigned char data)
+(0957) {
+(0958) 	 //if (data != 0){
+(0959) 	 /* wait for empty transmit buffer */
+(0960) 	 if (buffer_free1 == 0){	// then data has been refreshed
+_UART1_transmit:
+  data                 --> R16
+    0681 9020010A  LDS	R2,0x10A
+    0683 2022      TST	R2
+    0684 F449      BNE	0x068E
+(0961) 		if ((UCSR1A & 0x20) != 0){	  //UDRE1 is bit 5
+    0685 9020009B  LDS	R2,0x9B
+    0687 FE25      SBRS	R2,5
+    0688 C005      RJMP	0x068E
+(0962) 	       /* Put data into buffer and send it*/
+(0963) 		   UDR1 = data;
+    0689 9300009C  STS	0x9C,R16
+(0964) 		   buffer_free1 = 1; //data has been transmitted
+    068B E081      LDI	R24,1
+    068C 9380010A  STS	0x10A,R24
+(0965) 		   }
+(0966) 	}
+    068E 9508      RET
+(0967) }
+(0968) 
+(0969) /***************************************************************/
+(0970) unsigned char UART1_receive(void)
+(0971) {
+(0972)  unsigned char i;
+(0973)  unsigned char dummy;
+(0974)  
+(0975) 	/* wait for data to be recieved */
+(0976) 	//while (! (UCSR1A & (1<<RXC1)))
+(0977) 	if ((UCSR1A & 0x80) != 0){	//RXC1 is bit 7
+_UART1_receive:
+  dummy                --> R18
+  i                    --> R16
+    068F 9020009B  LDS	R2,0x9B
+    0691 FE27      SBRS	R2,7
+    0692 C00C      RJMP	0x069F
+(0978) 		/* get and return received data from buffer */
+(0979) 		if ((UCSR1A & 0x1C) == 0){ //Checking for Parity, Framing and Buffer Errors
+    0693 9180009B  LDS	R24,0x9B
+    0695 718C      ANDI	R24,0x1C
+    0696 F431      BNE	0x069D
+(0980) 		   i = UDR1;
+    0697 9100009C  LDS	R16,0x9C
+(0981) 		   uart_received1 = 1;
+    0699 E081      LDI	R24,1
+    069A 9380010B  STS	0x10B,R24
+(0982) 		   }
+    069C C002      RJMP	0x069F
+(0983) 		else
+(0984) 			dummy = UDR1;
+    069D 9120009C  LDS	R18,0x9C
+(0985) 	}
+(0986)  return i;
+    069F 9508      RET
+(0987) }
+(0988) /**************************************************************/
+(0989) void UART1_flush(void)
+(0990) {
+_UART1_flush:
+  dummy                --> R16
+    06A0 C002      RJMP	0x06A3
+(0991) 	 unsigned char dummy;
+(0992) 	 
+(0993) 	 /* if data is available in the receiver buffer empty it */
+(0994) 	 
+(0995) 	 while ((UCSR1A & 0x80) == 0) dummy = UDR1;		//RXC1 is bit 7
+    06A1 9100009C  LDS	R16,0x9C
+    06A3 9020009B  LDS	R2,0x9B
+    06A5 FE27      SBRS	R2,7
+    06A6 CFFA      RJMP	0x06A1
+    06A7 9508      RET
+(0996) 	 
+(0997) }
+(0998) /***************************************************************/
+(0999) void UART1_transmit_counter(void)
+(1000) {
+(1001)  if (buffer_free1 == 0){
+_UART1_transmit_counter:
+    06A8 9020010A  LDS	R2,0x10A
+    06AA 2022      TST	R2
+    06AB F509      BNE	0x06CD
+(1002)  	if (transmit_counter1 != Transmit_Counter1)
+    06AC 918001AF  LDS	R24,_transmit_counter1
+    06AE 919001B0  LDS	R25,_transmit_counter1+1
+    06B0 3F8A      CPI	R24,0xFA
+    06B1 E0E0      LDI	R30,0
+    06B2 079E      CPC	R25,R30
+    06B3 F031      BEQ	0x06BA
+(1003) 	   ++transmit_counter1;
+    06B4 9601      ADIW	R24,1
+    06B5 939001B0  STS	_transmit_counter1+1,R25
+    06B7 938001AF  STS	_transmit_counter1,R24
+    06B9 C013      RJMP	0x06CD
+(1004) 	else{
+(1005) 	   transmit_counter1 = 0;	   //start the transmit counter
+    06BA 2422      CLR	R2
+    06BB 2433      CLR	R3
+    06BC 923001B0  STS	_transmit_counter1+1,R3
+    06BE 922001AF  STS	_transmit_counter1,R2
+(1006) 	   uart_received1 = 0;		   //reset uart received flag
+    06C0 9220010B  STS	0x10B,R2
+(1007) 	   UART1_transmit(uart_tx_data1);
+    06C2 910001B3  LDS	R16,_uart_tx_data1
+    06C4 DFBC      RCALL	_UART1_transmit
+(1008) 	   
+(1009) 	   buffer_free1 = 1;	   // resend data
+    06C5 E081      LDI	R24,1
+    06C6 9380010A  STS	0x10A,R24
+(1010) 	   uart_valid1 = 1;
+    06C8 938001B4  STS	_uart_valid1,R24
+(1011) 	   UART1_setup(level);
+    06CA 9100010D  LDS	R16,0x10D
+    06CC D001      RCALL	_UART1_setup
+(1012) 	  }
+(1013) 	}
+    06CD 9508      RET
+(1014) } 
+(1015) /***************************************************************/
+(1016) void UART1_setup(unsigned char volume_level)
+(1017) {
+(1018)  if (uart_byte2 == 0 && buffer_free1 == 1 && uart_valid1 == 1){
+_UART1_setup:
+  volume_level         --> R16
+    06CE 9020010C  LDS	R2,0x10C
+    06D0 2022      TST	R2
+    06D1 F4A9      BNE	0x06E7
+    06D2 9180010A  LDS	R24,0x10A
+    06D4 3081      CPI	R24,1
+    06D5 F489      BNE	0x06E7
+    06D6 918001B4  LDS	R24,_uart_valid1
+    06D8 3081      CPI	R24,1
+    06D9 F469      BNE	0x06E7
+(1019)  	uart_tx_data1 = 0;				 	  	 //reset uart data
+    06DA 2422      CLR	R2
+    06DB 922001B3  STS	_uart_tx_data1,R2
+(1020) 	uart_tx_data1 = uart_tx_data1 | 0xFF;    //framing byte is the first byte
+    06DD 2D82      MOV	R24,R2
+    06DE 6F8F      ORI	R24,0xFF
+    06DF 938001B3  STS	_uart_tx_data1,R24
+(1021) 	 buffer_free1 = 0;			  			 //new data ready for transmission
+    06E1 9220010A  STS	0x10A,R2
+(1022) 	 uart_byte2 = 1;						 //first byte is now ready for transmission
+    06E3 E081      LDI	R24,1
+    06E4 9380010C  STS	0x10C,R24
+(1023) 	 }
+    06E6 C079      RJMP	0x0760
+(1024)  else if (uart_byte2 == 1 && buffer_free1 == 1 && uart_valid1 == 1){
+    06E7 9180010C  LDS	R24,0x10C
+    06E9 3081      CPI	R24,1
+    06EA F4A9      BNE	0x0700
+    06EB 9180010A  LDS	R24,0x10A
+    06ED 3081      CPI	R24,1
+    06EE F489      BNE	0x0700
+    06EF 918001B4  LDS	R24,_uart_valid1
+    06F1 3081      CPI	R24,1
+    06F2 F469      BNE	0x0700
+(1025)  	 uart_tx_data1 = 0;	  	 	 		    //reset uart data
+    06F3 2422      CLR	R2
+    06F4 922001B3  STS	_uart_tx_data1,R2
+(1026) 	 uart_tx_data1 = uart_tx_data1 | 0x05;	//address byte is the second byte
+    06F6 2D82      MOV	R24,R2
+    06F7 6085      ORI	R24,5
+    06F8 938001B3  STS	_uart_tx_data1,R24
+(1027) 	 buffer_free1 = 0;			   	 		//new data ready for transmission
+    06FA 9220010A  STS	0x10A,R2
+(1028) 	 uart_byte2 = 2;			 			//second byte is now ready for transmission
+    06FC E082      LDI	R24,2
+    06FD 9380010C  STS	0x10C,R24
+(1029) 	 }
+    06FF C060      RJMP	0x0760
+(1030)  else if (uart_byte2 == 2 && buffer_free1 == 1 && uart_valid1 == 1){
+    0700 9180010C  LDS	R24,0x10C
+    0702 3082      CPI	R24,2
+    0703 F499      BNE	0x0717
+    0704 9180010A  LDS	R24,0x10A
+    0706 3081      CPI	R24,1
+    0707 F479      BNE	0x0717
+    0708 918001B4  LDS	R24,_uart_valid1
+    070A 3081      CPI	R24,1
+    070B F459      BNE	0x0717
+(1031)  	 uart_tx_data1 = 0;	  	 	 		    //reset uart data
+    070C 2422      CLR	R2
+    070D 922001B3  STS	_uart_tx_data1,R2
+(1032) 	 uart_tx_data1 = uart_tx_data1 | 0x00;	//command byte is the third byte
+    070F 922001B3  STS	_uart_tx_data1,R2
+(1033) 	 buffer_free1 = 0;			   	 		//new data ready for transmission
+    0711 9220010A  STS	0x10A,R2
+(1034) 	 uart_byte2 = 3;			 			//third byte is now ready for transmission
+    0713 E083      LDI	R24,3
+    0714 9380010C  STS	0x10C,R24
+(1035) 	 }
+    0716 C049      RJMP	0x0760
+(1036)  else if (uart_byte2 == 3 && buffer_free1 == 1 && uart_valid1 == 1){
+    0717 9180010C  LDS	R24,0x10C
+    0719 3083      CPI	R24,3
+    071A F4A9      BNE	0x0730
+    071B 9180010A  LDS	R24,0x10A
+    071D 3081      CPI	R24,1
+    071E F489      BNE	0x0730
+    071F 918001B4  LDS	R24,_uart_valid1
+    0721 3081      CPI	R24,1
+    0722 F469      BNE	0x0730
+(1037)  	 uart_tx_data1 = 0;	  	 	 		  	 //reset uart data
+    0723 2422      CLR	R2
+    0724 922001B3  STS	_uart_tx_data1,R2
+(1038) 	 uart_tx_data1 = uart_tx_data1 | 0x01;	 //response byte in the fourth byte
+    0726 2D82      MOV	R24,R2
+    0727 6081      ORI	R24,1
+    0728 938001B3  STS	_uart_tx_data1,R24
+(1039) 	 buffer_free1 = 0;			   	 		 //new data ready for transmission
+    072A 9220010A  STS	0x10A,R2
+(1040) 	 uart_byte2 = 4;			 			 //fourth byte is now ready for transmission
+    072C E084      LDI	R24,4
+    072D 9380010C  STS	0x10C,R24
+(1041) 	 }
+    072F C030      RJMP	0x0760
+(1042)  else if (uart_byte2 == 4 && buffer_free1 == 1 && uart_valid1 == 1){
+    0730 9180010C  LDS	R24,0x10C
+    0732 3084      CPI	R24,4
+    0733 F4A9      BNE	0x0749
+    0734 9180010A  LDS	R24,0x10A
+    0736 3081      CPI	R24,1
+    0737 F489      BNE	0x0749
+    0738 918001B4  LDS	R24,_uart_valid1
+    073A 3081      CPI	R24,1
+    073B F469      BNE	0x0749
+(1043)  	 uart_tx_data1 = 0;	  	 	 		  	 //reset uart data
+    073C 2422      CLR	R2
+    073D 922001B3  STS	_uart_tx_data1,R2
+(1044) 	 uart_tx_data1 = uart_tx_data1 | volume_level;	 //data byte in the fifth byte
+    073F 2A20      OR	R2,R16
+    0740 922001B3  STS	_uart_tx_data1,R2
+(1045) 	 buffer_free1 = 0;			   	 		 //new data ready for transmission
+    0742 2422      CLR	R2
+    0743 9220010A  STS	0x10A,R2
+(1046) 	 uart_byte2 = 5;			 			 //fifth byte is now ready for transmission
+    0745 E085      LDI	R24,5
+    0746 9380010C  STS	0x10C,R24
+(1047) 	 }
+    0748 C017      RJMP	0x0760
+(1048) else if (uart_byte2 == 5 && buffer_free1 == 1 && uart_valid1 == 1){
+    0749 9180010C  LDS	R24,0x10C
+    074B 3085      CPI	R24,5
+    074C F499      BNE	0x0760
+    074D 9180010A  LDS	R24,0x10A
+    074F 3081      CPI	R24,1
+    0750 F479      BNE	0x0760
+    0751 918001B4  LDS	R24,_uart_valid1
+    0753 3081      CPI	R24,1
+    0754 F459      BNE	0x0760
+(1049)  	 uart_tx_data1 = 0;	  	 	 		  	 //reset uart data
+    0755 2422      CLR	R2
+    0756 922001B3  STS	_uart_tx_data1,R2
+(1050) 	 uart_tx_data1 = uart_tx_data1 | 0xAA;	 //termination byte in the sixth byte
+    0758 2D82      MOV	R24,R2
+    0759 6A8A      ORI	R24,0xAA
+    075A 938001B3  STS	_uart_tx_data1,R24
+(1051) 	 buffer_free1 = 0;			   	 		 //new data ready for transmission
+    075C 9220010A  STS	0x10A,R2
+(1052) 	 uart_byte2 = 0;			 			 //sixth byte is now ready for transmission
+    075E 9220010C  STS	0x10C,R2
+(1053) 	 }
+    0760 9508      RET
+(1054) }
+(1055) 		  	
+(1056) /***************************************************************/
+(1057) void UART1_com_check(void)
+(1058) {
+(1059)  if (uart_valid1 == 0){
+_UART1_com_check:
+    0761 902001B4  LDS	R2,_uart_valid1
+    0763 2022      TST	R2
+    0764 F4A1      BNE	0x0779
+(1060)  	if (com_counter1 != Communication_Counter)
+    0765 918001B1  LDS	R24,_com_counter1
+    0767 919001B2  LDS	R25,_com_counter1+1
+    0769 3B88      CPI	R24,0xB8
+    076A E0EB      LDI	R30,0xB
+    076B 079E      CPC	R25,R30
+    076C F031      BEQ	0x0773
+(1061) 	   ++com_counter1;
+    076D 9601      ADIW	R24,1
+    076E 939001B2  STS	_com_counter1+1,R25
+    0770 938001B1  STS	_com_counter1,R24
+    0772 C006      RJMP	0x0779
+(1062) 	else{
+(1063) 	   com_counter1 = 0;	   //start the com counter
+    0773 2422      CLR	R2
+    0774 2433      CLR	R3
+    0775 923001B2  STS	_com_counter1+1,R3
+    0777 922001B1  STS	_com_counter1,R2
+(1064) 	   //buffer_free1 = 1;	   // resend data
+(1065) 	   //uart_valid1 = 1;
+(1066) 	   //uart_byte1 = 0;
+(1067) 	   //UART1_setup(volume);
+(1068) 	   //uart_valid1 = 0;
+(1069) 	  /* if (no_com == 0){   //was it in com mode, yes update screen
+(1070) 	   	  no_com = 1; 	 	   //their is no communication occurring
+(1071) 		  //*(line2 + Com_Offset) = 0x4E;	// if no com place a N
+(1072) 		  //*(line2 + Com_Offset + 1) = 0x43;	// if no com place a C
+(1073) 		  //OPTREX_lcd_display(line1,line2);
+(1074) 		  OPTREX_lcd_display(line3,line2);
+(1075) 		  
+(1076) 		  } */
+(1077) 	 	}
+(1078) 	}
+    0779 9508      RET
+(1079) }
+(1080) /******** THIS IS THE END OF THE UART1 SUBROUTINES **************/
+(1081) 
+(1082) 
+(1083) /****************************************************************/
+(1084) /*	This is the section for the SHAFT Encoder 1		*/
+(1085) /****************************************************************/
+(1086) unsigned char READ_ENCODER1(void)
+(1087) {
+(1088) 	 unsigned char i;
+(1089) 	 
+(1090) 	 /* Read Portc pins */
+(1091) 
+(1092) 	 i = PINC;
+_READ_ENCODER1:
+  i                    --> R16
+    077A B303      IN	R16,0x13
+(1093) 	 
+(1094) 	 return i;
+    077B 9508      RET
+_TRANSLATE_ENCODER1:
+  encoder1             --> R20
+    077C 940E0F54  CALL	push_gset1
+    077E 2F40      MOV	R20,R16
+(1095) }	 
+(1096) /**************************************************************/
+(1097) void TRANSLATE_ENCODER1(unsigned char encoder1)
+(1098) {
+(1099) 	 if ((encoder1 & 0x04) == 0){
+    077F FD42      SBRC	R20,2
+    0780 C065      RJMP	0x07E6
+(1100) 	 	if (release1 == 0 && switch1 == 0){
+    0781 902001AB  LDS	R2,_release1
+    0783 2022      TST	R2
+    0784 F009      BEQ	0x0786
+    0785 C06B      RJMP	0x07F1
+    0786 902001C7  LDS	R2,_switch1
+    0788 903001C8  LDS	R3,_switch1+1
+    078A 2022      TST	R2
+    078B F009      BEQ	0x078D
+    078C C064      RJMP	0x07F1
+    078D 2033      TST	R3
+    078E F009      BEQ	0x0790
+    078F C061      RJMP	0x07F1
+(1101) 		   switch1 = 1;	   // encoder1 switch is pressed
+    0790 E081      LDI	R24,1
+    0791 E090      LDI	R25,0
+    0792 939001C8  STS	_switch1+1,R25
+    0794 938001C7  STS	_switch1,R24
+(1102) 		   //sprintf(line2,"Encoder 1 Pushed");
+(1103) 	/*	   if (switch2 == 1){
+(1104) 		   	  if (screen == 0){
+(1105) 			  	 OPTREX_lcd_display(line3,line4); //show the status information
+(1106) 				 screen = 1;						//go back to initial screen next time
+(1107) 				 }
+(1108) 			  else{
+(1109) 			  	 OPTREX_lcd_display(line1,line2); //go back to audio volume information
+(1110) 				 screen = 0;
+(1111) 				 }
+(1112) 			} */
+(1113) 		   if (analog == 1){
+    0796 91800111  LDS	R24,0x111
+    0798 3081      CPI	R24,1
+    0799 F4B9      BNE	0x07B1
+(1114) 		   	  *(line2 + Audio_Offset - 1) = chD;		//D
+    079A E484      LDI	R24,0x44
+    079B 93800153  STS	0x153,R24
+(1115) 			  *(line2 + Audio_Offset) = NO1;
+    079D E381      LDI	R24,0x31
+    079E 93800154  STS	0x154,R24
+(1116) 			  digital = 1;
+    07A0 E081      LDI	R24,1
+    07A1 93800112  STS	0x112,R24
+(1117) 			  analog = 0;
+    07A3 2422      CLR	R2
+    07A4 92200111  STS	0x111,R2
+(1118) 			  audio = 0;				 // must reset the audio status counter
+    07A6 9220010E  STS	0x10E,R2
+(1119) 			  OPTREX_lcd_display(line3,line2);
+    07A8 E42C      LDI	R18,0x4C
+    07A9 E031      LDI	R19,1
+    07AA E60E      LDI	R16,0x6E
+    07AB E011      LDI	R17,1
+    07AC DA15      RCALL	_OPTREX_lcd_display
+(1120) 			  screen = 0;
+    07AD 2422      CLR	R2
+    07AE 92200115  STS	0x115,R2
+(1121) 			  }
+    07B0 C040      RJMP	0x07F1
+(1122) 		   else if (digital == 1){
+    07B1 91800112  LDS	R24,0x112
+    07B3 3081      CPI	R24,1
+    07B4 F4B1      BNE	0x07CB
+(1123) 		   	  *(line2 + Audio_Offset - 1) = chS; 	   //S
+    07B5 E583      LDI	R24,0x53
+    07B6 93800153  STS	0x153,R24
+(1124) 			  *(line2 + Audio_Offset) = NO1;
+    07B8 E381      LDI	R24,0x31
+    07B9 93800154  STS	0x154,R24
+(1125) 			  OPTREX_lcd_display(line3,line2);
+    07BB E42C      LDI	R18,0x4C
+    07BC E031      LDI	R19,1
+    07BD E60E      LDI	R16,0x6E
+    07BE E011      LDI	R17,1
+    07BF DA02      RCALL	_OPTREX_lcd_display
+(1126) 			  audio = 0;				 // must reset the audio status counter
+    07C0 2422      CLR	R2
+    07C1 9220010E  STS	0x10E,R2
+(1127) 			  embedded = 1;
+    07C3 E081      LDI	R24,1
+    07C4 93800113  STS	0x113,R24
+(1128) 			  digital = 0;
+    07C6 92200112  STS	0x112,R2
+(1129) 			  screen = 0;
+    07C8 92200115  STS	0x115,R2
+(1130) 			  }
+    07CA C026      RJMP	0x07F1
+(1131) 		   else if (embedded == 1){
+    07CB 91800113  LDS	R24,0x113
+    07CD 3081      CPI	R24,1
+    07CE F511      BNE	0x07F1
+(1132) 		 	  *(line2 + Audio_Offset - 1) = chA;   	   //A
+    07CF E481      LDI	R24,0x41
+    07D0 93800153  STS	0x153,R24
+(1133) 			  *(line2 + Audio_Offset) = NO1;
+    07D2 E381      LDI	R24,0x31
+    07D3 93800154  STS	0x154,R24
+(1134) 			  audio = 0;				 // must reset the audio status counter
+    07D5 2422      CLR	R2
+    07D6 9220010E  STS	0x10E,R2
+(1135) 			  OPTREX_lcd_display(line3,line2);
+    07D8 E42C      LDI	R18,0x4C
+    07D9 E031      LDI	R19,1
+    07DA E60E      LDI	R16,0x6E
+    07DB E011      LDI	R17,1
+    07DC D9E5      RCALL	_OPTREX_lcd_display
+(1136) 			  embedded = 0;
+    07DD 2422      CLR	R2
+    07DE 92200113  STS	0x113,R2
+(1137) 			  analog = 1;
+    07E0 E081      LDI	R24,1
+    07E1 93800111  STS	0x111,R24
+(1138) 			  screen = 0;
+    07E3 92200115  STS	0x115,R2
+(1139) 			  }
+(1140) 		  }
+(1141) 		}
+    07E5 C00B      RJMP	0x07F1
+(1142) 	 	else{
+(1143) 		//switch1 = 0;	   // encoder1 switch is not pressed
+(1144) 			if (switch1 == 1)
+    07E6 918001C7  LDS	R24,_switch1
+    07E8 919001C8  LDS	R25,_switch1+1
+    07EA 3081      CPI	R24,1
+    07EB E0E0      LDI	R30,0
+    07EC 079E      CPC	R25,R30
+    07ED F419      BNE	0x07F1
+(1145) 		   	   release1 = 1;
+    07EE E081      LDI	R24,1
+    07EF 938001AB  STS	_release1,R24
+(1146) 		}
+    07F1 940E0F57  CALL	pop_gset1
+    07F3 9508      RET
+(1147) }
+(1148) /**************************************************************/
+(1149) void DEBOUNCE_ENCODER1(void)
+(1150) {
+(1151)  if (release1 == 1){
+_DEBOUNCE_ENCODER1:
+    07F4 918001AB  LDS	R24,_release1
+    07F6 3081      CPI	R24,1
+    07F7 F491      BNE	0x080A
+(1152)  	if (switch1_counter < SWITCH1_DEBOUNCE)
+    07F8 918001AA  LDS	R24,_switch1_counter
+    07FA 3F8F      CPI	R24,0xFF
+    07FB F420      BCC	0x0800
+(1153) 	   ++switch1_counter;
+    07FC 5F8F      SUBI	R24,0xFF
+    07FD 938001AA  STS	_switch1_counter,R24
+    07FF C00A      RJMP	0x080A
+(1154) 	else{
+(1155) 		switch1_counter = 0;
+    0800 2422      CLR	R2
+    0801 922001AA  STS	_switch1_counter,R2
+(1156) 		release1 = 0;
+    0803 922001AB  STS	_release1,R2
+(1157) 		switch1 = 0;
+    0805 2433      CLR	R3
+    0806 923001C8  STS	_switch1+1,R3
+    0808 922001C7  STS	_switch1,R2
+(1158) 		}
+(1159) 	}
+    080A 9508      RET
+_TRANSLATE_SHAFT_ENCODER1:
+  encoder1             --> R16
+    080B 940E0F54  CALL	push_gset1
+(1160) }
+(1161) /**************************************************************/
+(1162) void TRANSLATE_SHAFT_ENCODER1(unsigned char encoder1)
+(1163) {
+(1164) 	 switch (encoder1 & 0x03){
+    080D 2F40      MOV	R20,R16
+    080E 2755      CLR	R21
+    080F 7043      ANDI	R20,3
+    0810 7050      ANDI	R21,0
+    0811 3040      CPI	R20,0
+    0812 0745      CPC	R20,R21
+    0813 F049      BEQ	0x081D
+    0814 3041      CPI	R20,1
+    0815 E0E0      LDI	R30,0
+    0816 075E      CPC	R21,R30
+    0817 F049      BEQ	0x0821
+    0818 3042      CPI	R20,2
+    0819 E0E0      LDI	R30,0
+    081A 075E      CPC	R21,R30
+    081B F049      BEQ	0x0825
+    081C C00C      RJMP	0x0829
+(1165) 	 case 0:
+(1166) 	 	shaft_encoder1 = 0;	   // encoder1 switch is pressed
+    081D 2422      CLR	R2
+    081E 922001C2  STS	_shaft_encoder1,R2
+(1167) 		break;
+    0820 C00B      RJMP	0x082C
+(1168) 	 case 1:
+(1169) 	 	shaft_encoder1 = 2;
+    0821 E082      LDI	R24,2
+    0822 938001C2  STS	_shaft_encoder1,R24
+(1170) 		break;
+    0824 C007      RJMP	0x082C
+(1171) 	 case 2:
+(1172) 	 	shaft_encoder1 = 1;
+    0825 E081      LDI	R24,1
+    0826 938001C2  STS	_shaft_encoder1,R24
+(1173) 		break;
+    0828 C003      RJMP	0x082C
+(1174) 	 default:
+(1175) 	 	shaft_encoder1 = 3;
+    0829 E083      LDI	R24,3
+    082A 938001C2  STS	_shaft_encoder1,R24
+(1176) 		}	
+    082C 940E0F57  CALL	pop_gset1
+    082E 9508      RET
+_PROCESS_SHAFT_ENCODER1:
+  shaft                --> R20
+    082F 940E0F54  CALL	push_gset1
+    0831 2F40      MOV	R20,R16
+(1177) }
+(1178) /***************************************************************/
+(1179) void PROCESS_SHAFT_ENCODER1(unsigned char shaft)
+(1180) {
+(1181) 	// i is the state machine status 
+(1182) 	 
+(1183) 	 switch (encoder_state1+shaft){
+    0832 2E24      MOV	R2,R20
+    0833 2433      CLR	R3
+    0834 91400100  LDS	R20,0x100
+    0836 2755      CLR	R21
+    0837 0D42      ADD	R20,R2
+    0838 1D53      ADC	R21,R3
+    0839 3040      CPI	R20,0
+    083A E0E0      LDI	R30,0
+    083B 075E      CPC	R21,R30
+    083C F40C      BGE	0x083E
+    083D C096      RJMP	0x08D4
+    083E E18E      LDI	R24,0x1E
+    083F E090      LDI	R25,0
+    0840 1784      CP	R24,R20
+    0841 0795      CPC	R25,R21
+    0842 F40C      BGE	0x0844
+    0843 C090      RJMP	0x08D4
+    0844 E002      LDI	R16,2
+    0845 E010      LDI	R17,0
+    0846 019A      MOVW	R18,R20
+    0847 940E0F3E  CALL	empy16s
+    0849 01F8      MOVW	R30,R16
+    084A E88C      LDI	R24,0x8C
+    084B E090      LDI	R25,0
+    084C 0FE8      ADD	R30,R24
+    084D 1FF9      ADC	R31,R25
+    084E 9007      ELPM	R0,Z+
+    084F 9016      ELPM	R1,0(Z)
+    0850 01F0      MOVW	R30,R0
+    0851 9409      IJMP
+(1184) 	 case 0:
+(1185) 	 	  encoder_state1 = 0;
+    0852 2422      CLR	R2
+    0853 92200100  STS	0x100,R2
+(1186) 		  break;
+    0855 C081      RJMP	0x08D7
+(1187) 	 case 1:
+(1188) 	 	  encoder_state1 = 20;
+    0856 E184      LDI	R24,0x14
+    0857 93800100  STS	0x100,R24
+(1189) 		  break;
+    0859 C07D      RJMP	0x08D7
+(1190) 	 case 2: 
+(1191) 	 	  encoder_state1 = 8;
+    085A E088      LDI	R24,0x8
+    085B 93800100  STS	0x100,R24
+(1192) 		  encoder_action1 = 1;
+    085D E081      LDI	R24,1
+    085E 938001C0  STS	_encoder_action1,R24
+(1193) 		  break;
+    0860 C076      RJMP	0x08D7
+(1194) 	 case 3:
+(1195) 	 	  encoder_state1 = 0;
+    0861 2422      CLR	R2
+    0862 92200100  STS	0x100,R2
+(1196) 		  break;
+    0864 C072      RJMP	0x08D7
+(1197) 
+(1198) 
+(1199) 	 case 4:
+(1200) 	 	  encoder_state1 = 0;
+    0865 2422      CLR	R2
+    0866 92200100  STS	0x100,R2
+(1201) 		  break;
+    0868 C06E      RJMP	0x08D7
+(1202) 	 case 5:
+(1203) 	 	  encoder_state1 = 4;
+    0869 E084      LDI	R24,4
+    086A 93800100  STS	0x100,R24
+(1204) 		  break;
+    086C C06A      RJMP	0x08D7
+(1205) 	 case 6:
+(1206) 	 	  encoder_state1 = 4;
+    086D E084      LDI	R24,4
+    086E 93800100  STS	0x100,R24
+(1207) 		  break;
+    0870 C066      RJMP	0x08D7
+(1208) 	 case 7:
+(1209) 	 	  encoder_state1 = 28;
+    0871 E18C      LDI	R24,0x1C
+    0872 93800100  STS	0x100,R24
+(1210) 		  break;
+    0874 C062      RJMP	0x08D7
+(1211) 
+(1212) 
+(1213) 	 case 8:
+(1214) 	 	  encoder_state1 = 16;
+    0875 E180      LDI	R24,0x10
+    0876 93800100  STS	0x100,R24
+(1215) 		  break;
+    0878 C05E      RJMP	0x08D7
+(1216) 	 case 9:
+(1217) 	 	  encoder_state1 = 8;
+    0879 E088      LDI	R24,0x8
+    087A 93800100  STS	0x100,R24
+(1218) 		  break;
+    087C C05A      RJMP	0x08D7
+(1219) 	 case 10:
+(1220) 	 	  encoder_state1 = 8;
+    087D E088      LDI	R24,0x8
+    087E 93800100  STS	0x100,R24
+(1221) 		  break;
+    0880 C056      RJMP	0x08D7
+(1222) 	 case 11:
+(1223) 	 	  encoder_state1 = 12;
+    0881 E08C      LDI	R24,0xC
+    0882 93800100  STS	0x100,R24
+(1224) 		  break;
+    0884 C052      RJMP	0x08D7
+(1225) 
+(1226) 
+(1227) 	 case 12:
+(1228) 	 	  encoder_state1 = 12;
+    0885 E08C      LDI	R24,0xC
+    0886 93800100  STS	0x100,R24
+(1229) 		  break;
+    0888 C04E      RJMP	0x08D7
+(1230) 	 case 13:
+(1231) 	 	  encoder_state1 = 4;
+    0889 E084      LDI	R24,4
+    088A 93800100  STS	0x100,R24
+(1232) 		  break;
+    088C C04A      RJMP	0x08D7
+(1233) 	 case 14:
+(1234) 	 	  encoder_state1 = 24;
+    088D E188      LDI	R24,0x18
+    088E 93800100  STS	0x100,R24
+(1235) 		  break;
+    0890 C046      RJMP	0x08D7
+(1236) 	 case 15:
+(1237) 	 	  encoder_state1 = 12;
+    0891 E08C      LDI	R24,0xC
+    0892 93800100  STS	0x100,R24
+(1238) 		  break;
+    0894 C042      RJMP	0x08D7
+(1239) 
+(1240) 
+(1241) 	 case 16:
+(1242) 	 	  encoder_state1 = 16;
+    0895 E180      LDI	R24,0x10
+    0896 93800100  STS	0x100,R24
+(1243) 		  break;
+    0898 C03E      RJMP	0x08D7
+(1244) 	 case 17:
+(1245) 	 	  encoder_state1 = 20;
+    0899 E184      LDI	R24,0x14
+    089A 93800100  STS	0x100,R24
+(1246) 		  encoder_action1 = 2;
+    089C E082      LDI	R24,2
+    089D 938001C0  STS	_encoder_action1,R24
+(1247) 		  break;
+    089F C037      RJMP	0x08D7
+(1248) 	 case 18:
+(1249) 	 	  encoder_state1 = 8;
+    08A0 E088      LDI	R24,0x8
+    08A1 93800100  STS	0x100,R24
+(1250) 		  break;
+    08A3 C033      RJMP	0x08D7
+(1251) 	 case 19:
+(1252) 	 	  encoder_state1 = 16;
+    08A4 E180      LDI	R24,0x10
+    08A5 93800100  STS	0x100,R24
+(1253) 		  break;
+    08A7 C02F      RJMP	0x08D7
+(1254) 
+(1255) 
+(1256) 	 case 20:
+(1257) 	 	  encoder_state1 = 0;
+    08A8 2422      CLR	R2
+    08A9 92200100  STS	0x100,R2
+(1258) 		  break;
+    08AB C02B      RJMP	0x08D7
+(1259) 	 case 21:
+(1260) 	 	  encoder_state1 = 20;
+    08AC E184      LDI	R24,0x14
+    08AD 93800100  STS	0x100,R24
+(1261) 		  break;
+    08AF C027      RJMP	0x08D7
+(1262) 	 case 22:
+(1263) 	 	  encoder_state1 = 20;
+    08B0 E184      LDI	R24,0x14
+    08B1 93800100  STS	0x100,R24
+(1264) 		  break;
+    08B3 C023      RJMP	0x08D7
+(1265) 	 case 23:
+(1266) 	 	  encoder_state1 = 28;
+    08B4 E18C      LDI	R24,0x1C
+    08B5 93800100  STS	0x100,R24
+(1267) 		  break;
+    08B7 C01F      RJMP	0x08D7
+(1268) 
+(1269) 
+(1270) 	 case 24:
+(1271) 	 	  encoder_state1 = 16;
+    08B8 E180      LDI	R24,0x10
+    08B9 93800100  STS	0x100,R24
+(1272) 		  break;
+    08BB C01B      RJMP	0x08D7
+(1273) 	 case 25:
+(1274) 	 	  encoder_state1 = 24;
+    08BC E188      LDI	R24,0x18
+    08BD 93800100  STS	0x100,R24
+(1275) 		  break;
+    08BF C017      RJMP	0x08D7
+(1276) 	 case 26:
+(1277) 	 	  encoder_state1 = 24;
+    08C0 E188      LDI	R24,0x18
+    08C1 93800100  STS	0x100,R24
+(1278) 		  break;
+    08C3 C013      RJMP	0x08D7
+(1279) 	 case 27:
+(1280) 	 	  encoder_state1 = 12;
+    08C4 E08C      LDI	R24,0xC
+    08C5 93800100  STS	0x100,R24
+(1281) 		  break;
+    08C7 C00F      RJMP	0x08D7
+(1282) 
+(1283) 
+(1284) 	 case 28:
+(1285) 	 	  encoder_state1 = 28;
+    08C8 E18C      LDI	R24,0x1C
+    08C9 93800100  STS	0x100,R24
+(1286) 		  break;
+    08CB C00B      RJMP	0x08D7
+(1287) 	 case 29:
+(1288) 	 	  encoder_state1 = 4;
+    08CC E084      LDI	R24,4
+    08CD 93800100  STS	0x100,R24
+(1289) 		  break;
+    08CF C007      RJMP	0x08D7
+(1290) 	 case 30:
+(1291) 	 	  encoder_state1 = 24;
+    08D0 E188      LDI	R24,0x18
+    08D1 93800100  STS	0x100,R24
+(1292) 		  break;
+    08D3 C003      RJMP	0x08D7
+(1293) 	 default:
+(1294) 	 	  encoder_state1 = 28;
+    08D4 E18C      LDI	R24,0x1C
+    08D5 93800100  STS	0x100,R24
+(1295) 	}
+    08D7 940E0F57  CALL	pop_gset1
+    08D9 9508      RET
+(1296) }
+(1297) /**************************************************************/
+(1298) signed char TEST_ENCODER1(signed char encoder_status)
+(1299) {
+(1300) 	 if (encoder_status == 1){		// portb,0
+_TEST_ENCODER1:
+  encoder_status       --> R16
+    08DA 3001      CPI	R16,1
+    08DB F411      BNE	0x08DE
+(1301) 	 	PORTB |= 0x01;	   // encoder1 switch is pressed
+    08DC 9AC0      SBI	0x18,0
+(1302) 	 	//sprintf(line2,"Encoder 1 CKWSE ");
+(1303) 		//OPTREX_lcd_display(line1,line2);
+(1304) 		}
+    08DD C003      RJMP	0x08E1
+(1305) 	else if (encoder_status == 2){
+    08DE 3002      CPI	R16,2
+    08DF F409      BNE	0x08E1
+(1306) 		PORTB &= ~0x01;	   // encoder1 switch is not pressed
+    08E0 98C0      CBI	0x18,0
+(1307) 		//sprintf(line2,"Encoder 1 CCKWSE");
+(1308) 		//OPTREX_lcd_display(line1,line2);
+(1309) 		}
+(1310) 	encoder_status = 0;
+    08E1 2700      CLR	R16
+(1311) 	return encoder_status;
+    08E2 9508      RET
+(1312) }
+(1313) /***** THIS IS THE END OF THE SHAFT ENCODER 1 SUBROUTINES ******/
+(1314) 
+(1315) /***************************************************************/
+(1316) /*	This is the section for the SHAFT Encoder 2	       */
+(1317) /***************************************************************/
+(1318) unsigned char READ_ENCODER2(void)
+(1319) {
+(1320) 	 unsigned char i;
+(1321) 	 
+(1322) 	  /* Read Porte pins */
+(1323) 
+(1324) 	 i = PINE;
+_READ_ENCODER2:
+  i                    --> R16
+    08E3 B101      IN	R16,0x01
+(1325) 	 
+(1326) 	 return i;
+    08E4 9508      RET
+_TRANSLATE_ENCODER2:
+  encoder2             --> R20
+    08E5 940E0F54  CALL	push_gset1
+    08E7 2F40      MOV	R20,R16
+(1327) }	 	 
+(1328) /**************************************************************/
+(1329) void TRANSLATE_ENCODER2(unsigned char encoder2)
+(1330) {
+(1331) 	 if ((encoder2 & 0x10) == 0){
+    08E8 FD44      SBRC	R20,4
+    08E9 C03F      RJMP	0x0929
+(1332) 	  	if (release2 == 0 && switch2 == 0){
+    08EA 902001A9  LDS	R2,_release2
+    08EC 2022      TST	R2
+    08ED F009      BEQ	0x08EF
+    08EE C045      RJMP	0x0934
+    08EF 902001C5  LDS	R2,_switch2
+    08F1 903001C6  LDS	R3,_switch2+1
+    08F3 2022      TST	R2
+    08F4 F009      BEQ	0x08F6
+    08F5 C03E      RJMP	0x0934
+    08F6 2033      TST	R3
+    08F7 F009      BEQ	0x08F9
+    08F8 C03B      RJMP	0x0934
+(1333) 		   switch2 = 1;	   // encoder2 switch is pressed
+    08F9 E081      LDI	R24,1
+    08FA E090      LDI	R25,0
+    08FB 939001C6  STS	_switch2+1,R25
+    08FD 938001C5  STS	_switch2,R24
+(1334) 		   //need to store previous data for volume
+(1335) 		/*   if (switch1 == 1){
+(1336) 		   	  if (screen == 0){
+(1337) 			  	 OPTREX_lcd_display(line3,line4); //show the status information
+(1338) 				 screen = 1;						//go back to initial screen next time
+(1339) 				 }
+(1340) 			  else{
+(1341) 			  	 OPTREX_lcd_display(line1,line2); //go back to audio volume information
+(1342) 				 screen = 0;
+(1343) 				 }
+(1344) 			} */
+(1345) 		   if (mute == 0){
+    08FF 90200114  LDS	R2,0x114
+    0901 2022      TST	R2
+    0902 F4A1      BNE	0x0917
+(1346) 		   	 mute = 1;
+    0903 93800114  STS	0x114,R24
+(1347) 			 OPTREX_lcd_display(line4, mute_temp);
+    0905 E52D      LDI	R18,0x5D
+    0906 E031      LDI	R19,1
+    0907 E70F      LDI	R16,0x7F
+    0908 E011      LDI	R17,1
+    0909 D8B8      RCALL	_OPTREX_lcd_display
+(1348) 			 screen = 1;
+    090A E081      LDI	R24,1
+    090B 93800115  STS	0x115,R24
+(1349) 			 volume_check = 1;
+    090D 938001A3  STS	_volume_check,R24
+(1350) 			 mute_level = volume;
+    090F 9020010F  LDS	R2,0x10F
+    0911 922001AD  STS	_mute_level,R2
+(1351) 			 level = 0;
+    0913 2422      CLR	R2
+    0914 9220010D  STS	0x10D,R2
+(1352) 			 }
+    0916 C01D      RJMP	0x0934
+(1353) 			else{
+(1354) 		   	 OPTREX_lcd_display(line4, line5);
+    0917 E920      LDI	R18,0x90
+    0918 E031      LDI	R19,1
+    0919 E70F      LDI	R16,0x7F
+    091A E011      LDI	R17,1
+    091B D8A6      RCALL	_OPTREX_lcd_display
+(1355) 			 mute = 0;
+    091C 2422      CLR	R2
+    091D 92200114  STS	0x114,R2
+(1356) 			 screen = 1;
+    091F E081      LDI	R24,1
+    0920 93800115  STS	0x115,R24
+(1357) 			 volume_check = 1;
+    0922 938001A3  STS	_volume_check,R24
+(1358) 			 level = mute_level;
+    0924 902001AD  LDS	R2,_mute_level
+    0926 9220010D  STS	0x10D,R2
+(1359) 			 }
+(1360) 		}
+(1361) 	}
+    0928 C00B      RJMP	0x0934
+(1362) 	else{
+(1363) 		//switch2 = 0;	   // encoder2 switch is not pressed
+(1364) 		if (switch2 == 1)
+    0929 918001C5  LDS	R24,_switch2
+    092B 919001C6  LDS	R25,_switch2+1
+    092D 3081      CPI	R24,1
+    092E E0E0      LDI	R30,0
+    092F 079E      CPC	R25,R30
+    0930 F419      BNE	0x0934
+(1365) 		   release2 = 1;
+    0931 E081      LDI	R24,1
+    0932 938001A9  STS	_release2,R24
+(1366) 	}
+    0934 940E0F57  CALL	pop_gset1
+    0936 9508      RET
+(1367) }	
+(1368) /**************************************************************/
+(1369) void DEBOUNCE_ENCODER2(void)
+(1370) {
+(1371)  if (release2 == 1){
+_DEBOUNCE_ENCODER2:
+    0937 918001A9  LDS	R24,_release2
+    0939 3081      CPI	R24,1
+    093A F491      BNE	0x094D
+(1372)  	if (switch2_counter < SWITCH2_DEBOUNCE)
+    093B 918001A8  LDS	R24,_switch2_counter
+    093D 3F8F      CPI	R24,0xFF
+    093E F420      BCC	0x0943
+(1373) 	   ++switch2_counter;
+    093F 5F8F      SUBI	R24,0xFF
+    0940 938001A8  STS	_switch2_counter,R24
+    0942 C00A      RJMP	0x094D
+(1374) 	else{
+(1375) 		switch2_counter = 0;
+    0943 2422      CLR	R2
+    0944 922001A8  STS	_switch2_counter,R2
+(1376) 		release2 = 0;
+    0946 922001A9  STS	_release2,R2
+(1377) 		switch2 = 0;
+    0948 2433      CLR	R3
+    0949 923001C6  STS	_switch2+1,R3
+    094B 922001C5  STS	_switch2,R2
+(1378) 		}
+(1379) 	}
+    094D 9508      RET
+_TRANSLATE_SHAFT_ENCODER2:
+  encoder2             --> R16
+    094E 940E0F54  CALL	push_gset1
+(1380) }
+(1381) /**************************************************************/
+(1382) void TRANSLATE_SHAFT_ENCODER2(unsigned char encoder2)
+(1383) {
+(1384) 	 switch (encoder2 & 0x0C){
+    0950 2F40      MOV	R20,R16
+    0951 2755      CLR	R21
+    0952 704C      ANDI	R20,0xC
+    0953 7050      ANDI	R21,0
+    0954 3044      CPI	R20,4
+    0955 E0E0      LDI	R30,0
+    0956 075E      CPC	R21,R30
+    0957 F091      BEQ	0x096A
+    0958 E084      LDI	R24,4
+    0959 E090      LDI	R25,0
+    095A 1784      CP	R24,R20
+    095B 0795      CPC	R25,R21
+    095C F024      BLT	0x0961
+    095D 3040      CPI	R20,0
+    095E 0745      CPC	R20,R21
+    095F F031      BEQ	0x0966
+    0960 C011      RJMP	0x0972
+    0961 3048      CPI	R20,0x8
+    0962 E0E0      LDI	R30,0
+    0963 075E      CPC	R21,R30
+    0964 F049      BEQ	0x096E
+    0965 C00C      RJMP	0x0972
+(1385) 	 case 0:
+(1386) 	 	shaft_encoder2 = 0;	   // encoder1 switch is pressed
+    0966 2422      CLR	R2
+    0967 922001C1  STS	_shaft_encoder2,R2
+(1387) 		break;
+    0969 C00B      RJMP	0x0975
+(1388) 	 case 4:
+(1389) 	 	shaft_encoder2 = 1;
+    096A E081      LDI	R24,1
+    096B 938001C1  STS	_shaft_encoder2,R24
+(1390) 		break;
+    096D C007      RJMP	0x0975
+(1391) 	 case 8:
+(1392) 	 	shaft_encoder2 = 2;
+    096E E082      LDI	R24,2
+    096F 938001C1  STS	_shaft_encoder2,R24
+(1393) 		break;
+    0971 C003      RJMP	0x0975
+(1394) 	 default:
+(1395) 	 	shaft_encoder2 = 3;
+    0972 E083      LDI	R24,3
+    0973 938001C1  STS	_shaft_encoder2,R24
+(1396) 		}	
+    0975 940E0F57  CALL	pop_gset1
+    0977 9508      RET
+_PROCESS_SHAFT_ENCODER2_FINE:
+  shaft                --> R20
+    0978 940E0F54  CALL	push_gset1
+    097A 2F40      MOV	R20,R16
+(1397) }		
+(1398) 
+(1399) /***************************************************************/
+(1400) /* This routine is used for fine volume changes +/-1 per       */
+(1401) /* 360 degree rotation.  Once the volume changes are more than */
+(1402) /* a THRESHOLD in a time frame than it will assume that the    */
+(1403) /* user wish to for a large volume change, up to +/- 4.		   */
+(1404) /* ENCODER_COUNTER is the time frame threshold.				   */
+(1405) /* FINE_THRESHOLD is the value change threshold.			   */
+(1406) /* counter increments if in a static state.					   */
+(1407) /* FINE_counter increments after every volume change.		   */
+(1408) /***************************************************************/
+(1409) 
+(1410) void PROCESS_SHAFT_ENCODER2_FINE(unsigned char shaft)
+(1411) {
+(1412) 	if ((counter >= ENCODER_COUNTER) && (LARGE_change == 1)){
+    097B 91800103  LDS	R24,0x103
+    097D 3184      CPI	R24,0x14
+    097E F078      BCS	0x098E
+    097F 91800104  LDS	R24,0x104
+    0981 3081      CPI	R24,1
+    0982 F459      BNE	0x098E
+(1413) 	// i is the state machine status
+(1414) 	 FINE_change = DOWN;		  	//fine volume change is enabled
+    0983 E082      LDI	R24,2
+    0984 93800105  STS	0x105,R24
+(1415) 	 LARGE_change = 0;		  		//large volume change is disabled
+    0986 2422      CLR	R2
+    0987 92200104  STS	0x104,R2
+(1416) 	 encoder_state2_fine = encoder_state2_large; //transfer over the encoder state 
+    0989 90200101  LDS	R2,0x101
+    098B 92200102  STS	0x102,R2
+(1417) 	 }
+    098D C105      RJMP	0x0A93
+(1418) 	 
+(1419) 	else if ((counter >= ENCODER_COUNTER) && (FINE_change != 0)){
+    098E 91800103  LDS	R24,0x103
+    0990 3184      CPI	R24,0x14
+    0991 F408      BCC	0x0993
+    0992 C100      RJMP	0x0A93
+    0993 90200105  LDS	R2,0x105
+    0995 2022      TST	R2
+    0996 F409      BNE	0x0998
+    0997 C0FB      RJMP	0x0A93
+(1420) 	 switch (encoder_state2_fine+shaft){
+    0998 2E24      MOV	R2,R20
+    0999 2433      CLR	R3
+    099A 91400102  LDS	R20,0x102
+    099C 2755      CLR	R21
+    099D 0D42      ADD	R20,R2
+    099E 1D53      ADC	R21,R3
+    099F 3040      CPI	R20,0
+    09A0 E0E0      LDI	R30,0
+    09A1 075E      CPC	R21,R30
+    09A2 F40C      BGE	0x09A4
+    09A3 C0E5      RJMP	0x0A89
+    09A4 E18E      LDI	R24,0x1E
+    09A5 E090      LDI	R25,0
+    09A6 1784      CP	R24,R20
+    09A7 0795      CPC	R25,R21
+    09A8 F40C      BGE	0x09AA
+    09A9 C0DF      RJMP	0x0A89
+    09AA E002      LDI	R16,2
+    09AB E010      LDI	R17,0
+    09AC 019A      MOVW	R18,R20
+    09AD 940E0F3E  CALL	empy16s
+    09AF 01F8      MOVW	R30,R16
+    09B0 EC8A      LDI	R24,0xCA
+    09B1 E090      LDI	R25,0
+    09B2 0FE8      ADD	R30,R24
+    09B3 1FF9      ADC	R31,R25
+    09B4 9007      ELPM	R0,Z+
+    09B5 9016      ELPM	R1,0(Z)
+    09B6 01F0      MOVW	R30,R0
+    09B7 9409      IJMP
+(1421) 	 case 0:
+(1422) 	 	  encoder_state2_fine = 0;
+    09B8 2422      CLR	R2
+    09B9 92200102  STS	0x102,R2
+(1423) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    09BB 91800103  LDS	R24,0x103
+    09BD 3F8E      CPI	R24,0xFE
+    09BE F008      BCS	0x09C0
+    09BF C0D3      RJMP	0x0A93
+(1424) 		   	 ++counter;						//increment counter
+    09C0 5F8F      SUBI	R24,0xFF
+    09C1 93800103  STS	0x103,R24
+(1425) 		  break;
+    09C3 C0CF      RJMP	0x0A93
+(1426) 	 case 1:
+(1427) 	 	  encoder_state2_fine = 20;
+    09C4 E184      LDI	R24,0x14
+    09C5 93800102  STS	0x102,R24
+(1428) 		  break;
+    09C7 C0CB      RJMP	0x0A93
+(1429) 	 case 2:
+(1430) 	 	  encoder_state2_fine = 8;
+    09C8 E088      LDI	R24,0x8
+    09C9 93800102  STS	0x102,R24
+(1431) 		  encoder_action2 = 1;
+    09CB E081      LDI	R24,1
+    09CC 938001BF  STS	_encoder_action2,R24
+(1432) 		  //counter = 0;
+(1433) 		  FINE_change = UP;
+    09CE 93800105  STS	0x105,R24
+(1434) 		  ++FINE_counter;
+    09D0 91800106  LDS	R24,0x106
+    09D2 5F8F      SUBI	R24,0xFF
+    09D3 93800106  STS	0x106,R24
+(1435) 		  if (FINE_counter > FINE_THRESHOLD)
+    09D5 E08A      LDI	R24,0xA
+    09D6 90200106  LDS	R2,0x106
+    09D8 1582      CP	R24,R2
+    09D9 F008      BCS	0x09DB
+    09DA C0B8      RJMP	0x0A93
+(1436) 		  	 counter = 0; 
+    09DB 2422      CLR	R2
+    09DC 92200103  STS	0x103,R2
+(1437) 		  break;
+    09DE C0B4      RJMP	0x0A93
+(1438) 	 case 3:
+(1439) 	 	  encoder_state2_fine = 0;
+    09DF 2422      CLR	R2
+    09E0 92200102  STS	0x102,R2
+(1440) 		  break;
+    09E2 C0B0      RJMP	0x0A93
+(1441) 
+(1442) 
+(1443) 	 case 4:
+(1444) 	 	  encoder_state2_fine = 0;
+    09E3 2422      CLR	R2
+    09E4 92200102  STS	0x102,R2
+(1445) 		  //encoder_action2 = 1;
+(1446) 		  break;
+    09E6 C0AC      RJMP	0x0A93
+(1447) 	 case 5:
+(1448) 	 	  encoder_state2_fine = 4;
+    09E7 E084      LDI	R24,4
+    09E8 93800102  STS	0x102,R24
+(1449) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    09EA 91800103  LDS	R24,0x103
+    09EC 3F8E      CPI	R24,0xFE
+    09ED F008      BCS	0x09EF
+    09EE C0A4      RJMP	0x0A93
+(1450) 		   	 ++counter;						//increment counter
+    09EF 5F8F      SUBI	R24,0xFF
+    09F0 93800103  STS	0x103,R24
+(1451) 		  break;
+    09F2 C0A0      RJMP	0x0A93
+(1452) 	 case 6:
+(1453) 	 	  encoder_state2_fine = 4;
+    09F3 E084      LDI	R24,4
+    09F4 93800102  STS	0x102,R24
+(1454) 		  break;
+    09F6 C09C      RJMP	0x0A93
+(1455) 	 case 7:
+(1456) 	 	  encoder_state2_fine = 28;
+    09F7 E18C      LDI	R24,0x1C
+    09F8 93800102  STS	0x102,R24
+(1457) 		  break;
+    09FA C098      RJMP	0x0A93
+(1458) 
+(1459) 
+(1460) 	 case 8:
+(1461) 	 	  encoder_state2_fine = 16;
+    09FB E180      LDI	R24,0x10
+    09FC 93800102  STS	0x102,R24
+(1462) 		  break;
+    09FE C094      RJMP	0x0A93
+(1463) 	 case 9:
+(1464) 	 	  encoder_state2_fine = 8;
+    09FF E088      LDI	R24,0x8
+    0A00 93800102  STS	0x102,R24
+(1465) 		  break;
+    0A02 C090      RJMP	0x0A93
+(1466) 	 case 10:
+(1467) 	 	  encoder_state2_fine = 8;
+    0A03 E088      LDI	R24,0x8
+    0A04 93800102  STS	0x102,R24
+(1468) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0A06 91800103  LDS	R24,0x103
+    0A08 3F8E      CPI	R24,0xFE
+    0A09 F008      BCS	0x0A0B
+    0A0A C088      RJMP	0x0A93
+(1469) 		   	 ++counter;						//increment counter
+    0A0B 5F8F      SUBI	R24,0xFF
+    0A0C 93800103  STS	0x103,R24
+(1470) 		  break;
+    0A0E C084      RJMP	0x0A93
+(1471) 	 case 11:
+(1472) 	 	  encoder_state2_fine = 12;
+    0A0F E08C      LDI	R24,0xC
+    0A10 93800102  STS	0x102,R24
+(1473) 		  //encoder_action2 = 1;
+(1474) 		  break;
+    0A12 C080      RJMP	0x0A93
+(1475) 
+(1476) 
+(1477) 	 case 12:
+(1478) 	 	  encoder_state2_fine = 12;
+    0A13 E08C      LDI	R24,0xC
+    0A14 93800102  STS	0x102,R24
+(1479) 		  break;
+    0A16 C07C      RJMP	0x0A93
+(1480) 	 case 13:
+(1481) 	 	  encoder_state2_fine = 4;
+    0A17 E084      LDI	R24,4
+    0A18 93800102  STS	0x102,R24
+(1482) 		  //encoder_action2 = 1;
+(1483) 		  break;
+    0A1A C078      RJMP	0x0A93
+(1484) 	 case 14:
+(1485) 	 	  encoder_state2_fine = 24;
+    0A1B E188      LDI	R24,0x18
+    0A1C 93800102  STS	0x102,R24
+(1486) 		  break;
+    0A1E C074      RJMP	0x0A93
+(1487) 	 case 15:
+(1488) 	 	  encoder_state2_fine = 12;
+    0A1F E08C      LDI	R24,0xC
+    0A20 93800102  STS	0x102,R24
+(1489) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0A22 91800103  LDS	R24,0x103
+    0A24 3F8E      CPI	R24,0xFE
+    0A25 F008      BCS	0x0A27
+    0A26 C06C      RJMP	0x0A93
+(1490) 		   	 ++counter;						//increment counter
+    0A27 5F8F      SUBI	R24,0xFF
+    0A28 93800103  STS	0x103,R24
+(1491) 		  break;
+    0A2A C068      RJMP	0x0A93
+(1492) 
+(1493) 
+(1494) 	 case 16:
+(1495) 	 	  encoder_state2_fine = 16;
+    0A2B E180      LDI	R24,0x10
+    0A2C 93800102  STS	0x102,R24
+(1496) 		  break;
+    0A2E C064      RJMP	0x0A93
+(1497) 	 case 17:
+(1498) 	 	  encoder_state2_fine = 20;
+    0A2F E184      LDI	R24,0x14
+    0A30 93800102  STS	0x102,R24
+(1499) 		  encoder_action2 = 2;
+    0A32 E082      LDI	R24,2
+    0A33 938001BF  STS	_encoder_action2,R24
+(1500) 		  //counter = 0;
+(1501) 		  FINE_change = DOWN;
+    0A35 93800105  STS	0x105,R24
+(1502) 		  ++FINE_counter;
+    0A37 91800106  LDS	R24,0x106
+    0A39 5F8F      SUBI	R24,0xFF
+    0A3A 93800106  STS	0x106,R24
+(1503) 		  if (FINE_counter > FINE_THRESHOLD)
+    0A3C E08A      LDI	R24,0xA
+    0A3D 90200106  LDS	R2,0x106
+    0A3F 1582      CP	R24,R2
+    0A40 F008      BCS	0x0A42
+    0A41 C051      RJMP	0x0A93
+(1504) 		  	 counter = 0; 
+    0A42 2422      CLR	R2
+    0A43 92200103  STS	0x103,R2
+(1505) 		  break;
+    0A45 C04D      RJMP	0x0A93
+(1506) 	 case 18:
+(1507) 	 	  encoder_state2_fine = 8;
+    0A46 E088      LDI	R24,0x8
+    0A47 93800102  STS	0x102,R24
+(1508) 		  break;
+    0A49 C049      RJMP	0x0A93
+(1509) 	 case 19:
+(1510) 	 	  encoder_state2_fine = 16;
+    0A4A E180      LDI	R24,0x10
+    0A4B 93800102  STS	0x102,R24
+(1511) 		  break;
+    0A4D C045      RJMP	0x0A93
+(1512) 
+(1513) 
+(1514) 	 case 20:
+(1515) 	 	  encoder_state2_fine = 0;
+    0A4E 2422      CLR	R2
+    0A4F 92200102  STS	0x102,R2
+(1516) 		  break;
+    0A51 C041      RJMP	0x0A93
+(1517) 	 case 21:
+(1518) 	 	  encoder_state2_fine = 20;
+    0A52 E184      LDI	R24,0x14
+    0A53 93800102  STS	0x102,R24
+(1519) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0A55 91800103  LDS	R24,0x103
+    0A57 3F8E      CPI	R24,0xFE
+    0A58 F008      BCS	0x0A5A
+    0A59 C039      RJMP	0x0A93
+(1520) 		   	 ++counter;						//increment counter
+    0A5A 5F8F      SUBI	R24,0xFF
+    0A5B 93800103  STS	0x103,R24
+(1521) 		  break;
+    0A5D C035      RJMP	0x0A93
+(1522) 	 case 22:
+(1523) 	 	  encoder_state2_fine = 20;
+    0A5E E184      LDI	R24,0x14
+    0A5F 93800102  STS	0x102,R24
+(1524) 		  break;
+    0A61 C031      RJMP	0x0A93
+(1525) 	 case 23:
+(1526) 	 	  encoder_state2_fine = 28;
+    0A62 E18C      LDI	R24,0x1C
+    0A63 93800102  STS	0x102,R24
+(1527) 		  //encoder_action2 = 2;
+(1528) 		  break;
+    0A65 C02D      RJMP	0x0A93
+(1529) 
+(1530) 
+(1531) 	 case 24:
+(1532) 	 	  encoder_state2_fine = 16;
+    0A66 E180      LDI	R24,0x10
+    0A67 93800102  STS	0x102,R24
+(1533) 		  //encoder_action2 = 2;
+(1534) 		  break;
+    0A69 C029      RJMP	0x0A93
+(1535) 	 case 25:
+(1536) 	 	  encoder_state2_fine = 24;
+    0A6A E188      LDI	R24,0x18
+    0A6B 93800102  STS	0x102,R24
+(1537) 		  break;
+    0A6D C025      RJMP	0x0A93
+(1538) 	 case 26:
+(1539) 	 	  encoder_state2_fine = 24;
+    0A6E E188      LDI	R24,0x18
+    0A6F 93800102  STS	0x102,R24
+(1540) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0A71 91800103  LDS	R24,0x103
+    0A73 3F8E      CPI	R24,0xFE
+    0A74 F4F0      BCC	0x0A93
+(1541) 		   	 ++counter;						//increment counter
+    0A75 5F8F      SUBI	R24,0xFF
+    0A76 93800103  STS	0x103,R24
+(1542) 		  break;
+    0A78 C01A      RJMP	0x0A93
+(1543) 	 case 27:
+(1544) 	 	  encoder_state2_fine = 12;
+    0A79 E08C      LDI	R24,0xC
+    0A7A 93800102  STS	0x102,R24
+(1545) 		  break;
+    0A7C C016      RJMP	0x0A93
+(1546) 
+(1547) 
+(1548) 	 case 28:
+(1549) 	 	  encoder_state2_fine = 28;
+    0A7D E18C      LDI	R24,0x1C
+    0A7E 93800102  STS	0x102,R24
+(1550) 		  break;
+    0A80 C012      RJMP	0x0A93
+(1551) 	 case 29:
+(1552) 	 	  encoder_state2_fine = 4;
+    0A81 E084      LDI	R24,4
+    0A82 93800102  STS	0x102,R24
+(1553) 		  break;
+    0A84 C00E      RJMP	0x0A93
+(1554) 	 case 30:
+(1555) 	 	  encoder_state2_fine = 24;
+    0A85 E188      LDI	R24,0x18
+    0A86 93800102  STS	0x102,R24
+(1556) 		  //encoder_action2 = 2;
+(1557) 		  break;
+    0A88 C00A      RJMP	0x0A93
+(1558) 	 default:
+(1559) 	 	  encoder_state2_fine = 28;
+    0A89 E18C      LDI	R24,0x1C
+    0A8A 93800102  STS	0x102,R24
+(1560) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0A8C 91800103  LDS	R24,0x103
+    0A8E 3F8E      CPI	R24,0xFE
+    0A8F F418      BCC	0x0A93
+(1561) 		   	 ++counter;						//increment counter
+    0A90 5F8F      SUBI	R24,0xFF
+    0A91 93800103  STS	0x103,R24
+(1562) 		  }
+(1563) 	}
+    0A93 940E0F57  CALL	pop_gset1
+    0A95 9508      RET
+_PROCESS_SHAFT_ENCODER2_LARGE:
+  shaft                --> R20
+    0A96 940E0F54  CALL	push_gset1
+    0A98 2F40      MOV	R20,R16
+(1564) }
+(1565) /***************************************************************/
+(1566) /* This routine is used for large volume changes of +/-4 per   */
+(1567) /* 360 degrees. If no volume changes occur in time frame, it   */
+(1568) /* is assumed that the user plan for fine volume change. 	   */
+(1569) /* ENCODER_COUNTER is the time frame threshold.				   */
+(1570) /* counter increments every time held in a static state.	   */
+(1571) /***************************************************************/
+(1572) void PROCESS_SHAFT_ENCODER2_LARGE(unsigned char shaft)
+(1573) {
+(1574) 	 if ((counter < ENCODER_COUNTER) && (FINE_change != 0) && (FINE_counter > FINE_THRESHOLD)){
+    0A99 91800103  LDS	R24,0x103
+    0A9B 3184      CPI	R24,0x14
+    0A9C F510      BCC	0x0ABF
+    0A9D 90200105  LDS	R2,0x105
+    0A9F 2022      TST	R2
+    0AA0 F0F1      BEQ	0x0ABF
+    0AA1 E08A      LDI	R24,0xA
+    0AA2 90200106  LDS	R2,0x106
+    0AA4 1582      CP	R24,R2
+    0AA5 F4C8      BCC	0x0ABF
+(1575) 	// i is the state machine status
+(1576) 	   LARGE_change = 1;		  //large volume change is enbled
+    0AA6 E081      LDI	R24,1
+    0AA7 93800104  STS	0x104,R24
+(1577) 	   if (FINE_change == DOWN){
+    0AA9 91800105  LDS	R24,0x105
+    0AAB 3082      CPI	R24,2
+    0AAC F449      BNE	0x0AB6
+(1578) 	      encoder_state2_large = 0; //0
+    0AAD 2422      CLR	R2
+    0AAE 92200101  STS	0x101,R2
+(1579) 		  FINE_change = 0;		  //fine volume change is disabled
+    0AB0 92200105  STS	0x105,R2
+(1580) 		  FINE_counter = 0;
+    0AB2 92200106  STS	0x106,R2
+(1581) 	 	  shaft = 0;
+    0AB4 2744      CLR	R20
+(1582) 		  }
+    0AB5 C009      RJMP	0x0ABF
+(1583) 	   else{
+(1584) 	   	  encoder_state2_large = 16; //16
+    0AB6 E180      LDI	R24,0x10
+    0AB7 93800101  STS	0x101,R24
+(1585) 		  FINE_change = 0;	   	  //fine volume change is disabled
+    0AB9 2422      CLR	R2
+    0ABA 92200105  STS	0x105,R2
+(1586) 		  FINE_counter = 0;
+    0ABC 92200106  STS	0x106,R2
+(1587) 		  shaft = 0;
+    0ABE 2744      CLR	R20
+(1588) 		  }
+(1589) 	}
+(1590) 	if ((counter < ENCODER_COUNTER) && (LARGE_change == 1)){
+    0ABF 91800103  LDS	R24,0x103
+    0AC1 3184      CPI	R24,0x14
+    0AC2 F008      BCS	0x0AC4
+    0AC3 C150      RJMP	0x0C14
+    0AC4 91800104  LDS	R24,0x104
+    0AC6 3081      CPI	R24,1
+    0AC7 F009      BEQ	0x0AC9
+    0AC8 C14B      RJMP	0x0C14
+(1591) 		   
+(1592) 	// i is the state machine status
+(1593) 	 
+(1594) 	 switch (encoder_state2_large+shaft){
+    0AC9 2E24      MOV	R2,R20
+    0ACA 2433      CLR	R3
+    0ACB 91400101  LDS	R20,0x101
+    0ACD 2755      CLR	R21
+    0ACE 0D42      ADD	R20,R2
+    0ACF 1D53      ADC	R21,R3
+    0AD0 3040      CPI	R20,0
+    0AD1 E0E0      LDI	R30,0
+    0AD2 075E      CPC	R21,R30
+    0AD3 F40C      BGE	0x0AD5
+    0AD4 C135      RJMP	0x0C0A
+    0AD5 E18E      LDI	R24,0x1E
+    0AD6 E090      LDI	R25,0
+    0AD7 1784      CP	R24,R20
+    0AD8 0795      CPC	R25,R21
+    0AD9 F40C      BGE	0x0ADB
+    0ADA C12F      RJMP	0x0C0A
+    0ADB E002      LDI	R16,2
+    0ADC E010      LDI	R17,0
+    0ADD 019A      MOVW	R18,R20
+    0ADE 940E0F3E  CALL	empy16s
+    0AE0 01F8      MOVW	R30,R16
+    0AE1 E088      LDI	R24,0x8
+    0AE2 E091      LDI	R25,1
+    0AE3 0FE8      ADD	R30,R24
+    0AE4 1FF9      ADC	R31,R25
+    0AE5 9007      ELPM	R0,Z+
+    0AE6 9016      ELPM	R1,0(Z)
+    0AE7 01F0      MOVW	R30,R0
+    0AE8 9409      IJMP
+(1595) 	 case 0:
+(1596) 	 	  encoder_state2_large = 0;
+    0AE9 2422      CLR	R2
+    0AEA 92200101  STS	0x101,R2
+(1597) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0AEC 91800103  LDS	R24,0x103
+    0AEE 3F8E      CPI	R24,0xFE
+    0AEF F008      BCS	0x0AF1
+    0AF0 C123      RJMP	0x0C14
+(1598) 		   	 ++counter;						//increment counter
+    0AF1 5F8F      SUBI	R24,0xFF
+    0AF2 93800103  STS	0x103,R24
+(1599) 		  break;
+    0AF4 C11F      RJMP	0x0C14
+(1600) 	 case 1:
+(1601) 	 	  encoder_state2_large = 20;
+    0AF5 E184      LDI	R24,0x14
+    0AF6 93800101  STS	0x101,R24
+(1602) 		  break;
+    0AF8 C11B      RJMP	0x0C14
+(1603) 	 case 2:
+(1604) 	 	  encoder_state2_large = 8;
+    0AF9 E088      LDI	R24,0x8
+    0AFA 93800101  STS	0x101,R24
+(1605) 		  encoder_action2 = 1;
+    0AFC E081      LDI	R24,1
+    0AFD 938001BF  STS	_encoder_action2,R24
+(1606) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0AFF 2422      CLR	R2
+    0B00 92200103  STS	0x103,R2
+(1607) 		  break;
+    0B02 C111      RJMP	0x0C14
+(1608) 	 case 3:
+(1609) 	 	  encoder_state2_large = 0;
+    0B03 2422      CLR	R2
+    0B04 92200101  STS	0x101,R2
+(1610) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B06 91800103  LDS	R24,0x103
+    0B08 3F8E      CPI	R24,0xFE
+    0B09 F008      BCS	0x0B0B
+    0B0A C109      RJMP	0x0C14
+(1611) 		   	 ++counter;						//increment counter
+    0B0B 5F8F      SUBI	R24,0xFF
+    0B0C 93800103  STS	0x103,R24
+(1612) 		  break;
+    0B0E C105      RJMP	0x0C14
+(1613) 
+(1614) 
+(1615) 	 case 4:
+(1616) 	 	  encoder_state2_large = 0;
+    0B0F 2422      CLR	R2
+    0B10 92200101  STS	0x101,R2
+(1617) 		  encoder_action2 = 1;
+    0B12 E081      LDI	R24,1
+    0B13 938001BF  STS	_encoder_action2,R24
+(1618) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0B15 92200103  STS	0x103,R2
+(1619) 		  break;
+    0B17 C0FC      RJMP	0x0C14
+(1620) 	 case 5:
+(1621) 	 	  encoder_state2_large = 4;
+    0B18 E084      LDI	R24,4
+    0B19 93800101  STS	0x101,R24
+(1622) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B1B 91800103  LDS	R24,0x103
+    0B1D 3F8E      CPI	R24,0xFE
+    0B1E F008      BCS	0x0B20
+    0B1F C0F4      RJMP	0x0C14
+(1623) 		   	 ++counter;						//increment counter
+    0B20 5F8F      SUBI	R24,0xFF
+    0B21 93800103  STS	0x103,R24
+(1624) 		  break;
+    0B23 C0F0      RJMP	0x0C14
+(1625) 	 case 6:
+(1626) 	 	  encoder_state2_large = 4;
+    0B24 E084      LDI	R24,4
+    0B25 93800101  STS	0x101,R24
+(1627) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B27 91800103  LDS	R24,0x103
+    0B29 3F8E      CPI	R24,0xFE
+    0B2A F008      BCS	0x0B2C
+    0B2B C0E8      RJMP	0x0C14
+(1628) 		   	 ++counter;						//increment counter
+    0B2C 5F8F      SUBI	R24,0xFF
+    0B2D 93800103  STS	0x103,R24
+(1629) 		  break;
+    0B2F C0E4      RJMP	0x0C14
+(1630) 	 case 7:
+(1631) 	 	  encoder_state2_large = 28;
+    0B30 E18C      LDI	R24,0x1C
+    0B31 93800101  STS	0x101,R24
+(1632) 		  break;
+    0B33 C0E0      RJMP	0x0C14
+(1633) 
+(1634) 
+(1635) 	 case 8:
+(1636) 	 	  encoder_state2_large = 16;
+    0B34 E180      LDI	R24,0x10
+    0B35 93800101  STS	0x101,R24
+(1637) 		  break;
+    0B37 C0DC      RJMP	0x0C14
+(1638) 	 case 9:
+(1639) 	 	  encoder_state2_large = 8;
+    0B38 E088      LDI	R24,0x8
+    0B39 93800101  STS	0x101,R24
+(1640) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B3B 91800103  LDS	R24,0x103
+    0B3D 3F8E      CPI	R24,0xFE
+    0B3E F008      BCS	0x0B40
+    0B3F C0D4      RJMP	0x0C14
+(1641) 		   	 ++counter;						//increment counter
+    0B40 5F8F      SUBI	R24,0xFF
+    0B41 93800103  STS	0x103,R24
+(1642) 		  break;
+    0B43 C0D0      RJMP	0x0C14
+(1643) 	 case 10:
+(1644) 	 	  encoder_state2_large = 8;
+    0B44 E088      LDI	R24,0x8
+    0B45 93800101  STS	0x101,R24
+(1645) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B47 91800103  LDS	R24,0x103
+    0B49 3F8E      CPI	R24,0xFE
+    0B4A F008      BCS	0x0B4C
+    0B4B C0C8      RJMP	0x0C14
+(1646) 		   	 ++counter;						//increment counter
+    0B4C 5F8F      SUBI	R24,0xFF
+    0B4D 93800103  STS	0x103,R24
+(1647) 		  break;
+    0B4F C0C4      RJMP	0x0C14
+(1648) 	 case 11:
+(1649) 	 	  encoder_state2_large = 12;
+    0B50 E08C      LDI	R24,0xC
+    0B51 93800101  STS	0x101,R24
+(1650) 		  encoder_action2 = 1;
+    0B53 E081      LDI	R24,1
+    0B54 938001BF  STS	_encoder_action2,R24
+(1651) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0B56 2422      CLR	R2
+    0B57 92200103  STS	0x103,R2
+(1652) 		  break;
+    0B59 C0BA      RJMP	0x0C14
+(1653) 
+(1654) 
+(1655) 	 case 12:
+(1656) 	 	  encoder_state2_large = 12;
+    0B5A E08C      LDI	R24,0xC
+    0B5B 93800101  STS	0x101,R24
+(1657) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B5D 91800103  LDS	R24,0x103
+    0B5F 3F8E      CPI	R24,0xFE
+    0B60 F008      BCS	0x0B62
+    0B61 C0B2      RJMP	0x0C14
+(1658) 		   	 ++counter;						//increment counter
+    0B62 5F8F      SUBI	R24,0xFF
+    0B63 93800103  STS	0x103,R24
+(1659) 		  break;
+    0B65 C0AE      RJMP	0x0C14
+(1660) 	 case 13:
+(1661) 	 	  encoder_state2_large = 4;
+    0B66 E084      LDI	R24,4
+    0B67 93800101  STS	0x101,R24
+(1662) 		  encoder_action2 = 1;
+    0B69 E081      LDI	R24,1
+    0B6A 938001BF  STS	_encoder_action2,R24
+(1663) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0B6C 2422      CLR	R2
+    0B6D 92200103  STS	0x103,R2
+(1664) 		  break;
+    0B6F C0A4      RJMP	0x0C14
+(1665) 	 case 14:
+(1666) 	 	  encoder_state2_large = 24;
+    0B70 E188      LDI	R24,0x18
+    0B71 93800101  STS	0x101,R24
+(1667) 		  break;
+    0B73 C0A0      RJMP	0x0C14
+(1668) 	 case 15:
+(1669) 	 	  encoder_state2_large = 12;
+    0B74 E08C      LDI	R24,0xC
+    0B75 93800101  STS	0x101,R24
+(1670) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B77 91800103  LDS	R24,0x103
+    0B79 3F8E      CPI	R24,0xFE
+    0B7A F008      BCS	0x0B7C
+    0B7B C098      RJMP	0x0C14
+(1671) 		   	 ++counter;						//increment counter
+    0B7C 5F8F      SUBI	R24,0xFF
+    0B7D 93800103  STS	0x103,R24
+(1672) 		  break;
+    0B7F C094      RJMP	0x0C14
+(1673) 
+(1674) 
+(1675) 	 case 16:
+(1676) 	 	  encoder_state2_large = 16;
+    0B80 E180      LDI	R24,0x10
+    0B81 93800101  STS	0x101,R24
+(1677) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B83 91800103  LDS	R24,0x103
+    0B85 3F8E      CPI	R24,0xFE
+    0B86 F008      BCS	0x0B88
+    0B87 C08C      RJMP	0x0C14
+(1678) 		   	 ++counter;						//increment counter
+    0B88 5F8F      SUBI	R24,0xFF
+    0B89 93800103  STS	0x103,R24
+(1679) 		  break;
+    0B8B C088      RJMP	0x0C14
+(1680) 	 case 17:
+(1681) 	 	  encoder_state2_large = 20;
+    0B8C E184      LDI	R24,0x14
+    0B8D 93800101  STS	0x101,R24
+(1682) 		  encoder_action2 = 2;
+    0B8F E082      LDI	R24,2
+    0B90 938001BF  STS	_encoder_action2,R24
+(1683) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0B92 2422      CLR	R2
+    0B93 92200103  STS	0x103,R2
+(1684) 		  break;
+    0B95 C07E      RJMP	0x0C14
+(1685) 	 case 18:
+(1686) 	 	  encoder_state2_large = 8;
+    0B96 E088      LDI	R24,0x8
+    0B97 93800101  STS	0x101,R24
+(1687) 		  break;
+    0B99 C07A      RJMP	0x0C14
+(1688) 	 case 19:
+(1689) 	 	  encoder_state2_large = 16;
+    0B9A E180      LDI	R24,0x10
+    0B9B 93800101  STS	0x101,R24
+(1690) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0B9D 91800103  LDS	R24,0x103
+    0B9F 3F8E      CPI	R24,0xFE
+    0BA0 F008      BCS	0x0BA2
+    0BA1 C072      RJMP	0x0C14
+(1691) 		   	 ++counter;						//increment counter
+    0BA2 5F8F      SUBI	R24,0xFF
+    0BA3 93800103  STS	0x103,R24
+(1692) 		  break;
+    0BA5 C06E      RJMP	0x0C14
+(1693) 
+(1694) 
+(1695) 	 case 20:
+(1696) 	 	  encoder_state2_large = 0;
+    0BA6 2422      CLR	R2
+    0BA7 92200101  STS	0x101,R2
+(1697) 		  break;
+    0BA9 C06A      RJMP	0x0C14
+(1698) 	 case 21:
+(1699) 	 	  encoder_state2_large = 20;
+    0BAA E184      LDI	R24,0x14
+    0BAB 93800101  STS	0x101,R24
+(1700) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0BAD 91800103  LDS	R24,0x103
+    0BAF 3F8E      CPI	R24,0xFE
+    0BB0 F008      BCS	0x0BB2
+    0BB1 C062      RJMP	0x0C14
+(1701) 		   	 ++counter;						//increment counter
+    0BB2 5F8F      SUBI	R24,0xFF
+    0BB3 93800103  STS	0x103,R24
+(1702) 		  break;
+    0BB5 C05E      RJMP	0x0C14
+(1703) 	 case 22:
+(1704) 	 	  encoder_state2_large = 20;
+    0BB6 E184      LDI	R24,0x14
+    0BB7 93800101  STS	0x101,R24
+(1705) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0BB9 91800103  LDS	R24,0x103
+    0BBB 3F8E      CPI	R24,0xFE
+    0BBC F008      BCS	0x0BBE
+    0BBD C056      RJMP	0x0C14
+(1706) 		   	 ++counter;						//increment counter
+    0BBE 5F8F      SUBI	R24,0xFF
+    0BBF 93800103  STS	0x103,R24
+(1707) 		  break;
+    0BC1 C052      RJMP	0x0C14
+(1708) 	 case 23:
+(1709) 	 	  encoder_state2_large = 28;
+    0BC2 E18C      LDI	R24,0x1C
+    0BC3 93800101  STS	0x101,R24
+(1710) 		  encoder_action2 = 2;
+    0BC5 E082      LDI	R24,2
+    0BC6 938001BF  STS	_encoder_action2,R24
+(1711) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0BC8 2422      CLR	R2
+    0BC9 92200103  STS	0x103,R2
+(1712) 		  break;
+    0BCB C048      RJMP	0x0C14
+(1713) 
+(1714) 
+(1715) 	 case 24:
+(1716) 	 	  encoder_state2_large = 16;
+    0BCC E180      LDI	R24,0x10
+    0BCD 93800101  STS	0x101,R24
+(1717) 		  encoder_action2 = 2;
+    0BCF E082      LDI	R24,2
+    0BD0 938001BF  STS	_encoder_action2,R24
+(1718) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0BD2 2422      CLR	R2
+    0BD3 92200103  STS	0x103,R2
+(1719) 		  break;
+    0BD5 C03E      RJMP	0x0C14
+(1720) 	 case 25:
+(1721) 	 	  encoder_state2_large = 24;
+    0BD6 E188      LDI	R24,0x18
+    0BD7 93800101  STS	0x101,R24
+(1722) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0BD9 91800103  LDS	R24,0x103
+    0BDB 3F8E      CPI	R24,0xFE
+    0BDC F008      BCS	0x0BDE
+    0BDD C036      RJMP	0x0C14
+(1723) 		   	 ++counter;						//increment counter
+    0BDE 5F8F      SUBI	R24,0xFF
+    0BDF 93800103  STS	0x103,R24
+(1724) 		  break;
+    0BE1 C032      RJMP	0x0C14
+(1725) 	 case 26:
+(1726) 	 	  encoder_state2_large = 24;
+    0BE2 E188      LDI	R24,0x18
+    0BE3 93800101  STS	0x101,R24
+(1727) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0BE5 91800103  LDS	R24,0x103
+    0BE7 3F8E      CPI	R24,0xFE
+    0BE8 F558      BCC	0x0C14
+(1728) 		   	 ++counter;						//increment counter
+    0BE9 5F8F      SUBI	R24,0xFF
+    0BEA 93800103  STS	0x103,R24
+(1729) 		  break;
+    0BEC C027      RJMP	0x0C14
+(1730) 	 case 27:
+(1731) 	 	  encoder_state2_large = 12;
+    0BED E08C      LDI	R24,0xC
+    0BEE 93800101  STS	0x101,R24
+(1732) 		  break;
+    0BF0 C023      RJMP	0x0C14
+(1733) 
+(1734) 
+(1735) 	 case 28:
+(1736) 	 	  encoder_state2_large = 28;
+    0BF1 E18C      LDI	R24,0x1C
+    0BF2 93800101  STS	0x101,R24
+(1737) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0BF4 91800103  LDS	R24,0x103
+    0BF6 3F8E      CPI	R24,0xFE
+    0BF7 F4E0      BCC	0x0C14
+(1738) 		   	 ++counter;						//increment counter
+    0BF8 5F8F      SUBI	R24,0xFF
+    0BF9 93800103  STS	0x103,R24
+(1739) 		  break;
+    0BFB C018      RJMP	0x0C14
+(1740) 	 case 29:
+(1741) 	 	  encoder_state2_large = 4;
+    0BFC E084      LDI	R24,4
+    0BFD 93800101  STS	0x101,R24
+(1742) 		  break;
+    0BFF C014      RJMP	0x0C14
+(1743) 	 case 30:
+(1744) 	 	  encoder_state2_large = 24;
+    0C00 E188      LDI	R24,0x18
+    0C01 93800101  STS	0x101,R24
+(1745) 		  encoder_action2 = 2;
+    0C03 E082      LDI	R24,2
+    0C04 938001BF  STS	_encoder_action2,R24
+(1746) 		  counter = 0;	  	  				//user has used encoder reset counter for large change
+    0C06 2422      CLR	R2
+    0C07 92200103  STS	0x103,R2
+(1747) 		  break;
+    0C09 C00A      RJMP	0x0C14
+(1748) 	 default:
+(1749) 	 	  encoder_state2_large = 28;
+    0C0A E18C      LDI	R24,0x1C
+    0C0B 93800101  STS	0x101,R24
+(1750) 		  if (counter < ENCODER_MAX)		//if counter is hits ceiling do nothing
+    0C0D 91800103  LDS	R24,0x103
+    0C0F 3F8E      CPI	R24,0xFE
+    0C10 F418      BCC	0x0C14
+(1751) 		   	 ++counter;						//increment counter
+    0C11 5F8F      SUBI	R24,0xFF
+    0C12 93800103  STS	0x103,R24
+(1752) 		  }
+(1753) 	}
+    0C14 940E0F57  CALL	pop_gset1
+    0C16 9508      RET
+(1754) }
+(1755) /**************************************************************/
+(1756) signed char TEST_ENCODER2(signed char encoder_status)
+(1757) {
+(1758) 	 if (encoder_status == 1){	// portb,1
+_TEST_ENCODER2:
+  encoder_status       --> R16
+    0C17 3001      CPI	R16,1
+    0C18 F411      BNE	0x0C1B
+(1759) 	 	PORTB |= 0x02;	   // encoder2 switch is pressed
+    0C19 9AC1      SBI	0x18,1
+(1760) 		//sprintf(line2,"Encoder 2 CKWSE ");
+(1761) 		//OPTREX_lcd_display(line1,line2);
+(1762) 		}
+    0C1A C003      RJMP	0x0C1E
+(1763) 	 else if (encoder_status == 2){
+    0C1B 3002      CPI	R16,2
+    0C1C F409      BNE	0x0C1E
+(1764) 		PORTB &= ~0x02;	   // encoder2 switch is not pressed
+    0C1D 98C1      CBI	0x18,1
+(1765) 		//sprintf(line2,"Encoder 2 CCKWSE");
+(1766) 		//OPTREX_lcd_display(line1,line2);
+(1767) 		}		
+(1768) 	encoder_status = 0;
+    0C1E 2700      CLR	R16
+(1769) 	return encoder_status;
+    0C1F 9508      RET
+(1770) }
+(1771) /*** THIS IS THE END OF THE SHAFT ENCODER 2 SUBROUTINES ******/
+(1772) 
+(1773) /*************************************************************/
+(1774) /*	This is section is for AMS4E specific subroutines    */
+(1775) /*************************************************************/
+(1776) unsigned char audio_update(unsigned char audio_status)
+(1777) {
+(1778)  if (encoder_action1 != 0){
+_audio_update:
+  audio_status         --> R16
+    0C20 902001C0  LDS	R2,_encoder_action1
+    0C22 2022      TST	R2
+    0C23 F0B1      BEQ	0x0C3A
+(1779)  	display = 1;
+    0C24 E081      LDI	R24,1
+    0C25 938001AE  STS	_display,R24
+(1780)  	if (encoder_action1 == 1){
+    0C27 918001C0  LDS	R24,_encoder_action1
+    0C29 3081      CPI	R24,1
+    0C2A F431      BNE	0x0C31
+(1781) 	   if (audio_status == Audio_Status_Max)
+    0C2B 3003      CPI	R16,3
+    0C2C F411      BNE	0x0C2F
+(1782) 	   	  audio_status = Audio_Status_Min;	// return to D1
+    0C2D 2700      CLR	R16
+    0C2E C00B      RJMP	0x0C3A
+(1783) 	   else
+(1784) 	   	  ++audio_status;	// increment audio display
+    0C2F 9503      INC	R16
+(1785) 		  }
+    0C30 C009      RJMP	0x0C3A
+(1786) 	else if (encoder_action1 == 2){
+    0C31 918001C0  LDS	R24,_encoder_action1
+    0C33 3082      CPI	R24,2
+    0C34 F429      BNE	0x0C3A
+(1787) 		if (audio_status == Audio_Status_Min)
+    0C35 2300      TST	R16
+    0C36 F411      BNE	0x0C39
+(1788) 		   audio_status = Audio_Status_Max; // return to D3
+    0C37 E003      LDI	R16,3
+    0C38 C001      RJMP	0x0C3A
+(1789) 		else
+(1790) 		  --audio_status; 	 // decrement audio display
+    0C39 950A      DEC	R16
+(1791) 		  }
+(1792) 	 }
+(1793)  encoder_action1 = 0;
+    0C3A 2422      CLR	R2
+    0C3B 922001C0  STS	_encoder_action1,R2
+(1794)  return audio_status;
+    0C3D 9508      RET
+(1795) }
+(1796) /*************************************************************/
+(1797) unsigned char volume_update(unsigned char volume_level)
+(1798) {
+(1799)  if (encoder_action2 != 0){
+_volume_update:
+  volume_level         --> R16
+    0C3E 902001BF  LDS	R2,_encoder_action2
+    0C40 2022      TST	R2
+    0C41 F0C9      BEQ	0x0C5B
+(1800)  	display = 2;
+    0C42 E082      LDI	R24,2
+    0C43 938001AE  STS	_display,R24
+(1801) 	volume_check = 1;
+    0C45 E081      LDI	R24,1
+    0C46 938001A3  STS	_volume_check,R24
+(1802)  	if (encoder_action2 == 1){
+    0C48 918001BF  LDS	R24,_encoder_action2
+    0C4A 3081      CPI	R24,1
+    0C4B F431      BNE	0x0C52
+(1803) 	   if (volume_level == Volume_Max)
+    0C4C 3F0F      CPI	R16,0xFF
+    0C4D F411      BNE	0x0C50
+(1804) 	   	  volume_level = Volume_Max;	// do not allow above 30
+    0C4E EF0F      LDI	R16,0xFF
+    0C4F C00B      RJMP	0x0C5B
+(1805) 	   else
+(1806) 	   	  volume_level++;	// increment volume
+    0C50 9503      INC	R16
+(1807) 		  }
+    0C51 C009      RJMP	0x0C5B
+(1808) 	else if (encoder_action2 == 2){
+    0C52 918001BF  LDS	R24,_encoder_action2
+    0C54 3082      CPI	R24,2
+    0C55 F429      BNE	0x0C5B
+(1809) 		if (volume_level == Volume_Min)
+    0C56 2300      TST	R16
+    0C57 F411      BNE	0x0C5A
+(1810) 		   volume_level = Volume_Min; // do not allow below 0
+    0C58 2700      CLR	R16
+    0C59 C001      RJMP	0x0C5B
+(1811) 		else
+(1812) 		  volume_level--; 	 // decrement volume
+    0C5A 950A      DEC	R16
+(1813) 		  }
+(1814)  }
+(1815)  encoder_action2 = 0;
+    0C5B 2422      CLR	R2
+    0C5C 922001BF  STS	_encoder_action2,R2
+(1816)  return volume_level;
+    0C5E 9508      RET
+_update_display:
+  volume_level         --> R20
+  audio_status         --> R22
+    0C5F 940E0F6B  CALL	push_gset2
+    0C61 2F42      MOV	R20,R18
+    0C62 2F60      MOV	R22,R16
+(1817) }
+(1818) /*************************************************************/
+(1819) void update_display(unsigned char audio_status, unsigned char volume_level)
+(1820) {
+(1821)  if (display != 0){
+    0C63 902001AE  LDS	R2,_display
+    0C65 2022      TST	R2
+    0C66 F409      BNE	0x0C68
+    0C67 C208      RJMP	0x0E70
+(1822)  	if (display == 1){
+    0C68 2D82      MOV	R24,R2
+    0C69 3081      CPI	R24,1
+    0C6A F4E1      BNE	0x0C87
+(1823) 	   switch(audio_status){
+    0C6B 2777      CLR	R23
+    0C6C 3060      CPI	R22,0
+    0C6D 0767      CPC	R22,R23
+    0C6E F049      BEQ	0x0C78
+    0C6F 3061      CPI	R22,1
+    0C70 E0E0      LDI	R30,0
+    0C71 077E      CPC	R23,R30
+    0C72 F049      BEQ	0x0C7C
+    0C73 3062      CPI	R22,2
+    0C74 E0E0      LDI	R30,0
+    0C75 077E      CPC	R23,R30
+    0C76 F049      BEQ	0x0C80
+    0C77 C00C      RJMP	0x0C84
+(1824) 	   	case 0:
+(1825) 		 	  *(line2 + Audio_Offset) = NO1;
+    0C78 E381      LDI	R24,0x31
+    0C79 93800154  STS	0x154,R24
+(1826) 			  break;
+    0C7B C00B      RJMP	0x0C87
+(1827) 		case 1:
+(1828) 			  *(line2 + Audio_Offset) = NO2;
+    0C7C E382      LDI	R24,0x32
+    0C7D 93800154  STS	0x154,R24
+(1829) 			  break;
+    0C7F C007      RJMP	0x0C87
+(1830) 		case 2:
+(1831) 			  *(line2 + Audio_Offset) = NO3;
+    0C80 E383      LDI	R24,0x33
+    0C81 93800154  STS	0x154,R24
+(1832) 			  break;
+    0C83 C003      RJMP	0x0C87
+(1833) 		default:
+(1834) 			  *(line2 + Audio_Offset) = NO4;
+    0C84 E384      LDI	R24,0x34
+    0C85 93800154  STS	0x154,R24
+(1835) 			  }
+(1836) 		}
+(1837) 	if (display == 2){
+    0C87 918001AE  LDS	R24,_display
+    0C89 3082      CPI	R24,2
+    0C8A F009      BEQ	0x0C8C
+    0C8B C1C4      RJMP	0x0E50
+(1838) 		level = volume_level;
+    0C8C 9340010D  STS	0x10D,R20
+(1839) 		
+(1840) 		*(line5 + Volume_Offset) = SPACE;
+    0C8E E280      LDI	R24,0x20
+    0C8F 93800190  STS	0x190,R24
+(1841) 		*(line5 + Volume_Offset + 1) = SPACE;
+    0C91 93800191  STS	0x191,R24
+(1842) 		*(line5 + Volume_Offset + 2) = SPACE;
+    0C93 93800192  STS	0x192,R24
+(1843) 		*(line5 + Volume_Offset + 3) = SPACE;
+    0C95 93800193  STS	0x193,R24
+(1844) 		*(line5 + Volume_Offset + 4) = SPACE;
+    0C97 93800194  STS	0x194,R24
+(1845) 		*(line5 + Volume_Offset + 5) = SPACE;
+    0C99 93800195  STS	0x195,R24
+(1846) 		*(line5 + Volume_Offset + 6) = SPACE;
+    0C9B 93800196  STS	0x196,R24
+(1847) 		*(line5 + Volume_Offset + 7) = SPACE;
+    0C9D 93800197  STS	0x197,R24
+(1848) 		*(line5 + Volume_Offset + 8) = SPACE;
+    0C9F 93800198  STS	0x198,R24
+(1849) 		*(line5 + Volume_Offset + 9) = SPACE;
+    0CA1 93800199  STS	0x199,R24
+(1850) 		*(line5 + Volume_Offset + 10) = SPACE;
+    0CA3 9380019A  STS	0x19A,R24
+(1851) 		*(line5 + Volume_Offset + 11) = SPACE;
+    0CA5 9380019B  STS	0x19B,R24
+(1852) 		*(line5 + Volume_Offset + 12) = SPACE;
+    0CA7 9380019C  STS	0x19C,R24
+(1853) 		*(line5 + Volume_Offset + 13) = SPACE;
+    0CA9 9380019D  STS	0x19D,R24
+(1854) 		*(line5 + Volume_Offset + 14) = SPACE;
+    0CAB 9380019E  STS	0x19E,R24
+(1855) 		*(line5 + Volume_Offset + 15) = SPACE;
+    0CAD 9380019F  STS	0x19F,R24
+(1856) 		
+(1857) 		if (volume_level == 0){
+    0CAF 2344      TST	R20
+    0CB0 F481      BNE	0x0CC1
+(1858) 		 	  *(line5 + Volume_Offset + 6) = chM;
+    0CB1 E48D      LDI	R24,0x4D
+    0CB2 93800196  STS	0x196,R24
+(1859) 		   	  *(line5 + Volume_Offset + 7) = chu;
+    0CB4 E785      LDI	R24,0x75
+    0CB5 93800197  STS	0x197,R24
+(1860) 		   	  *(line5 + Volume_Offset + 8) = cht;
+    0CB7 E784      LDI	R24,0x74
+    0CB8 93800198  STS	0x198,R24
+(1861) 		   	  *(line5 + Volume_Offset + 9) = che;
+    0CBA E685      LDI	R24,0x65
+    0CBB 93800199  STS	0x199,R24
+(1862) 			  level = 0;			  //mute level for DSP
+    0CBD 2422      CLR	R2
+    0CBE 9220010D  STS	0x10D,R2
+(1863) 			  }
+    0CC0 C18F      RJMP	0x0E50
+(1864) 		else if (volume_level <= 31 && volume_level > 15){ // 1 bar
+    0CC1 E18F      LDI	R24,0x1F
+    0CC2 1784      CP	R24,R20
+    0CC3 F038      BCS	0x0CCB
+    0CC4 E08F      LDI	R24,0xF
+    0CC5 1784      CP	R24,R20
+    0CC6 F420      BCC	0x0CCB
+(1865) 		 	  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0CC7 EF8F      LDI	R24,0xFF
+    0CC8 93800190  STS	0x190,R24
+(1866) 			  }
+    0CCA C185      RJMP	0x0E50
+(1867) 		else if (volume_level <= 46 && volume_level > 31){ // 2 bars
+    0CCB E28E      LDI	R24,0x2E
+    0CCC 1784      CP	R24,R20
+    0CCD F048      BCS	0x0CD7
+    0CCE E18F      LDI	R24,0x1F
+    0CCF 1784      CP	R24,R20
+    0CD0 F430      BCC	0x0CD7
+(1868) 		 	  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0CD1 EF8F      LDI	R24,0xFF
+    0CD2 93800190  STS	0x190,R24
+(1869) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0CD4 93800191  STS	0x191,R24
+(1870) 			  }
+    0CD6 C179      RJMP	0x0E50
+(1871) 		else if (volume_level <= 61 && volume_level > 46){ // 3 bars
+    0CD7 E38D      LDI	R24,0x3D
+    0CD8 1784      CP	R24,R20
+    0CD9 F058      BCS	0x0CE5
+    0CDA E28E      LDI	R24,0x2E
+    0CDB 1784      CP	R24,R20
+    0CDC F440      BCC	0x0CE5
+(1872) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0CDD EF8F      LDI	R24,0xFF
+    0CDE 93800190  STS	0x190,R24
+(1873) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0CE0 93800191  STS	0x191,R24
+(1874) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0CE2 93800192  STS	0x192,R24
+(1875) 			  }
+    0CE4 C16B      RJMP	0x0E50
+(1876) 		else if (volume_level <= 76 && volume_level > 61){ // 4 bars
+    0CE5 E48C      LDI	R24,0x4C
+    0CE6 1784      CP	R24,R20
+    0CE7 F068      BCS	0x0CF5
+    0CE8 E38D      LDI	R24,0x3D
+    0CE9 1784      CP	R24,R20
+    0CEA F450      BCC	0x0CF5
+(1877) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0CEB EF8F      LDI	R24,0xFF
+    0CEC 93800190  STS	0x190,R24
+(1878) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0CEE 93800191  STS	0x191,R24
+(1879) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0CF0 93800192  STS	0x192,R24
+(1880) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0CF2 93800193  STS	0x193,R24
+(1881) 			  }
+    0CF4 C15B      RJMP	0x0E50
+(1882) 		else if (volume_level <= 91 && volume_level > 76){ // 5 bars
+    0CF5 E58B      LDI	R24,0x5B
+    0CF6 1784      CP	R24,R20
+    0CF7 F078      BCS	0x0D07
+    0CF8 E48C      LDI	R24,0x4C
+    0CF9 1784      CP	R24,R20
+    0CFA F460      BCC	0x0D07
+(1883) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0CFB EF8F      LDI	R24,0xFF
+    0CFC 93800190  STS	0x190,R24
+(1884) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0CFE 93800191  STS	0x191,R24
+(1885) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D00 93800192  STS	0x192,R24
+(1886) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D02 93800193  STS	0x193,R24
+(1887) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D04 93800194  STS	0x194,R24
+(1888) 			  }
+    0D06 C149      RJMP	0x0E50
+(1889) 		else if (volume_level <= 106 && volume_level > 91){ // 6 bars
+    0D07 E68A      LDI	R24,0x6A
+    0D08 1784      CP	R24,R20
+    0D09 F088      BCS	0x0D1B
+    0D0A E58B      LDI	R24,0x5B
+    0D0B 1784      CP	R24,R20
+    0D0C F470      BCC	0x0D1B
+(1890) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0D0D EF8F      LDI	R24,0xFF
+    0D0E 93800190  STS	0x190,R24
+(1891) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0D10 93800191  STS	0x191,R24
+(1892) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D12 93800192  STS	0x192,R24
+(1893) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D14 93800193  STS	0x193,R24
+(1894) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D16 93800194  STS	0x194,R24
+(1895) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0D18 93800195  STS	0x195,R24
+(1896) 			  }
+    0D1A C135      RJMP	0x0E50
+(1897) 		else if (volume_level <= 121 && volume_level > 106){ // 7 bars
+    0D1B E789      LDI	R24,0x79
+    0D1C 1784      CP	R24,R20
+    0D1D F098      BCS	0x0D31
+    0D1E E68A      LDI	R24,0x6A
+    0D1F 1784      CP	R24,R20
+    0D20 F480      BCC	0x0D31
+(1898) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0D21 EF8F      LDI	R24,0xFF
+    0D22 93800190  STS	0x190,R24
+(1899) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0D24 93800191  STS	0x191,R24
+(1900) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D26 93800192  STS	0x192,R24
+(1901) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D28 93800193  STS	0x193,R24
+(1902) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D2A 93800194  STS	0x194,R24
+(1903) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0D2C 93800195  STS	0x195,R24
+(1904) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0D2E 93800196  STS	0x196,R24
+(1905) 			  }
+    0D30 C11F      RJMP	0x0E50
+(1906) 		else if (volume_level <= 136 && volume_level > 121){ // 8 bars
+    0D31 E888      LDI	R24,0x88
+    0D32 1784      CP	R24,R20
+    0D33 F0A8      BCS	0x0D49
+    0D34 E789      LDI	R24,0x79
+    0D35 1784      CP	R24,R20
+    0D36 F490      BCC	0x0D49
+(1907) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0D37 EF8F      LDI	R24,0xFF
+    0D38 93800190  STS	0x190,R24
+(1908) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0D3A 93800191  STS	0x191,R24
+(1909) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D3C 93800192  STS	0x192,R24
+(1910) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D3E 93800193  STS	0x193,R24
+(1911) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D40 93800194  STS	0x194,R24
+(1912) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0D42 93800195  STS	0x195,R24
+(1913) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0D44 93800196  STS	0x196,R24
+(1914) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0D46 93800197  STS	0x197,R24
+(1915) 			  }
+    0D48 C107      RJMP	0x0E50
+(1916) 		else if (volume_level <= 151 && volume_level > 136){ // 9 bars
+    0D49 E987      LDI	R24,0x97
+    0D4A 1784      CP	R24,R20
+    0D4B F0B8      BCS	0x0D63
+    0D4C E888      LDI	R24,0x88
+    0D4D 1784      CP	R24,R20
+    0D4E F4A0      BCC	0x0D63
+(1917) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0D4F EF8F      LDI	R24,0xFF
+    0D50 93800190  STS	0x190,R24
+(1918) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0D52 93800191  STS	0x191,R24
+(1919) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D54 93800192  STS	0x192,R24
+(1920) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D56 93800193  STS	0x193,R24
+(1921) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D58 93800194  STS	0x194,R24
+(1922) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0D5A 93800195  STS	0x195,R24
+(1923) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0D5C 93800196  STS	0x196,R24
+(1924) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0D5E 93800197  STS	0x197,R24
+(1925) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0D60 93800198  STS	0x198,R24
+(1926) 			  }
+    0D62 C0ED      RJMP	0x0E50
+(1927) 	    else if (volume_level <= 166 && volume_level > 151){ // 10 bars
+    0D63 EA86      LDI	R24,0xA6
+    0D64 1784      CP	R24,R20
+    0D65 F0C8      BCS	0x0D7F
+    0D66 E987      LDI	R24,0x97
+    0D67 1784      CP	R24,R20
+    0D68 F4B0      BCC	0x0D7F
+(1928) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0D69 EF8F      LDI	R24,0xFF
+    0D6A 93800190  STS	0x190,R24
+(1929) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0D6C 93800191  STS	0x191,R24
+(1930) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D6E 93800192  STS	0x192,R24
+(1931) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D70 93800193  STS	0x193,R24
+(1932) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D72 93800194  STS	0x194,R24
+(1933) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0D74 93800195  STS	0x195,R24
+(1934) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0D76 93800196  STS	0x196,R24
+(1935) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0D78 93800197  STS	0x197,R24
+(1936) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0D7A 93800198  STS	0x198,R24
+(1937) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0D7C 93800199  STS	0x199,R24
+(1938) 			  }
+    0D7E C0D1      RJMP	0x0E50
+(1939) 		else if (volume_level <= 181 && volume_level > 166){ // 11 bars
+    0D7F EB85      LDI	R24,0xB5
+    0D80 1784      CP	R24,R20
+    0D81 F0D8      BCS	0x0D9D
+    0D82 EA86      LDI	R24,0xA6
+    0D83 1784      CP	R24,R20
+    0D84 F4C0      BCC	0x0D9D
+(1940) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0D85 EF8F      LDI	R24,0xFF
+    0D86 93800190  STS	0x190,R24
+(1941) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0D88 93800191  STS	0x191,R24
+(1942) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0D8A 93800192  STS	0x192,R24
+(1943) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0D8C 93800193  STS	0x193,R24
+(1944) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0D8E 93800194  STS	0x194,R24
+(1945) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0D90 93800195  STS	0x195,R24
+(1946) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0D92 93800196  STS	0x196,R24
+(1947) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0D94 93800197  STS	0x197,R24
+(1948) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0D96 93800198  STS	0x198,R24
+(1949) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0D98 93800199  STS	0x199,R24
+(1950) 			  *(line5 + Volume_Offset + 10) = VOLUME_BAR;
+    0D9A 9380019A  STS	0x19A,R24
+(1951) 			  }
+    0D9C C0B3      RJMP	0x0E50
+(1952) 		else if (volume_level <= 196 && volume_level > 181){ // 12 bars
+    0D9D EC84      LDI	R24,0xC4
+    0D9E 1784      CP	R24,R20
+    0D9F F0E8      BCS	0x0DBD
+    0DA0 EB85      LDI	R24,0xB5
+    0DA1 1784      CP	R24,R20
+    0DA2 F4D0      BCC	0x0DBD
+(1953) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0DA3 EF8F      LDI	R24,0xFF
+    0DA4 93800190  STS	0x190,R24
+(1954) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0DA6 93800191  STS	0x191,R24
+(1955) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0DA8 93800192  STS	0x192,R24
+(1956) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0DAA 93800193  STS	0x193,R24
+(1957) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0DAC 93800194  STS	0x194,R24
+(1958) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0DAE 93800195  STS	0x195,R24
+(1959) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0DB0 93800196  STS	0x196,R24
+(1960) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0DB2 93800197  STS	0x197,R24
+(1961) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0DB4 93800198  STS	0x198,R24
+(1962) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0DB6 93800199  STS	0x199,R24
+(1963) 			  *(line5 + Volume_Offset + 10) = VOLUME_BAR;
+    0DB8 9380019A  STS	0x19A,R24
+(1964) 			  *(line5 + Volume_Offset + 11) = VOLUME_BAR;
+    0DBA 9380019B  STS	0x19B,R24
+(1965) 			  }
+    0DBC C093      RJMP	0x0E50
+(1966) 		else if (volume_level <= 211 && volume_level > 196){ // 13 bars
+    0DBD ED83      LDI	R24,0xD3
+    0DBE 1784      CP	R24,R20
+    0DBF F0F8      BCS	0x0DDF
+    0DC0 EC84      LDI	R24,0xC4
+    0DC1 1784      CP	R24,R20
+    0DC2 F4E0      BCC	0x0DDF
+(1967) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0DC3 EF8F      LDI	R24,0xFF
+    0DC4 93800190  STS	0x190,R24
+(1968) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0DC6 93800191  STS	0x191,R24
+(1969) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0DC8 93800192  STS	0x192,R24
+(1970) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0DCA 93800193  STS	0x193,R24
+(1971) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0DCC 93800194  STS	0x194,R24
+(1972) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0DCE 93800195  STS	0x195,R24
+(1973) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0DD0 93800196  STS	0x196,R24
+(1974) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0DD2 93800197  STS	0x197,R24
+(1975) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0DD4 93800198  STS	0x198,R24
+(1976) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0DD6 93800199  STS	0x199,R24
+(1977) 			  *(line5 + Volume_Offset + 10) = VOLUME_BAR;
+    0DD8 9380019A  STS	0x19A,R24
+(1978) 			  *(line5 + Volume_Offset + 11) = VOLUME_BAR;
+    0DDA 9380019B  STS	0x19B,R24
+(1979) 			  *(line5 + Volume_Offset + 12) = VOLUME_BAR;
+    0DDC 9380019C  STS	0x19C,R24
+(1980) 			  }
+    0DDE C071      RJMP	0x0E50
+(1981) 		else if (volume_level <= 226 && volume_level > 211){ // 14 bars
+    0DDF EE82      LDI	R24,0xE2
+    0DE0 1784      CP	R24,R20
+    0DE1 F108      BCS	0x0E03
+    0DE2 ED83      LDI	R24,0xD3
+    0DE3 1784      CP	R24,R20
+    0DE4 F4F0      BCC	0x0E03
+(1982) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0DE5 EF8F      LDI	R24,0xFF
+    0DE6 93800190  STS	0x190,R24
+(1983) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0DE8 93800191  STS	0x191,R24
+(1984) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0DEA 93800192  STS	0x192,R24
+(1985) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0DEC 93800193  STS	0x193,R24
+(1986) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0DEE 93800194  STS	0x194,R24
+(1987) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0DF0 93800195  STS	0x195,R24
+(1988) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0DF2 93800196  STS	0x196,R24
+(1989) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0DF4 93800197  STS	0x197,R24
+(1990) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0DF6 93800198  STS	0x198,R24
+(1991) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0DF8 93800199  STS	0x199,R24
+(1992) 			  *(line5 + Volume_Offset + 10) = VOLUME_BAR;
+    0DFA 9380019A  STS	0x19A,R24
+(1993) 			  *(line5 + Volume_Offset + 11) = VOLUME_BAR;
+    0DFC 9380019B  STS	0x19B,R24
+(1994) 			  *(line5 + Volume_Offset + 12) = VOLUME_BAR;
+    0DFE 9380019C  STS	0x19C,R24
+(1995) 			  *(line5 + Volume_Offset + 13) = VOLUME_BAR;
+    0E00 9380019D  STS	0x19D,R24
+(1996) 			  }
+    0E02 C04D      RJMP	0x0E50
+(1997) 		else if (volume_level <= 241 && volume_level > 226){ // 15 bars
+    0E03 EF81      LDI	R24,0xF1
+    0E04 1784      CP	R24,R20
+    0E05 F118      BCS	0x0E29
+    0E06 EE82      LDI	R24,0xE2
+    0E07 1784      CP	R24,R20
+    0E08 F500      BCC	0x0E29
+(1998) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0E09 EF8F      LDI	R24,0xFF
+    0E0A 93800190  STS	0x190,R24
+(1999) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0E0C 93800191  STS	0x191,R24
+(2000) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0E0E 93800192  STS	0x192,R24
+(2001) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0E10 93800193  STS	0x193,R24
+(2002) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0E12 93800194  STS	0x194,R24
+(2003) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0E14 93800195  STS	0x195,R24
+(2004) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0E16 93800196  STS	0x196,R24
+(2005) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0E18 93800197  STS	0x197,R24
+(2006) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0E1A 93800198  STS	0x198,R24
+(2007) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0E1C 93800199  STS	0x199,R24
+(2008) 			  *(line5 + Volume_Offset + 10) = VOLUME_BAR;
+    0E1E 9380019A  STS	0x19A,R24
+(2009) 			  *(line5 + Volume_Offset + 11) = VOLUME_BAR;
+    0E20 9380019B  STS	0x19B,R24
+(2010) 			  *(line5 + Volume_Offset + 12) = VOLUME_BAR;
+    0E22 9380019C  STS	0x19C,R24
+(2011) 			  *(line5 + Volume_Offset + 13) = VOLUME_BAR;
+    0E24 9380019D  STS	0x19D,R24
+(2012) 			  *(line5 + Volume_Offset + 14) = VOLUME_BAR;
+    0E26 9380019E  STS	0x19E,R24
+(2013) 			  }
+    0E28 C027      RJMP	0x0E50
+(2014) 		else if (volume_level <= 255 && volume_level > 241){ // 16 bars
+    0E29 EF8F      LDI	R24,0xFF
+    0E2A 1784      CP	R24,R20
+    0E2B F120      BCS	0x0E50
+    0E2C EF81      LDI	R24,0xF1
+    0E2D 1784      CP	R24,R20
+    0E2E F508      BCC	0x0E50
+(2015) 			  *(line5 + Volume_Offset) = VOLUME_BAR;
+    0E2F EF8F      LDI	R24,0xFF
+    0E30 93800190  STS	0x190,R24
+(2016) 			  *(line5 + Volume_Offset + 1) = VOLUME_BAR;
+    0E32 93800191  STS	0x191,R24
+(2017) 			  *(line5 + Volume_Offset + 2) = VOLUME_BAR;
+    0E34 93800192  STS	0x192,R24
+(2018) 			  *(line5 + Volume_Offset + 3) = VOLUME_BAR;
+    0E36 93800193  STS	0x193,R24
+(2019) 			  *(line5 + Volume_Offset + 4) = VOLUME_BAR;
+    0E38 93800194  STS	0x194,R24
+(2020) 			  *(line5 + Volume_Offset + 5) = VOLUME_BAR;
+    0E3A 93800195  STS	0x195,R24
+(2021) 			  *(line5 + Volume_Offset + 6) = VOLUME_BAR;
+    0E3C 93800196  STS	0x196,R24
+(2022) 			  *(line5 + Volume_Offset + 7) = VOLUME_BAR;
+    0E3E 93800197  STS	0x197,R24
+(2023) 			  *(line5 + Volume_Offset + 8) = VOLUME_BAR;
+    0E40 93800198  STS	0x198,R24
+(2024) 			  *(line5 + Volume_Offset + 9) = VOLUME_BAR;
+    0E42 93800199  STS	0x199,R24
+(2025) 			  *(line5 + Volume_Offset + 10) = VOLUME_BAR;
+    0E44 9380019A  STS	0x19A,R24
+(2026) 			  *(line5 + Volume_Offset + 11) = VOLUME_BAR;
+    0E46 9380019B  STS	0x19B,R24
+(2027) 			  *(line5 + Volume_Offset + 12) = VOLUME_BAR;
+    0E48 9380019C  STS	0x19C,R24
+(2028) 			  *(line5 + Volume_Offset + 13) = VOLUME_BAR;
+    0E4A 9380019D  STS	0x19D,R24
+(2029) 			  *(line5 + Volume_Offset + 14) = VOLUME_BAR;
+    0E4C 9380019E  STS	0x19E,R24
+(2030) 			  *(line5 + Volume_Offset + 15) = VOLUME_BAR;
+    0E4E 9380019F  STS	0x19F,R24
+(2031) 			  }
+(2032) 		}
+(2033) 	if (display == 1){
+    0E50 918001AE  LDS	R24,_display
+    0E52 3081      CPI	R24,1
+    0E53 F461      BNE	0x0E60
+(2034) 	   OPTREX_lcd_display(line3,line2);
+    0E54 E42C      LDI	R18,0x4C
+    0E55 E031      LDI	R19,1
+    0E56 E60E      LDI	R16,0x6E
+    0E57 E011      LDI	R17,1
+    0E58 940E01C2  CALL	_OPTREX_lcd_display
+(2035) 	   display = 0;					// lcd has been refreshed
+    0E5A 2422      CLR	R2
+    0E5B 922001AE  STS	_display,R2
+(2036) 	   screen = 0;
+    0E5D 92200115  STS	0x115,R2
+(2037) 	   }
+    0E5F C010      RJMP	0x0E70
+(2038) 	else if (display == 2){
+    0E60 918001AE  LDS	R24,_display
+    0E62 3082      CPI	R24,2
+    0E63 F461      BNE	0x0E70
+(2039) 	   OPTREX_lcd_display(line4, line5);
+    0E64 E920      LDI	R18,0x90
+    0E65 E031      LDI	R19,1
+    0E66 E70F      LDI	R16,0x7F
+    0E67 E011      LDI	R17,1
+    0E68 940E01C2  CALL	_OPTREX_lcd_display
+(2040) 	   display = 0;				 // lcd has been refreshed
+    0E6A 2422      CLR	R2
+    0E6B 922001AE  STS	_display,R2
+(2041) 	   screen = 1;
+    0E6D E081      LDI	R24,1
+    0E6E 93800115  STS	0x115,R24
+(2042) 	   }
+(2043) 	}
+    0E70 940E0F4E  CALL	pop_gset2
+    0E72 9508      RET
+(2044) }
+(2045) /************************************************************/
+(2046) void activity_monitor(void)
+(2047) {
+(2048)  
+(2049)  if (volume_check != 0){	// if the user interface is used the flag should not be zero
+_activity_monitor:
+    0E73 902001A3  LDS	R2,_volume_check
+    0E75 2022      TST	R2
+    0E76 F049      BEQ	0x0E80
+(2050)   	activity_counter = 0;
+    0E77 2422      CLR	R2
+    0E78 2433      CLR	R3
+    0E79 923001A2  STS	_activity_counter+1,R3
+    0E7B 922001A1  STS	_activity_counter,R2
+(2051) 	volume_check = 0;
+    0E7D 922001A3  STS	_volume_check,R2
+(2052) 	}
+    0E7F C01C      RJMP	0x0E9C
+(2053)  else if (screen == 1){
+    0E80 91800115  LDS	R24,0x115
+    0E82 3081      CPI	R24,1
+    0E83 F4C1      BNE	0x0E9C
+(2054)  	if (activity_counter == NO_ACTIVITY_THRESHOLD){ // if there is no activity for threshold time return 0
+    0E84 918001A1  LDS	R24,_activity_counter
+    0E86 919001A2  LDS	R25,_activity_counter+1
+    0E88 3880      CPI	R24,0x80
+    0E89 E3EE      LDI	R30,0x3E
+    0E8A 079E      CPC	R25,R30
+    0E8B F439      BNE	0x0E93
+(2055) 	  	 screen = 0;
+    0E8C 2422      CLR	R2
+    0E8D 92200115  STS	0x115,R2
+(2056) 		 display = 1;
+    0E8F E081      LDI	R24,1
+    0E90 938001AE  STS	_display,R24
+(2057) 		 }
+    0E92 C009      RJMP	0x0E9C
+(2058) 	else
+(2059) 	  activity_counter++;
+    0E93 918001A1  LDS	R24,_activity_counter
+    0E95 919001A2  LDS	R25,_activity_counter+1
+    0E97 9601      ADIW	R24,1
+    0E98 939001A2  STS	_activity_counter+1,R25
+    0E9A 938001A1  STS	_activity_counter,R24
+(2060) 	  }
+    0E9C 9508      RET
+(2061) }
+(2062) 	
+(2063) /************************************************************/
+(2064) void duty_cycle(void)
+(2065) {
+(2066)  if (backlight == 0){
+_duty_cycle:
+    0E9D 90200110  LDS	R2,0x110
+    0E9F 2022      TST	R2
+    0EA0 F4A1      BNE	0x0EB5
+(2067)  	if (backlight_counter != backlight_on){
+    0EA1 918001AC  LDS	R24,_backlight_counter
+    0EA3 3085      CPI	R24,5
+    0EA4 F041      BEQ	0x0EAD
+(2068) 	   PORTB &= ~0x10;	  	 // allow for the display backlight
+    0EA5 98C4      CBI	0x18,4
+(2069) 	   backlight = 0;
+    0EA6 2422      CLR	R2
+    0EA7 92200110  STS	0x110,R2
+(2070) 	   ++backlight_counter;
+    0EA9 5F8F      SUBI	R24,0xFF
+    0EAA 938001AC  STS	_backlight_counter,R24
+(2071) 	   }
+    0EAC C01C      RJMP	0x0EC9
+(2072) 	 else{
+(2073) 	   PORTB |= 0x10;	   	 // do not allow for the display backlight
+    0EAD 9AC4      SBI	0x18,4
+(2074) 	   backlight = 1;
+    0EAE E081      LDI	R24,1
+    0EAF 93800110  STS	0x110,R24
+(2075) 	   backlight_counter = 0;
+    0EB1 2422      CLR	R2
+    0EB2 922001AC  STS	_backlight_counter,R2
+(2076) 	   }
+(2077) 	}
+    0EB4 C014      RJMP	0x0EC9
+(2078)  else {
+(2079)  	if (backlight_counter != backlight_off){
+    0EB5 918001AC  LDS	R24,_backlight_counter
+    0EB7 3085      CPI	R24,5
+    0EB8 F051      BEQ	0x0EC3
+(2080) 	   PORTB |= 0x10;	// do not allow for the display backlight
+    0EB9 9AC4      SBI	0x18,4
+(2081) 	   backlight = 1;
+    0EBA E081      LDI	R24,1
+    0EBB 93800110  STS	0x110,R24
+(2082) 	   ++backlight_counter;
+    0EBD 918001AC  LDS	R24,_backlight_counter
+    0EBF 5F8F      SUBI	R24,0xFF
+    0EC0 938001AC  STS	_backlight_counter,R24
+(2083) 	   }
+    0EC2 C006      RJMP	0x0EC9
+(2084) 	 else{
+(2085) 	   PORTB &= ~0x10;	// allow for the display backlight
+    0EC3 98C4      CBI	0x18,4
+(2086) 	   backlight = 0;
+    0EC4 2422      CLR	R2
+    0EC5 92200110  STS	0x110,R2
+(2087) 	   backlight_counter = 0;
+    0EC7 922001AC  STS	_backlight_counter,R2
+(2088) 	   }
+(2089) 	}
+    0EC9 9508      RET
+(2090) }
+(2091) /**** THIS IS THE END OF THE AMS4E SPECIFIC SUBROUTINES ******/
+(2092) 	  
+(2093) /****************** THE END OF THE SUBROUTINES ***************/
+(2094) 
+(2095) /*************************************************************/
+(2096) /********************* THE MAIN PROGRAM **********************/
+(2097) /*************************************************************/
+(2098) void main()
+(2099) {
+(2100) 	 test = 0;
+_main:
+    0ECA 2422      CLR	R2
+    0ECB 92200118  STS	0x118,R2
+(2101) 	 initialization();
+    0ECD 940E013E  CALL	_initialization
+(2102)      OPTREX_lcd_display(op_line1, line2);
+    0ECF E42C      LDI	R18,0x4C
+    0ED0 E031      LDI	R19,1
+    0ED1 E109      LDI	R16,0x19
+    0ED2 E011      LDI	R17,1
+    0ED3 940E01C2  CALL	_OPTREX_lcd_display
+    0ED5 C009      RJMP	0x0EDF
+(2103) 	 	   
+(2104) 	  while (test==0)
+(2105) 	 	   {
+(2106) 		   WDR();
+    0ED6 95A8      WDR
+(2107) 		   //initialization();
+(2108) 	 	   //OPTREX_lcd_display(op_line1, op_line2);
+(2109) 	 	   uart_data0 = UART0_receive();	  		//this routine receives the data from DOLBY board
+    0ED7 940E0247  CALL	_UART0_receive
+    0ED9 930001B9  STS	_uart_data0,R16
+(2110) 	 	   uart_valid0 = UART0_translate();			//this routine translates the data from DOLBY board
+    0EDB 940E025C  CALL	_UART0_translate
+    0EDD 930001B6  STS	_uart_valid0,R16
+    0EDF 90200118  LDS	R2,0x118
+    0EE1 2022      TST	R2
+    0EE2 F399      BEQ	0x0ED6
+(2111) 			
+(2112) 	 		/*wait_ms(500);					 // opening window delay
+(2113) 			wait_ms(500);
+(2114) 	 		wait_ms(500);*/
+(2115) 	 		}
+(2116) 
+(2117) 	 //buffer_free0=0;
+(2118) 	 //while (buffer_free0==0)
+(2119) 	 *(line2+3)= SPACE;
+    0EE3 E280      LDI	R24,0x20
+    0EE4 9380014F  STS	0x14F,R24
+(2120) 	 *(line2+4)= SPACE;
+    0EE6 93800150  STS	0x150,R24
+(2121) 	 *(line2+5)= SPACE;
+    0EE8 93800151  STS	0x151,R24
+(2122) 	 
+(2123) 	 //	   {
+(2124) 	 	   //buffer_free0=0;
+(2125) 	 	   OPTREX_lcd_display(line3,line2);
+    0EEA E42C      LDI	R18,0x4C
+    0EEB E031      LDI	R19,1
+    0EEC E60E      LDI	R16,0x6E
+    0EED E011      LDI	R17,1
+    0EEE 940E01C2  CALL	_OPTREX_lcd_display
+(2126) 		   WDR();
+    0EF0 95A8      WDR
+(2127) 	 	   //UART0_transmit(0x0D);
+(2128) 	 //	   }
+(2129) 	 asm("jmp 0x1e000");
+    0EF1 940CF000  JMP	0xF000
+    0EF3 C044      RJMP	0x0F38
+(2130)  	 //asm("jmp 0x1E6E");
+(2131) 	 
+(2132) 	 
+(2133) 	 //loader();
+(2134) 	 
+(2135) 	 while(test==1)
+(2136) 	 		{		  //this is the program
+(2137) 
+(2138) 		  	WDR();				   			 //this prevents a timeout
+    0EF4 95A8      WDR
+(2139) 			 
+(2140) 			// insert program here
+(2141) 			
+(2142) 			duty_cycle();	   	   			 		 //turn the backlight on or off
+    0EF5 DFA7      RCALL	_duty_cycle
+(2143) 			encoder1_data = READ_ENCODER1();		 //read the encoder pins
+    0EF6 D883      RCALL	_READ_ENCODER1
+    0EF7 930001C4  STS	_encoder1_data,R16
+(2144) 			encoder2_data = READ_ENCODER2();		 //read the encoder pins
+    0EF9 D9E9      RCALL	_READ_ENCODER2
+    0EFA 930001C3  STS	_encoder2_data,R16
+(2145) 			TRANSLATE_ENCODER1(encoder1_data);		 //this routine translates the encoder data
+    0EFC 910001C4  LDS	R16,_encoder1_data
+    0EFE D87D      RCALL	_TRANSLATE_ENCODER1
+(2146) 			DEBOUNCE_ENCODER1();					 //this routine debounces the encoder button 1
+    0EFF D8F4      RCALL	_DEBOUNCE_ENCODER1
+(2147) 			TRANSLATE_ENCODER2(encoder2_data);		 //this routine translates the encoder data
+    0F00 910001C3  LDS	R16,_encoder2_data
+    0F02 D9E2      RCALL	_TRANSLATE_ENCODER2
+(2148) 			DEBOUNCE_ENCODER2();					 //this routine debounces the encoder button 2
+    0F03 DA33      RCALL	_DEBOUNCE_ENCODER2
+(2149) 			TRANSLATE_SHAFT_ENCODER1(encoder1_data); //this routine translates the encoder data
+    0F04 910001C4  LDS	R16,_encoder1_data
+    0F06 D904      RCALL	_TRANSLATE_SHAFT_ENCODER1
+(2150) 			TRANSLATE_SHAFT_ENCODER2(encoder2_data); //this routine translates the encoder data
+    0F07 910001C3  LDS	R16,_encoder2_data
+    0F09 DA44      RCALL	_TRANSLATE_SHAFT_ENCODER2
+(2151) 			PROCESS_SHAFT_ENCODER1(shaft_encoder1); //this routine processes the shaft encoder data
+    0F0A 910001C2  LDS	R16,_shaft_encoder1
+    0F0C D922      RCALL	_PROCESS_SHAFT_ENCODER1
+(2152) 			PROCESS_SHAFT_ENCODER2_LARGE(shaft_encoder2); //this routine processes the shaft encoder data
+    0F0D 910001C1  LDS	R16,_shaft_encoder2
+    0F0F DB86      RCALL	_PROCESS_SHAFT_ENCODER2_LARGE
+(2153) 			PROCESS_SHAFT_ENCODER2_FINE(shaft_encoder2); //this routine processes the shaft encoder data
+    0F10 910001C1  LDS	R16,_shaft_encoder2
+    0F12 DA65      RCALL	_PROCESS_SHAFT_ENCODER2_FINE
+(2154) 			
+(2155) 			WDR();
+    0F13 95A8      WDR
+(2156) 			
+(2157) 			audio = audio_update(audio);			//this routine updates the audio input data
+    0F14 9100010E  LDS	R16,0x10E
+    0F16 DD09      RCALL	_audio_update
+    0F17 9300010E  STS	0x10E,R16
+(2158) 			volume = volume_update(volume);			//this routine updates the volume data
+    0F19 9100010F  LDS	R16,0x10F
+    0F1B DD22      RCALL	_volume_update
+    0F1C 9300010F  STS	0x10F,R16
+(2159) 			activity_monitor();
+    0F1E DF54      RCALL	_activity_monitor
+(2160) 			update_display(audio, volume);			//this routine updates the display with the current input and volume data
+    0F1F 9120010F  LDS	R18,0x10F
+    0F21 9100010E  LDS	R16,0x10E
+    0F23 DD3B      RCALL	_update_display
+(2161) 			
+(2162) 			// this section is for the uart0
+(2163) 			
+(2164) 			UART0_com_check(); 	   	   	   			//this routine restarts communication if data not received
+    0F24 940E05F4  CALL	_UART0_com_check
+(2165) 			UART0_setup(audio, volume);				//this routine setups the data to be transmitted to DOLBY board
+    0F26 9120010F  LDS	R18,0x10F
+    0F28 9100010E  LDS	R16,0x10E
+    0F2A 940E063A  CALL	_UART0_setup
+(2166) 			UART0_transmit_counter();				//this routine spaces the data to be transmitted since it is multiple data
+    0F2C 940E061C  CALL	_UART0_transmit_counter
+(2167) 			uart_data0 = UART0_receive();	  		//this routine receives the data from DOLBY board
+    0F2E 940E0247  CALL	_UART0_receive
+    0F30 930001B9  STS	_uart_data0,R16
+(2168) 			uart_valid0 = UART0_translate();			//this routine translates the data from DOLBY board
+    0F32 940E025C  CALL	_UART0_translate
+    0F34 930001B6  STS	_uart_valid0,R16
+(2169) 			
+(2170) 			// this section is for the uart1
+(2171) 			
+(2172) 			//UART1_com_check(); 	   	   	   			//this routine restarts communication if data not received
+(2173) 			//UART1_setup(level);						//this routine setups the data to be transmitted to DOLBY board
+(2174) 			UART1_transmit_counter();				//this routine spaces the data to be transmitted since it is multiple data
+FILE: <library>
+    0F36 940E06A8  CALL	_UART1_transmit_counter
+    0F38 91800118  LDS	R24,0x118
+    0F3A 3081      CPI	R24,1
+    0F3B F409      BNE	0x0F3D
+    0F3C CFB7      RJMP	0x0EF4
+    0F3D 9508      RET
+empy16s:
+    0F3E 920A      ST	R0,-Y
+    0F3F 921A      ST	R1,-Y
+    0F40 938A      ST	R24,-Y
+    0F41 939A      ST	R25,-Y
+    0F42 9F02      MUL	R16,R18
+    0F43 01C0      MOVW	R24,R0
+    0F44 9F12      MUL	R17,R18
+    0F45 0D90      ADD	R25,R0
+    0F46 9F03      MUL	R16,R19
+    0F47 0D90      ADD	R25,R0
+    0F48 018C      MOVW	R16,R24
+    0F49 9199      LD	R25,Y+
+    0F4A 9189      LD	R24,Y+
+    0F4B 9019      LD	R1,Y+
+    0F4C 9009      LD	R0,Y+
+    0F4D 9508      RET
+pop_gset2:
+    0F4E E0E2      LDI	R30,2
+    0F4F 940C0F58  JMP	pop
+pop_gset3:
+    0F51 E0E4      LDI	R30,4
+    0F52 940C0F58  JMP	pop
+push_gset1:
+    0F54 935A      ST	R21,-Y
+    0F55 934A      ST	R20,-Y
+    0F56 9508      RET
+pop_gset1:
+    0F57 E0E1      LDI	R30,1
+pop:
+    0F58 9149      LD	R20,Y+
+    0F59 9159      LD	R21,Y+
+    0F5A FDE0      SBRC	R30,0
+    0F5B 9508      RET
+    0F5C 9169      LD	R22,Y+
+    0F5D 9179      LD	R23,Y+
+    0F5E FDE1      SBRC	R30,1
+    0F5F 9508      RET
+    0F60 90A9      LD	R10,Y+
+    0F61 90B9      LD	R11,Y+
+    0F62 FDE2      SBRC	R30,2
+    0F63 9508      RET
+    0F64 90C9      LD	R12,Y+
+    0F65 90D9      LD	R13,Y+
+    0F66 FDE3      SBRC	R30,3
+    0F67 9508      RET
+    0F68 90E9      LD	R14,Y+
+    0F69 90F9      LD	R15,Y+
+    0F6A 9508      RET
+push_gset2:
+    0F6B 937A      ST	R23,-Y
+    0F6C 936A      ST	R22,-Y
+    0F6D 940C0F54  JMP	push_gset1
+push_gset3:
+    0F6F 92BA      ST	R11,-Y
+    0F70 92AA      ST	R10,-Y
+    0F71 940C0F6B  JMP	push_gset2
