@@ -1,0 +1,354 @@
+/*
+ * Copyright (C) 2001, 2002 Analog Devices, Inc. All Rights Reserved.
+ */
+
+/*
+ * VCSE_IMemory.idl defines:  - the standard interface VCSE::IMemory,
+ *                            - and the types enum MemType, enum MemLifetime,
+ *                              enum MemContext and struct _MemRequest.
+ */
+
+#ifndef __VCSE_IMemory_IDL__
+#define __VCSE_IMemory_IDL__
+
+namespace VCSE {
+
+   /**
+    * MemType is a bit-significant enumeration of the types of memory from which a 
+    * client of IMemory can request that an allocation be made. The names and general 
+    * descriptions of the memory types are presented in Table 2, which is followed by 
+    * supplementary tables that give a more precise definition on a per-architecture basis. 
+    * <p>
+    * A conforming IMemory implementation must document which memory types it supports and, 
+    * if it supports allocation from named banks(MemBank), what steps the user must take 
+    * during the building or linking of his application in order to comply with memory bank requests.
+    *
+    * <TABLE>
+    *
+    * <TR>
+    * <TH WIDTH="40%">Memory Type</TH>
+    * <TH>Description</TH>
+    * </TR>
+    *
+    * <tr>
+    * <td> MemPrimary </td>
+    * <td>
+    * The fastest (non-register) memory internal to the processor core in which it is suitable to place data.
+    * </td>
+    * <tr>
+    * <td> MemSecondary </td>
+    * <td>
+    * An alternative internal memory in which data may be placed.
+    * </td>
+    * <tr>
+    * <td> MemExternal </td>
+    * <td>
+    * A data memory that is external to the processor core.
+    * </td>
+    * <tr>
+    * <td> MemBank </td>
+    * A named region of some memory.
+    * <td>
+    * </td>
+    *
+    * </TABLE>
+    *
+    * <TABLE>
+    *
+    * <TR>
+    * <TH WIDTH="40%">Memory Type</TH>
+    * <TH>ADSP-21000 Memory</TH>
+    * </TR>
+    *
+    * <tr>
+    * <td> MemPrimary </td>
+    * <td>
+    * L1 data memory
+    * </td>
+    * <tr>
+    * <td> MemSecondary </td>
+    * <td>
+    * L2 SRAM
+    * </td>
+    * <tr>
+    * <td> MemExternal </td>
+    * <td>
+    * External memory
+    * </td>
+    * <tr>
+    * <td> MemBank </td>
+    * <td>
+    * (Named memory bank)
+    * </td>
+    *
+    * </TABLE>
+    */
+     enum MemType {
+            MemAnyType   = 0,
+            MemPrimary   = 1,
+            MemSecondary = 2,
+            MemExternal  = 4,
+            MemBank      = 8
+          };
+   /**
+    * This bit-significant enumeration lists the expected lifetimes that can be associated 
+    * with a memory allocation. An allocator may use the value of this attribute to select 
+    * between different allocation strategies, for example.  
+    * <p>
+    * The following table describes the members of the enumeration.
+    *
+    * <TABLE>
+    *
+    * <TR>
+    * <TH WIDTH="40%">Memory Lifetime</TH>
+    * <TH>Description</TH>
+    * </TR>
+    *
+    * <tr>
+    * <td> MemScratch </td>
+    * <td>
+    * The allocation will have a relatively short lifetime and may for example be freed when 
+    * the Deactivate method of an algorithm is invoked.
+    *
+    * </td>
+    * <tr>
+    * <td> MemPersist </td>
+    * <td>
+    * The allocation will have a long lifetime and may for example only be freed when the 
+    * associated component is destroyed.
+    * </td>
+    *
+    * </TABLE>
+    *
+    */
+
+     enum MemLifetime {
+            MemAnyLifetime = 0,
+            MemScratch     = 1,
+            MemPersistent  = 2
+          };
+
+   /**
+    * This enumeration defines two constants that are used to define the context in which a 
+    * memory allocation request is made.
+    *
+    * <TABLE>
+    *
+    * <TR>
+    * <TH WIDTH="40%">Allocation Context</TH>
+    * <TH>Description</TH>
+    * </TR>
+    *
+    * <tr>
+    * <td> MemInstance </td>
+    * <td>
+    * The allocation request is for memory in which to place a component instance record.
+    * </td>
+    * <tr>
+    * <td> MemWorking </td>
+    * <td>
+    * The allocation request is for other purposes; for example, a workspace buffer for an algorithm 
+    * or device handler.
+    * </td>
+    *
+    * </TABLE>
+    *
+    */
+
+     enum MemContext {
+            MemInstance = 1,
+            MemWorking  = 2
+          };
+
+   /**
+    * A client of IMemory uses a MemRequest structure to describe the attributes of 
+    * a region of memory that it wishes to be allocated to it. All the attributes are 
+    * mandatory: that is a client must provide valid values for each of them and a 
+    * conforming implementation of IMemory must satisfy each of them. Some of the 
+    * attributes can be multi-valued. An implementation that does not satisfy each 
+    * attribute does not conform to the interface but may be useful during application 
+    * or component development for testing, sizing or tracing purposes.
+    * <p>
+    * The following table lists the members of the MemRequest structure and describes their use.
+    *
+    * <TABLE>
+    * <tr>
+    * <td> Length </td>
+    * <td>
+    * Specifies the length of the region of memory being requested. The length is measured 
+    * in addressable units: on a byte-addressable architecture a value of 1 means 
+    * one byte and on a word addressable architecture it means one word.
+    * </td>
+    * <tr>
+    * <td> Alignment </td>
+    * <td>
+    * Specifies the minimum alignment that the allocated region must have, measured in 
+    * addressable units. Alignment values are measured in addressable units: for example, 
+    * on a byte-addressable architecture a value of 4 means the allocated memory must begin 
+    * at an address that is a whole multiple of 4 bytes. A value of 0 signifies the same 
+    * alignment that Standard C library function malloc would supply  the maximum alignment 
+    * requirement of the standard C scalar types on the target architecture. There may 
+    * be architectures on which certain algorithms will be considerably more efficient 
+    * if their data is aligned more strictly than their basic type requires. A conforming 
+    * IMemory implementation must document the maximum alignment that it can guarantee.
+    * </td>
+    * <tr>
+    * <td> TypeFlags </td>
+    * <td>
+    * A bitmask specifying the types of memory that would satisfy the allocation request. 
+    * The meaning of each bit position is defined in the description of the MemType enumeration. 
+    * The bits will be examined in the same order that the non-zero members of MemType 
+    * are defined and the first requested type from which memory can be allocated that 
+    * also satisfies the other request attributes will be used. If no bits are set then 
+    * an implementation can supply any type of memory.
+    * </td>
+    * <tr>
+    * <td> LifeTimeflags </td>
+    * <td>
+    * A bitmask specifying the expected duration of the allocation. The meaning of each 
+    * bit position is defined in the description of the MemLifetime enumeration. The bits 
+    * will be examined in the same order that the non-zero members of MemLifetime are defined 
+    * and the first requested lifetime from which memory can be allocated that also satisfies 
+    * the other request attributes will be used. If no bits are set then an implementation 
+    * can assume any duration is acceptable.  In allocation requests that specify multiple 
+    * values for both type and lifetime, type takes priority.
+    * </td>
+    * <tr>
+    * <td> Context </td>
+    * <td>
+    * One of the two values defined by the MemContext enumeration.
+    * </td>
+    * <tr>
+    * <td> BankName </td>
+    * <td>
+    * A C string of up to 31 characters plus terminating zero byte specifying a named memory 
+    * bank from which the allocation must be made. The string must be empty (ie BankName[0] == 0) 
+    * unless TypeFlags includes the MemoryBank flag. In the latter case BankName must contain 
+    * the name of a memory bank from which the requested memory can be allocated.
+    * </td>
+    * </TABLE>
+    * 
+    */
+     struct _MemRequest {
+              unsigned int   Length;
+              unsigned short Alignment;
+              unsigned short TypeFlags;
+              unsigned short LifetimeFlags;
+              unsigned short Context;
+              char           BankName[32];
+            };
+
+     typedef _MemRequest MemRequest;
+
+
+   /**
+    * The interface contains only two methods  one for requesting the allocation of a 
+    * block of memory that meets supplied requirements as to placement, lifetime, length 
+    * and alignment, and one for freeing up a previously obtained block.
+    * The VIDL file that defines IMemory also contains the definition of a struct type 
+    * whose members quantify a request for a block of memory in terms of its context, 
+    * placement, lifetime, length and alignment. A suitably initialised variable of 
+    * this type is passed as an argument to the allocation method. Constants denoting 
+    * valid values for some of the memory request structures members 
+    * are specified in enumeration definitions.
+    */
+
+   [iid("50453146-f737d611-bf1500b0-d05cf7d9")]
+   interface IMemory extends IBase {
+
+      /**
+       * If a non-NULL IMemory interface is available to a components Create function then 
+       * its Allocate method will be used by the VCSE-generated factory code to obtain memory 
+       * to hold this new instance of the component. The IMemory interface is also stored 
+       * in the component instance's data so that the component methods may also call Allocate 
+       * to obtain working memory.
+       * When an IMemory interface is not supplied at the instance creation time (i.e. ienvp is NULL) 
+       * then memory for the instance’s data is obtained and freed entirely under control 
+       * of the component. If ienvp is not NULL and calling GetInterface on it does not 
+       * find a VCSE::IMemory interface then the _Create function returns an error 
+       * and the component is not created.
+       * <p>
+       * A components Create function has a value of type HANDLE passed to it. This value must 
+       * be passed as the Token argument to all calls of Allocate (and Free) made by the 
+       * component instance, so it too is stored in the components instance data. The Token 
+       * argument is a general-purpose mechanism for passing an arbitrary value to the memory 
+       * allocation methods and its use is optional. The documentation for a component that 
+       * implements IMemory must state whether or not it uses the Token value and, if it does, 
+       * what the valid values are.
+       * <p>
+       * The standard VCSE type ADDRESS is used to convey the machine address of the start 
+       * of the allocated memory area back to Allocates caller. In the generated C/C++ code 
+       * ADDRESS is represented as void*, so the returned value must be cast to an appropriate 
+       * pointer type before the allocated memory can be accessed.
+       *
+       * @param Request     Contains the values of the attributes that the allocated 
+       *                    region of memory must satisfy.
+       *
+       * @param Token       If called from a component, must contain the HANDLE 
+       *                    value passed to the instances Create function, 
+       *                    otherwise must contain a suitable value as described 
+       *                    in the memory allocation components documentation.
+       *
+       * @param Allocation  Returns the start address of the allocation if 
+       *                    the allocation has been successful.
+       *
+       * @return            Indicates the success or otherwise of the request. A value of 
+       *                    MR_OK indicates complete success 
+       *                    while the following values denote various 
+       *                    failure conditions:
+       *                    <dl>
+       *                    <dt>MR_NO_MEMORY
+       *                    <dd>All the memory requirements could be met except for the length.
+       *                    <dt>MR_BAD_ALIGNMENT
+       *                    <dd>The alignment requirement is out of range.
+       *                    <dt>MR_BAD_MEMTYPE
+       *                    <dd>The requested memory type is not valid or not supported.
+       *                    <dt>MR_BAD_MEMLIFE
+       *                    <dd>The requested memory lifetime is not valid or not supported.
+       *                    <dt>MR_BAD_CONTEXT
+       *                    <dd>The supplied context is not a valid value.
+       *                    <dt>MR_BAD_MEMBANK
+       *                    <dd>The requested memory bank name is not valid or not supported.
+       *                    <dt>MR_BAD_HANDLE
+       *                    <dd>The value supplied in Token is not valid.
+       *                    </dl>
+       */
+
+          [local] MRESULT Allocate(
+                    [in]  MemRequest  Request,
+                    [in]  HANDLE      Token,
+                    [out] ADDRESS     Allocation);
+
+      /**
+       * All memory obtained by calling Allocate must be released by a corresponding call 
+       * of Free when it is no longer required. The Allocation parameter must contain an 
+       * address that was originally obtained from Allocate by this instance of the calling 
+       * component otherwise the effects are undefined. The Token parameter must have the same 
+       * value as the corresponding argument to Allocate had when the memory was requested.
+       *
+       * @param Allocation      Returns the start address of the allocation if 
+       *                  the allocation has been successful.
+       * @param Token         If called from a component, must contain the HANDLE 
+       *                  value passed to the instances Create function, 
+       *                  otherwise must contain a suitable value as described 
+       *                  in the memory allocation components documentation.
+       *
+       * @return          The result code values that Free may return are MR_OK if the action completed 
+       * without error, MR_NOT_ALLOCATED_MEM if the implementation can detect that it has 
+       * been asked to free memory that this instance of the IMemory implementation did not 
+       * allocate, or MR_NOT_COMPLETED for any other error condition.
+       * Under no circumstances must the client attempt to access the freed memory again, 
+       * no matter what result code Free returns.
+       *
+       */
+
+          [local] MRESULT Free(
+                    [in] ADDRESS  Allocation,
+                    [in] HANDLE   Token);
+
+  };
+
+};
+
+#endif
+

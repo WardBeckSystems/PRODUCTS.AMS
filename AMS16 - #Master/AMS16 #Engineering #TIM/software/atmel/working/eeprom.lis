@@ -1,0 +1,119 @@
+                        .module eeprom.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ward-Beck\Products\AMS16\software\atmel\working\eeprom.c
+ 0000                   .dbfunc e EEPROM_initialization _EEPROM_initialization fV
+                        .even
+ 0000           _EEPROM_initialization::
+ 0000                   .dbline -1
+ 0000                   .dbline 13
+ 0000           ; #include <ioCAN128v.h>
+ 0000           ; #include <macros.h>
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; void EEPROM_initialization(void);
+ 0000           ; void SAVE_DATA(unsigned char address1, unsigned char data1);
+ 0000           ; unsigned char READ_BOARD_ISSUE(unsigned char address);
+ 0000           ; 
+ 0000           ; /***************************************************************/
+ 0000           ; /*    This is the section for the EEPROM subroutines                     */
+ 0000           ; /***************************************************************/
+ 0000           ; void EEPROM_initialization(void)
+ 0000           ; {
+ 0000                   .dbline 15
+ 0000           ;  // Reset the EEPROM control and data registers
+ 0000           ;  EEDR = 0;
+ 0000 2224              clr R2
+ 0002 20BC              out 0x20,R2
+ 0004                   .dbline 16
+ 0004           ;  EECR = 0;
+ 0004 2FBA              out 0x1f,R2
+ 0006                   .dbline -2
+ 0006           L1:
+ 0006                   .dbline 0 ; func end
+ 0006 0895              ret
+ 0008                   .dbend
+ 0008                   .dbfunc e SAVE_DATA _SAVE_DATA fV
+ 0008           ;          data1 -> R10
+ 0008           ;       address1 -> R12
+                        .even
+ 0008           _SAVE_DATA::
+ 0008 0E940000          xcall push_xgset003C
+ 000C A22E              mov R10,R18
+ 000E C02E              mov R12,R16
+ 0010                   .dbline -1
+ 0010                   .dbline 20
+ 0010           ; }
+ 0010           ; /*************************************************************/
+ 0010           ; void SAVE_DATA(unsigned char address1, unsigned char data1)
+ 0010           ; {
+ 0010 01C0              xjmp L4
+ 0012           L3:
+ 0012                   .dbline 22
+ 0012           ;  while (EEPROMwrite(address1, data1))
+ 0012           ;       WDR();
+ 0012 A895              wdr
+ 0014           L4:
+ 0014                   .dbline 21
+ 0014 2A2D              mov R18,R10
+ 0016 0C2D              mov R16,R12
+ 0018 1127              clr R17
+ 001A 0E940000          xcall _EEPROMwrite_extIO
+ 001E 0030              cpi R16,0
+ 0020 0107              cpc R16,R17
+ 0022 B9F7              brne L3
+ 0024           X0:
+ 0024                   .dbline -2
+ 0024           L2:
+ 0024                   .dbline 0 ; func end
+ 0024 0C940000          xjmp pop_xgset003C
+ 0028                   .dbsym r data1 10 c
+ 0028                   .dbsym r address1 12 c
+ 0028                   .dbend
+ 0028                   .dbfunc e READ_BOARD_ISSUE _READ_BOARD_ISSUE fc
+ 0028           ;         result -> R10
+ 0028           ;        address -> R12
+                        .even
+ 0028           _READ_BOARD_ISSUE::
+ 0028 0E940000          xcall push_xgset003C
+ 002C C02E              mov R12,R16
+ 002E                   .dbline -1
+ 002E                   .dbline 26
+ 002E           ; }
+ 002E           ; /*************************************************************/
+ 002E           ; unsigned char READ_BOARD_ISSUE(unsigned char address)
+ 002E           ; {
+ 002E                   .dbline 27
+ 002E           ;  unsigned char result = 0;
+ 002E AA24              clr R10
+ 0030                   .dbline 29
+ 0030           ;  
+ 0030           ;  if (EEPROMread(0x01) == 0xAA){
+ 0030 01E0              ldi R16,1
+ 0032 10E0              ldi R17,0
+ 0034 0E940000          xcall _EEPROMread_extIO
+ 0038 0A3A              cpi R16,170
+ 003A 29F4              brne L7
+ 003C           X1:
+ 003C                   .dbline 29
+ 003C                   .dbline 30
+ 003C           ;       result = EEPROMread(address);           // check if valid data has been stored in EEPROM
+ 003C 0C2D              mov R16,R12
+ 003E 1127              clr R17
+ 0040 0E940000          xcall _EEPROMread_extIO
+ 0044 A02E              mov R10,R16
+ 0046                   .dbline 31
+ 0046           ;     }
+ 0046           L7:
+ 0046                   .dbline 33
+ 0046           ;  
+ 0046           ;  return result;
+ 0046 0A2D              mov R16,R10
+ 0048                   .dbline -2
+ 0048           L6:
+ 0048                   .dbline 0 ; func end
+ 0048 0C940000          xjmp pop_xgset003C
+ 004C                   .dbsym r result 10 c
+ 004C                   .dbsym r address 12 c
+ 004C                   .dbend
+ 004C           ; }
+ 004C           ; 

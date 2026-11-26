@@ -1,0 +1,24 @@
+#
+# Synplicity Verification Interface File
+# Generated using Synplify-pro
+#
+# Copyright (c) 1996-2008 Synplicity, Inc.
+# All rights reserved
+#
+
+# Set logfile options
+vif_set_result_file  vc_299m_291mo.vlf
+
+# Set technology for TCL script
+vif_set_technology -architecture FPGA -vendor Altera
+
+# RTL and technology files
+vif_add_library -original $env(QUARTUS_ROOTDIR)/eda/fv_lib/verilog
+vif_add_file -original -verilog ../altera_cyclone_II_sync_fifo_512x11.v
+vif_add_file -original -verilog ../sync_fifo.v
+vif_add_file -original -verilog ../vc_299m_291mo.v
+vif_set_top_module -original -top vc_299m_291mo
+ 
+vif_add_library -translated $env(QUARTUS_ROOTDIR)/eda/fv_lib/verilog
+vif_add_file -translated -verilog vc_299m_291mo.vqm
+vif_set_top_module -translated -top vc_299m_291mo 

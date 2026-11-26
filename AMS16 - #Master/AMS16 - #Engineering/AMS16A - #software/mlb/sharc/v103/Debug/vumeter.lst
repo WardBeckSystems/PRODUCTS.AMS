@@ -1,0 +1,355 @@
+Page 1  .\vumeter.asm
+ADI ADSP-211xx Family Elf Assembler (2.4.3.4) 21 Feb 2005 07:02:54
+
+offset           opcode  line
+======           ======  ====
+                            1 // ----------------------------------------------------------------------------
+                            2 // VUMETER.ASM
+                            3 //
+                            4 // This file implements a VU/PEAK/PPM meter. The meter calculates VU and 
+                            5 // user-selectable PPM or PEAK values. When PEAK is displayed, the peak-hold
+                            6 // time is user-settable. All meter values are returned as integer numbers
+                            7 // in the 0-255 range. These values can be converted to dB via the following
+                            8 // equation:
+                            9 //                      db_val = -parm_val/2
+                           10 //
+                           11 // All meter values are referenced to full-scale. Thus, the max value is 0dB.
+                           12 //
+                           13 // The VUMeter is vectorized. I.e. it processes N-channels at once. A VUMeter
+                           14 // is created by defining a VUMeter structure in data memory (See vumeter.h 
+                           15 // for details). A pointer is passed to the VUMeter functions during program
+                           16 // execution. Any number of VUMeter structures may be defined.
+                           17 //
+                           18 // The following functions are used:
+                           19 //
+                           20 // void   VUMeterInit(VUMeter *meter);
+                           21 //      This function must be called once after power-up. It initializes
+                           22 //      the VUMeter workspace.
+                           23 //
+                           24 // void   VUMeterCalc(VUMeter *meter);
+                           25 //      This function must be called each sample period (usually in the 
+                           26 //      real-time interrupt). It updates the meter estimates as new samples 
+                           27 //      are received.
+                           28 //
+                           29 // void   VUMeterEdit(VUMeter *meter,ushort parm,ushort val);
+                           30 //      This function can be called to set or edit the meter's parameters.
+                           31 //      These determine how the meter operates.
+                           32 //
+                           33 // ushort VUMeterGet(VUMeter *meter,ushort chan,ushort parm);
+                           34 //      This function is called to retrieve the meter results. This should
+                           35 //      be called in the display-update routine or background whenever a new
+                           36 //      meter value is required.
+                           37 //
+                           38 // NOTE: See individual functions for more details.
+                           39 // ----------------------------------------------------------------------------
+                           40 
+                           41 #include    "vumeter.h"
+                           42 #include    "stddef.h"
+                           43 
+                           44 // ------------------------------------------------------------------------------
+                           45 // These constants assume a sample rate of 48Khz.
+                           46 // If the sample rate changes these can be recalculated as follows:
+                           47 //
+                           48 //                    (-40/(10*time*FS))
+                           49 //  tconst = 1.0 - 10^
+                           50 //
+                           51 //  where: time = decay or attack time (in seconds)
+                           52 //         FS   = Sample rate in Hz.
+                           53 // ------------------------------------------------------------------------------
+                           54 #define     TCONST_VU           0.000639402 //0.000319752
+                           55 #define     TCONST_PPM_ATTACK   0.001916981 //0.000719299
+                           56 #define     TCONST_PPM_DECAY    0.000191863 //0.000031979
+                           57 #define     TCONST_PEAK_ATTACK  1.0
+                           58 #define     TCONST_PEAK_DECAY   0.0    
+                           59 #define     VUMETER_RESET_VALUE -128.0
+                           60 #define     TEN_DIV_LN10        4.342944819
+                           61 
+                           62 // Offsets into wspace array.
+                           63 // wspace array = (TppmA, TppmD, junk1, junk2, ppm1, vu1, ppm2, vu2, ...)
+                           64 #define     PPM_ATTACK_IDX      0
+                           65 #define     PPM_DECAY_IDX       1
+                           66 
+                           67 .extern MathLn; 
+     0                     68 .section/pm seg_pmco;
+                           69 
+                           70 // -------------------------------------------------------------------------------------
+                           71 // 0:ROUTINE - void VUMeterCalc(VUMeter *meter)
+                           72 //                                  R4
+                           73 //
+                           74 // This is the real-time processing routine. The routine computes both PPM and VU 
+                           75 // values by applying different time constants to the squared-input. This values
+                           76 // are stored in the meter's working array and converted to parameter numbers by
+                           77 // "VUMeterGet". This routine must be called once each sample period.
+                           78 //
+                           79 // This routine calculates the following:
+                           80 //
+                           81 // VU   = VU*(1-Tvu) + Tvu * in^2 
+                           82 //      = VU + (in^2 - VU)*Tvu          Tvu = Number close to zero.
+                           83 //
+                           84 // PPMA = PPM*(1-TppmA) + TppmA * in^2 
+                           85 //      = PPM + (in^2 - PPM)*TppmA      TppmA = Number close to zero.
+                           86 //
+                           87 // PPMD = PPM*(1-TppmD) + TppmD * in^2
+                           88 //      = PPM + (in^2 - PPM)*TppmD      TppmD = Number close to zero.
+                           89 //
+                           90 // PPM  = max(PPMA,PPMD)
+                           91 // -------------------------------------------------------------------------------------
+                           92 #define LN0_R5      1
+                           93 #define LN0_R6      2
+                           94 #define LN0_R7      3
+                           95 #define LN0_R9      4
+                           96 #define LN0_R13     5
+                           97 #define LN0_R14     6
+                           98 #define LN0_LOCALS  6
+                           99 .global _VUMeterCalc;
+     0                    100 _VUMeterCalc:
+                          101     leaf_entry;
+     0     1607fffffffa   102     alter(-LN0_LOCALS);
+     1     af0500000001   103     pushr(r5,LN0_R5);
+     2     af0600000002   104     pushr(r6,LN0_R6);
+     3     af0700000003   105     pushr(r7,LN0_R7);
+     4     af0900000004   106     pushr(r9,LN0_R9);
+     5     af0d00000005   107     pushr(r13,LN0_R13);
+     6     af0e00000006   108     pushr(r14,LN0_R14);
+                          109 
+     7     707e0e000000   110     i12 = r4;
+     8     713e0e800000   111     i13 = i0;           // save i0
+     9     723e16000000   112     m12 = m0;           // save m0
+                          113     
+     a     b80200000001   114     r2 = pm(VUMETER_NUM_CHANS,i12);
+     b     b81400000000   115     i4 = pm(VUMETER_INPUTS,i12);
+     c     b81000000002   116     i0 = pm(VUMETER_WSPACE,i12);
+                          117 
+                          118     // F7 = TppmA
+                          119     // F6 = TppmD
+                          120     // F5 = Tvu
+                          121     // F0 = 1.0
+                          122     // F1 = (in^2-PPM)
+                          123     // F2 = (in^2-VU)
+                          124     // F3 = 
+                          125     // F8 = in^2
+                          126     // F12= VU
+                          127     // F13= PPM
+                          128     // 
+                          129     // I4 = inputs
+                          130     // I0 = workspace (TppmA, TppmD, junk1, junk2, ppm1, vu1, ppm2, vu2, ...)
+     d     0f2000000002   131     m0 = 2;
+     e     0f2400000003   132     m4 = 3;
+     f     0f053a279d8b   133     f5 = TCONST_VU;
+    10     51be03800000   134     f7 = dm(i0,m6);     // Get PPM attack time-const
+    11     51be03000000   135     f6 = dm(i0,m6);     // Get PPM decay time-const
+                          136 
+                          137     // Loop for each channel.
+    12     0d0200000000   138     lcntr=r2, do n0_loop until lce;
+    13     59be04000000   139         f8 = dm(i4,m6);                             // F8= in 
+    14     403e06930888   140         f8 = f8*f8, f13 = dm(m0,i0);                // F8=in^2,         F13=PPM
+    15     413e0608218d   141         f1 = f8-f13, f12= dm(m4,i0);                // F1=(in^2-PPM),   F12=VU 
+    16     51be84d99270   142         f9=f1*f7,  f2=f8-f12, dm(i0,m6)=f9;         // F9=(in^2-PPM)*TppmA, F2=in^2-VU,             PPM=F9
+    17     51be87130e16   143         f14=f1*f6, dm(i0,m6)=f14;                   // F14=(in^2-PPM)*TppmD,                        VU=F14
+    18     013e005e9896   144         f9=f2*f5,  f8=max(f9,f14);                  // F9=(in^2-VU)*Tvu,    F8=max(ppmD,ppmA)
+    19     013e00081e9c   145         f14=f9+f12;                                 //                      F14=VU+(in^2-VU)*Tvu
+    1a                    146 n0_loop:
+    1a     013e0008198d   147         f9=f8+f13;                                  //                      F9=PPM+(in^2-PPM)*Tppm
+                          148 
+                          149     // Store last results.
+    1b     51be84800000   150     dm(i0,m6) = f9;                                 // PPM = F9    
+    1c     517e87000000   151     dm(i0,m5) = f14;                                // VU = F14
+                          152  
+                          153 
+    1d     72fe10000000   154     m0 = m12;           // restore m0
+    1e     71fe88000000   155     i0 = i13;           // restore i0
+    1f     ae0500000001   156     popr(r5,LN0_R5);
+    20     ae0600000002   157     popr(r6,LN0_R6);
+    21     ae0700000003   158     popr(r7,LN0_R7);
+    22     ae0900000004   159     popr(r9,LN0_R9);
+    23     ae0d00000005   160     popr(r13,LN0_R13);
+    24     ae0e00000006   161     popr(r14,LN0_R14);
+    25     160700000006   162     alter(LN0_LOCALS);
+    26     4dfe0e000000   163     leaf_exit;
+    27     083f34000000   163 
+    28     000000000000   163 
+    29     190000000000   163 
+    2a                    164 _VUMeterCalc.end:
+                          165 
+                          166 // ------------------------------------------------------------------------------
+                          167 // 1:ROUTINE - ushort VUMeterGet(VUMeter *meter,ushort chan,ushort parm);
+                          168 //                                      R4          R8          R12
+                          169 //  
+                          170 // This routine converts the real-time floating-point averages to parameter
+                          171 // values. This routine can be called in the background whenever a new 
+                          172 // meter value is desired.
+                          173 //
+                          174 // Parameters:
+                          175 //      meter = Pointer to VUMeter structure.
+                          176 //      chan  = Zero-based channel number (i.e. input number)
+                          177 //      parm  = Parameter value to get (VUMETER_PARM_PPMPEAK or VUMETER_PARM_VU)
+                          178 //
+                          179 // Returns:
+                          180 //      Value between 0-255. This VU/PPM parameter value can be converted to DB
+                          181 // by the following equation: db = -parm_val/2
+                          182 //
+                          183 // Example:
+                          184 //      parm_val = VUMeterGet(&vumeter_info,0,VUMETER_PARM_VU); // returns 0-255
+                          185 //      db_val   = -parm_val/2;         // Convert to dB.
+                          186 //      
+                          187 // Note: All meter values are relative to full-scale (FS). This the maximum value
+                          188 //       is 0dB and the minimum value is -255/2 = -128dB. 
+                          189 // ------------------------------------------------------------------------------
+                          190 .global _VUMeterGet;
+    2a                    191 _VUMeterGet:
+                          192     leaf_entry;
+    2a     707e0a000000   193     i4 = r4;
+    2b     0f0000000002   194     r0 = VUMETER_WSPACE_SZ;
+    2c     a80200000002   195     r2 = dm(VUMETER_WSPACE,i4); // Get meter.wspace
+    2d     a80400000003   196     r4 = dm(VUMETER_PARMS,i4);  // R4 = meter.parms
+    2e     707e0a140180   197     r1 = r8*r0 (uui), i4=r4;    // VUMETER_WSPACE_SZ*chan   
+    2f     013e0000111c   198     r1 = r1+r12;                // VUMETER_WSPACE_SZ*chan + parm
+    30     597e02001221   199     r2 = r2+r1, r4=dm(i4,m5);   // Add to meter.wspace, R4 = PPM/PEAK parameter value
+    31     703f0a082000   200     f0 = f0-f0, i4 = r2;        // F0 = 0.0, I4=meter.wspace[VUMETER_WSPACE_SZ*chan + parm]               
+    32     023e00320044   201     r4 = btgl r4 by 0;          // Invert bit zero.
+    33     160400000004   202     modify(i4,VUMETER_WSPACE_ADDER);  // Adjust past WSPACE_ADDER  
+                          203 
+                          204     // Read current value and optionally set it to zero.
+                          205     // The value is set to zero if we're reading the PPM/PEAK value (R12=0) and 
+                          206     // we're in PEAK mode (R4=0).
+    34     142200001000   207     DisableInts();
+    35     597e0204114c   208     r1 = r4 or r12, f4 = dm(i4,m5);   // Get value
+    36     594080000000   209     if eq dm(i4,m5) = f0;
+    37     140200001000   210     EnableInts();
+                          211 
+                          212     // Convert value to DB: db = 10*log10(val)
+    38     06be00000000   213     call MathLn;
+    39     0f01408af967   214     f1 = TEN_DIV_LN10;
+    3a     013e00130001   215     f0 = f0*f1;
+                          216 
+                          217     // Convert DB value to a fixed-point parameter number between
+                          218     // 0 and 255. parm_val = -dB_val*2.0
+    3b     0f0440000000   219     f4 = 2.0;
+    3c     0f01437f0000   220     f1 = 255.0;
+    3d     013e000a2000   221     f0 = -f0;
+    3e     013e00130040   222     f0 = f4*f0;             // F0 = -dB_val * 2.0;
+    3f     013e000e1001   223     f0 = min(f0,f1);        // Limit to 0-255 range.    
+    40     013e000c9000   224     r0 = fix f0;            // Return fixed-point parameter value.
+    41     4dfe0e000000   225     leaf_exit;
+    42     083f34000000   225 
+    43     000000000000   225 
+    44     190000000000   225 
+    45                    226 _VUMeterGet.end:
+                          227 
+                          228 // ----------------------------------------------------------------------------
+                          229 // 2:ROUTINE - void VUMeterEdit(VUMeter *meter,ushort parm,ushort val);
+                          230 //                                      R4          R8          R12
+                          231 //  
+                          232 // This function edits a meter parameter. The parameter settings apply to all
+                          233 // channels. Parameters are as follows:
+                          234 //
+                          235 //  VUMETER_PARM_PEAKMODE: PPM/PEAK mode  (0=PPM, 1=PEAK)
+                          236 //
+                          237 // Calling Parameters:
+                          238 //      meter = Pointer to VUMeter structure.
+                          239 //      parm  = Zero-based parameter number (one of the above constants).
+                          240 //      val   = Parameter value (0-255)
+                          241 // ----------------------------------------------------------------------------
+                          242 .global _VUMeterEdit;
+    45                    243 _VUMeterEdit:
+                          244     leaf_entry;
+    45     707e0e000000   245     i12 = r4;
+    46     b81400000003   246     i4 = pm(VUMETER_PARMS,i12);
+                          247 
+                          248     // Make sure parameter number is zero.
+    47     70be12021880   249     r8 = pass r8, m4=r8;
+    48     072000000000   250     if ne jump (pc,n2_done);
+                          251 
+    49     597e86000000   252     dm(i4,m5) = r12;            // Store parameter value.    
+    4a     b81400000002   253     i4 = pm(VUMETER_WSPACE,i12);
+                          254 
+    4b     06be00000000   255     call SetTCONSTS;
+                          256 
+    4c                    257 n2_done:
+    4c     4dfe0e000000   258     leaf_exit;
+    4d     083f34000000   258 
+    4e     000000000000   258 
+    4f     190000000000   258 
+    50                    259 _VUMeterEdit.end:
+                          260 
+                          261 // --------------------------------------------------------------
+                          262 // 3:ROUTINE - void VUMeterInit(VUMeter *meter);
+                          263 //                                      R4    
+                          264 //  
+                          265 // Initializes the specified meter structure. This must be called
+                          266 // once after power-up.
+                          267 // --------------------------------------------------------------
+                          268 .global _VUMeterInit;
+    50                    269 _VUMeterInit:
+                          270     leaf_entry;
+    50     707e0e000000   271     i12 = r4;
+    51     0f0200000002   272     r2 = VUMETER_WSPACE_SZ;
+    52     b81400000003   273     i4 = pm(VUMETER_PARMS,i12);
+    53     a80c00000000   274     r12= dm(VUMETER_PARM_PEAKMODE,i4);     // R12 = PPM/PEAK Parameter value
+    54     b81400000002   275     i4 = pm(VUMETER_WSPACE,i12);
+    55     693e08082111   276     f1 = f1-f1, r0 = pm(VUMETER_NUM_CHANS,i12);
+                          277 
+                          278     // ----------------------------------------------------------
+                          279     // Initialize the PPM/PEAK time constants based on R12.
+                          280     // ----------------------------------------------------------
+    56     06be04000000   281     call SetTCONSTS (DB);
+    57     013e00029000   282     r0 = r0+1;   
+    58     013e00140002   283     r0 = r0*r2 (uui);               // R0 = VUMETER_WSPACE_SZ*(NUM_CHANS+1)
+                          284 
+                          285     // --------------------------------------------------------------------------
+                          286     // Set all values zero.  (including the extra "junk" values).
+                          287     // --------------------------------------------------------------------------
+    59                    288 n3_loop:
+    59     013e0002a000   289     r0 = r0-1;
+    5a     072004000000   290     if ne jump (pc,n3_loop) (DB);
+    5b     59be80800000   291     dm(i4,m6) = f1;    
+    5c     000000000000   292     nop;
+                          293 
+    5d     4dfe0e000000   294     leaf_exit;
+    5e     083f34000000   294 
+    5f     000000000000   294 
+    60     190000000000   294 
+    61                    295 _VUMeterInit.end:
+                          296 
+                          297 // ------------------------------------------------------------------------
+                          298 // 4:ROUTINE - SetTCONSTS
+                          299 //
+                          300 //  Internal function used to set time constants.
+                          301 //
+                          302 //  Parameters:
+                          303 //      R12 = PPM/PEAK parameter value.
+                          304 //      I4  = Pointer to wspace.
+                          305 // ------------------------------------------------------------------------
+    61                    306 SetTCONSTS:
+                          307     // PPM/PEAK mode select (0=PPM, 1=PEAK)
+    61     013e00021cc0   308     r12 = pass r12;
+    62     062000000000   309     if ne jump n4_peak_mode;
+    63     0a3e04000000   310     rts (DB);
+    64     99803afb4335   311     dm(i4,m6) = TCONST_PPM_ATTACK;     // Set PPM time-constants
+    65     998039492ed5   312     dm(i4,m6) = TCONST_PPM_DECAY;
+    66                    313 n4_peak_mode:
+    66     0a3e04000000   314     rts (DB);
+    67     99803f800000   315     dm(i4,m6) = TCONST_PEAK_ATTACK;    // Set PEAK time-constants    
+    68     998000000000   316     dm(i4,m6) = TCONST_PEAK_DECAY;
+                          317 
+                          318 
+                          319 
+                          320 
+                          321 
+                          322 
+                          323 
+                          324 
+                          325 
+                          326 
+                          327 
+                          328 
+                          329 
+                          330 
+                          331 
+                          332 
+                          333 
+                          334 
+                          335    
+                          336 
+                          337 
+                          338 

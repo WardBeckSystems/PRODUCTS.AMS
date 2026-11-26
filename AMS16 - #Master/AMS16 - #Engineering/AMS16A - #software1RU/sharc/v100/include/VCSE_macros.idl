@@ -1,0 +1,37 @@
+#ifndef __VCSE_RESULTCODEMACROS_IDL__
+#define __VCSE_RESULTCODEMACROS_IDL__
+
+//
+// Macros to construct MRESULT values. V is a 7bit value & I is an 8bit value.
+//
+// VCSE_FAILURE_INDICATOR sets the MSBs to 0 if the VCSE_MRESULT is a warning or
+//                        1 if it is an error.
+//
+// VCSE_VCSE_RESERVED     sets the bits 14 to 8. These bits are reserved and
+//                        should never set except by VCSE definitions.
+//
+// VCSE_USER_CODE         sets the bits 7 to 0. These bits are used by users
+//                        to create their own errors/warnings values.
+//
+// MR_CONSTRUCT           creates a VCSE_MRESULT value with the three fields
+//                        defined by the macros here above.
+//
+// MR_ICONSTRUCT          creates a VCSE_MRESULT value that is users specific
+//                        (this is the only macro users should use to create
+//                        new VCSE_MRESULT values).
+//
+
+#define MR_FAILURE_INDICATOR(F) (((0 - ((F) & 1)) >> 15) << 15)
+#define MR_VCSE_RESERVED(V)     (((V) & 0x7F) << 8)
+#define MR_USER_CODE(I)         ((I) & 0xFF)
+
+#define MR_CONSTRUCT(F,V,I) ( MR_FAILURE_INDICATOR(F) \
+                            | MR_VCSE_RESERVED(V)      \
+                            | MR_USER_CODE(I))
+#define MR_ICONSTRUCT(F,I)  MR_CONSTRUCT(F,0,I)
+
+#define FAIL 1
+#define WARN 0
+
+#endif  // __VCSE_RESULTCODEMACROS_IDL__
+

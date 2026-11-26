@@ -1,0 +1,111 @@
+
+#ifndef __VCSE_ITestReport_IDL__
+#define __VCSE_ITestReport_IDL__
+
+namespace VCSE {
+
+	/**
+	* Interface to faciliate communication between generated test shell
+	* components and the component tester.
+	* <p>
+	* The generated test shell method files contain the following
+	* code in the GLOBALDEF User Modifiable block (C):
+	* <p><code>
+	* VCSE_WEAK ::VCSE::ITestReport_ptr p_VCSE_ITestReport = NULL;
+	*
+	* #define __VCSE_SHELL_REPORT(RPTNO,...) \
+	*     if ( p_VCSE_ITestReport != NULL ) { \
+	*         char *__VCSE_line; \
+	*         if ( !(RPTNO) ) \
+	*             __VCSE_line = VCSE_ShellMessage(RPTNO,__VA_ARGS__);  \
+	*         else \
+	*             __VCSE_line = VCSE_sprintf(__VA_ARGS__);  \
+	*         VCSE_ITestReport_AddString(p_VCSE_ITestReport,__VCSE_line); \
+	*     } else {      \
+	*         if ( !(RPTNO) ) \
+	*             VCSE_PrintShellMessage(RPTNO,__VA_ARGS__);  \
+	*         else \
+	*             VCSE_printf(__VA_ARGS__);    \
+	*     }
+	*  </code>
+	* <p>
+	* To make use of the ITestReport interface, you will need to
+	* create a component that implements ITestReport in another
+	* module and set its value to the VCSE_WEAK p_VCSE_ITestReport
+	* pointer. For example, to use the lightweight report component 
+	* supplied in the VCSE library:
+	* <p><code>
+	* #include <VCSE_CTestReport_factory.h>
+	*
+	* VCSE_WEAK ::VCSE::ITestReport_ptr p_VCSE_ITestReport;
+	*   :
+	*     VCSE_CTestReport_Create(0,VCSE_ITestReport_IID,(::VCSE::IBase_ptr*)&p_VCSE_ITestReport,...)
+	**/
+
+	[iid("2b43f626-3526244b-9ec2d43e-88219b23")]
+	interface ITestReport extends IBase {
+
+		/**
+		* Adds a simple message to the Reporting mechanism.
+		* 
+		*  @param msg Message to pass to reporting interface
+		* 
+		* @return MRESULT
+		**/
+
+		MRESULT AddString( 
+			[in,string] char msg[]
+		);
+		
+		/**
+		* Adds a mixed string-value message to the Reporting mechanism.
+		* 
+		*  @param fmt Format string containing explanatory text and
+		*             only one %d format specifier.
+		*
+		*  @param Value Numerical values to be reported.
+		*
+		* @return MRESULT
+		**/
+
+		MRESULT AddStringWithNumber( 
+			[in,string] char fmt[],
+			[in] int Value
+		);
+
+		/**
+		* Adds a mixed string-value message to the Reporting mechanism.
+		* 
+		*  @param fmt Format string containing explanatory text and a 
+		*             number of %d format specifiers (max nunVals).
+		*
+		*  @param numVals The number of values to be communicated.
+		*             Also equals the number of %d values in the 
+		*             format specifier.
+		*
+		*  @param Values Array of numerical values to be reported.
+		*
+		* @return MRESULT
+		**/
+
+		MRESULT AddStringWithNumbers( 
+			[in,string] char fmt[],
+			[in] unsigned short numVals,
+			[in,size_is(numVals)] int Values[]
+		);
+		/**
+		* Instructs the reporting mechanism to send all messages stored 
+                * to the user.
+		* 
+		* @return MRESULT
+		**/
+
+		MRESULT DumpAllMessages();
+		
+
+	};
+};
+
+
+#endif // __VCSE_ITestReport_IDL__
+ 

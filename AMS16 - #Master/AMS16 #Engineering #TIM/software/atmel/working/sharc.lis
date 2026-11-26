@@ -1,0 +1,70 @@
+                        .module sharc.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ward-Beck\Products\AMS16\software\atmel\working\sharc.c
+ 0000                   .dbfunc e init_SHARC _init_SHARC fV
+                        .even
+ 0000           _init_SHARC::
+ 0000                   .dbline -1
+ 0000                   .dbline 8
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; void init_SHARC(void);
+ 0000           ; void SHARC_RESET(unsigned int delay);
+ 0000           ; 
+ 0000           ; /******************************************************************/
+ 0000           ; void init_SHARC(void)
+ 0000           ; {
+ 0000                   .dbline 9
+ 0000           ;  (SHARC_RESET_PORT) |= (sharc_reset);          // take the SHARC out of reset
+ 0000 979A              sbi 0x12,7
+ 0002                   .dbline -2
+ 0002           L1:
+ 0002                   .dbline 0 ; func end
+ 0002 0895              ret
+ 0004                   .dbend
+ 0004                   .dbfunc e SHARC_RESET _SHARC_RESET fV
+ 0004           ;          delay -> R16,R17
+                        .even
+ 0004           _SHARC_RESET::
+ 0004                   .dbline -1
+ 0004                   .dbline 13
+ 0004           ; }
+ 0004           ; /*****************************************************************/
+ 0004           ; void SHARC_RESET(unsigned int delay)
+ 0004           ; {
+ 0004                   .dbline 14
+ 0004           ;  SHARC_RESET_PORT &= ~sharc_reset;      // reset the SHARC
+ 0004 9798              cbi 0x12,7
+ 0006 03C0              xjmp L4
+ 0008           L3:
+ 0008                   .dbline 16
+ 0008           ; 
+ 0008           ;  while (delay != 0){
+ 0008                   .dbline 17
+ 0008           ;   WDR();
+ 0008 A895              wdr
+ 000A                   .dbline 18
+ 000A           ;   delay--;
+ 000A 0150              subi R16,1
+ 000C 1040              sbci R17,0
+ 000E                   .dbline 19
+ 000E           ;   }
+ 000E           L4:
+ 000E                   .dbline 16
+ 000E 0030              cpi R16,0
+ 0010 0107              cpc R16,R17
+ 0012 D1F7              brne L3
+ 0014           X0:
+ 0014                   .dbline 20
+ 0014           ; SHARC_RESET_PORT |= sharc_reset;                // take the SHARC out of reset
+ 0014 979A              sbi 0x12,7
+ 0016                   .dbline -2
+ 0016           L2:
+ 0016                   .dbline 0 ; func end
+ 0016 0895              ret
+ 0018                   .dbsym r delay 16 i
+ 0018                   .dbend
+ 0018           ; }
+ 0018           ; /*****************************************************************/
+ 0018           ; 
+ 0018           ; 

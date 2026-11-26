@@ -1,0 +1,80 @@
+                        .module common.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ward-Beck\Products\AMS16\software\atmel\working\common.c
+ 0000                   .dbfunc e INVERT_DATA _INVERT_DATA fc
+ 0000           ;              i -> R10
+ 0000           ;           data -> R16
+                        .even
+ 0000           _INVERT_DATA::
+ 0000 AA92              st -y,R10
+ 0002 BA92              st -y,R11
+ 0004                   .dbline -1
+ 0004                   .dbline 8
+ 0004           ; #include "common.h"
+ 0004           ; 
+ 0004           ; unsigned char INVERT_DATA(unsigned char data);
+ 0004           ; void wait(int time);
+ 0004           ; 
+ 0004           ; /**************************************************************/
+ 0004           ; unsigned char INVERT_DATA(unsigned char data)
+ 0004           ; {
+ 0004                   .dbline 11
+ 0004           ;  unsigned char i;
+ 0004           ;  
+ 0004           ;  i = data ^ 0xFF;                                //invert data
+ 0004 8FEF              ldi R24,255
+ 0006 90E0              ldi R25,0
+ 0008 A02E              mov R10,R16
+ 000A BB24              clr R11
+ 000C A826              eor R10,R24
+ 000E B926              eor R11,R25
+ 0010                   .dbline 13
+ 0010           ; 
+ 0010           ;  return i;
+ 0010 0A2D              mov R16,R10
+ 0012                   .dbline -2
+ 0012           L1:
+ 0012                   .dbline 0 ; func end
+ 0012 B990              ld R11,y+
+ 0014 A990              ld R10,y+
+ 0016 0895              ret
+ 0018                   .dbsym r i 10 c
+ 0018                   .dbsym r data 16 c
+ 0018                   .dbend
+ 0018                   .dbfunc e wait _wait fV
+ 0018           ;           time -> R16,R17
+                        .even
+ 0018           _wait::
+ 0018                   .dbline -1
+ 0018                   .dbline 17
+ 0018           ; }  
+ 0018           ; /***************************************************************/
+ 0018           ; void wait(int time)
+ 0018           ; {
+ 0018 03C0              xjmp L4
+ 001A           L3:
+ 001A                   .dbline 18
+ 001A           ;       while(time){
+ 001A                   .dbline 19
+ 001A           ;               WDR();
+ 001A A895              wdr
+ 001C                   .dbline 20
+ 001C           ;               time--;
+ 001C 0150              subi R16,1
+ 001E 1040              sbci R17,0
+ 0020                   .dbline 21
+ 0020           ;               }
+ 0020           L4:
+ 0020                   .dbline 18
+ 0020 0030              cpi R16,0
+ 0022 0107              cpc R16,R17
+ 0024 D1F7              brne L3
+ 0026           X0:
+ 0026                   .dbline -2
+ 0026           L2:
+ 0026                   .dbline 0 ; func end
+ 0026 0895              ret
+ 0028                   .dbsym r time 16 I
+ 0028                   .dbend
+ 0028           ;                         
+ 0028           ; }      

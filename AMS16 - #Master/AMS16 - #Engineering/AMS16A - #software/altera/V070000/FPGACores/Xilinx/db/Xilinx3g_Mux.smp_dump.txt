@@ -1,0 +1,100 @@
+
+State Machine - |hd_audio_mux_top|hd_audio_mux_contr:hd_audio_mux_contr|aud_contr_constr:aud_contr_constr|current_state
+Name current_state.STATE_CS current_state.STATE_RSRV current_state.STATE_DEL_3_4 current_state.STATE_DEL_1_2 current_state.STATE_ACT current_state.STATE_RATE current_state.STATE_AF current_state.STATE_DC current_state.STATE_DBN current_state.STATE_DID current_state.STATE_ADF3 current_state.STATE_ADF2 current_state.STATE_ADF1 current_state.STATE_WAIT 
+current_state.STATE_WAIT 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+current_state.STATE_ADF1 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+current_state.STATE_ADF2 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+current_state.STATE_ADF3 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+current_state.STATE_DID 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+current_state.STATE_DBN 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+current_state.STATE_DC 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+current_state.STATE_AF 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+current_state.STATE_RATE 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+current_state.STATE_ACT 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+current_state.STATE_DEL_1_2 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_DEL_3_4 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_RSRV 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CS 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |hd_audio_mux_top|hd_audio_mux_contr:hd_audio_mux_contr|anc_det:anc_det|state
+Name state.STATE_INS_CTL state.STATE_DELETE_WAIT state.STATE_DELETE state.STATE_OPTIONS state.STATE_INSERT state.STATE_COUNT_WORDS state.STATE_DC state.STATE_DBN state.STATE_DID state.STATE_ADF1 state.STATE_ADF0 state.STATE_CRC state.STATE_LN1 state.STATE_LN0 state.STATE_SAV_XYZ state.STATE_EAV_XYZ state.STATE_EAV2 state.STATE_EAV1 state.STATE_EAV0 state.STATE_WAIT 
+state.STATE_WAIT 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+state.STATE_EAV0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+state.STATE_EAV1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+state.STATE_EAV2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+state.STATE_EAV_XYZ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+state.STATE_SAV_XYZ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+state.STATE_LN0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+state.STATE_LN1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+state.STATE_CRC 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+state.STATE_ADF0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+state.STATE_ADF1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DID 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DBN 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DC 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_COUNT_WORDS 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_INSERT 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_OPTIONS 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DELETE 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DELETE_WAIT 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_INS_CTL 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |hd_audio_mux_top|hd_audio_mux_data:hd_audio_mux_data|aud_data_constr:aud_data_constr|data_pkt_mux_sel
+Name data_pkt_mux_sel.SEL_ECC data_pkt_mux_sel.SEL_CH_4 data_pkt_mux_sel.SEL_CH_3 data_pkt_mux_sel.SEL_CH_2 data_pkt_mux_sel.SEL_CH_1 data_pkt_mux_sel.SEL_CLK_2 data_pkt_mux_sel.SEL_CLK_1 data_pkt_mux_sel.SEL_DC data_pkt_mux_sel.SEL_DBN data_pkt_mux_sel.SEL_DID data_pkt_mux_sel.SEL_ALL_0 data_pkt_mux_sel.SEL_ALL_1 
+data_pkt_mux_sel.SEL_ALL_1 0 0 0 0 0 0 0 0 0 0 0 0 
+data_pkt_mux_sel.SEL_ALL_0 0 0 0 0 0 0 0 0 0 0 1 1 
+data_pkt_mux_sel.SEL_DID 0 0 0 0 0 0 0 0 0 1 0 1 
+data_pkt_mux_sel.SEL_DBN 0 0 0 0 0 0 0 0 1 0 0 1 
+data_pkt_mux_sel.SEL_DC 0 0 0 0 0 0 0 1 0 0 0 1 
+data_pkt_mux_sel.SEL_CLK_1 0 0 0 0 0 0 1 0 0 0 0 1 
+data_pkt_mux_sel.SEL_CLK_2 0 0 0 0 0 1 0 0 0 0 0 1 
+data_pkt_mux_sel.SEL_CH_1 0 0 0 0 1 0 0 0 0 0 0 1 
+data_pkt_mux_sel.SEL_CH_2 0 0 0 1 0 0 0 0 0 0 0 1 
+data_pkt_mux_sel.SEL_CH_3 0 0 1 0 0 0 0 0 0 0 0 1 
+data_pkt_mux_sel.SEL_CH_4 0 1 0 0 0 0 0 0 0 0 0 1 
+data_pkt_mux_sel.SEL_ECC 1 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |hd_audio_mux_top|hd_audio_mux_data:hd_audio_mux_data|aud_data_constr:aud_data_constr|current_state
+Name current_state.STATE_CS_EMPTY current_state.STATE_ECC_EMPTY current_state.STATE_ADF1_RPT current_state.STATE_CS_RD current_state.STATE_ECC_RD current_state.STATE_CH4 current_state.STATE_CH3 current_state.STATE_CH2 current_state.STATE_CH1 current_state.STATE_CLK2 current_state.STATE_CLK1 current_state.STATE_DC current_state.STATE_DBN current_state.STATE_DID current_state.STATE_ADF3 current_state.STATE_ADF2 current_state.STATE_ADF1 current_state.STATE_READ current_state.STATE_WAIT_EMPTY 
+current_state.STATE_WAIT_EMPTY 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+current_state.STATE_READ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+current_state.STATE_ADF1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+current_state.STATE_ADF2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+current_state.STATE_ADF3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+current_state.STATE_DID 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+current_state.STATE_DBN 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+current_state.STATE_DC 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+current_state.STATE_CLK1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+current_state.STATE_CLK2 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CH1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CH2 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CH3 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CH4 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_ECC_RD 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CS_RD 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_ADF1_RPT 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_ECC_EMPTY 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+current_state.STATE_CS_EMPTY 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |hd_audio_mux_top|hd_audio_mux_data:hd_audio_mux_data|anc_det:anc_det|state
+Name state.STATE_INS_CTL state.STATE_DELETE_WAIT state.STATE_DELETE state.STATE_OPTIONS state.STATE_INSERT state.STATE_COUNT_WORDS state.STATE_DC state.STATE_DBN state.STATE_DID state.STATE_ADF1 state.STATE_ADF0 state.STATE_CRC state.STATE_LN1 state.STATE_LN0 state.STATE_SAV_XYZ state.STATE_EAV_XYZ state.STATE_EAV2 state.STATE_EAV1 state.STATE_EAV0 state.STATE_WAIT 
+state.STATE_WAIT 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+state.STATE_EAV0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+state.STATE_EAV1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+state.STATE_EAV2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+state.STATE_EAV_XYZ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+state.STATE_SAV_XYZ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+state.STATE_LN0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+state.STATE_LN1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+state.STATE_CRC 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+state.STATE_ADF0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+state.STATE_ADF1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DID 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DBN 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DC 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_COUNT_WORDS 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_INSERT 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_OPTIONS 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DELETE 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_DELETE_WAIT 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.STATE_INS_CTL 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 

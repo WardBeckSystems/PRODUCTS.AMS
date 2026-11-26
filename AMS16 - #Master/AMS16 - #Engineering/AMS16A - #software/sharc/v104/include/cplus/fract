@@ -1,0 +1,426 @@
+/************************************************************************
+ *
+ * fract
+ *
+ * (c) Copyright 1998-2004 Analog Devices, Inc.  All rights reserved.
+ * $Revision: 1.10 $
+ ************************************************************************/
+
+/* Support for fract (fractional fixed point) operations. */
+
+#pragma once
+#ifndef __NO_BUILTIN
+#pragma system_header /* fract */
+#endif
+
+#ifndef __cplusplus
+#  error <fract> only available with -c++
+#endif
+
+#ifndef __FRACT_DEFINED
+#define __FRACT_DEFINED
+
+#ifdef __ADSPBLACKFIN__
+#  include <math.h>
+#endif
+
+#if defined(__ADSPBLACKFIN__)
+#  include <fract_typedef.h>
+#endif
+  
+
+ // base implementation type for fract data
+ //  - used within class definition
+ //  - also used as argument type for underlying builtins
+
+#define  _fract_rep int
+
+extern "C" {
+   
+/* relevant builtin functions */
+#if defined(__ADSP21000__)     // SHARC family
+ // conversion fract(R) <-> float(F)
+float      __builtin_conv_RtoF(_fract_rep);
+_fract_rep __builtin_conv_FtoR(float);
+ // multiplication:  simple fract(R) * fract(R);
+ //  also fract * integer giving integer or fract
+_fract_rep __builtin_RxR(_fract_rep, _fract_rep);
+int        __builtin_RxItoI(_fract_rep, int);
+_fract_rep __builtin_RxItoR(_fract_rep, int);
+
+// Functions used herein.  Since these are not intended for
+//  direct use in user programs, they have protected names.
+
+static inline float  _conv_RtoF(_fract_rep r)
+       {return __builtin_conv_RtoF(r);}
+static inline _fract_rep _conv_FtoR(float f)
+       {return __builtin_conv_FtoR(f);}
+static inline _fract_rep _RxR(_fract_rep a, _fract_rep b)
+       {return __builtin_RxR(a, b);}
+static inline short _RxItoI(_fract_rep r, short i)
+       {return __builtin_RxItoI(r, i);}
+static inline _fract_rep _RxItoR(_fract_rep r, short i)
+       {return __builtin_RxItoR(r, i);}
+// End of SHARC family specifics
+
+#elif defined(__ADSPTS__)  // TigerSHARC
+#include <builtins.h>
+static inline float  _conv_RtoF(_fract_rep r)
+       {return __builtin_conv_RtoF(r);}
+static inline _fract_rep _conv_FtoR(float f)
+       {return __builtin_conv_FtoR(f);}
+static inline _fract_rep _RxR(_fract_rep a, _fract_rep b)
+       {return __builtin_frmul(a, b);}
+static inline short _RxItoI(_fract_rep r, short i)
+       {return __builtin_frmul(r, i);}
+static inline _fract_rep _RxItoR(_fract_rep r, short i)
+       {return r * i;}
+// End of TigerSHARC family specifics
+
+#elif defined(__ADSP21XX__)  // 21XX family
+#include <math_builtins.h>
+static inline _fract_rep _RxR(_fract_rep a, _fract_rep b)
+       {return __builtin_frmul(a, b);}
+static inline short _RxItoI(_fract_rep r, short i)
+       {return __builtin_frmul(r, i);}
+
+static inline float _conv_RtoF(_fract_rep r)
+	{ return ((float)r / (float)32768);}
+static inline _fract_rep _conv_FtoR(float f)
+	{ return (f * 32768);}
+
+static inline _fract_rep _RxItoR(_fract_rep r, short i)
+       {return r * i;}
+// End of 21XX family specifics
+
+#elif defined(__ADSPBLACKFIN__)
+#ifndef __NO_BUILTIN
+#include <math.h>
+#include <fract.h>
+#include <fract_base.h>
+
+static inline float _conv_RtoF(_fract_rep r)
+	{ return fr16_to_float(r);}
+static inline _fract_rep _conv_FtoR(float f)
+	{ return float_to_fr16(f);}
+static inline _fract_rep _RxR(_fract_rep a, _fract_rep b)
+	{return mult_fr1x16(a,b);}
+static inline short _RxItoI(_fract_rep r,short i)
+	{ short v = (short)fr16_to_float(r);
+	  return v*i;}
+static inline _fract_rep _RxItoR(_fract_rep r, short i)
+	{ _fract_rep v = _conv_FtoR((float)i);
+	  return mult_fr1x16(r,v);}
+#endif /* __NO_BUILTIN */
+#else
+
+#error Unrecognized Processor Type
+
+#endif
+}
+//
+// This file contains the definition for the "fract" data and
+// operations.
+//
+// Fractional, or fixed point, arithmetic provides a way of computing with
+// non-integral values within the confines of a fixed-point representation.
+// Hardware support is available on SHARC for 32-bit fractional values.  
+//
+// Fractional values are represented as signed values with a
+// binary point immediately after the sign bit.  They thus have a range of
+// [-1 .. 1).  It is often useful to have other value ranges, usually
+// accomplished by scaling or shifting values.  The current implementation
+// does not provide automatic scaling; users must manage this themselves.
+//
+// The fract implementation provides literal values, useful conversions,
+// and basic arithmetic operations.
+//
+// Literals
+//
+// - fract literals are written in the same way as floating point literals,
+//   except for an "r" suffix to indicate that they are fixed point.
+//   For example:  0.5r
+//
+// - All fractional literals should be written with the "r" suffix or else
+//   some precision may be silently lost.  Literals without an "r" are
+//   actually of type double, but are implicitly converted to fract as
+//   needed.  If a double is 32 bits, as it is by default, then the value
+//   after conversion to fract may have only 25 bits of precision compared
+//   with the full 32 for a fractional literal with "r" suffix.
+// - fractional literals are checked to insure they lie within the range
+//   of fract values.
+//
+// Conversions
+//
+// - fract values can be converted to or from floating point values.
+//
+// - Conversion between fract and integer values is not recommended, as the
+//   set of values in common (0 and -1) is not very interesting.  There
+//   is no direct conversion, but the language rules will often provide
+//   a path through double. Thus, if a fract value is assigned to an
+//   int, it will first be converted to double and then truncated to int.
+//   Use of int constants, including 0, is not recommended and may well
+//   lead to ambiguity.  
+//
+// - Conversion to and from long double currently happens via float and
+//   thus may lose some precision.
+//
+// Mixed Mode Operations
+//
+// - Most operations are supported for mixed fract-float or fract-double
+//   items.  The operation will be done using fract arithmetic:  the
+//   floating point item will always be converted to fract.
+//
+// - The one exception is for an assignment operator, like "+=", which
+//   will always be governed by the type of the left side.
+//
+// - If floating point operations are desired, an explicit cast of the
+//   fract operands is needed.
+
+//
+// Arithmetic
+//
+// - Addition, subtraction, and multiplication are supported between two
+//   fract items, using standard infix operators.  +=, -=, *= are also
+//   provided.
+//
+// - Left and right shifts of a fractional are supported; a left shift is
+//   implemented as a logical shift, while a right shift is an arithmetic
+//   shift; shifting left by a negative amount is not recommended.
+//
+// - Mixed-mode arithmetic is supported as described above, with a
+//   preference for fract.
+//
+// - The hardware supports two variants of multiplication of a fractional
+//   and an integer, one which produces an integer result and another which
+//   produces a fractional result.  The usage determines which variant
+//   is generated .. this is accomplished using the conversion logic of
+//   C++.  If there isn't enough context, you'll get an ambiguous
+//   operator message which looks like this:
+//        error: more than one operator "*" matches these operands:
+//   If that occurs, cast the result of the multiply to the desired type.
+//
+// - Comparison operators are supported between two fract items.
+//
+// - Saturated arithmetic is available via the <saturate.h> header.
+//
+// Debugging
+//
+// - Many of the low-level operations are implemented via compiler
+//   builtin's, which are usually implemented as single machine
+//   instructions.  Thus no efficiency is lost.
+//
+// - If you desire to place debugger breakpoints at such functions,
+//   compiling -no-inline may be helpful.
+//
+
+#pragma define_fract
+class fract;
+
+/* __frxint -- private helper class for mixed fract*int multiplies */
+class __frxint {
+private:
+  _fract_rep r;
+  short i;
+public:
+
+  //----------------------------------------------------------------
+  // Construct a __frxint from two raw values
+  //----------------------------------------------------------------
+  __frxint(_fract_rep ra, short ia):  r(ra), i(ia) {}
+  
+
+  //----------------------------------------------------------------
+  // If a __frxint is used in an int (short) context, do fractional
+  // multiply and return a short int
+  //----------------------------------------------------------------
+  operator short() const { return _RxItoI(r, i); } 
+  operator fract() const;
+};
+
+
+// Declare the compiler-recognized class "fract", and thus
+// enable special handling of literals with suffix letter "r".
+#pragma define_fract
+
+/*************************************************************************
+ * The fract type:  fixed point values in the range [-1..1)
+ *************************************************************************/
+
+class fract {
+  private:
+    _fract_rep v;
+    friend class __frxint;
+    friend class fract2x32;
+    friend class fract2x16;   
+    friend class fract4x16;   
+    friend class complex_fract2x16;   
+
+  public:
+    fract (_fract_rep val) : v(val) { }
+
+    //----------------------------------------------------------------
+    // Create an uninitialized fract.
+    //----------------------------------------------------------------
+    fract () { }
+
+    //----------------------------------------------------------------
+    // Copy constructor.
+    //----------------------------------------------------------------
+    // fract (const fract& rcl) : v(rcl.v) { }
+
+#if defined(__ADSPBLACKFIN__) 
+    //----------------------------------------------------------------
+    // Construct a fract from fract16 (as defined in LIBDSP).
+    //----------------------------------------------------------------
+    fract (fract16 val) : v(val) { }
+#endif
+
+    //----------------------------------------------------------------
+    // Construct a fract from float.
+    //----------------------------------------------------------------
+    fract (float val) : v(_conv_FtoR(val)) { }
+
+#if defined(__DOUBLES_ARE_FLOATS__)   
+    //----------------------------------------------------------------
+    // Construct a fract from double.
+    //----------------------------------------------------------------
+    fract (double val) : v(_conv_FtoR(val)) { }
+#endif
+
+    //----------------------------------------------------------------
+    // Negate a fract.
+    //----------------------------------------------------------------
+    fract operator- () const { return fract(_fract_rep(-v)); }
+
+    //----------------------------------------------------------------
+    // Shift operators.
+    //----------------------------------------------------------------
+    fract operator >>  (const int sval) const 
+	  { return fract(_fract_rep(v>>sval)); }
+    fract operator >>= (const int sval) { v>>=sval ; return *this; }
+    fract operator <<  (const int sval) const 
+	  { return fract(_fract_rep(v<<sval)); }
+    fract operator <<= (const int sval) { v<<=sval ; return *this; }
+
+    //----------------------------------------------------------------
+    // Add one fract to another.
+    //    (hardware implementation is the same as integer)
+    //----------------------------------------------------------------
+    fract& operator+= (const fract s) { v += s.v; return *this; }
+    fract operator +  (const fract s) const
+	   {return fract(_fract_rep(v + s.v));}
+
+    //----------------------------------------------------------------
+    // Subtract one fract from another.
+    //----------------------------------------------------------------
+    fract& operator-= (const fract s) { v -= s.v; return *this; }
+    fract operator -  (const fract s) const 
+	   {return fract(_fract_rep(v - s.v));}
+
+    //----------------------------------------------------------------
+    // Multiply one fract by another.
+    //    (hardware implementation is special)
+    //----------------------------------------------------------------
+    fract& operator*= (const fract s) {
+      v = _RxR(v, s.v);
+      return *this;
+    }
+    fract operator *  (const fract s) const { 
+      return fract(_RxR(v, s.v)); 
+    }
+    //----------------------------------------------------------------
+    // Multiply a fract by an int -- can yield int or fract.
+    // Now, just store fract and int in temporary object.  Actual 
+    // multiplication will be done as result of implicit conversion
+    // of __frxint to either fract or short, according as next used.
+    //----------------------------------------------------------------
+    __frxint operator * (const int s) const { return __frxint(v, s); }
+
+#ifndef __ADSP21XX__
+    // same for long -- for now -- future may provide double_fract
+    __frxint operator * (const long s) const { return __frxint(v, int(s)); }
+#endif
+
+
+    //----------------------------------------------------------------
+    // Relational operators
+    //----------------------------------------------------------------
+    int operator <  (const fract b) const { return v <  b.v; }
+    int operator <= (const fract b) const { return v <= b.v; }
+    int operator >  (const fract b) const { return v >  b.v; }
+    int operator >= (const fract b) const { return v >= b.v; }
+    int operator == (const fract b) const { return v == b.v; }
+    int operator != (const fract b) const { return v != b.v; }
+
+
+
+    //----------------------------------------------------------------
+    // Convert a fract to a float.
+    //----------------------------------------------------------------
+     operator float () const { return float(_conv_RtoF(v)); }
+
+    //----------------------------------------------------------------
+    // Convert a fract to a double.
+    //----------------------------------------------------------------
+     operator double () const { return double(_conv_RtoF(v)); }
+
+#if defined(__ADSPBLACKFIN__)
+    //----------------------------------------------------------------
+    // Convert a fract to a fract16 (only for fixed point platforms).
+    //----------------------------------------------------------------
+     operator fract16 () const { return v; }
+#endif
+
+    //----------------------------------------------------------------
+    // Convert a fract to an int.
+    //----------------------------------------------------------------
+     operator int () const { return v; }
+};
+
+
+//----------------------------------------------------------------
+// Explicit mixed mode operators on fract, to provide proper behavior 
+//  and avoid ambiguity.
+// Other combinations are handled by the automatic conversions
+//  A local macro is used to reduce duplication of effort.
+//----------------------------------------------------------------
+
+#undef _defop
+ // macro to define variants for a particular operator.
+ //  -- both (double op fract)  and (fract op double)
+
+#define _defop(OP, TYPE) \
+  static inline TYPE operator OP (const double a, const fract b)\
+       { return fract(float(a)) OP b; } \
+  static inline TYPE operator OP (const fract a, const double b)\
+       { return a OP fract(float(b)); } 
+
+// create instances for + - * and relationals
+
+_defop(+, fract)
+_defop(-, fract)
+_defop(*, fract)
+_defop(<,  int)
+_defop(<=, int)
+_defop(>,  int)
+_defop(>=, int)
+_defop(==, int)
+_defop(!=, int)
+
+#undef _defop
+
+// __frxint operators 
+  // overload for (int * fract) case, transform to (fract * int)
+inline __frxint  operator * (const int i, fract r) { return r*i; }
+
+#ifndef __ADSP21XX__
+inline __frxint  operator * (const long i, fract r) { return r*i; }
+#endif
+
+  // yield actual results when fract result is wanted.
+inline __frxint::operator fract() const { return fract(_RxItoR(r, i)); } 
+
+
+      
+#endif /* __FRACT_DEFINED */

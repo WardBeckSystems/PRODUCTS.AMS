@@ -1,0 +1,96 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 7.102 ns
+From           : mk2069_ld
+To             : aes_vcxo_control:inst_vcxo_control|mk2069_clrn
+From Clock     : 
+To Clock       : clk_in
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 32.216 ns
+From           : fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_f921:auto_generated|scfifo:output_channel|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty
+To             : led[4]
+From Clock     : ddr_clk_fb_in
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 9.187 ns
+From           : vcxo_out
+To             : ddr_clk_fb_out
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : -6.641 ns
+From           : mk2069_ld
+To             : aes_vcxo_control:inst_vcxo_control|ld_led
+From Clock     : 
+To Clock       : clk_in
+Failed Paths   : 0
+
+Type           : Clock Setup: 'aes_pll:aes_pll_inst|altpll:altpll_component|_clk0'
+Slack          : 24.019 ns
+Required Time  : 32.72 MHz ( period = 30.564 ns )
+Actual Time    : 152.79 MHz ( period = 6.545 ns )
+From           : aes_receiver:inst_aes_receiver|aes_word_aligner:inst_word_aligner|dout[3]
+To             : aes_receiver:inst_aes_receiver|aes_formatter:inst_formater|STATE.STATUS_Y
+From Clock     : aes_pll:aes_pll_inst|altpll:altpll_component|_clk0
+To Clock       : aes_pll:aes_pll_inst|altpll:altpll_component|_clk0
+Failed Paths   : 0
+
+Type           : Clock Setup: 'pll_tx:pll_tx_inst|altpll:altpll_component|_clk0'
+Slack          : 153.994 ns
+Required Time  : 6.14 MHz ( period = 162.760 ns )
+Actual Time    : 114.08 MHz ( period = 8.766 ns )
+From           : fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_f921:auto_generated|a_graycounter_f96:rdptr_g|dffe9a[0]
+To             : fifo:fifo_inst1|dcfifo:dcfifo_component|dcfifo_f921:auto_generated|a_graycounter_f96:rdptr_g|dffe9a[2]
+From Clock     : pll_tx:pll_tx_inst|altpll:altpll_component|_clk0
+To Clock       : pll_tx:pll_tx_inst|altpll:altpll_component|_clk0
+Failed Paths   : 0
+
+Type           : Clock Hold: 'pll_tx:pll_tx_inst|altpll:altpll_component|_clk0'
+Slack          : 0.528 ns
+Required Time  : 6.14 MHz ( period = 162.760 ns )
+Actual Time    : N/A
+From           : aes_tx_phy_fifo:utx2|preamble_pulses[4]
+To             : aes_tx_phy_fifo:utx2|preamble_pulses[4]
+From Clock     : pll_tx:pll_tx_inst|altpll:altpll_component|_clk0
+To Clock       : pll_tx:pll_tx_inst|altpll:altpll_component|_clk0
+Failed Paths   : 0
+
+Type           : Clock Hold: 'aes_pll:aes_pll_inst|altpll:altpll_component|_clk0'
+Slack          : 0.605 ns
+Required Time  : 32.72 MHz ( period = 30.564 ns )
+Actual Time    : N/A
+From           : fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_f921:auto_generated|alt_synch_pipe_u93:write_sync_registers|dffpipe_u93:dffpipe12|dffe13a[2]
+To             : fifo:fifo_inst2|dcfifo:dcfifo_component|dcfifo_f921:auto_generated|alt_synch_pipe_u93:write_sync_registers|dffpipe_u93:dffpipe12|dffe14a[2]
+From Clock     : aes_pll:aes_pll_inst|altpll:altpll_component|_clk0
+To Clock       : aes_pll:aes_pll_inst|altpll:altpll_component|_clk0
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

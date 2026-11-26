@@ -1,0 +1,23 @@
+#include <ioCAN128v.h>
+#include <macros.h>
+#include "common.h"
+#include "sharc.h"
+
+void init_SHARC(void);
+void RESET_SHARC(void);
+
+/******************************************************************/
+void init_SHARC(void)
+{
+ (SHARC_RESET_PORT) |= (sharc_reset);		 // take the SHARC out of reset
+}
+/*****************************************************************/
+void RESET_SHARC(void)
+{
+ SHARC_RESET_PORT &= ~sharc_reset;	  // reset the SHARC
+ wait(100);
+ SHARC_RESET_PORT |= sharc_reset;		  // take the SHARC out of reset
+}
+/*****************************************************************/
+
+

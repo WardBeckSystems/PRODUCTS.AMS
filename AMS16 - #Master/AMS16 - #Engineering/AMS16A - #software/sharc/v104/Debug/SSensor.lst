@@ -1,0 +1,257 @@
+Page 1  .\SSensor.asm
+ADI ADSP-211xx Family Elf Assembler (2.4.3.4) 21 Feb 2005 07:02:54
+
+offset           opcode  line
+======           ======  ====
+                            1 // -----------------------------------------------------------------------
+                            2 // SSENSOR.ASM
+                            3 //
+                            4 // Silence Sensor
+                            5 //      This routine monitors the RMS value of a signal and sets a flag 
+                            6 // when the level falls below a specified threshold for longer than a 
+                            7 // specified detect-time.     
+                            8 //
+                            9 // Two indicators are provided: A real-time indicator, and a sticky 
+                           10 // indicator.
+                           11 // -----------------------------------------------------------------------
+                           12 #include "ssensor.h"
+                           13 #include "asm_sprt.h"
+                           14 #include "stddef.h"
+                           15 #include "math.h"
+                           16 #include "sysdef.h"
+                           17 
+                           18 #define TCONST_RMS              0.99968     // Time constant for RMS detector
+                           19 #define DEFAULT_THRES           0.000001    // -60dB 
+                           20 #define DEFAULT_DET_TIME        SAMPLE_RATE // 1 second
+                           21 
+                           22 #define SSENSOR_WS_MS           0
+                           23 #define SSENSOR_WS_THRES        1
+                           24 #define SSENSOR_WS_DET_TIME     2
+                           25 #define SSENSOR_WS_DET_COUNT    3 
+                           26 #define SSENSOR_WS_STICKY       4
+                           27 
+                           28 .extern MathExp10;
+                           29 
+     0                     30 .section/pm seg_pmco;
+                           31 
+                           32 // ---------------------------------------------------------------------------
+                           33 // 0:ROUTINE - void SSensorCalc(SSensor *ss);
+                           34 //                                  R4
+                           35 //
+                           36 // This routine does the real-time processing. It needs to be called once per
+                           37 // sample period.
+                           38 //
+                           39 // Equations:
+                           40 //
+                           41 // Arguments:
+                           42 //      ss: Pointer to Silence Sensor Structure
+                           43 //
+                           44 // Cycles:     
+                           45 //      9*N + 13
+                           46 // ---------------------------------------------------------------------------
+                           47 #define LN0_I0          1
+                           48 #define LN0_R14         2
+                           49 #define LN0_LOCALS      2
+                           50 .global _SSensorCalc;
+     0                     51 _SSensorCalc:
+                           52     leaf_entry;
+     0     1607fffffffe    53     alter(-LN0_LOCALS);
+     1     713e01000000    54     pushi(i0,LN0_I0);
+     2     af0200000001    54 
+     3     af0e00000002    55     pushr(r14,LN0_R14);
+                           56     
+     4     707e0e000000    57     i12 = r4;           // SSensor structure
+                           58     
+     5     b80200000002    59     r2 = pm(SSENSOR_NUM_CHANS,i12);     // R2 = number of channels
+     6     b81400000000    60     i4 = pm(SSENSOR_INPUTS,i12);        // I4 = inputs
+     7     b81000000001    61     i0 = pm(SSENSOR_WSPACE,i12);        // I0 = wspace
+     8     0f2400000002    62     m4 = 2;
+     9     0f043f7feb07    63     f4 = TCONST_RMS;
+     a     0f0e00000000    64     r14= 0;
+                           65     
+                           66     // wspace: [MS0, THRES0, DET_TIME0, DET_COUNT0, STICKY0, MS1, ... ] 
+                           67     
+     b     59be06000000    68     f12 = dm(i4,m6);                    // F12 = in
+                           69     
+                           70     // loop for each channel
+     c     0d0200000000    71     lcntr=r2, do n0_loop until lce;
+                           72     
+                           73         // Calc: MS(x+1) = [MS(x) - in^2] * Tconst + in^2
+                           74         
+     d     51be04130ccc    75         f12 = f12*f12, f8 = dm(i0,m6);  // F12 = in^2,              F8 = MS
+     e     51be0008288c    76         f8  = f8-f12, f0 = dm(i0,m6);   // F8  = (MS-in^2),         F0 = THRES
+     f     51be01130884    77         f8  = f8*f4,  r2 = dm(i0,m6);   // F8  = (MS-in^2)*T,       R2 = DET_TIME
+    10     513e0088188c    78         f8  = f8+f12, r1 = dm(i0,m4);   // F8  = (MS-in^2)*T + in^2,R1 = DET_COUNT 
+                           79         
+                           80         // if MS <= threshold, decrement the counter, else the counter is set
+                           81         // to the detector time (DET_TIME). Then, if the counter has expired (0),
+                           82         // clear the "sticky" flag. Note: sticky==0 indicates silence.
+                           83         
+    11     60bfdc08a080    84         comp(f8,f0), dm(-5,i0) = f8;        // comp(MS,THRES), [MS] = F8
+    12     01040002a210    85         if le r2 = r1-1;                    // if MS <= THRES, R2 = DET_COUNT-1
+    13     59be0606222e    86         r2 = max(r2,r14), f12 = dm(i4,m6);  // R2 = max(DET_COUNT-1,0), F12 = in1
+    14     6081f9000000    87         if eq dm(-1,i0) = r2;               // if DET_COUNT==0, [STICKY] = COUNT
+    15                     88 n0_loop:    
+    15     a102fffffffe    89         dm(-2,i0) = r2;                     // [DET_COUNT] = R2    
+                           90         
+                           91     
+    16     ae0e00000002    92     popr(r14,LN0_R14);        
+    17     ae0200000001    93     popi(i0,LN0_I0);    
+    18     703f08000000    93 
+    19     160700000002    94     alter(LN0_LOCALS);
+    1a     4dfe0e000000    95     leaf_exit;
+    1b     083f34000000    95 
+    1c     000000000000    95 
+    1d     190000000000    95 
+    1e                     96 _SSensorCalc.end:
+                           97 
+                           98 // -----------------------------------------------------------------------------    
+                           99 // 1:ROUTINE - void SSensorEdit(SSensor *ss,ushort chan,ushort parm,ushort val);
+                          100 //                                  R4              R8       R12     stack[0]
+                          101 //
+                          102 // Sets a single parameter.
+                          103 //      
+                          104 // Arguments:
+                          105 //      chan: Zero-based channel number
+                          106 //      parm: Parameter to edit (SSENSOR_THRESHOLD, SSENSOR_DET_TIME)
+                          107 //       val: 0-255
+                          108 // -----------------------------------------------------------------------------    
+                          109 #define LN1_I0      1
+                          110 #define LN1_LOCALS  1
+                          111 .global _SSensorEdit;
+    1e                    112 _SSensorEdit:
+                          113     leaf_entry;
+    1e     1607ffffffff   114     alter(-LN1_LOCALS);
+    1f     713e01000000   115     pushi(i0,LN1_I0);
+    20     af0200000001   115 
+                          116     
+    21     ac0000000001   117     readr(r0,1);            // Get first stack parameter.
+                          118    
+                          119     // Calculate offset into workspace.
+    22     707e0e000000   120     i12 = r4;
+    23     b80100000001   121     r1 = pm(SSENSOR_WSPACE,i12);
+    24     0f0200000005   122     r2 = SSENSOR_WSPACE_SZ_PER_CHAN;
+    25     013e00140228   123     r2 = r2*r8 (uui);
+    26     013e00001112   124     r1 = r1+r2;
+    27     703e88000000   125     i0 = r1;
+                          126     
+                          127     // Jump to the proper parameter.
+    28     0f0100000000   128     r1 = SSENSOR_THRESHOLD;
+    29     013e0000a0c1   129     comp(r12,r1);
+    2a     070000000000   130     if eq jump (pc,n1_threshold);
+    2b     0f0100000001   131     r1 = SSENSOR_DET_TIME;
+    2c     013e0000a0c1   132     comp(r12,r1);
+    2d     070000000000   133     if eq jump (pc,n1_det_time);
+    2e     073e00000000   134     jump (pc,n1_done);
+                          135     
+                          136     // Threshold parameter: y = 10^(-pval/10)
+    2f                    137 n1_threshold:     
+    2f     0f08bdcccccd   138     f8 = -0.1;
+    30     06be04000000   139     call MathExp10 (DB);    // F0 = 10^F4
+    31     013e000ca000   140     f0 = float r0;   
+    32     013e00130408   141     f4 = f0*f8;
+                          142     
+    33     a10000000001   143     dm(SSENSOR_WS_THRES,i0) = f0;
+    34     073e00000000   144     jump (pc,n1_done);
+                          145     
+                          146     // Detector time: y = SAMPLE_RATE * pval
+    35                    147 n1_det_time:    
+    35     0f080000bb80   148     r8 = SAMPLE_RATE;
+    36     013e00140880   149     r8 = r8*r0 (uui);     
+    37     a10800000002   150     dm(SSENSOR_WS_DET_TIME,i0) = r8;
+                          151 
+    38                    152 n1_done:
+    38     ae0200000001   153     popi(i0,LN1_I0);
+    39     703f08000000   153 
+    3a     160700000001   154     alter(LN1_LOCALS);
+    3b     4dfe0e000000   155     leaf_exit;
+    3c     083f34000000   155 
+    3d     000000000000   155 
+    3e     190000000000   155 
+    3f                    156 _SSensorEdit.end:
+                          157 
+                          158 // -----------------------------------------------------------    
+                          159 // 2:ROUTINE - void SSensorInit(SSensor *ss);
+                          160 //                                  R4
+                          161 //
+                          162 // -----------------------------------------------------------    
+                          163 .global _SSensorInit;
+    3f                    164 _SSensorInit:
+                          165     leaf_entry;
+                          166     
+    3f     707e0e000000   167     i12 = r4;
+    40     b81400000001   168     i4 = pm(SSENSOR_WSPACE,i12);
+    41     b80800000002   169     r8 = pm(SSENSOR_NUM_CHANS,i12);
+    42     0f0000000000   170     r0 = 0;    
+    43     0f01358637bd   171     r1 = DEFAULT_THRES;
+    44     0f020000bb80   172     r2 = DEFAULT_DET_TIME;
+                          173     
+                          174     // Loop over each channel
+    45     0d0800000000   175     lcntr=r8, do n2_loop until lce;
+    46     59be80000000   176         dm(i4,m6) = r0;         // MS = 0
+    47     59be80800000   177         dm(i4,m6) = r1;         // THRES = default
+    48     59be81000000   178         dm(i4,m6) = r2;         // DET_TIME = default
+    49     59be81000000   179         dm(i4,m6) = r2;         // DET_COUNT = default
+    4a                    180 n2_loop:    
+    4a     59be82000000   181         dm(i4,m6) = r4;         // STICKY = non-zero
+                          182     
+                          183     
+    4b     4dfe0e000000   184     leaf_exit;
+    4c     083f34000000   184 
+    4d     000000000000   184 
+    4e     190000000000   184 
+    4f                    185 _SSensorInit.end:
+                          186 
+                          187 // ---------------------------------------------------------------------------
+                          188 // 3:ROUTINE - ushort SSensorGet(SSensor *ss,ushort chan,ushort clear);
+                          189 //                                  R4          R8              R12
+                          190 //
+                          191 // Returns the current status of the specified channel.
+                          192 //
+                          193 // Arguments:
+                          194 //      ss: Pointer to SSensor structure.
+                          195 //    chan: Zero-based channel number.
+                          196 //   clear: 0=Don't clear sticky status, 1=Clear sticky status.
+                          197 //
+                          198 // Return value:
+                          199 //      bit0: Real-time status (0=Program, 1=Silence)
+                          200 //      bit1: Slicky status (0=Program, 1=Silence) Only cleared if 'clear'==1   
+                          201 // ----------------------------------------------------------------------------
+                          202 .global _SSensorGet;
+    4f                    203 _SSensorGet:
+                          204     leaf_entry;
+                          205     
+                          206     // Calculate offset into workspace for specified channel.
+    4f     707e0e000000   207     i12 = r4;
+    50     0f0000000005   208     r0  = SSENSOR_WSPACE_SZ_PER_CHAN;
+    51     013e00140008   209     r0  = r0*r8 (uui);
+    52     b80100000001   210     r1  = pm(SSENSOR_WSPACE,i12);
+    53     013e00001010   211     r0  = r1+r0;
+    54     703e0a000000   212     i4  = r0;
+                          213     
+                          214     // Set bit0 of the return value if the detector count is zero -
+                          215     // this means the channel is silent.
+    55     0f0000000000   216     r0 = 0;                             // R0 = return value.        
+    56     a80100000003   217     r1 = dm(SSENSOR_WS_DET_COUNT,i4);
+    57     013e00021110   218     r1 = pass r1;
+    58     020000300000   219     if eq r0 = bset r0 by 0;
+                          220     
+                          221     // Set bit1 of the return value if the sticky status is zero.
+    59     a80100000004   222     r1 = dm(SSENSOR_WS_STICKY,i4);
+    5a     013e00021110   223     r1 = pass r1;
+    5b     020000300100   224     if eq r0 = bset r0 by 1;
+                          225     
+                          226     // If "clear" is true, set the sticky status to a non-zero value 
+                          227     // (NOTE: The sticky status is "cleared" when it is non-zero).
+    5c     013e00021cc0   228     r12 = pass r12;
+    5d     68a022000000   229     if ne dm(SSENSOR_WS_STICKY,i4) = r4;    
+                          230     
+    5e     4dfe0e000000   231     leaf_exit;
+    5f     083f34000000   231 
+    60     000000000000   231 
+    61     190000000000   231 
+    62                    232 _SSensorGet.end:
+                          233 
+                          234     
+                          235     
+                          236 

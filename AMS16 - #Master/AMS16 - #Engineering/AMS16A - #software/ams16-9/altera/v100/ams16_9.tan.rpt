@@ -1,0 +1,614 @@
+Classic Timing Analyzer report for ams16_9
+Tue Nov 11 11:34:02 2008
+Quartus II Version 8.0 Build 231 07/10/2008 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: 'lrclk_in'
+  6. Clock Setup: 'sclk_in'
+  7. tsu
+  8. tco
+  9. tpd
+ 10. th
+ 11. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                                      ;
++------------------------------+-------+---------------+------------------------------------------------+-------------------------------+-------------------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                                    ; From                          ; To                            ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+------------------------------------------------+-------------------------------+-------------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 2.143 ns                                       ; DADC                          ; CATMAPERR:inst|shift_in_3[0]  ; --         ; sclk_in  ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 16.083 ns                                      ; CATMAPERR:inst|CATERR         ; TP7                           ; lrclk_in   ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 16.639 ns                                      ; sclk_in                       ; TP4                           ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; -0.704 ns                                      ; DADB                          ; CATMAPERR:inst|shift_in_2[0]  ; --         ; sclk_in  ; 0            ;
+; Clock Setup: 'lrclk_in'      ; N/A   ; None          ; 96.41 MHz ( period = 10.372 ns )               ; CATMAPERR:inst|x5[5]          ; CATMAPERR:inst|CATERR         ; lrclk_in   ; lrclk_in ; 0            ;
+; Clock Setup: 'sclk_in'       ; N/A   ; None          ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[40] ; CATMAPERR:inst|shift_in_3[41] ; sclk_in    ; sclk_in  ; 0            ;
+; Total number of failed paths ;       ;               ;                                                ;                               ;                               ;            ;          ; 0            ;
++------------------------------+-------+---------------+------------------------------------------------+-------------------------------+-------------------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                           ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                              ; Setting            ; From ; To ; Entity Name ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                         ; EP1C12Q240C8       ;      ;    ;             ;
+; Timing Models                                                       ; Final              ;      ;    ;             ;
+; Default hold multicycle                                             ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                           ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                              ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                      ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                    ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                               ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                             ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                    ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                       ; Off                ;      ;    ;             ;
+; Number of source nodes to report per destination node               ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                               ; 10                 ;      ;    ;             ;
+; Number of paths to report                                           ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                        ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                              ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                          ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                        ; Off                ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis      ; Off                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation ; Off                ;      ;    ;             ;
++---------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; lrclk_in        ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
+; sclk_in         ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'lrclk_in'                                                                                                                                                                                                ;
++-------+------------------------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)                           ; From                    ; To                      ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+------------------------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 96.41 MHz ( period = 10.372 ns )               ; CATMAPERR:inst|x5[5]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.916 ns                ;
+; N/A   ; 96.49 MHz ( period = 10.364 ns )               ; CATMAPERR:inst|x5[3]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.912 ns                ;
+; N/A   ; 97.54 MHz ( period = 10.252 ns )               ; CATMAPERR:inst|x5[6]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.856 ns                ;
+; N/A   ; 97.90 MHz ( period = 10.214 ns )               ; CATMAPERR:inst|x3[3]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.846 ns                ;
+; N/A   ; 98.68 MHz ( period = 10.134 ns )               ; CATMAPERR:inst|x5[9]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.797 ns                ;
+; N/A   ; 99.74 MHz ( period = 10.026 ns )               ; CATMAPERR:inst|x5[2]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.743 ns                ;
+; N/A   ; 100.18 MHz ( period = 9.982 ns )               ; CATMAPERR:inst|x4[15]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.732 ns                ;
+; N/A   ; 100.56 MHz ( period = 9.944 ns )               ; CATMAPERR:inst|x4[6]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.678 ns                ;
+; N/A   ; 101.50 MHz ( period = 9.852 ns )               ; CATMAPERR:inst|x3[1]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.665 ns                ;
+; N/A   ; 101.54 MHz ( period = 9.848 ns )               ; CATMAPERR:inst|x3[6]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.663 ns                ;
+; N/A   ; 101.92 MHz ( period = 9.812 ns )               ; CATMAPERR:inst|x5[10]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.636 ns                ;
+; N/A   ; 103.09 MHz ( period = 9.700 ns )               ; CATMAPERR:inst|x4[11]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.556 ns                ;
+; N/A   ; 104.12 MHz ( period = 9.604 ns )               ; CATMAPERR:inst|x4[7]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.508 ns                ;
+; N/A   ; 104.36 MHz ( period = 9.582 ns )               ; CATMAPERR:inst|x4[10]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.497 ns                ;
+; N/A   ; 104.60 MHz ( period = 9.560 ns )               ; CATMAPERR:inst|x5[13]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.510 ns                ;
+; N/A   ; 105.13 MHz ( period = 9.512 ns )               ; CATMAPERR:inst|x6[0]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.495 ns                ;
+; N/A   ; 105.13 MHz ( period = 9.512 ns )               ; CATMAPERR:inst|x3[7]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.495 ns                ;
+; N/A   ; 106.29 MHz ( period = 9.408 ns )               ; CATMAPERR:inst|x5[1]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.434 ns                ;
+; N/A   ; 106.56 MHz ( period = 9.384 ns )               ; CATMAPERR:inst|x4[1]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.398 ns                ;
+; N/A   ; 106.84 MHz ( period = 9.360 ns )               ; CATMAPERR:inst|x5[19]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.419 ns                ;
+; N/A   ; 107.57 MHz ( period = 9.296 ns )               ; CATMAPERR:inst|x6[9]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.387 ns                ;
+; N/A   ; 107.69 MHz ( period = 9.286 ns )               ; CATMAPERR:inst|x5[7]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.373 ns                ;
+; N/A   ; 107.74 MHz ( period = 9.282 ns )               ; CATMAPERR:inst|x5[15]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.371 ns                ;
+; N/A   ; 108.01 MHz ( period = 9.258 ns )               ; CATMAPERR:inst|x3[2]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.368 ns                ;
+; N/A   ; 108.72 MHz ( period = 9.198 ns )               ; CATMAPERR:inst|x4[13]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.340 ns                ;
+; N/A   ; 108.98 MHz ( period = 9.176 ns )               ; CATMAPERR:inst|x6[2]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.327 ns                ;
+; N/A   ; 109.08 MHz ( period = 9.168 ns )               ; CATMAPERR:inst|x5[11]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.314 ns                ;
+; N/A   ; 110.04 MHz ( period = 9.088 ns )               ; CATMAPERR:inst|x4[9]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.250 ns                ;
+; N/A   ; 110.35 MHz ( period = 9.062 ns )               ; CATMAPERR:inst|x6[5]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.270 ns                ;
+; N/A   ; 110.57 MHz ( period = 9.044 ns )               ; CATMAPERR:inst|x4[3]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.228 ns                ;
+; N/A   ; 110.86 MHz ( period = 9.020 ns )               ; CATMAPERR:inst|x5[17]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.249 ns                ;
+; N/A   ; 110.89 MHz ( period = 9.018 ns )               ; CATMAPERR:inst|x5[21]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.248 ns                ;
+; N/A   ; 110.99 MHz ( period = 9.010 ns )               ; CATMAPERR:inst|x4[14]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.246 ns                ;
+; N/A   ; 111.71 MHz ( period = 8.952 ns )               ; CATMAPERR:inst|x3[15]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.215 ns                ;
+; N/A   ; 111.76 MHz ( period = 8.948 ns )               ; CATMAPERR:inst|x6[10]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.213 ns                ;
+; N/A   ; 111.78 MHz ( period = 8.946 ns )               ; CATMAPERR:inst|x4[5]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.179 ns                ;
+; N/A   ; 111.83 MHz ( period = 8.942 ns )               ; CATMAPERR:inst|x5[14]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.201 ns                ;
+; N/A   ; 111.91 MHz ( period = 8.936 ns )               ; CATMAPERR:inst|x2[7]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.207 ns                ;
+; N/A   ; 111.98 MHz ( period = 8.930 ns )               ; CATMAPERR:inst|x6[7]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.204 ns                ;
+; N/A   ; 112.13 MHz ( period = 8.918 ns )               ; CATMAPERR:inst|x2[19]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.198 ns                ;
+; N/A   ; 112.44 MHz ( period = 8.894 ns )               ; CATMAPERR:inst|x4[21]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.153 ns                ;
+; N/A   ; 112.54 MHz ( period = 8.886 ns )               ; CATMAPERR:inst|x3[5]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.182 ns                ;
+; N/A   ; 114.16 MHz ( period = 8.760 ns )               ; CATMAPERR:inst|x5[4]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.110 ns                ;
+; N/A   ; 114.57 MHz ( period = 8.728 ns )               ; CATMAPERR:inst|x3[0]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.103 ns                ;
+; N/A   ; 114.60 MHz ( period = 8.726 ns )               ; CATMAPERR:inst|x4[19]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.069 ns                ;
+; N/A   ; 115.00 MHz ( period = 8.696 ns )               ; CATMAPERR:inst|x5[23]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.087 ns                ;
+; N/A   ; 116.14 MHz ( period = 8.610 ns )               ; CATMAPERR:inst|x2[5]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.044 ns                ;
+; N/A   ; 116.23 MHz ( period = 8.604 ns )               ; CATMAPERR:inst|x3[13]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.041 ns                ;
+; N/A   ; 116.25 MHz ( period = 8.602 ns )               ; CATMAPERR:inst|x6[13]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.103 ns                ;
+; N/A   ; 116.66 MHz ( period = 8.572 ns )               ; CATMAPERR:inst|x4[23]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.992 ns                ;
+; N/A   ; 116.77 MHz ( period = 8.564 ns )               ; CATMAPERR:inst|x2[15]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.021 ns                ;
+; N/A   ; 116.80 MHz ( period = 8.562 ns )               ; CATMAPERR:inst|x2[17]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.020 ns                ;
+; N/A   ; 116.96 MHz ( period = 8.550 ns )               ; CATMAPERR:inst|x6[1]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.014 ns                ;
+; N/A   ; 116.96 MHz ( period = 8.550 ns )               ; CATMAPERR:inst|x2[9]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 4.014 ns                ;
+; N/A   ; 117.79 MHz ( period = 8.490 ns )               ; CATMAPERR:inst|x5[20]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.984 ns                ;
+; N/A   ; 118.40 MHz ( period = 8.446 ns )               ; CATMAPERR:inst|x4[4]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.929 ns                ;
+; N/A   ; 118.48 MHz ( period = 8.440 ns )               ; CATMAPERR:inst|x6[6]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.959 ns                ;
+; N/A   ; 118.82 MHz ( period = 8.416 ns )               ; CATMAPERR:inst|x5[0]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.938 ns                ;
+; N/A   ; 118.88 MHz ( period = 8.412 ns )               ; CATMAPERR:inst|x4[2]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.912 ns                ;
+; N/A   ; 119.16 MHz ( period = 8.392 ns )               ; CATMAPERR:inst|x5[18]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.935 ns                ;
+; N/A   ; 119.36 MHz ( period = 8.378 ns )               ; CATMAPERR:inst|x2[3]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.928 ns                ;
+; N/A   ; 119.39 MHz ( period = 8.376 ns )               ; CATMAPERR:inst|x4[17]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.894 ns                ;
+; N/A   ; 119.59 MHz ( period = 8.362 ns )               ; CATMAPERR:inst|x3[4]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.920 ns                ;
+; N/A   ; 119.65 MHz ( period = 8.358 ns )               ; CATMAPERR:inst|x4[20]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.885 ns                ;
+; N/A   ; 120.05 MHz ( period = 8.330 ns )               ; CATMAPERR:inst|x6[11]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.904 ns                ;
+; N/A   ; 120.83 MHz ( period = 8.276 ns )               ; CATMAPERR:inst|x1[21]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.877 ns                ;
+; N/A   ; 120.92 MHz ( period = 8.270 ns )               ; CATMAPERR:inst|x3[14]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.874 ns                ;
+; N/A   ; 121.07 MHz ( period = 8.260 ns )               ; CATMAPERR:inst|x6[14]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.932 ns                ;
+; N/A   ; 121.45 MHz ( period = 8.234 ns )               ; CATMAPERR:inst|x3[10]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.856 ns                ;
+; N/A   ; 121.68 MHz ( period = 8.218 ns )               ; CATMAPERR:inst|x1[5]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.911 ns                ;
+; N/A   ; 121.95 MHz ( period = 8.200 ns )               ; CATMAPERR:inst|x2[13]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.839 ns                ;
+; N/A   ; 121.98 MHz ( period = 8.198 ns )               ; CATMAPERR:inst|x5[8]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.829 ns                ;
+; N/A   ; 122.19 MHz ( period = 8.184 ns )               ; CATMAPERR:inst|x3[21]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.831 ns                ;
+; N/A   ; 123.61 MHz ( period = 8.090 ns )               ; CATMAPERR:inst|x4[8]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.751 ns                ;
+; N/A   ; 124.04 MHz ( period = 8.062 ns )               ; CATMAPERR:inst|x4[12]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.772 ns                ;
+; N/A   ; 124.25 MHz ( period = 8.048 ns )               ; CATMAPERR:inst|x1[18]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.763 ns                ;
+; N/A   ; 124.50 MHz ( period = 8.032 ns )               ; CATMAPERR:inst|x6[3]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.755 ns                ;
+; N/A   ; 124.88 MHz ( period = 8.008 ns )               ; CATMAPERR:inst|x2[1]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.743 ns                ;
+; N/A   ; 125.00 MHz ( period = 8.000 ns )               ; CATMAPERR:inst|x1[11]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.739 ns                ;
+; N/A   ; 125.09 MHz ( period = 7.994 ns )               ; CATMAPERR:inst|x2[6]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.736 ns                ;
+; N/A   ; 125.79 MHz ( period = 7.950 ns )               ; CATMAPERR:inst|x2[18]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.714 ns                ;
+; N/A   ; 126.33 MHz ( period = 7.916 ns )               ; CATMAPERR:inst|x2[11]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.697 ns                ;
+; N/A   ; 126.39 MHz ( period = 7.912 ns )               ; CATMAPERR:inst|x1[22]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.695 ns                ;
+; N/A   ; 126.71 MHz ( period = 7.892 ns )               ; CATMAPERR:inst|x4[0]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.652 ns                ;
+; N/A   ; 127.03 MHz ( period = 7.872 ns )               ; CATMAPERR:inst|x3[11]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.675 ns                ;
+; N/A   ; 127.06 MHz ( period = 7.870 ns )               ; CATMAPERR:inst|x2[23]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.674 ns                ;
+; N/A   ; 127.10 MHz ( period = 7.868 ns )               ; CATMAPERR:inst|x6[21]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.673 ns                ;
+; N/A   ; 127.16 MHz ( period = 7.864 ns )               ; CATMAPERR:inst|x5[16]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.671 ns                ;
+; N/A   ; 127.23 MHz ( period = 7.860 ns )               ; CATMAPERR:inst|x1[6]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.732 ns                ;
+; N/A   ; 127.52 MHz ( period = 7.842 ns )               ; CATMAPERR:inst|x3[23]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.660 ns                ;
+; N/A   ; 127.98 MHz ( period = 7.814 ns )               ; CATMAPERR:inst|x6[8]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.646 ns                ;
+; N/A   ; 128.17 MHz ( period = 7.802 ns )               ; CATMAPERR:inst|x5[12]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.631 ns                ;
+; N/A   ; 128.60 MHz ( period = 7.776 ns )               ; CATMAPERR:inst|x4[18]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.594 ns                ;
+; N/A   ; 129.80 MHz ( period = 7.704 ns )               ; CATMAPERR:inst|x1[19]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.591 ns                ;
+; N/A   ; 130.21 MHz ( period = 7.680 ns )               ; CATMAPERR:inst|x1[10]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.579 ns                ;
+; N/A   ; 130.48 MHz ( period = 7.664 ns )               ; CATMAPERR:inst|x6[17]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.571 ns                ;
+; N/A   ; 130.99 MHz ( period = 7.634 ns )               ; CATMAPERR:inst|x6[15]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.619 ns                ;
+; N/A   ; 131.72 MHz ( period = 7.592 ns )               ; CATMAPERR:inst|x2[14]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.535 ns                ;
+; N/A   ; 132.66 MHz ( period = 7.538 ns )               ; CATMAPERR:inst|x6[22]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.508 ns                ;
+; N/A   ; 132.94 MHz ( period = 7.522 ns )               ; CATMAPERR:inst|x2[22]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.500 ns                ;
+; N/A   ; 133.05 MHz ( period = 7.516 ns )               ; CATMAPERR:inst|x3[18]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.497 ns                ;
+; N/A   ; 133.80 MHz ( period = 7.474 ns )               ; CATMAPERR:inst|x2[10]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.476 ns                ;
+; N/A   ; 134.26 MHz ( period = 7.448 ns )               ; CATMAPERR:inst|x6[4]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.463 ns                ;
+; N/A   ; 135.21 MHz ( period = 7.396 ns )               ; CATMAPERR:inst|x2[2]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.437 ns                ;
+; N/A   ; 136.31 MHz ( period = 7.336 ns )               ; CATMAPERR:inst|x6[19]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.407 ns                ;
+; N/A   ; 136.95 MHz ( period = 7.302 ns )               ; CATMAPERR:inst|x1[23]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.390 ns                ;
+; N/A   ; 137.44 MHz ( period = 7.276 ns )               ; CATMAPERR:inst|x3[9]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.377 ns                ;
+; N/A   ; 137.78 MHz ( period = 7.258 ns )               ; CATMAPERR:inst|x1[7]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.431 ns                ;
+; N/A   ; 137.93 MHz ( period = 7.250 ns )               ; CATMAPERR:inst|x4[16]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.331 ns                ;
+; N/A   ; 138.73 MHz ( period = 7.208 ns )               ; CATMAPERR:inst|x3[22]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.343 ns                ;
+; N/A   ; 139.70 MHz ( period = 7.158 ns )               ; CATMAPERR:inst|x3[19]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.318 ns                ;
+; N/A   ; 140.49 MHz ( period = 7.118 ns )               ; CATMAPERR:inst|x6[12]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.361 ns                ;
+; N/A   ; 140.49 MHz ( period = 7.118 ns )               ; CATMAPERR:inst|x3[12]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.298 ns                ;
+; N/A   ; 141.44 MHz ( period = 7.070 ns )               ; CATMAPERR:inst|x1[17]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.274 ns                ;
+; N/A   ; 142.21 MHz ( period = 7.032 ns )               ; CATMAPERR:inst|x1[9]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.255 ns                ;
+; N/A   ; 143.68 MHz ( period = 6.960 ns )               ; CATMAPERR:inst|x2[16]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.219 ns                ;
+; N/A   ; 144.84 MHz ( period = 6.904 ns )               ; CATMAPERR:inst|x2[21]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.191 ns                ;
+; N/A   ; 145.14 MHz ( period = 6.890 ns )               ; CATMAPERR:inst|x6[23]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.184 ns                ;
+; N/A   ; 145.65 MHz ( period = 6.866 ns )               ; CATMAPERR:inst|x1[15]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.172 ns                ;
+; N/A   ; 147.41 MHz ( period = 6.784 ns )               ; CATMAPERR:inst|x5[22]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.131 ns                ;
+; N/A   ; 147.54 MHz ( period = 6.778 ns )               ; CATMAPERR:inst|x1[20]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.128 ns                ;
+; N/A   ; 148.24 MHz ( period = 6.746 ns )               ; CATMAPERR:inst|x3[8]    ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.112 ns                ;
+; N/A   ; 149.12 MHz ( period = 6.706 ns )               ; CATMAPERR:inst|x6[18]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.092 ns                ;
+; N/A   ; 149.25 MHz ( period = 6.700 ns )               ; CATMAPERR:inst|x3[20]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.089 ns                ;
+; N/A   ; 150.20 MHz ( period = 6.658 ns )               ; CATMAPERR:inst|x4[22]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.035 ns                ;
+; N/A   ; 151.42 MHz ( period = 6.604 ns )               ; CATMAPERR:inst|x2[12]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.041 ns                ;
+; N/A   ; 152.67 MHz ( period = 6.550 ns )               ; CATMAPERR:inst|x3[17]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 3.014 ns                ;
+; N/A   ; 155.67 MHz ( period = 6.424 ns )               ; CATMAPERR:inst|x2[0]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.951 ns                ;
+; N/A   ; 156.54 MHz ( period = 6.388 ns )               ; CATMAPERR:inst|x6[20]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.933 ns                ;
+; N/A   ; 156.64 MHz ( period = 6.384 ns )               ; CATMAPERR:inst|x2[20]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.931 ns                ;
+; N/A   ; 159.54 MHz ( period = 6.268 ns )               ; CATMAPERR:inst|x1[1]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.873 ns                ;
+; N/A   ; 161.19 MHz ( period = 6.204 ns )               ; CATMAPERR:inst|x2[4]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.841 ns                ;
+; N/A   ; 161.81 MHz ( period = 6.180 ns )               ; CATMAPERR:inst|x6[16]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.829 ns                ;
+; N/A   ; 165.73 MHz ( period = 6.034 ns )               ; CATMAPERR:inst|x3[16]   ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.756 ns                ;
+; N/A   ; 167.17 MHz ( period = 5.982 ns )               ; CATMAPERR:inst|x2[8]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.730 ns                ;
+; N/A   ; 168.29 MHz ( period = 5.942 ns )               ; CATMAPERR:inst|x1[2]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.710 ns                ;
+; N/A   ; 168.52 MHz ( period = 5.934 ns )               ; CATMAPERR:inst|x1[13]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.706 ns                ;
+; N/A   ; 186.36 MHz ( period = 5.366 ns )               ; CATMAPERR:inst|x1[4]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.422 ns                ;
+; N/A   ; 187.97 MHz ( period = 5.320 ns )               ; CATMAPERR:inst|x1[16]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.399 ns                ;
+; N/A   ; 188.11 MHz ( period = 5.316 ns )               ; CATMAPERR:inst|x1[3]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.397 ns                ;
+; N/A   ; 197.55 MHz ( period = 5.062 ns )               ; CATMAPERR:inst|x1[14]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.270 ns                ;
+; N/A   ; 199.44 MHz ( period = 5.014 ns )               ; CATMAPERR:inst|x1[8]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.246 ns                ;
+; N/A   ; 208.77 MHz ( period = 4.790 ns )               ; CATMAPERR:inst|x1[0]    ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.134 ns                ;
+; N/A   ; 255.75 MHz ( period = 3.910 ns )               ; CATMAPERR:inst|x1[12]   ; CATMAPERR:inst|zero_int ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 1.694 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|zero_int ; CATMAPERR:inst|CATERR   ; lrclk_in   ; lrclk_in ; None                        ; None                      ; 2.906 ns                ;
++-------+------------------------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'sclk_in'                                                                                                                                                                                                             ;
++-------+------------------------------------------------+-------------------------------+-------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)                           ; From                          ; To                            ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+------------------------------------------------+-------------------------------+-------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[40] ; CATMAPERR:inst|shift_in_3[41] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.689 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[30] ; CATMAPERR:inst|shift_in_1[31] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.680 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[60] ; CATMAPERR:inst|shift_in_3[61] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.592 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[29] ; CATMAPERR:inst|shift_in_3[30] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.593 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[19] ; CATMAPERR:inst|shift_in_2[20] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.420 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[49] ; CATMAPERR:inst|shift_in_2[50] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.444 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[29] ; CATMAPERR:inst|shift_in_1[30] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.433 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[50] ; CATMAPERR:inst|shift_in_1[51] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.398 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[27] ; CATMAPERR:inst|shift_in_2[28] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.419 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[30] ; CATMAPERR:inst|shift_in_3[31] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.387 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[9]  ; CATMAPERR:inst|shift_in_1[10] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.362 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[19] ; CATMAPERR:inst|shift_in_3[20] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.295 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[52] ; CATMAPERR:inst|shift_in_2[53] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.278 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[60] ; CATMAPERR:inst|shift_in_1[61] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.098 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[29] ; CATMAPERR:inst|shift_in_2[30] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 1.043 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[39] ; CATMAPERR:inst|shift_in_2[40] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.918 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[50] ; CATMAPERR:inst|shift_in_3[51] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.898 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[40] ; CATMAPERR:inst|shift_in_1[41] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.881 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[9]  ; CATMAPERR:inst|shift_in_3[10] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.880 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[19] ; CATMAPERR:inst|shift_in_1[20] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.878 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[9]  ; CATMAPERR:inst|shift_in_2[10] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.875 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[56] ; CATMAPERR:inst|shift_in_3[57] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.838 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[27] ; CATMAPERR:inst|shift_in_1[28] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.838 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[36] ; CATMAPERR:inst|shift_in_3[37] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.838 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[35] ; CATMAPERR:inst|shift_in_3[36] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.838 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[13] ; CATMAPERR:inst|shift_in_3[14] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.837 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[5]  ; CATMAPERR:inst|shift_in_1[6]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.837 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[12] ; CATMAPERR:inst|shift_in_2[13] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.836 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[44] ; CATMAPERR:inst|shift_in_1[45] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.836 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[6]  ; CATMAPERR:inst|shift_in_1[7]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.836 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[34] ; CATMAPERR:inst|shift_in_3[35] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.836 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[23] ; CATMAPERR:inst|shift_in_2[24] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[53] ; CATMAPERR:inst|shift_in_3[54] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[10] ; CATMAPERR:inst|shift_in_3[11] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[14] ; CATMAPERR:inst|shift_in_3[15] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[41] ; CATMAPERR:inst|shift_in_1[42] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[46] ; CATMAPERR:inst|shift_in_1[47] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[16] ; CATMAPERR:inst|shift_in_1[17] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[14] ; CATMAPERR:inst|shift_in_1[15] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.835 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[10] ; CATMAPERR:inst|shift_in_2[11] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.834 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[16] ; CATMAPERR:inst|shift_in_2[17] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.834 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[8]  ; CATMAPERR:inst|shift_in_3[9]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.834 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[25] ; CATMAPERR:inst|shift_in_3[26] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.834 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[20] ; CATMAPERR:inst|shift_in_1[21] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.834 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[45] ; CATMAPERR:inst|shift_in_3[46] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[57] ; CATMAPERR:inst|shift_in_3[58] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[58] ; CATMAPERR:inst|shift_in_3[59] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[17] ; CATMAPERR:inst|shift_in_3[18] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[20] ; CATMAPERR:inst|shift_in_3[21] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[18] ; CATMAPERR:inst|shift_in_3[19] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[27] ; CATMAPERR:inst|shift_in_3[28] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[40] ; CATMAPERR:inst|shift_in_2[41] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[57] ; CATMAPERR:inst|shift_in_2[58] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[37] ; CATMAPERR:inst|shift_in_3[38] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[57] ; CATMAPERR:inst|shift_in_1[58] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[58] ; CATMAPERR:inst|shift_in_1[59] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[8]  ; CATMAPERR:inst|shift_in_1[9]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[18] ; CATMAPERR:inst|shift_in_1[19] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[28] ; CATMAPERR:inst|shift_in_1[29] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[1]  ; CATMAPERR:inst|shift_in_3[2]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.833 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[17] ; CATMAPERR:inst|shift_in_2[18] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[24] ; CATMAPERR:inst|shift_in_3[25] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[22] ; CATMAPERR:inst|shift_in_3[23] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[42] ; CATMAPERR:inst|shift_in_2[43] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[53] ; CATMAPERR:inst|shift_in_2[54] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[58] ; CATMAPERR:inst|shift_in_2[59] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[56] ; CATMAPERR:inst|shift_in_1[57] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[54] ; CATMAPERR:inst|shift_in_1[55] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[12] ; CATMAPERR:inst|shift_in_1[13] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[36] ; CATMAPERR:inst|shift_in_1[37] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[2]  ; CATMAPERR:inst|shift_in_3[3]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[31] ; CATMAPERR:inst|shift_in_1[32] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.832 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[6]  ; CATMAPERR:inst|shift_in_2[7]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[24] ; CATMAPERR:inst|shift_in_2[25] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[38] ; CATMAPERR:inst|shift_in_3[39] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[46] ; CATMAPERR:inst|shift_in_3[47] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[43] ; CATMAPERR:inst|shift_in_2[44] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[38] ; CATMAPERR:inst|shift_in_1[39] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[3]  ; CATMAPERR:inst|shift_in_1[4]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[1]  ; CATMAPERR:inst|shift_in_2[2]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[31] ; CATMAPERR:inst|shift_in_2[32] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.831 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[18] ; CATMAPERR:inst|shift_in_2[19] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.830 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[42] ; CATMAPERR:inst|shift_in_3[43] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.830 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[59] ; CATMAPERR:inst|shift_in_3[60] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.830 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[10] ; CATMAPERR:inst|shift_in_1[11] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.830 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[35] ; CATMAPERR:inst|shift_in_2[36] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.830 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[8]  ; CATMAPERR:inst|shift_in_2[9]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[22] ; CATMAPERR:inst|shift_in_2[23] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[41] ; CATMAPERR:inst|shift_in_2[42] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[37] ; CATMAPERR:inst|shift_in_2[38] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[4]  ; CATMAPERR:inst|shift_in_2[5]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[37] ; CATMAPERR:inst|shift_in_1[38] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[0]  ; CATMAPERR:inst|shift_in_3[1]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.829 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[43] ; CATMAPERR:inst|shift_in_3[44] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.828 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[34] ; CATMAPERR:inst|shift_in_2[35] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.828 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[55] ; CATMAPERR:inst|shift_in_2[56] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.827 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[48] ; CATMAPERR:inst|shift_in_1[49] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.826 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[25] ; CATMAPERR:inst|shift_in_1[26] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.823 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[61] ; CATMAPERR:inst|shift_in_3[62] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.675 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[51] ; CATMAPERR:inst|shift_in_2[52] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.675 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[50] ; CATMAPERR:inst|shift_in_2[51] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.675 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[20] ; CATMAPERR:inst|shift_in_2[21] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.672 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[28] ; CATMAPERR:inst|shift_in_2[29] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.669 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[61] ; CATMAPERR:inst|shift_in_1[62] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.669 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[12] ; CATMAPERR:inst|shift_in_3[13] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.665 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[43] ; CATMAPERR:inst|shift_in_1[44] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.665 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[36] ; CATMAPERR:inst|shift_in_2[37] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.665 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[41] ; CATMAPERR:inst|shift_in_3[42] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[55] ; CATMAPERR:inst|shift_in_3[56] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[56] ; CATMAPERR:inst|shift_in_2[57] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[39] ; CATMAPERR:inst|shift_in_1[40] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[47] ; CATMAPERR:inst|shift_in_1[48] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[7]  ; CATMAPERR:inst|shift_in_1[8]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[24] ; CATMAPERR:inst|shift_in_1[25] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[3]  ; CATMAPERR:inst|shift_in_2[4]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[3]  ; CATMAPERR:inst|shift_in_3[4]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.664 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[11] ; CATMAPERR:inst|shift_in_2[12] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[51] ; CATMAPERR:inst|shift_in_3[52] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[52] ; CATMAPERR:inst|shift_in_3[53] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[47] ; CATMAPERR:inst|shift_in_2[48] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[61] ; CATMAPERR:inst|shift_in_2[62] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[33] ; CATMAPERR:inst|shift_in_1[34] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[1]  ; CATMAPERR:inst|shift_in_1[2]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[31] ; CATMAPERR:inst|shift_in_3[32] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[32] ; CATMAPERR:inst|shift_in_1[33] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[0]  ; CATMAPERR:inst|shift_in_1[1]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.663 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[7]  ; CATMAPERR:inst|shift_in_2[8]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[15] ; CATMAPERR:inst|shift_in_2[16] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[14] ; CATMAPERR:inst|shift_in_2[15] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[7]  ; CATMAPERR:inst|shift_in_3[8]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[15] ; CATMAPERR:inst|shift_in_3[16] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[16] ; CATMAPERR:inst|shift_in_3[17] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[38] ; CATMAPERR:inst|shift_in_2[39] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[45] ; CATMAPERR:inst|shift_in_2[46] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[48] ; CATMAPERR:inst|shift_in_2[49] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[59] ; CATMAPERR:inst|shift_in_2[60] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[5]  ; CATMAPERR:inst|shift_in_2[6]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[45] ; CATMAPERR:inst|shift_in_1[46] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[51] ; CATMAPERR:inst|shift_in_1[52] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[52] ; CATMAPERR:inst|shift_in_1[53] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[55] ; CATMAPERR:inst|shift_in_1[56] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[26] ; CATMAPERR:inst|shift_in_1[27] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[5]  ; CATMAPERR:inst|shift_in_3[6]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[32] ; CATMAPERR:inst|shift_in_3[33] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[30] ; CATMAPERR:inst|shift_in_2[31] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.662 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[39] ; CATMAPERR:inst|shift_in_3[40] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.661 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[44] ; CATMAPERR:inst|shift_in_3[45] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.661 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[49] ; CATMAPERR:inst|shift_in_3[50] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.661 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[23] ; CATMAPERR:inst|shift_in_1[24] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.661 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[21] ; CATMAPERR:inst|shift_in_2[22] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.660 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[26] ; CATMAPERR:inst|shift_in_3[27] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.660 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[25] ; CATMAPERR:inst|shift_in_2[26] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[26] ; CATMAPERR:inst|shift_in_2[27] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[53] ; CATMAPERR:inst|shift_in_1[54] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[11] ; CATMAPERR:inst|shift_in_1[12] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[13] ; CATMAPERR:inst|shift_in_1[14] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[15] ; CATMAPERR:inst|shift_in_1[16] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[2]  ; CATMAPERR:inst|shift_in_2[3]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[35] ; CATMAPERR:inst|shift_in_1[36] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[34] ; CATMAPERR:inst|shift_in_1[35] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[33] ; CATMAPERR:inst|shift_in_2[34] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[32] ; CATMAPERR:inst|shift_in_2[33] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.659 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[47] ; CATMAPERR:inst|shift_in_3[48] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[6]  ; CATMAPERR:inst|shift_in_3[7]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[23] ; CATMAPERR:inst|shift_in_3[24] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[44] ; CATMAPERR:inst|shift_in_2[45] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[54] ; CATMAPERR:inst|shift_in_2[55] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[42] ; CATMAPERR:inst|shift_in_1[43] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[59] ; CATMAPERR:inst|shift_in_1[60] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[17] ; CATMAPERR:inst|shift_in_1[18] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[21] ; CATMAPERR:inst|shift_in_1[22] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[22] ; CATMAPERR:inst|shift_in_1[23] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[0]  ; CATMAPERR:inst|shift_in_2[1]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.658 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[48] ; CATMAPERR:inst|shift_in_3[49] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[46] ; CATMAPERR:inst|shift_in_2[47] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[60] ; CATMAPERR:inst|shift_in_2[61] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[49] ; CATMAPERR:inst|shift_in_1[50] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[4]  ; CATMAPERR:inst|shift_in_3[5]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[4]  ; CATMAPERR:inst|shift_in_1[5]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_1[2]  ; CATMAPERR:inst|shift_in_1[3]  ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.657 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[21] ; CATMAPERR:inst|shift_in_3[22] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.656 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[28] ; CATMAPERR:inst|shift_in_3[29] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.656 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_2[13] ; CATMAPERR:inst|shift_in_2[14] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.653 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[11] ; CATMAPERR:inst|shift_in_3[12] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.653 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[33] ; CATMAPERR:inst|shift_in_3[34] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.653 ns                ;
+; N/A   ; Restricted to 275.03 MHz ( period = 3.636 ns ) ; CATMAPERR:inst|shift_in_3[54] ; CATMAPERR:inst|shift_in_3[55] ; sclk_in    ; sclk_in  ; None                        ; None                      ; 0.652 ns                ;
++-------+------------------------------------------------+-------------------------------+-------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++------------------------------------------------------------------------------------+
+; tsu                                                                                ;
++-------+--------------+------------+------+------------------------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From ; To                           ; To Clock ;
++-------+--------------+------------+------+------------------------------+----------+
+; N/A   ; None         ; 2.143 ns   ; DADC ; CATMAPERR:inst|shift_in_3[0] ; sclk_in  ;
+; N/A   ; None         ; 2.101 ns   ; DADA ; CATMAPERR:inst|shift_in_1[0] ; sclk_in  ;
+; N/A   ; None         ; 0.756 ns   ; DADB ; CATMAPERR:inst|shift_in_2[0] ; sclk_in  ;
++-------+--------------+------------+------+------------------------------+----------+
+
+
++------------------------------------------------------------------------------------+
+; tco                                                                                ;
++-------+--------------+------------+-----------------------+-----------+------------+
+; Slack ; Required tco ; Actual tco ; From                  ; To        ; From Clock ;
++-------+--------------+------------+-----------------------+-----------+------------+
+; N/A   ; None         ; 16.083 ns  ; CATMAPERR:inst|CATERR ; TP7       ; lrclk_in   ;
+; N/A   ; None         ; 15.039 ns  ; CATMAPERR:inst|CATERR ; map_error ; lrclk_in   ;
++-------+--------------+------------+-----------------------+-----------+------------+
+
+
++----------------------------------------------------------------------------+
+; tpd                                                                        ;
++-------+-------------------+-----------------+--------------+---------------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From         ; To            ;
++-------+-------------------+-----------------+--------------+---------------+
+; N/A   ; None              ; 16.639 ns       ; sclk_in      ; TP4           ;
+; N/A   ; None              ; 16.131 ns       ; lrclk_in     ; dac_lrclk     ;
+; N/A   ; None              ; 16.088 ns       ; i2s_2        ; dac2          ;
+; N/A   ; None              ; 16.037 ns       ; i2s_1        ; dac1          ;
+; N/A   ; None              ; 15.915 ns       ; i2s_3        ; dac3          ;
+; N/A   ; None              ; 15.842 ns       ; sclk_in      ; dac_sclk      ;
+; N/A   ; None              ; 15.835 ns       ; i2s_4        ; dac4          ;
+; N/A   ; None              ; 15.430 ns       ; mclk_in      ; dac_mclk      ;
+; N/A   ; None              ; 15.085 ns       ; map0_in      ; MAP0          ;
+; N/A   ; None              ; 14.395 ns       ; META_FS      ; TP2           ;
+; N/A   ; None              ; 14.070 ns       ; META_SUB     ; TP1           ;
+; N/A   ; None              ; 13.776 ns       ; dlm_in       ; DLM1          ;
+; N/A   ; None              ; 13.776 ns       ; dlm_in       ; DLM0          ;
+; N/A   ; None              ; 13.776 ns       ; META_BC      ; TP3           ;
+; N/A   ; None              ; 13.101 ns       ; dlm_in       ; DLM2          ;
+; N/A   ; None              ; 13.069 ns       ; DADA         ; I2S_out1      ;
+; N/A   ; None              ; 12.768 ns       ; cat_reset_in ; cat_reset     ;
+; N/A   ; None              ; 12.712 ns       ; lrclk_in     ; EAFS          ;
+; N/A   ; None              ; 12.399 ns       ; sclk_in      ; EABC          ;
+; N/A   ; None              ; 12.386 ns       ; sclk_in      ; DABC          ;
+; N/A   ; None              ; 12.371 ns       ; lrclk_in     ; DAFS          ;
+; N/A   ; None              ; 12.312 ns       ; i2s_5        ; EAD           ;
+; N/A   ; None              ; 12.210 ns       ; DADC         ; I2S_out3      ;
+; N/A   ; None              ; 12.084 ns       ; DADB         ; I2S_out2      ;
+; N/A   ; None              ; 12.018 ns       ; DADD         ; I2S_out4      ;
+; N/A   ; None              ; 11.721 ns       ; DADM         ; I2S_out5      ;
+; N/A   ; None              ; 10.524 ns       ; i2s_5        ; TP6           ;
+; N/A   ; None              ; 10.101 ns       ; meta_in      ; meta_out      ;
+; N/A   ; None              ; 10.041 ns       ; lrclk_in     ; TP5           ;
+; N/A   ; None              ; 9.213 ns        ; cat_error    ; cat_error_out ;
++-------+-------------------+-----------------+--------------+---------------+
+
+
++------------------------------------------------------------------------------------------+
+; th                                                                                       ;
++---------------+-------------+-----------+------+------------------------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From ; To                           ; To Clock ;
++---------------+-------------+-----------+------+------------------------------+----------+
+; N/A           ; None        ; -0.704 ns ; DADB ; CATMAPERR:inst|shift_in_2[0] ; sclk_in  ;
+; N/A           ; None        ; -2.049 ns ; DADA ; CATMAPERR:inst|shift_in_1[0] ; sclk_in  ;
+; N/A           ; None        ; -2.091 ns ; DADC ; CATMAPERR:inst|shift_in_3[0] ; sclk_in  ;
++---------------+-------------+-----------+------+------------------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 8.0 Build 231 07/10/2008 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Nov 11 11:34:02 2008
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off ams16_9 -c ams16_9 --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "lrclk_in" is an undefined clock
+    Info: Assuming node "sclk_in" is an undefined clock
+Info: Clock "lrclk_in" has Internal fmax of 96.41 MHz between source register "CATMAPERR:inst|x5[5]" and destination register "CATMAPERR:inst|CATERR" (period= 10.372 ns)
+    Info: + Longest register to register delay is 4.916 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X37_Y17_N6; Fanout = 1; REG Node = 'CATMAPERR:inst|x5[5]'
+        Info: 2: + IC(0.742 ns) + CELL(0.442 ns) = 1.184 ns; Loc. = LC_X37_Y17_N9; Fanout = 1; COMB Node = 'CATMAPERR:inst|Equal4~242'
+        Info: 3: + IC(0.434 ns) + CELL(0.590 ns) = 2.208 ns; Loc. = LC_X37_Y17_N8; Fanout = 1; COMB Node = 'CATMAPERR:inst|Equal4~245'
+        Info: 4: + IC(1.945 ns) + CELL(0.114 ns) = 4.267 ns; Loc. = LC_X29_Y15_N4; Fanout = 1; COMB Node = 'CATMAPERR:inst|process1~575'
+        Info: 5: + IC(0.340 ns) + CELL(0.309 ns) = 4.916 ns; Loc. = LC_X29_Y15_N5; Fanout = 2; REG Node = 'CATMAPERR:inst|CATERR'
+        Info: Total cell delay = 1.455 ns ( 29.60 % )
+        Info: Total interconnect delay = 3.461 ns ( 70.40 % )
+    Info: - Smallest clock skew is -0.009 ns
+        Info: + Shortest clock path from clock "lrclk_in" to destination register is 7.822 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_57; Fanout = 150; CLK Node = 'lrclk_in'
+            Info: 2: + IC(5.642 ns) + CELL(0.711 ns) = 7.822 ns; Loc. = LC_X29_Y15_N5; Fanout = 2; REG Node = 'CATMAPERR:inst|CATERR'
+            Info: Total cell delay = 2.180 ns ( 27.87 % )
+            Info: Total interconnect delay = 5.642 ns ( 72.13 % )
+        Info: - Longest clock path from clock "lrclk_in" to source register is 7.831 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_57; Fanout = 150; CLK Node = 'lrclk_in'
+            Info: 2: + IC(5.651 ns) + CELL(0.711 ns) = 7.831 ns; Loc. = LC_X37_Y17_N6; Fanout = 1; REG Node = 'CATMAPERR:inst|x5[5]'
+            Info: Total cell delay = 2.180 ns ( 27.84 % )
+            Info: Total interconnect delay = 5.651 ns ( 72.16 % )
+    Info: + Micro clock to output delay of source is 0.224 ns
+    Info: + Micro setup delay of destination is 0.037 ns
+    Info: Delay path is controlled by inverted clocks -- if clock duty cycle is 50%, fmax is divided by two
+Info: Clock "sclk_in" Internal fmax is restricted to 275.03 MHz between source register "CATMAPERR:inst|shift_in_3[40]" and destination register "CATMAPERR:inst|shift_in_3[41]"
+    Info: fmax restricted to Clock High delay (1.818 ns) plus Clock Low delay (1.818 ns) : restricted to 3.636 ns. Expand message to see actual delay path.
+        Info: + Longest register to register delay is 1.689 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X31_Y16_N4; Fanout = 2; REG Node = 'CATMAPERR:inst|shift_in_3[40]'
+            Info: 2: + IC(1.574 ns) + CELL(0.115 ns) = 1.689 ns; Loc. = LC_X37_Y16_N9; Fanout = 2; REG Node = 'CATMAPERR:inst|shift_in_3[41]'
+            Info: Total cell delay = 0.115 ns ( 6.81 % )
+            Info: Total interconnect delay = 1.574 ns ( 93.19 % )
+        Info: - Smallest clock skew is 0.000 ns
+            Info: + Shortest clock path from clock "sclk_in" to destination register is 7.851 ns
+                Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_56; Fanout = 193; CLK Node = 'sclk_in'
+                Info: 2: + IC(5.671 ns) + CELL(0.711 ns) = 7.851 ns; Loc. = LC_X37_Y16_N9; Fanout = 2; REG Node = 'CATMAPERR:inst|shift_in_3[41]'
+                Info: Total cell delay = 2.180 ns ( 27.77 % )
+                Info: Total interconnect delay = 5.671 ns ( 72.23 % )
+            Info: - Longest clock path from clock "sclk_in" to source register is 7.851 ns
+                Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_56; Fanout = 193; CLK Node = 'sclk_in'
+                Info: 2: + IC(5.671 ns) + CELL(0.711 ns) = 7.851 ns; Loc. = LC_X31_Y16_N4; Fanout = 2; REG Node = 'CATMAPERR:inst|shift_in_3[40]'
+                Info: Total cell delay = 2.180 ns ( 27.77 % )
+                Info: Total interconnect delay = 5.671 ns ( 72.23 % )
+        Info: + Micro clock to output delay of source is 0.224 ns
+        Info: + Micro setup delay of destination is 0.037 ns
+Info: tsu for register "CATMAPERR:inst|shift_in_3[0]" (data pin = "DADC", clock pin = "sclk_in") is 2.143 ns
+    Info: + Longest pin to register delay is 9.885 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.475 ns) = 1.475 ns; Loc. = PIN_224; Fanout = 2; PIN Node = 'DADC'
+        Info: 2: + IC(8.101 ns) + CELL(0.309 ns) = 9.885 ns; Loc. = LC_X28_Y12_N3; Fanout = 1; REG Node = 'CATMAPERR:inst|shift_in_3[0]'
+        Info: Total cell delay = 1.784 ns ( 18.05 % )
+        Info: Total interconnect delay = 8.101 ns ( 81.95 % )
+    Info: + Micro setup delay of destination is 0.037 ns
+    Info: - Shortest clock path from clock "sclk_in" to destination register is 7.779 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_56; Fanout = 193; CLK Node = 'sclk_in'
+        Info: 2: + IC(5.599 ns) + CELL(0.711 ns) = 7.779 ns; Loc. = LC_X28_Y12_N3; Fanout = 1; REG Node = 'CATMAPERR:inst|shift_in_3[0]'
+        Info: Total cell delay = 2.180 ns ( 28.02 % )
+        Info: Total interconnect delay = 5.599 ns ( 71.98 % )
+Info: tco from clock "lrclk_in" to destination pin "TP7" through register "CATMAPERR:inst|CATERR" is 16.083 ns
+    Info: + Longest clock path from clock "lrclk_in" to source register is 7.822 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_57; Fanout = 150; CLK Node = 'lrclk_in'
+        Info: 2: + IC(5.642 ns) + CELL(0.711 ns) = 7.822 ns; Loc. = LC_X29_Y15_N5; Fanout = 2; REG Node = 'CATMAPERR:inst|CATERR'
+        Info: Total cell delay = 2.180 ns ( 27.87 % )
+        Info: Total interconnect delay = 5.642 ns ( 72.13 % )
+    Info: + Micro clock to output delay of source is 0.224 ns
+    Info: + Longest register to pin delay is 8.037 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X29_Y15_N5; Fanout = 2; REG Node = 'CATMAPERR:inst|CATERR'
+        Info: 2: + IC(5.929 ns) + CELL(2.108 ns) = 8.037 ns; Loc. = PIN_85; Fanout = 0; PIN Node = 'TP7'
+        Info: Total cell delay = 2.108 ns ( 26.23 % )
+        Info: Total interconnect delay = 5.929 ns ( 73.77 % )
+Info: Longest tpd from source pin "sclk_in" to destination pin "TP4" is 16.639 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_56; Fanout = 193; CLK Node = 'sclk_in'
+    Info: 2: + IC(13.062 ns) + CELL(2.108 ns) = 16.639 ns; Loc. = PIN_99; Fanout = 0; PIN Node = 'TP4'
+    Info: Total cell delay = 3.577 ns ( 21.50 % )
+    Info: Total interconnect delay = 13.062 ns ( 78.50 % )
+Info: th for register "CATMAPERR:inst|shift_in_2[0]" (data pin = "DADB", clock pin = "sclk_in") is -0.704 ns
+    Info: + Longest clock path from clock "sclk_in" to destination register is 7.875 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.469 ns) = 1.469 ns; Loc. = PIN_56; Fanout = 193; CLK Node = 'sclk_in'
+        Info: 2: + IC(5.695 ns) + CELL(0.711 ns) = 7.875 ns; Loc. = LC_X24_Y15_N4; Fanout = 1; REG Node = 'CATMAPERR:inst|shift_in_2[0]'
+        Info: Total cell delay = 2.180 ns ( 27.68 % )
+        Info: Total interconnect delay = 5.695 ns ( 72.32 % )
+    Info: + Micro hold delay of destination is 0.015 ns
+    Info: - Shortest pin to register delay is 8.594 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.475 ns) = 1.475 ns; Loc. = PIN_217; Fanout = 2; PIN Node = 'DADB'
+        Info: 2: + IC(7.004 ns) + CELL(0.115 ns) = 8.594 ns; Loc. = LC_X24_Y15_N4; Fanout = 1; REG Node = 'CATMAPERR:inst|shift_in_2[0]'
+        Info: Total cell delay = 1.590 ns ( 18.50 % )
+        Info: Total interconnect delay = 7.004 ns ( 81.50 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 120 megabytes
+    Info: Processing ended: Tue Nov 11 11:34:02 2008
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:01
+
+

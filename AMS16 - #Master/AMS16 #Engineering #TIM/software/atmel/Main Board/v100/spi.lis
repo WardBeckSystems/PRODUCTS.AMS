@@ -1,0 +1,31 @@
+                        .module spi.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS16\software\atmel\v100w\spi.c
+ 0000                   .dbfunc e spi_init _spi_init fV
+                        .even
+ 0000           _spi_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 9
+ 0000           ; #include "common.h"
+ 0000           ; 
+ 0000           ; void spi_init(void);
+ 0000           ; 
+ 0000           ; /*******************************************************************/
+ 0000           ; //SPI initialisation
+ 0000           ; // clock rate: 1228799hz
+ 0000           ; void spi_init(void)
+ 0000           ; {
+ 0000                   .dbline 10
+ 0000           ;  SPCR = 0xCC; //setup SPI
+ 0000 8CEC              ldi R24,204
+ 0002 8DB9              out 0xd,R24
+ 0004                   .dbline 11
+ 0004           ;  SPSR = 0x00; //setup SPI
+ 0004 2224              clr R2
+ 0006 2EB8              out 0xe,R2
+ 0008                   .dbline -2
+ 0008           L1:
+ 0008                   .dbline 0 ; func end
+ 0008 0895              ret
+ 000A                   .dbend
+ 000A           ; }

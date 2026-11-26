@@ -1,0 +1,162 @@
+/*
+ * Copyright (C) 2001, 2002 Analog Devices, Inc. All Rights Reserved.
+ */
+
+/*
+ * VCSE_IAlgorithm.idl defines the standard interface VCSE::IAlgorithm.
+ */
+
+#ifndef __VCSE_IAlgorithm_IDL__
+#define __VCSE_IAlgorithm_IDL__
+
+#include <VCSE_IError.idl>
+#include <VCSE_IMemory.idl>
+
+namespace VCSE {
+
+   /**
+    * The VCSE::IAlgorithm interface represents the set of methods that will be 
+    * supported by all VCSE-based algorithms. Although each algorithm component 
+    * must have an implementation of each method, the actual implementation can in 
+    * general be very simple and for example may simply return MR_OK as its only action.
+    * Since an algorithm is not expected to allocate memory but to use memory allocated 
+    * by its user, there is a standard memory interface defined that it can use to actually 
+    * obtain memory to meet its needs. The user of an algorithmic interface supplies the 
+    * memory interface to the algorithm at component creation time. See the separate 
+    * VCSE::IMemory documentation for details of that interface.
+    * <p>
+    * The algorithm interface also supports the ability for the user to supply an 
+    * error-handling interface that the algorithm instance can use to report errors. 
+    * See the separate VCSE::IError documentation for details of that interface.
+    * <p>
+    * The IAlgorithm interface defines a common set of basic control methods 
+    * that all VCSE-based algorithms are expected to provide. Since algorithms 
+    * will vary considerably in their requirements for the specification of 
+    * coefficient values, data sources and destinations, and the like, 
+    * IAlgorithm makes no requirements in this area. Algorithm providers 
+    * are expected to extend IAlgorithm with methods that allow the user to 
+    * specify the particulars of an instance of the algorithm in a natural way. 
+    * This might be by providing one or more setup methods that accept fixed sets 
+    * of arguments and corresponding parameterless processing methods, or by providing 
+    * one or more processing methods that take suitable arguments.
+    * <p>
+    * The methods in this interface must return the result code MR_OK only if
+    * they execute entirely without problems.  The general result code MR_NOT_COMPLETED 
+    * is available for other cases but algorithm developers are encouraged to define 
+    * and document their own more specific result codes.
+    */
+   [iid("c12d56a1-452cd611-bf1400b0-d05cf7d9")]
+   interface IAlgorithm extends IBase {
+
+      /**
+       * An algorithm instance can be set to a default operation state by 
+       * calling the Reset method. The documentation for the algorithm must 
+       * descibe the default state and say what the effects are of executing 
+       * the algorithm when it is in this state.
+       * <p>
+       * Calls on the Reset method can be made at any time after the 
+       * algorithm interface has been instantiated.
+       * <p>
+       * @return  Indicates if the interface was successful reset. If the interface 
+       *          could not be reset succesfully then the return 
+       *          value will be negative. The return value can be 
+       *          tested using the macros <code>MR_SUCCESS</code> and 
+       *          <code>MR_FAILURE</code>.
+       */
+      MRESULT Reset();
+
+      /**
+       * An algorithm component must be notified that a particular instance 
+       * of the interface is about to be used by invoking the Activate method 
+       * to allow the algorithm to prepare itself for optimised execution. 
+       * The Activate method allows the algorithm to execute any necessary 
+       * initialisation or set-up code prior to possibly repeated use of the 
+       * instance of the algorithm.
+       * <p>
+       * Activate must be invoked before any use is made of the core 
+       * computation methods supplied by an interface that directly or 
+       * indirectly extends IAlgorithm.
+       * <p>
+       * If the interface cannot be successfully activated, then the algorithm 
+       * processing functions should not be invoked.
+       *  
+       * @return  Indicates if the interface was successful activated. If the interface 
+       *          could not be activated succesfully then the return 
+       *          value will be negative. The return value can be tested 
+       *          using the macros <code>MR_SUCCESS</code> and <code>MR_FAILURE</code>.
+       */
+      MRESULT Activate();
+
+      /**
+       * When an algorithm instance will not be invoked for a period then it 
+       * must be notified of this by a call on its Deactivate method. 
+       * The Deactivate method call enables the algorithm to take any actions 
+       * it wishes to reduce resources it is consuming. It may for example move 
+       * some data from internal to external memory.
+       * <p>
+       * A Deactivate call can only be made subsequent to a call on Activate. 
+       * Conversely, after a call on Deactivate a call on Activate must be made 
+       * before invoking any use of the algorithm interface by any  method which 
+       * triggers the algorithm computation.
+       *  
+       * @return  Indicates if the interface was successful activated. If the interface 
+       *          could not be activated succesfully then the return 
+       *          value will be negative. The return value can be tested 
+       *          using the macros <code>MR_SUCCESS</code> and <code>MR_FAILURE</code>.
+       */
+      MRESULT Deactivate();
+
+      /**
+       * The SetAlgorithmErrorInterface method allows the user of an algorithm to 
+       * supply an error handler interface that will be used by the algorithm 
+       * instance to report any errors the algorithm detects. If no call is made 
+       * on SetAlgorithmErrorInterface or if the passed interface pointer is NULL, 
+       * then the algorithm will not report errors.
+       * <p>
+       * The Level parameter is a bitmask whose 1-bits specify which of 
+       * the various levels of error reports are required by the caller. 
+       * See the VCSE::IError interface documentation for the correspondence 
+       * of bit positions to error levels.
+       * <p>
+       * The same error handler interface may be passed into multiple 
+       * instances of the same algorithm component and into instances of 
+       * different algorithms. Note however that if a client application holds 
+       * more than one interface pointer from the same instance of an algorithm 
+       * component then calling SetAlgorithmErrorInterface affects all those 
+       * interface pointers. (After an algorithm component has been instantiated 
+       * by calling its Create function the client can obtain further interface 
+       * pointers by calling the GetInterface method, assuming that the algorithm 
+       * implements more than one interface.)
+       * <p>
+       * Calls on the SetAlgorithmErrorInterface method can be made at 
+       * any time after the algorithm interface has been instantiated. For 
+       * instance, it could be called once immediately after instantiation 
+       * requesting only notification of catastrophic errors and and again at 
+       * some particular point in the user’s code to change the level 
+       * of information being returned.
+       *
+       * @param ErrorReporter  This should be an interface pointer for an interface 
+       *                       that supports the IError interface. If this parameter 
+       *                       is NULL then it will disable error reporting.
+       *
+       * @param Level          This is a bit-mask specifying which categories of errors that should 
+       *                       be reported. See the VCSE::IError interface 
+       *                       documentation for the correspondence of bit positions 
+       *                       to error levels.
+       *  
+       * @return               Indicates if the eror handling nterface was successful installed. 
+       *                       If the interface could not be installed succesfully then 
+       *                       the return value will be negative. The return value can 
+       *                       be tested using the macros <code>MR_SUCCESS</code> and 
+       *                       <code>MR_FAILURE</code>.
+       */
+      MRESULT SetAlgorithmErrorInterface(
+                [in] IError  ErrorReporter,
+                [in] int     Level);
+
+   };
+
+};
+
+#endif
+

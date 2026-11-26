@@ -1,0 +1,1126 @@
+__text_start:
+__start:
+     16B EFCF      LDI	R28,0xFF
+     16C E1D0      LDI	R29,0x10
+     16D BFCD      OUT	0x3D,R28
+     16E BFDE      OUT	0x3E,R29
+     16F 51CE      SUBI	R28,0x1E
+     170 40D0      SBCI	R29,0
+     171 EA0A      LDI	R16,0xAA
+     172 8308      STD	Y+0,R16
+     173 2400      CLR	R0
+     174 E4EA      LDI	R30,0x4A
+     175 E0F3      LDI	R31,3
+     176 E014      LDI	R17,4
+     177 3BEC      CPI	R30,0xBC
+     178 07F1      CPC	R31,R17
+     179 F011      BEQ	0x017C
+     17A 9201      ST	R0,Z+
+     17B CFFB      RJMP	0x0177
+     17C 8300      STD	Z+0,R16
+     17D E8EC      LDI	R30,0x8C
+     17E E0F0      LDI	R31,0
+     17F E0A0      LDI	R26,0
+     180 E0B1      LDI	R27,1
+     181 E012      LDI	R17,2
+     182 3DE6      CPI	R30,0xD6
+     183 07F1      CPC	R31,R17
+     184 F021      BEQ	0x0189
+     185 95C8      LPM
+     186 9631      ADIW	R30,1
+     187 920D      ST	R0,X+
+     188 CFF9      RJMP	0x0182
+     189 940E 01B7 CALL	_main
+_exit:
+     18B CFFF      RJMP	_exit
+FILE: H:\AMS16\software\ams16-9\atmel\v100\v200w.c
+(0001) //Ams8-5 V2.00 Standard for AMS8-1 Main Board Revision
+(0002) //September 20, 2007
+(0003) 
+(0004) //128K of Program Flash
+(0005) //4k of EEPROM and SRAM
+(0006) 
+(0007) //Added a menu option for volume level upon startup
+(0008) 
+(0009) #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+(0010) #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+(0011) #include <eeprom.h>		//The EEPROM read and write functions
+(0012) 
+(0013) /*******************************************************************/
+(0014) /*	These are declarations of Constants 			   			   */
+(0015) /*******************************************************************/
+(0016) /* number of characters per line in display 8 CHARACTERS PLUS NULL*/
+(0017)  
+(0018) #define N 	 				 9	   
+(0019) #define PUSHBUTTON_MASK 	 0xFF
+(0020) #define PUSHBUTTON_MASK2 	 0x13
+(0021) #define PUSHBUTTON_MASK3	 0x28
+(0022) #define PRESET_MASK			 0xA9
+(0023) #define UART_RECEIVE_BUFFER	 64
+(0024) #define UART_RECEIVE_BUFFER_SIZE UART_RECEIVE_BUFFER+1
+(0025) #define RX_BUFFER			 19
+(0026) #define RX_BUFFER_SIZE		 RX_BUFFER+1
+(0027) #define MODE1				 1
+(0028) #define MODE2				 2
+(0029) #define MODE3				 3
+(0030) #define MODE4				 4
+(0031) #define MODE5				 5
+(0032) #define MODE_MAX			 MODE4
+(0033) 
+(0034) #define REVISION1			 NO1
+(0035) #define REVISION2			 NO0
+(0036) #define REVISION3			 NO0
+(0037) #define REVISION4			 NO4
+(0038) 
+(0039) #define SD_FORMAT			1
+(0040) #define HD_FORMAT			2
+(0041) 
+(0042) /* offsets used for displays */
+(0043) 
+(0044) #define Volume_Offset 		 2
+(0045) #define Volume_Number_Offset 3
+(0046) #define Dim_Offset 		 	 3
+(0047) #define Dim_Number_Offset 	 4
+(0048) #define Cal_Offset			 5
+(0049) #define Cal_Number_Offset	 6
+(0050) #define Dialnorm_Offset		 4
+(0051) #define Audio_Offset 		 0
+(0052) #define Com_Offset			 0
+(0053) #define Type_Offset		 	 0
+(0054) #define Video_Offset	 	 0
+(0055) #define Error_Offset	 	 0
+(0056) #define NoLock_Offset	 	 0
+(0057) #define Preset_Offset		 7
+(0058) #define Gain_Offset			 2
+(0059) #define Speaker_Offset		 5
+(0060) #define Mode_Offset			 6
+(0061) #define Output_Offset		 5
+(0062) #define dB_Offset			 6
+(0063) #define Off_Offset			 2
+(0064) #define VoiceOver_Offset	 7
+(0065) #define PresetLR_Offset		 0
+(0066) #define Monitor_Offset		 4
+(0067) #define Assign_Offset		 1
+(0068) 
+(0069) /* parameters for encoders and backlight and uart */
+(0070) 
+(0071) #define Volume_Max		   	     76
+(0072) #define Volume_Min 		   		 0
+(0073) #define VOLUME_START_UP			 30
+(0074) #define VOL_HUND_START			 0
+(0075) #define VOL_TENS_START			 3
+(0076) #define VOL_ONES_START			 0
+(0077) 
+(0078) #define DIM_MAX		   	     	 51
+(0079) #define DIM_MIN 		   		 21
+(0080) #define DIM_START_UP			 41
+(0081) #define DIM_HUND_START			 0
+(0082) #define DIM_TENS_START			 4
+(0083) #define DIM_ONES_START			 1
+(0084) 
+(0085) #define CAL_MAX		   	     	 51
+(0086) #define CAL_MIN 		   		 41
+(0087) #define CAL_START_UP			 41
+(0088) #define CAL_HUND_START			 0
+(0089) #define CAL_TENS_START			 4
+(0090) #define CAL_ONES_START			 1
+(0091) #define CALIBRATION_MAX		   	 20
+(0092) #define CALIBRATION_MIN 		 0
+(0093) #define CALIBRATION_START_UP	 0
+(0094) 
+(0095) #define AUDIO_SOURCE_MAX   		AES110
+(0096) #define AUDIO_SOURCE_MIN   		AES75
+(0097) #define REFERENCE_Max      		AES110
+(0098) #define REFERENCE_Min      		INTERNAL
+(0099) #define backlight_on	   		5
+(0100) #define backlight_off	   		5
+(0101) #define PRESET_DEBOUNCE   	  	9000
+(0102) #define PUSHBUTTON_DEBOUNCE     255
+(0103) #define ENCODER_MAX		   	    254
+(0104) 
+(0105) #define Communication_Counter   6000
+(0106) //#define Transmit_Counter	  	200
+(0107) //#define Transmit_Counter	  	100
+(0108) //#define Transmit_Counter	  	50
+(0109) #define Transmit_Counter	  	25
+(0110) 
+(0111) #define Audio_Level_Offset 	 	0
+(0112) #define Audio_Level_Step   	 	2.55
+(0113) #define UP				   	    1
+(0114) #define DOWN			   	    2
+(0115) #define NO_ACTIVITY_THRESHOLD   5000
+(0116) #define SOURCE_CHANGE_THRESHOLD 50000*6
+(0117) #define CHANGE_COMMUNICATION_THRESHOLD   1000
+(0118) #define LARGE_INCREMENT			3
+(0119) #define CHANNELS				8
+(0120) #define GAIN_MAX_TRIM			76
+(0121) #define GAIN_MIN_TRIM			46
+(0122) #define GAIN_OFFSET				61
+(0123) #define KEY						0xAA
+(0124) #define KEY_ADDRESS				255
+(0125) #define KEY_ADDRESS_MODE		230
+(0126) #define KEY_ASSIGN_ADDRESS		200
+(0127) 
+(0128) #define SETUP_SEQUENCE			0x03
+(0129) 
+(0130) #define MODE_ADDRESS			KEY_ADDRESS_MODE-1
+(0131) #define OUTPUT_ADDRESS			KEY_ADDRESS_MODE-2
+(0132) #define DIM_ADDRESS				KEY_ADDRESS_MODE-3
+(0133) #define SPEAKER_ADDRESS			KEY_ADDRESS_MODE-4
+(0134) #define MONITOR_ADDRESS			KEY_ADDRESS_MODE-5
+(0135) #define REFERENCE_ADDRESS		KEY_ADDRESS_MODE-6
+(0136) #define CALIBRATION_ADDRESS		KEY_ADDRESS_MODE-7
+(0137) #define DIALNORM_ADDRESS		KEY_ADDRESS_MODE-8
+(0138) #define SOURCE_ADDRESS			KEY_ADDRESS_MODE-9
+(0139) #define ANALOG_ENABLED_ADDRESS	KEY_ADDRESS_MODE-10
+(0140) #define AES75_ENABLED_ADDRESS	KEY_ADDRESS_MODE-11
+(0141) #define AES110_ENABLED_ADDRESS	KEY_ADDRESS_MODE-12
+(0142) #define SDI12_ENABLED_ADDRESS	KEY_ADDRESS_MODE-13
+(0143) #define SDI34_ENABLED_ADDRESS	KEY_ADDRESS_MODE-14
+(0144) #define INPUTS_ENABLED_ADDRESS	KEY_ADDRESS_MODE-15
+(0145) #define VOLUME_SETUP_ADDRESS	KEY_ADDRESS_MODE-16
+(0146) #define SUMMING_MODE_ADDRESS	KEY_ADDRESS_MODE-17
+(0147) #define MULTI_MODE_ADDRESS		KEY_ADDRESS_MODE-18
+(0148) #define MONITOR_SELECT_ADDRESS	KEY_ADDRESS_MODE-19
+(0149) #define SECOND_KEY_ADDRESS		KEY_ADDRESS_MODE-20
+(0150) 
+(0151) #define ASSIGN1_ADDRESS			KEY_ASSIGN_ADDRESS-1
+(0152) #define ASSIGN2_ADDRESS			KEY_ASSIGN_ADDRESS-2
+(0153) #define ASSIGN3_ADDRESS			KEY_ASSIGN_ADDRESS-3
+(0154) #define ASSIGN4_ADDRESS			KEY_ASSIGN_ADDRESS-4
+(0155) 
+(0156) /* parameters for optrex characters */
+(0157) 
+(0158) #define chA	  	  		 			0x41
+(0159) #define chB	  	  		 			0x42
+(0160) #define chC	  	  		 			0x43
+(0161) #define chD	  	  		 			0x44
+(0162) #define chE  	  		 			0x45
+(0163) #define chF	  	  		 			0x46
+(0164) #define chG	  	  		 			0x47
+(0165) #define chH	  	  		 			0x48
+(0166) #define chI	  	  		 			0x49
+(0167) #define chJ	  	  		 			0x4A
+(0168) #define chK	  	  		 			0x4B
+(0169) #define chL	  	  		 			0x4C
+(0170) #define chM	  	  		 			0x4D
+(0171) #define chN	  	  		 			0x4E
+(0172) #define chO	  	  		 			0x4F
+(0173) #define chP  	  		 			0x50
+(0174) #define chQ	  	  		 			0x51
+(0175) #define chR	  	  		 			0x52
+(0176) #define chS	  	  		 			0x53
+(0177) #define chT	  	  		 			0x54
+(0178) #define chU	  	  		 			0x55
+(0179) #define chV	  	  		 			0x56
+(0180) #define chW	  	  		 			0x57
+(0181) #define chX	  	  		 			0x58
+(0182) #define chY	  	  		 			0x59
+(0183) #define chZ	  	  		 			0x5A
+(0184) 
+(0185) #define cha	  	  		 			0x61
+(0186) #define chb	  	  		 			0x62
+(0187) #define chc	  	  		 			0x63
+(0188) #define chd	  	  		 			0x64
+(0189) #define che	  	  		 			0x65
+(0190) #define chf	  	  		 			0x66
+(0191) #define chg	  	  		 			0x67
+(0192) #define chh	  	  		 			0x68
+(0193) #define chi	  	  		 			0x69
+(0194) #define chj	  	  		 			0x6A
+(0195) #define chk	  	  		 			0x6B
+(0196) #define chl	  	  		 			0x6C
+(0197) #define chm	  	  		 			0x6D
+(0198) #define chn	  	  		 			0x6E
+(0199) #define cho	  	  		 			0x6F
+(0200) #define chp	  	  		 			0x70
+(0201) #define chq	  	  		 			0x71
+(0202) #define chr	  	  		 			0x72
+(0203) #define chs	  	  		 			0x73
+(0204) #define cht	  	  		 			0x74
+(0205) #define chu	  	  		 			0x75
+(0206) #define chv	  	  		 			0x76
+(0207) #define chw	  	  		 			0x77
+(0208) #define chx	  	  		 			0x78
+(0209) #define chy	  	  		 			0x79
+(0210) #define chz	  	  		 			0x7A
+(0211) 
+(0212) #define NO0							0x30
+(0213) #define NO1							0x31
+(0214) #define NO2							0x32
+(0215) #define NO3							0x33
+(0216) #define NO4							0x34
+(0217) #define NO5							0x35
+(0218) #define NO6							0x36
+(0219) #define NO7							0x37
+(0220) #define NO8							0x38
+(0221) #define NO9							0x39
+(0222) 
+(0223) #define SPACE						0x20
+(0224) #define COLON						0x58
+(0225) #define PLUS						0x2B
+(0226) #define DOT							0x2E
+(0227) #define F_SLASH						0x2F
+(0228) #define DASH						0x2D
+(0229) #define NULL						0x00
+(0230) #define OPEN_BRACKET				0x28
+(0231) #define CLOSED_BRACKET				0x29
+(0232) #define POUND						0x23
+(0233) #define EQUAL						0x3D
+(0234) #define DOLLAR						0x24
+(0235) #define ACK							0x06
+(0236) #define PERCENT						0x25
+(0237) #define QUESTION					0x3F
+(0238) 
+(0239) #define VOLUME_BAR					0x7F
+(0240) #define VOLUME_BAR1					0x81
+(0241) #define VOLUME_BAR2					0x82
+(0242) #define VOLUME_BAR3					0x83
+(0243) #define VOLUME_BAR4					0x84
+(0244) #define VOLUME_BAR5					0x85
+(0245) #define OMEGA						0x12
+(0246) 
+(0247) #define NO							0
+(0248) #define YES							1
+(0249) #define LEFT						0
+(0250) #define RIGHT						1
+(0251) #define LEFT_AND_RIGHT				2
+(0252) #define LEFT_PLUS_RIGHT				3
+(0253) #define LEFT_AND_RIGHT_OFF			255
+(0254) #define NOT_APPLICABLE				255
+(0255) #define ADD							1
+(0256) #define DELETE						0
+(0257) #define ON							1
+(0258) #define OFF							0
+(0259) #define SPEAKER						1
+(0260) #define LEFT_RIGHT_OUTPUT			0
+(0261) 
+(0262) #define FIXED						1
+(0263) #define VARIABLE					0
+(0264) 
+(0265) #define AES75						1
+(0266) #define AES110						2
+(0267) #define ANALOG						3
+(0268) #define SDI12						4
+(0269) #define SDI34						5
+(0270) #define ASSIGNS						0
+(0271) #define INTERNAL					0
+(0272) 
+(0273) #define SET1_ANALOG					10
+(0274) #define SET1_AES75					11
+(0275) #define SET1_AES110					12
+(0276) #define SET1_SDI12					13
+(0277) #define SET1_SDI34					14
+(0278) #define SET2_ANALOG					15
+(0279) #define SET2_AES75					16
+(0280) #define SET2_AES110					17
+(0281) #define SET2_SDI12					18
+(0282) #define SET2_SDI34					19
+(0283) #define SET3_ANALOG					20
+(0284) #define SET3_AES75					21
+(0285) #define SET3_AES110					22
+(0286) #define SET3_SDI12					23
+(0287) #define SET3_SDI34					24
+(0288) 
+(0289) #define SET1						1
+(0290) #define SET2						2
+(0291) #define SET3						3
+(0292) 
+(0293) #define	NO_LOCK						0
+(0294) #define PCM							1
+(0295) #define DOLBYDIGITAL				2
+(0296) #define DOLBYE						3
+(0297) 
+(0298) #define CONFIGURATION				0
+(0299) #define DIALNORM					1
+(0300) #define FRAMERATE					2
+(0301) #define DATARATE					3
+(0302) #define BITDEPTH					4
+(0303) #define SAMPLERATE					5
+(0304) #define DOLBYBITSTREAM				6
+(0305) #define DOLBYSURROUND				7
+(0306) #define CENTERMIX					8
+(0307) #define SURROUNDMIX					9
+(0308) #define RFMODULATION				10
+(0309) #define MIXLEVEL					11
+(0310) #define ROOMTYPE					12
+(0311) #define ORIGINALBITSTREAM			13
+(0312) #define COPYRIGHT					14
+(0313) #define STEREODOWNMIX				15
+(0314) #define LTRTSURROUND				16
+(0315) #define LTRTCENTER					17
+(0316) #define LOROCENTER					18
+(0317) #define LOROSURROUND				19
+(0318) #define DOLBYSURROUNDEX				20
+(0319) #define DOLBYHEADPHONE				21
+(0320) #define ADCONVERTER					22
+(0321) #define DYNAMICRANGE				23
+(0322) #define COMPRESSION					24
+(0323) #define DCHIGHPASS					25
+(0324) #define BANDWIDTHLOWPASS			26
+(0325) #define LFELOWPASS					27
+(0326) #define SURROUND3DBATTN				28
+(0327) #define SURROUND90PHASE				29
+(0328) #define BEGINGAIN					30
+(0329) #define ENDGAIN						31
+(0330) 
+(0331) #define PROGRAM1					1
+(0332) #define PROGRAM2					2
+(0333) #define PROGRAM3					3
+(0334) #define PROGRAM4					4
+(0335) #define PROGRAM5					5
+(0336) #define PROGRAM6					6
+(0337) #define PROGRAM7					7
+(0338) #define PROGRAM8					8
+(0339) 
+(0340) #define GENERAL_COM					0
+(0341) #define VOLUME_COM					1
+(0342) #define FAVOURITE_COM				2
+(0343) #define LEFT_MIX_COM				3
+(0344) #define RIGHT_MIX_COM				4
+(0345) #define SETUP_COM					5
+(0346) 
+(0347) #define INFORMATION_SCREEN			0
+(0348) #define SOURCE_SCREEN				1
+(0349) #define PRESET_SCREEN				3
+(0350) #define VOLUME_SCREEN				10
+(0351) #define LEFT_MIX_SCREEN				11
+(0352) #define RIGHT_MIX_SCREEN			12
+(0353) #define VOICE_OVER_SCREEN			13
+(0354) 
+(0355) #define SYSTEM_SETUP_SCREEN			100
+(0356) #define SETUP_SCREEN				101
+(0357) #define VERSION_SCREEN				102
+(0358) #define EXIT_SCREEN					103
+(0359) #define INPUT_SCREEN				104
+(0360) #define ASSIGN_SETUP_SCREEN			105
+(0361) 
+(0362) #define VERSION_DISPLAY_SCREEN		120
+(0363) #define EXIT_VERSION_SCREEN			121
+(0364) 
+(0365) #define EXIT_METADATA_SCREEN		149
+(0366) #define METADATA_ALL_SCREEN			150
+(0367) //#define MIX_LEVEL_SCREEN			151
+(0368) //#define DIAL_NORM_SCREEN			152
+(0369) //#define DATA_RATE_SCREEN			153
+(0370) //#define FRAME_RATE_SCREEN			154
+(0371) #define INFORMATION1_SCREEN			151
+(0372) #define INFORMATION2_SCREEN			152
+(0373) #define INFORMATION3_SCREEN			153
+(0374) 
+(0375) #define EXIT_INPUT_SCREEN			170
+(0376) #define AES75_DISPLAY_SCREEN		171
+(0377) #define AES110_DISPLAY_SCREEN		172
+(0378) #define ANALOG_DISPLAY_SCREEN		173
+(0379) #define SDI12_DISPLAY_SCREEN		174
+(0380) #define SDI34_DISPLAY_SCREEN		175
+(0381) 
+(0382) #define EXIT_SYSTEM_SCREEN			245
+(0383) #define VOLUME_SETUP_SCREEN			246
+(0384) #define OUTPUT_SCREEN				247
+(0385) #define SPEAKER_SCREEN				248
+(0386) #define CALIBRATION_SCREEN			249
+(0387) #define MODE_SCREEN					250
+(0388) #define REFERENCE_SCREEN			251
+(0389) #define DIALNORM_SCREEN				252
+(0390) #define MONITOR_SCREEN				253
+(0391) #define DIM_SCREEN					254
+(0392) #define FAVOURITE_SCREEN			255
+(0393) 
+(0394) #define PRESETA						0
+(0395) #define PRESETB						1
+(0396) #define PRESETC						2
+(0397) #define PRESETD						3
+(0398) #define NO_PRESET					255
+(0399) 
+(0400) #define PRESETD_MASK				0x01
+(0401) #define PRESETC_MASK				0x04
+(0402) #define PRESETB_MASK				0x10
+(0403) #define PRESETA_MASK				0x80
+(0404) #define INPUT12_MASK				0x40
+(0405) 
+(0406) #define CHANNEL1					0
+(0407) #define CHANNEL2					1
+(0408) #define CHANNEL3					2
+(0409) #define CHANNEL4					3
+(0410) #define CHANNEL5					4
+(0411) #define CHANNEL6					5
+(0412) #define CHANNEL7					6
+(0413) #define CHANNEL8					7
+(0414) 
+(0415) #define AES75_1						0
+(0416) #define AES75_2						1
+(0417) #define AES75_3						2
+(0418) #define AES75_4						3
+(0419) #define AES110_1					4
+(0420) #define AES110_2					5
+(0421) #define AES110_3					6
+(0422) #define AES110_4					7
+(0423) #define ANALOG_1					8
+(0424) #define ANALOG_2					9
+(0425) #define ANALOG_3					10
+(0426) #define ANALOG_4					11
+(0427) #define SDI_1						12
+(0428) #define SDI_2						13
+(0429) #define SDI_3						14
+(0430) #define SDI_4						15
+(0431) #define SDI_5						16
+(0432) #define SDI_6						17	 
+(0433) #define SDI_7						18
+(0434) #define SDI_8						19
+(0435) 
+(0436) #define ASSIGN1_SCREEN				0
+(0437) #define ASSIGN2_SCREEN				1
+(0438) #define ASSIGN3_SCREEN				2
+(0439) #define ASSIGN4_SCREEN				3
+(0440) #define EXIT_ASSIGN_SCREEN			4
+(0441) 
+(0442) #define SDI_SOURCE1					0x00
+(0443) #define SDI_SOURCE2					0x01
+(0444) #define SDI_SOURCE3					0x02
+(0445) #define SDI_SOURCE4					0x03
+(0446) #define SDI_SOURCE5					0x04
+(0447) #define SDI_SOURCE6					0x05
+(0448) #define SDI_SOURCE7					0x06
+(0449) #define SDI_SOURCE8					0x07
+(0450) #define SDI_BOARD_AVAILABLE			0x08
+(0451) 
+(0452) #define SDI_CARRIER_MASK			0x02
+(0453) #define SDI_AUDIO_MASK				0x01
+(0454) 
+(0455) #define HD							0
+(0456) #define SD							1
+(0457) 
+(0458) #define BIT15				0x8000
+(0459) #define BIT14				0x4000
+(0460) #define BIT13				0x2000
+(0461) #define BIT12				0x1000
+(0462) #define BIT11				0x0800
+(0463) #define BIT10				0x0400
+(0464) #define BIT9				0x0200
+(0465) #define BIT8				0x0100
+(0466) 
+(0467) #define BIT7				0x80
+(0468) #define BIT6				0x40
+(0469) #define BIT5				0x20
+(0470) #define BIT4				0x10
+(0471) #define BIT3				0x08
+(0472) #define BIT2				0x04
+(0473) #define BIT1				0x02
+(0474) #define BIT0				0x01
+(0475) 
+(0476) //#define AMS16_1
+(0477) #define PRESET_MIN		NO1
+(0478) #define PRESET_MAX		NO8
+(0479) 
+(0480) /*******************************************************************/
+(0481) /*	These are declarations of Variables		   	   				   */
+(0482) /*******************************************************************/
+(0483) unsigned int com_counter0, transmit_counter0;
+(0484) unsigned int com_counter1, transmit_counter1;
+(0485) 
+(0486) unsigned char data_available1 = YES, uart_tx_data1, uart_byte1 = 1;
+(0487) unsigned char uart_received1, sdi_carrier_lock = 0, sdi_audio_lock = 0;
+(0488) unsigned char sdi_data_in, sdi_check = 0, sdi_check_counter = 0;
+(0489) unsigned char sdi_data_out1 = 0xF0, sdi_data_out2 = SDI_SOURCE1;
+(0490) unsigned char sdi_format, sdi_format1;
+(0491) 
+(0492) unsigned char data_available0 = YES, uart_byte0 = GENERAL_COM, uart_byte0_next = GENERAL_COM, uart_received_dollar = YES;
+(0493) unsigned char information_refresh = NO;
+(0494) unsigned char uart_rx_buffer0[UART_RECEIVE_BUFFER_SIZE];
+(0495) unsigned char uart_rx_index0 = UART_RECEIVE_BUFFER, uart_tx_index0 = 0, uart_received0 = 0;
+(0496) unsigned char uart_tx_data0, uart_rx_data0, rx_index_temp0 = 0;
+(0497) unsigned char tx_send_data0 = 0, rx_index0 = 0;
+(0498) unsigned char uart_sort_data0 = 0, uart_new_data_sorted0 = 0;
+(0499) unsigned char uart_received_POUND0 = NO, uart_received_DOLLAR0 = NO;
+(0500) unsigned char translate_index0 = 0, POUND_index = 0, DOLLAR_index = 0;
+(0501) unsigned char rx_buffer[RX_BUFFER_SIZE];
+(0502) 
+(0503) unsigned char mute=0, analog=0;
+(0504) unsigned char pb_release, pb_counter;
+(0505) 
+(0506) unsigned char preset=0, preset_tally=0, preset_left_or_right = LEFT;
+(0507) unsigned char preset_index = PRESETA;
+(0508) unsigned int preset_counter;
+(0509) unsigned char preset_selector = LEFT_AND_RIGHT_OFF;
+(0510) 
+(0511) unsigned char reference = INTERNAL;
+(0512) unsigned char screen = INFORMATION_SCREEN, display = 0, source = SDI12, s_input_number = NO1, input = BIT0, input_number = NO1;
+(0513) unsigned char psource = AES75;
+(0514) unsigned char mode5_input_source;
+(0515) unsigned char level=15, audio=0, volume=VOLUME_START_UP, refresh, mute_level = VOLUME_START_UP;
+(0516) unsigned char volume_hundreds = VOL_HUND_START, volume_tens = VOL_TENS_START, volume_ones = VOL_ONES_START;
+(0517) unsigned char volume_hundreds1 = VOL_HUND_START, volume_tens1 = VOL_TENS_START, volume_ones1 = VOL_ONES_START;
+(0518) 
+(0519) unsigned char ext_volume=GAIN_OFFSET;
+(0520) unsigned char ext_volume_hundreds = VOL_HUND_START, ext_volume_tens = VOL_TENS_START, ext_volume_ones = VOL_ONES_START;
+(0521) unsigned char ext_volume_hundreds1 = VOL_HUND_START, ext_volume_tens1 = VOL_TENS_START, ext_volume_ones1 = VOL_ONES_START;
+(0522) 
+(0523) unsigned char communication_mode = INFORMATION_SCREEN, communication_refresh;
+(0524) unsigned int communication_monitor_counter;
+(0525) 
+(0526) unsigned char display_max = CONFIGURATION, display_min = COPYRIGHT;
+(0527) unsigned char screen_display = INFORMATION_SCREEN;
+(0528) 
+(0529) unsigned int activity_counter;
+(0530) unsigned char setup_sequence, setup = MODE_SCREEN;
+(0531) unsigned char speaker = ON, pspeaker, mode = MODE1, setup_screen_mode = MODE1, output = FIXED;
+(0532) 
+(0533) unsigned char pushbuttons, pb=NO, led_refresh=NO, leds, input_refresh=YES;
+(0534) unsigned char assigns_input_source=1, aes75_input_source=1, aes110_input_source=1, sdi12_input_source=1, sdi34_input_source=1;
+(0535) unsigned char audio_source_max = AES110, audio_source_min = AES75;
+(0536) unsigned char assign_source = AES75, assign_input = NO1;
+(0537) unsigned char analog_input_source = 1, analog_available = NO;
+(0538) 
+(0539) unsigned char dialnorm_settings = YES;
+(0540) unsigned char format = NO_LOCK, dialnorm = 100, configuration=0, speaker_mute=NO;
+(0541) unsigned char format1 = NO_LOCK, dialnorm1 = 100, configuration1 = 0;
+(0542) unsigned char reference_lock = YES;
+(0543) unsigned char mixlevel = 5, mixlevel1 = 5;
+(0544) unsigned char mixlevel_pgm = PROGRAM1, mixlevel_max = PROGRAM1;
+(0545) unsigned char dialnorm_pgm = PROGRAM1, dialnorm_max = PROGRAM1;
+(0546) unsigned char dialnorm_min = PROGRAM1, mixlevel_min = PROGRAM1;
+(0547) unsigned char frame_rate = 55, frame_rate1 = 55;
+(0548) unsigned char data_rate = 55, data_rate1 = 55;
+(0549) 
+(0550) unsigned char prologic = YES, prologic_hold = YES;
+(0551) 
+(0552) unsigned char mix_channelsA_L[CHANNELS]; 
+(0553) unsigned char mix_channelsB_L[CHANNELS]; 
+(0554) unsigned char mix_channelsC_L[CHANNELS]; 
+(0555) unsigned char mix_channelsD_L[CHANNELS]; 
+(0556) unsigned char mix_channelsA_Ldata;
+(0557) unsigned char mix_channelsB_Ldata;
+(0558) unsigned char mix_channelsC_Ldata;
+(0559) unsigned char mix_channelsD_Ldata;
+(0560) 
+(0561) unsigned char mix_gainA[CHANNELS]; 
+(0562) unsigned char mix_gainB[CHANNELS]; 
+(0563) unsigned char mix_gainC[CHANNELS]; 
+(0564) unsigned char mix_gainD[CHANNELS]; 
+(0565) 
+(0566) unsigned char mix_gainA_R[CHANNELS]; 
+(0567) unsigned char mix_gainB_R[CHANNELS]; 
+(0568) unsigned char mix_gainC_R[CHANNELS]; 
+(0569) unsigned char mix_gainD_R[CHANNELS]; 
+(0570) 
+(0571) unsigned char mix_channelsA_R[CHANNELS]; 
+(0572) unsigned char mix_channelsB_R[CHANNELS]; 
+(0573) unsigned char mix_channelsC_R[CHANNELS]; 
+(0574) unsigned char mix_channelsD_R[CHANNELS]; 
+(0575) unsigned char mix_channelsA_Rdata;
+(0576) unsigned char mix_channelsB_Rdata;
+(0577) unsigned char mix_channelsC_Rdata;
+(0578) unsigned char mix_channelsD_Rdata;
+(0579) 
+(0580) unsigned char no_com;
+(0581) 
+(0582) unsigned char command1, command2, command3 = NO1;
+(0583) unsigned char command4, command5, command6;
+(0584) unsigned char command7, command8, command9;
+(0585) unsigned char command10, command11;
+(0586) 
+(0587) unsigned char commandL1, commandL2, commandL3;
+(0588) unsigned char commandL4, commandL5, commandL6;
+(0589) unsigned char commandL7, commandL8;
+(0590) 
+(0591) unsigned char commandR1, commandR2, commandR3;
+(0592) unsigned char commandR4, commandR5, commandR6;
+(0593) unsigned char commandR7, commandR8;
+(0594) 
+(0595) unsigned char voiceover = NO, voiceover_tally = 0;
+(0596) unsigned char monitor_output = LEFT_RIGHT_OUTPUT;
+(0597) unsigned char dim_level = DIM_START_UP, dim_hundreds = DIM_HUND_START, dim_tens = DIM_TENS_START, dim_ones = DIM_ONES_START;
+(0598) unsigned char cal_level = CAL_START_UP, cal_hundreds = CAL_HUND_START, cal_tens = CAL_TENS_START, cal_ones = CAL_ONES_START;
+(0599) extern unsigned char volume_setup_level, volume_setup_hundreds, volume_setup_tens, volume_setup_ones;
+(0600)  
+(0601) unsigned char mix_information_change = NO;
+(0602) unsigned char gain_index = CHANNEL1;
+(0603) unsigned char user_change = NO;
+(0604) 
+(0605) unsigned char extended_bitstream_request = NOT_APPLICABLE;
+(0606) unsigned char extended_bitstream_request_rec = NOT_APPLICABLE;
+(0607) unsigned char extended_bitstream_request_data = NOT_APPLICABLE;
+(0608) 
+(0609) unsigned char system_setup = SETUP_SCREEN;
+(0610) 
+(0611) unsigned char dolbybitstream, dolbysurround, centermix, surroundmix;
+(0612) unsigned char rfovermodulation, begingain, endgain, roomtype;
+(0613) unsigned char samplerate, bitdepth, originalbitstream, copyright;
+(0614) unsigned char dchighpass, bandwidthlowpass, lfelowpass, surround3dbattn;
+(0615) unsigned char surround90phase, adconverter, dolbyheadphone, dolbysurroundex;
+(0616) unsigned char stereodownmix, ltrtsurround, lorosurround, ltrtcenter;
+(0617) unsigned char lorocenter, dynamicrange, compression;
+(0618) 
+(0619) unsigned char dolbybitstream1, dolbysurround1, centermix1, surroundmix1;
+(0620) unsigned char rfovermodulation1, begingain1, endgain1, roomtype1;
+(0621) unsigned char samplerate1, bitdepth1, originalbitstream1, copyright1;
+(0622) unsigned char dchighpass1, bandwidthlowpass1, lfelowpass1, surround3dbattn1;
+(0623) unsigned char surround90phase1, adconverter1, dolbyheadphone1, dolbysurroundex1;
+(0624) unsigned char stereodownmix1, ltrtsurround1, lorosurround1, ltrtcenter1;
+(0625) unsigned char lorocenter1, dynamicrange1, compression1;
+(0626) 
+(0627) unsigned char dolbybitstream_pgm, dolbysurround_pgm, centermix_pgm;
+(0628) unsigned char surroundmix_pgm, rfmodulation_pgm, roomtype_pgm;
+(0629) unsigned char originalbitstream_pgm, copyright_pgm;
+(0630) unsigned char program_max = PROGRAM1;
+(0631) 
+(0632) unsigned char setup_max = CALIBRATION_SCREEN;
+(0633) unsigned char setup_min = EXIT_SYSTEM_SCREEN;
+(0634) 
+(0635) unsigned char firmware_setup = VERSION_DISPLAY_SCREEN;
+(0636) unsigned char firmware_min = VERSION_DISPLAY_SCREEN;
+(0637) unsigned char firmware_max = EXIT_VERSION_SCREEN;
+(0638) 
+(0639) unsigned char input_setup = AES75_DISPLAY_SCREEN;
+(0640) unsigned char input_max = SDI34_DISPLAY_SCREEN;
+(0641) unsigned char input_min = EXIT_INPUT_SCREEN;
+(0642) unsigned char aes75_enabled = YES, aes110_enabled = YES, analog_enabled = YES, sdi12_enabled = YES, sdi34_enabled = YES;
+(0643) unsigned char inputs_enabled = 5;
+(0644) 
+(0645) unsigned char assignment1 = AES75_1, assignment2 = AES75_1, assignment3 = AES75_1, assignment4 = AES75_1;
+(0646) unsigned char assign = ASSIGN1_SCREEN;
+(0647) //unsigned char assign_max = AES110_4;
+(0648) unsigned char assign_max = SDI_8;
+(0649) unsigned char assign_min = AES75_1;
+(0650) 
+(0651) unsigned char sdi_available = NO; HD_SD = 0;
+(0652) 
+(0653) char op_line1[] = {chW, chA, chR, chD, chB, chE, chC, chK, NULL};
+(0654) char op_line2[] = {SPACE, SPACE, chA, chM, chS, NO1, NO6, SPACE, NULL};
+(0655) char op_line3[] = {SPACE, SPACE, chv, NO1, NO0, NO2, SPACE, SPACE, NULL};
+(0656) char line2[] =    {NO7, NO5, OMEGA, SPACE, chL, cho, chR, cho, NULL};
+(0657) char mute_temp[] = {SPACE, SPACE, chM, chu, cht, che, SPACE, SPACE, NULL};
+(0658) char line4[] =    {SPACE, SPACE, SPACE, SPACE, SPACE, chV, cho, chl, NULL};
+(0659) char information[] =    {SPACE, chN, cho, SPACE, chL, cho, chc, chk, NULL};
+(0660) char loading[] = {VOLUME_BAR1, VOLUME_BAR2, VOLUME_BAR3, VOLUME_BAR4, VOLUME_BAR5, VOLUME_BAR5, VOLUME_BAR5, VOLUME_BAR5, NULL};
+(0661) char ref_input[] = {chR, che, chf, SPACE, SPACE, chI, chn, cht, NULL};
+(0662) char presets[] = {chP, chr, che, chs, che, cht, SPACE, SPACE, NULL};
+(0663) char presetL[] = {SPACE, SPACE, chL, SPACE, chS, che, chl, SPACE, NULL};
+(0664) char presetR[] = {SPACE, SPACE, chR, SPACE, chS, che, chl, SPACE, NULL};
+(0665) char line5[] = {SPACE, SPACE, DASH, NO6, NO0, SPACE, chd, chB, NULL};
+(0666) char ext_vol[] = {chX, SPACE, DASH, NO6, NO0, SPACE, chd, chB, NULL};
+(0667) char mix_mode[] = {chM, chi, chx, chS, che, cht, chu, chp, NULL};
+(0668) char gain[] = {SPACE, SPACE, SPACE, SPACE, SPACE, NO0, NO0, SPACE, NULL};
+(0669) char save[] = {SPACE, SPACE, chS, chA, chV, chE, chD, SPACE, NULL};
+(0670) char error[] = {SPACE, SPACE, chE, chr, chr, cho, chr, SPACE, NULL};
+(0671) char mode_display[] = {chM, chi, chx, SPACE, chM, cho, chd, che, NULL};
+(0672) 
+(0673) char speaker_setup[] = {chS, chp, chk, chr, SPACE, chO, chn, SPACE, NULL};
+(0674) char output_setup[] = {chO, F_SLASH, chP, SPACE, SPACE, chV, cha, chr, NULL};
+(0675) char mode_setup[] = {SPACE, chM, cho, chd, che, SPACE, NO1, SPACE, NULL};
+(0676) char dim_setup[] = {chD, chm, SPACE, SPACE, SPACE, SPACE, chd, chB, NULL};
+(0677) char cal_setup[] = {chC, cha, chl, SPACE, SPACE, SPACE, chd, chB, NULL};
+(0678) char dialnorm_setup[] = {chD, chn, SPACE, SPACE, chE, chn, chb, chd, NULL};
+(0679) char All[] = {chA, chl, chl, SPACE, SPACE, SPACE, SPACE, SPACE, NULL};
+(0680) extern char volume_setup[9];
+(0681) 
+(0682) char VoiceOver[] = {chV, chc, chO, chv, che, chr, SPACE, chN, NULL};
+(0683) char MonitorOutput[] = {chM, cho, chn, SPACE, SPACE, chS, chp, chk, NULL};
+(0684) 
+(0685) char SysSetup[] = {SPACE, chS, chy, chs, cht, che, chm, SPACE, NULL};
+(0686) char AssSetup[] = {SPACE, chA, chs, chs, chi, chg, chn, chs, NULL};
+(0687) char FavSetup[] = {chM, che, cht, cha, chd, cha, cht, cha, NULL};
+(0688) char VerSetup[] = {chF, chi, chr, chm, chw, cha, chr, che, NULL};
+(0689) char ExitSetup[] = {SPACE, SPACE, chE, chx, chi, cht, SPACE, SPACE, NULL};
+(0690) char InputSetup[] = {SPACE, chI, chn, chp, chu, cht, chs, SPACE, NULL};
+(0691) 
+(0692) char DataRate[] = {chD, cha, cht, cha, chR, cht, SPACE, chN, NULL};
+(0693) char FrameRate[] = {chF, chr, chm, SPACE, chR, cht, SPACE, chN, NULL};
+(0694) char MixLevel[] = {chM, chi, chx, chL, chv, chl, SPACE, chN, NULL};
+(0695) char DialNorm[] = {chD, chi, cha, chl, chN, chm, SPACE, chN, NULL};
+(0696) char AssignSetup[] = {chA, NO1, SPACE, SPACE, NO7, NO5, DASH, NO1, NULL};
+(0697) 
+(0698) char VersionDis[] = {SPACE, REVISION1, DOT, REVISION2, DOT, REVISION3, DOT, REVISION4, NULL};
+(0699) char InputDis[] = {SPACE, REVISION1, DOT, REVISION2, DOT, REVISION3, DOT, REVISION4, NULL};
+(0700) 
+(0701) unsigned char Information1Enabled = YES;
+(0702) unsigned char Information2Enabled = YES;
+(0703) unsigned char Information3Enabled = NO;
+(0704) unsigned char Information4Enabled = NO;
+(0705) 
+(0706) char Information1[] = {chI, chn, chf, cho, POUND, NO1, SPACE, chY, NULL};
+(0707) char Information2[] = {chI, chn, chf, cho, POUND, NO2, SPACE, chY, NULL};
+(0708) char Information3[] = {chI, chn, chf, cho, POUND, NO3, SPACE, chY, NULL};
+(0709) char Information4[] = {chI, chn, chf, cho, POUND, NO4, SPACE, chY, NULL};
+(0710) 
+(0711) char NoAudio[] = {chN, cho, SPACE, chA, chu, chd, chi, cho, NULL};
+(0712) char NoLock[] = {SPACE, chN, cho, SPACE, chL, cho, chc, chk, NULL};
+(0713) 
+(0714) unsigned char pushbuttons1, pushbuttons2, pb_release2, pb2;
+(0715) unsigned int pb_counter2, pb_counter3;
+(0716) unsigned long source_counter;
+(0717) unsigned char monitor, pmonitor;
+(0718) unsigned char calibration = 0;
+(0719) unsigned char pcalibration, data_change = NO, pvolume_setup_level, poutput;
+(0720) unsigned char pushbuttons3, pb_release3, pb3;
+(0721) unsigned char preset_monitor_array[PRESET_MAX-NO0];
+(0722) unsigned char source_change = NO, sum_change = NO, multi_change = NO;
+(0723) unsigned char summing_mode = NO, psumming_mode;
+(0724) unsigned char multi_mode = NO, pmulti_mode;
+(0725) unsigned char data_read = NO;
+(0726) 
+(0727) unsigned int save_settings_count = 0;
+(0728) 
+(0729) 
+(0730) #define SAVE_SETTINGS_CONSTANT 	 31752   //15 sec
+(0731) 
+(0732) // for mode5.c
+(0733) 
+(0734) unsigned char mode5_setup = SET1;
+(0735) 
+(0736) extern void MODE5_PRESET_SOURCES(void);
+(0737) extern void MODE5_TRANSLATE_PUSHBUTTONS(unsigned char data1);
+(0738) extern void MODE5_INPUT_SOURCES(void);
+(0739) extern void MODE5_AUDIO_SOURCE(unsigned char audio_source2);
+(0740) extern unsigned char SAVE_MODE5_SOURCE(unsigned char data);
+(0741) extern unsigned char MODE5_SOURCE_CHANGE(unsigned char input_source);
+(0742) 
+(0743) // from common.c
+(0744) 
+(0745) extern unsigned int switch1, switch2;	  	  		// these hold the status of the encoder switches
+(0746) extern unsigned char encoder1_data, encoder2_data;	// these hold the status of all encoder I/O
+(0747) extern unsigned char shaft_encoder1, shaft_encoder2;  // these hold the status of the encoder shaft
+(0748) extern signed char encoder_action1, encoder_action2; // these hold the appropriate action as a result of the shaft encoder
+(0749) extern unsigned char encoder_state1; // these hold the state machine status of the shaft encoder
+(0750) extern unsigned char encoder_state2, encoder_state2_large, encoder_state2_fine; // these hold the state machine status of the shaft encoder
+(0751) extern unsigned char counter, LARGE_change, FINE_change;	   	  // holds the data pertaining to the encoder counter which allows variance volume changing
+(0752) extern unsigned char FINE_counter;		 //holds the data pertaining to how many volumes made in a time frame
+(0753) extern unsigned char release1, switch1_counter;
+(0754) extern unsigned char release2, switch2_counter;
+(0755) 
+(0756) 
+(0757) 
+(0758) /*******************************************************************/
+(0759) /*	These are declarations of the Subroutines 		 			   */
+(0760) /*	going to be used in the AMS4E				   				   */
+(0761) /*******************************************************************/
+(0762) 
+(0763) void initialization(void);
+(0764) void port_init(void);
+(0765) //void watchdog_init(void);
+(0766) //void wait_ms(int time);
+(0767) //void wait_us(int time);
+(0768) 
+(0769) // these are the subroutines pertaining to the UART
+(0770) 
+(0771) void uart1_init(void);
+(0772) void UART1_setup(void);
+(0773) void UART1_transmit_counter(void);
+(0774) void UART1_transmit(unsigned char data);
+(0775) void UART1_translate(unsigned char *data_BUFFER);
+(0776) void UART1_com_check(void);
+(0777) unsigned char UART1_receive(void);
+(0778) void UART1_receive_buffer(unsigned char data);
+(0779) void UART1_RX_RESET(void);
+(0780) 
+(0781) void UART1_flush(void);
+(0782) void UART1_disable(void);
+(0783) void UART1_enable(void);
+(0784) 
+(0785) // these are the subroutines pertaining to the ENCODERS
+(0786) 
+(0787) void TRANSLATE_ENCODER1(unsigned char encoder1);
+(0788) void TRANSLATE_ENCODER2(unsigned char endcode2);
+(0789) 
+(0790) // these are the subroutines pertaining to the EEPROM
+(0791) 
+(0792) //void EEPROM_initialization(void);
+(0793) /*void EEPROM_WRITE(unsigned char eeaddress, unsigned char eedata);
+(0794) unsigned char EEPROM_READ(unsigned char eeaddress);*/
+(0795) 
+(0796) // these are the subroutines pertaining to data translation
+(0797) 
+(0798) void ACTIVITY_MONITOR(void);
+(0799) unsigned char READ_SWITCHES(unsigned char data);
+(0800) unsigned char OUTPUT_LEDS(unsigned char data, unsigned char mask);
+(0801) unsigned char INVERT_DATA(unsigned char data);
+(0802) void TRANSLATE_PUSHBUTTONS(void);
+(0803) void UPDATE_DISPLAY(void);
+(0804) void DEBOUNCE_PUSHBUTTONS(void);
+(0805) void TRANSLATE_SWITCHES(unsigned char data);
+(0806) void PROCESS_PUSHBUTTONS(void);
+(0807) extern unsigned char SOURCE_CHANGE(unsigned char input_source);
+(0808) extern unsigned char SAVE_SOURCE(unsigned char data);
+(0809) void SAVE_INPUT_SOURCE_INFORMATION(void);
+(0810) void PROCESS_VOLUME_INFORMATION(unsigned char volume_level1);
+(0811) void PROCESS_EXT_VOLUME_INFORMATION(unsigned char volume_level1);
+(0812) void PROCESS_AUDIO_SOURCE(unsigned char audio_source1);
+(0813) void LEFT_ENCODER_UPDATE(void);
+(0814) void RIGHT_ENCODER_UPDATE(void);
+(0815) void PROCESS_METADATA_INFORMATION(void);
+(0816) void PROCESS_DOLBYDIGITAL_INFORMATION(void);
+(0817) void PROCESS_DOLBYE_INFORMATION(void);
+(0818) void PROCESS_DD_CONFIGURATION_INFORMATION(void);
+(0819) void PROCESS_DE_CONFIGURATION_INFORMATION(void);
+(0820) void PROCESS_DIALNORM_INFORMATION(unsigned char ProgramN);
+(0821) void PROCESS_MIXLEVEL_INFORMATION(unsigned char ProgramN);
+(0822) void SIEMENS8_ROW_CREATOR(unsigned char udc_row_data);
+(0823) void SIEMENS8_UDC_CREATOR(unsigned char udc_number, unsigned char udc_row);
+(0824) void PROCESS_REFERENCE_SOURCE(void);
+(0825) void PROCESS_PRESET_SOURCES(void);
+(0826) void PROCESS_MIX_SOURCES(void);
+(0827) void PROCESS_MODE(void);
+(0828) 
+(0829) void STORE_MIX_CHANNELS_VALUESA_L(unsigned char data1);
+(0830) void STORE_MIX_CHANNELS_VALUESB_L(unsigned char data1);
+(0831) void STORE_MIX_CHANNELS_VALUESC_L(unsigned char data1);
+(0832) void STORE_MIX_CHANNELS_VALUESD_L(unsigned char data1);
+(0833) 
+(0834) void STORE_MIX_CHANNELS_VALUESA_R(unsigned char data1);
+(0835) void STORE_MIX_CHANNELS_VALUESB_R(unsigned char data1);
+(0836) void STORE_MIX_CHANNELS_VALUESC_R(unsigned char data1);
+(0837) void STORE_MIX_CHANNELS_VALUESD_R(unsigned char data1);
+(0838) 
+(0839) void REFRESH_MIX_OUTPUT_LEDSA_L(void);
+(0840) void REFRESH_MIX_OUTPUT_LEDSB_L(void);
+(0841) void REFRESH_MIX_OUTPUT_LEDSC_L(void);
+(0842) void REFRESH_MIX_OUTPUT_LEDSD_L(void);
+(0843) 
+(0844) void REFRESH_MIX_OUTPUT_LEDSA_R(void);
+(0845) void REFRESH_MIX_OUTPUT_LEDSB_R(void);
+(0846) void REFRESH_MIX_OUTPUT_LEDSC_R(void);
+(0847) void REFRESH_MIX_OUTPUT_LEDSD_R(void);
+(0848) 
+(0849) void PROCESS_GAIN_SOURCESA(void);
+(0850) void PROCESS_GAIN_SOURCESB(void);
+(0851) void PROCESS_GAIN_SOURCESC(void);
+(0852) void PROCESS_GAIN_SOURCESD(void);
+(0853) 
+(0854) void PROCESS_GAIN_SOURCESA_R(void);
+(0855) void PROCESS_GAIN_SOURCESB_R(void);
+(0856) void PROCESS_GAIN_SOURCESC_R(void);
+(0857) void PROCESS_GAIN_SOURCESD_R(void);
+(0858) 
+(0859) void PROCESS_MIX_GAIN_VALUES(void);
+(0860) void PROCESS_MIX_GAIN_VALUES_R(void);
+(0861) 
+(0862) signed char ISOLATE_ONES_DIGIT(signed char raw_data);
+(0863) signed char ISOLATE_TENS_DIGIT(signed char raw_data);
+(0864) void SAVE_MIX_IN_EEPROM(void);
+(0865) void RECALL_MIX_FROM_EEPROM(void);
+(0866) unsigned char RECALL(unsigned char offset);
+(0867) void SAVE(unsigned char *data1, unsigned char *data2, unsigned char *data3, unsigned char *data4);
+(0868) 
+(0869) void SAVE_MODE_IN_EEPROM(void);
+(0870) void RECALL_MODE_FROM_EEPROM(void);
+(0871) void SAVE_ASSIGN_IN_EEPROM(void);
+(0872) void RECALL_ASSIGN_FROM_EEPROM(void);
+(0873) void VERIFY_RECALL_MODE_FROM_EEPROM(void);
+(0874) 
+(0875) 
+(0876) void PROCESS_SETUP_SOURCES(void);
+(0877) void PROCESS_VOICEOVER_SOURCES(void);
+(0878) void PROCESS_DIM_INFORMATION(void);
+(0879) void PROCESS_CALIBRATION_INFORMATION(void);
+(0880) void PROCESS_DIALNORM_SETTINGS_INFORMATION(void);
+(0881) extern void PROCESS_VOLUME_SETUP_INFORMATION(void);
+(0882) 
+(0883) void DATA_initialization(void);
+(0884) void DATA_re_initialization(void);
+(0885) 
+(0886) void PROCESS_SYSTEM_SETUP_SOURCES(void);
+(0887) //void PROCESS_FAVOURITE_SOURCES(void);
+(0888) void PROCESS_ASSIGNMENT_SOURCES(void);
+(0889) void PROCESS_ASSIGNS_OUTPUT(void);
+(0890) 
+(0891) void PROCESS_INFORMATION_INCREMENT(void);
+(0892) void PROCESS_INFORMATION_DECREMENT(void);
+(0893) 
+(0894) void PROCESS_SOURCE_INCREMENT(void);
+(0895) void PROCESS_SOURCE_DECREMENT(void);
+(0896) 
+(0897) void PROCESS_FRAMERATE_INFORMATION(void);
+(0898) void PROCESS_DATARATE_INFORMATION(void);
+(0899) 
+(0900) void PROCESS_EXTENDED_BITSTREAM_INFORMATION(void);
+(0901) void PROCESS_DOLBYBITSTREAM_INFORMATION(unsigned char ProgramN);
+(0902) void PROCESS_DOLBYSURROUND_INFORMATION(unsigned char ProgramN);
+(0903) void PROCESS_CENTERMIX_INFORMATION(unsigned char ProgramN);
+(0904) void PROCESS_SURROUNDMIX_INFORMATION(unsigned char ProgramN);
+(0905) void PROCESS_RFMODULATION_INFORMATION(unsigned char ProgramN);
+(0906) void PROCESS_ROOMTYPE_INFORMATION(unsigned char ProgramN);
+(0907) void PROCESS_BEGINGAIN_INFORMATION(void);
+(0908) void PROCESS_ENDGAIN_INFORMATION(void);
+(0909) void PROCESS_SAMPLERATE_INFORMATION(void);
+(0910) void PROCESS_BITDEPTH_INFORMATION(void);
+(0911) void PROCESS_LTRTSURROUND_INFORMATION(void);
+(0912) void PROCESS_LOROSURROUND_INFORMATION(void);
+(0913) void PROCESS_LOROCENTER_INFORMATION(void);
+(0914) void PROCESS_LTRTCENTER_INFORMATION(void);
+(0915) void PROCESS_STEREODOWNMIX_INFORMATION(void);
+(0916) void PROCESS_DOLBYHEADPHONE_INFORMATION(void);
+(0917) void PROCESS_DOLBYSURROUNDEX_INFORMATION(void);
+(0918) void PROCESS_ADCONVERTER_INFORMATION(void);
+(0919) void PROCESS_ORIGINALBITSTREAM_INFORMATION(unsigned char ProgramN);
+(0920) void PROCESS_COPYRIGHT_INFORMATION(unsigned char ProgramN);
+(0921) void PROCESS_DCHIGHPASS_INFORMATION(void);
+(0922) void PROCESS_LFELOWPASS_INFORMATION(void);
+(0923) void PROCESS_SURROUND3DBATTN_INFORMATION(void);
+(0924) void PROCESS_SURROUND90PHASE_INFORMATION(void);
+(0925) void PROCESS_LTRTDOLBYSURROUND_INFORMATION(void);
+(0926) void PROCESS_COMPRESSION_INFORMATION(void);
+(0927) void PROCESS_DYNAMICRANGE_INFORMATION(void);
+(0928) void PROCESS_BANDWIDTHLOWPASS_INFORMATION(void);
+(0929) 
+(0930) void RE_INITIALIZATION_MODE4(void);
+(0931) void ANALOG_CHECK(void);
+(0932) 
+(0933) 
+(0934) // from common.c
+(0935) extern void wait_ms(int time);
+(0936) extern void wait_us(int time);
+(0937) extern void watchdog_init(void);
+(0938) extern void EEPROM_initialization(void);
+(0939) extern void SAVE_DATA(unsigned char address1, unsigned char data1);
+(0940) 
+(0941) extern unsigned char READ_ENCODER1(void);
+(0942) extern unsigned char READ_ENCODER2(void);
+(0943) extern unsigned char READ_SHAFT_ENCODER1(void);
+(0944) extern unsigned char READ_SHAFT_ENCODER2(void);
+(0945) extern void PROCESS_SHAFT_ENCODER1(unsigned char shaft);
+(0946) extern void PROCESS_SHAFT_ENCODER2(unsigned char shaft);
+(0947) extern void PROCESS_SHAFT_ENCODER2_FINE(unsigned char shaft);
+(0948) extern void PROCESS_SHAFT_ENCODER2_LARGE(unsigned char shaft);
+(0949) extern void TRANSLATE_SHAFT_ENCODER1(unsigned char encoder1);
+(0950) extern void TRANSLATE_SHAFT_ENCODER2(unsigned char encoder2);
+(0951) extern void SWITCH_ENCODER1(void);
+(0952) extern void SWITCH_ENCODER2(void);
+(0953) extern void SHAFT_ENCODER1(void);
+(0954) extern void SHAFT_ENCODER2(void);
+(0955) extern void DEBOUNCE_ENCODER1(void);
+(0956) extern void DEBOUNCE_ENCODER2(void);
+(0957) 
+(0958) extern void RETURN_FROM_INPUT_SCREEN(void);
+(0959) 
+(0960) // from SIEMENS8.C
+(0961) //these are the subroutines pertaining to the OPTREX LCD
+(0962) 
+(0963) extern void SIEMENS8_lcd_initialization(void);
+(0964) extern void SIEMENS8_lcd_display(char *data1);
+(0965) extern void SIEMENS8_lcd_write_data(unsigned char data, unsigned char address_counter);
+(0966) extern void SIEMENS8_UDC_CREATOR(unsigned char udc_number, unsigned char udc_row);
+(0967)  
+(0968)  
+(0969) void DEBOUNCE_PUSHBUTTONS2(void);
+(0970) void TRANSLATE_SWITCHES2(unsigned char data);
+(0971) void DEBOUNCE_PUSHBUTTONS3(void);
+(0972) void TRANSLATE_SWITCHES3(unsigned char data);
+(0973) 
+(0974) /****************************************************************
+(0975)     INITIALIAZATION
+(0976) /****************************************************************/
+(0977) void initialization(void)
+(0978) {
+(0979) 	 //call this routine to initialise all peripherals
+(0980) 	 //stop errant interrupts until set up
+(0981)  	 
+(0982) 	 CLI(); 	   			  //disable all interrupts
+_initialization:
+     18C 94F8      BCLR	7
+(0983)  	 XDIV  = 0x00; 			  //xtal divider
+     18D 2422      CLR	R2
+     18E BE2C      OUT	0x3C,R2
+(0984)  	 XMCRA = 0x00; 			  //external memory
+     18F 9220 006D STS	0x006D,R2
+(0985)  	 port_init();
+     191 D011      RCALL	_port_init
+(0986)  	 watchdog_init();
+     192 D00C      RCALL	_watchdog_init
+(0987)  	 //uart0_init();
+(0988)  	 //uart1_init();
+(0989) 
+(0990)  	 MCUCR = 0x00;
+     193 2422      CLR	R2
+     194 BE25      OUT	0x35,R2
+(0991) 	 MCUCSR = 0x00;	 		  //JTAG enabled
+     195 BE24      OUT	0x34,R2
+(0992) 	 EICRA = 0x00; 	 		  //extended ext ints
+     196 9220 006A STS	0x006A,R2
+(0993)  	 EICRB = 0x00; 	 		  //extended ext ints
+     198 BE2A      OUT	0x3A,R2
+(0994)  	 EIMSK = 0x00;
+     199 BE29      OUT	0x39,R2
+(0995)  	 TIMSK = 0x00; 			  //timer interrupt sources
+     19A BE27      OUT	0x37,R2
+(0996)  	 ETIMSK = 0x00; 		  //extended timer interrupt sources
+     19B 9220 007D STS	0x007D,R2
+(0997)  	 //SEI();   				  //re-enable interrupts
+(0998) 
+(0999)  	 //all peripherals are now initialised
+(1000) 	 
+(1001) 	 //SIEMENS8_lcd_initialization();
+(1002) 	 //EEPROM_initialization();
+(1003) 	 SEI();   				  //re-enable interrupts
+     19D 9478      BSET	7
+     19E 9508      RET
+(1004) 
+(1005) 	 // now the SIEMENS is initialized
+(1006) 	 
+(1007) }
+(1008) /***********************************************************/
+(1009) //Watchdog initialize
+(1010) // prescale: 16K 
+(1011) void watchdog_init(void)
+(1012) {
+(1013)  WDR(); //this prevents a timout on enabling
+_watchdog_init:
+     19F 95A8      WDR
+(1014)  WDTCR = 0x08; //WATCHDOG ENABLED - dont forget to issue WDRs
+     1A0 E088      LDI	R24,0x8
+     1A1 BD81      OUT	0x21,R24
+     1A2 9508      RET
+(1015) }
+(1016) 
+(1017) /*************************************************************/
+(1018) void port_init(void)
+(1019) {
+(1020)  PORTA = 0x00;
+_port_init:
+     1A3 2422      CLR	R2
+     1A4 BA2B      OUT	0x1B,R2
+(1021)  DDRA  = 0x00;
+     1A5 BA2A      OUT	0x1A,R2
+(1022)  PORTB = 0x00;
+     1A6 BA28      OUT	0x18,R2
+(1023)  DDRB  = 0x00;
+     1A7 BA27      OUT	0x17,R2
+(1024)  PORTC = 0x00; //m103 output only
+     1A8 BA25      OUT	0x15,R2
+(1025)  DDRC  = 0x00;
+     1A9 BA24      OUT	0x14,R2
+(1026)  PORTD = 0x00;
+     1AA BA22      OUT	0x12,R2
+(1027)  DDRD  = 0x00;
+     1AB BA21      OUT	0x11,R2
+(1028)  PORTE = 0x00;
+     1AC B823      OUT	0x03,R2
+(1029)  DDRE  = 0x00;
+     1AD B822      OUT	0x02,R2
+(1030)  PORTF = 0x00;
+     1AE 9220 0062 STS	0x0062,R2
+(1031)  DDRF  = 0x00;
+     1B0 9220 0061 STS	0x0061,R2
+(1032)  PORTG = 0x00;
+     1B2 9220 0065 STS	0x0065,R2
+(1033)  DDRG  = 0x00;
+     1B4 9220 0064 STS	0x0064,R2
+     1B6 9508      RET
+(1034) }
+(1035) /****************** THE END OF THE SUBROUTINES ***************/
+(1036) /*************************************************************/
+(1037) /********************* THE MAIN PROGRAM **********************/
+(1038) /*************************************************************/
+(1039) void main()
+(1040) {
+(1041) 	 initialization();
+_main:
+     1B7 DFD4      RCALL	_initialization
+     1B8 C001      RJMP	0x01BA
+(1042) 	 
+(1043) 	 while(1)
+(1044) 	 	WDR();
+FILE: <library>
+     1B9 95A8      WDR
+     1BA CFFE      RJMP	0x01B9
+     1BB 9508      RET
