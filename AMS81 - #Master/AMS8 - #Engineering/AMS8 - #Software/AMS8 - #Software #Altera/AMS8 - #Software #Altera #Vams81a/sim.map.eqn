@@ -1,0 +1,4920 @@
+--B1_aes1_pt_t is i2sx4_aes:inst|aes1_pt_t
+--operation mode is normal
+
+B1_aes1_pt_t_lut_out = !B1_aes1_pt_t;
+B1_aes1_pt_t = DFFEA(B1_aes1_pt_t_lut_out, B1L4, VCC, , , , );
+
+
+--B1_aes2_pt_t is i2sx4_aes:inst|aes2_pt_t
+--operation mode is normal
+
+B1_aes2_pt_t_lut_out = !B1_aes2_pt_t;
+B1_aes2_pt_t = DFFEA(B1_aes2_pt_t_lut_out, B1L7, VCC, , , , );
+
+
+--B1_aes3_pt_t is i2sx4_aes:inst|aes3_pt_t
+--operation mode is normal
+
+B1_aes3_pt_t_lut_out = !B1_aes3_pt_t;
+B1_aes3_pt_t = DFFEA(B1_aes3_pt_t_lut_out, B1L01, VCC, , , , );
+
+
+--B1_aes4_pt_t is i2sx4_aes:inst|aes4_pt_t
+--operation mode is normal
+
+B1_aes4_pt_t_lut_out = !B1_aes4_pt_t;
+B1_aes4_pt_t = DFFEA(B1_aes4_pt_t_lut_out, B1L31, VCC, , , , );
+
+
+--B1_bit_counter[2] is i2sx4_aes:inst|bit_counter[2]
+--operation mode is normal
+
+B1_bit_counter[2]_lut_out = E1_safe_q[2];
+B1_bit_counter[2] = DFFEA(B1_bit_counter[2]_lut_out, !mclk, VCC, , , , );
+
+
+--B1_bit_counter[7] is i2sx4_aes:inst|bit_counter[7]
+--operation mode is normal
+
+B1_bit_counter[7]_lut_out = E1_safe_q[7];
+B1_bit_counter[7] = DFFEA(B1_bit_counter[7]_lut_out, !mclk, VCC, , , , );
+
+
+--B1_bit_counter[1] is i2sx4_aes:inst|bit_counter[1]
+--operation mode is normal
+
+B1_bit_counter[1]_lut_out = E1_safe_q[1];
+B1_bit_counter[1] = DFFEA(B1_bit_counter[1]_lut_out, !mclk, VCC, , , , );
+
+
+--B1_bit_counter[3] is i2sx4_aes:inst|bit_counter[3]
+--operation mode is normal
+
+B1_bit_counter[3]_lut_out = E1_safe_q[3];
+B1_bit_counter[3] = DFFEA(B1_bit_counter[3]_lut_out, !mclk, VCC, , , , );
+
+
+--B1L2 is i2sx4_aes:inst|aes1_pt~433
+--operation mode is normal
+
+B1L2 = B1_bit_counter[2] $ (B1_bit_counter[1] & !B1_bit_counter[7] & B1_bit_counter[3] # !B1_bit_counter[1] & !B1_bit_counter[3]);
+
+
+--B1_data1 is i2sx4_aes:inst|data1
+--operation mode is normal
+
+B1_data1_lut_out = B1_out_reg1[0];
+B1_data1 = DFFEA(B1_data1_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_bit_counter[4] is i2sx4_aes:inst|bit_counter[4]
+--operation mode is normal
+
+B1_bit_counter[4]_lut_out = E1_safe_q[4];
+B1_bit_counter[4] = DFFEA(B1_bit_counter[4]_lut_out, !mclk, VCC, , , , );
+
+
+--B1_bit_counter[6] is i2sx4_aes:inst|bit_counter[6]
+--operation mode is normal
+
+B1_bit_counter[6]_lut_out = E1_safe_q[6];
+B1_bit_counter[6] = DFFEA(B1_bit_counter[6]_lut_out, !mclk, VCC, , , , );
+
+
+--B1_bit_counter[5] is i2sx4_aes:inst|bit_counter[5]
+--operation mode is normal
+
+B1_bit_counter[5]_lut_out = E1_safe_q[5];
+B1_bit_counter[5] = DFFEA(B1_bit_counter[5]_lut_out, !mclk, VCC, , , , );
+
+
+--B1L456 is i2sx4_aes:inst|preamble~16
+--operation mode is normal
+
+B1L456 = !B1_bit_counter[4] & !B1_bit_counter[6] & !B1_bit_counter[5];
+
+
+--B1L3 is i2sx4_aes:inst|aes1_pt~434
+--operation mode is normal
+
+B1L3 = B1L456 & B1L2 # !B1L456 & (B1_data1 # !B1_bit_counter[1]);
+
+
+--B1_bit_counter[0] is i2sx4_aes:inst|bit_counter[0]
+--operation mode is normal
+
+B1_bit_counter[0]_lut_out = E1_safe_q[0];
+B1_bit_counter[0] = DFFEA(B1_bit_counter[0]_lut_out, !mclk, VCC, , , , );
+
+
+--B1L4 is i2sx4_aes:inst|aes1_pt~435
+--operation mode is normal
+
+B1L4 = B1L3 & mclk & !B1_bit_counter[0];
+
+
+--B1_data2 is i2sx4_aes:inst|data2
+--operation mode is normal
+
+B1_data2_lut_out = B1_out_reg2[0];
+B1_data2 = DFFEA(B1_data2_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1L6 is i2sx4_aes:inst|aes2_pt~162
+--operation mode is normal
+
+B1L6 = B1L456 & B1L2 # !B1L456 & (B1_data2 # !B1_bit_counter[1]);
+
+
+--B1L7 is i2sx4_aes:inst|aes2_pt~163
+--operation mode is normal
+
+B1L7 = mclk & B1L6 & !B1_bit_counter[0];
+
+
+--B1_data3 is i2sx4_aes:inst|data3
+--operation mode is normal
+
+B1_data3_lut_out = B1_out_reg3[0];
+B1_data3 = DFFEA(B1_data3_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1L9 is i2sx4_aes:inst|aes3_pt~162
+--operation mode is normal
+
+B1L9 = B1L456 & B1L2 # !B1L456 & (B1_data3 # !B1_bit_counter[1]);
+
+
+--B1L01 is i2sx4_aes:inst|aes3_pt~163
+--operation mode is normal
+
+B1L01 = mclk & B1L9 & !B1_bit_counter[0];
+
+
+--B1_data4 is i2sx4_aes:inst|data4
+--operation mode is normal
+
+B1_data4_lut_out = B1_out_reg4[0];
+B1_data4 = DFFEA(B1_data4_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1L21 is i2sx4_aes:inst|aes4_pt~162
+--operation mode is normal
+
+B1L21 = B1L456 & B1L2 # !B1L456 & (B1_data4 # !B1_bit_counter[1]);
+
+
+--B1L31 is i2sx4_aes:inst|aes4_pt~163
+--operation mode is normal
+
+B1L31 = mclk & B1L21 & !B1_bit_counter[0];
+
+
+--E1_safe_q[2] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[2]
+--operation mode is arithmetic
+
+E1_safe_q[2]_carry_eqn = E1L5;
+E1_safe_q[2]_lut_out = E1_safe_q[2] $ !E1_safe_q[2]_carry_eqn;
+E1_safe_q[2] = DFFEA(E1_safe_q[2]_lut_out, mclk, VCC, , , , );
+
+--E1L7 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[2]~COUT
+--operation mode is arithmetic
+
+E1L7 = CARRY(E1_safe_q[2] & !E1L5);
+
+
+--E1_safe_q[7] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[7]
+--operation mode is normal
+
+E1_safe_q[7]_carry_eqn = E1L51;
+E1_safe_q[7]_lut_out = E1_safe_q[7] $ E1_safe_q[7]_carry_eqn;
+E1_safe_q[7] = DFFEA(E1_safe_q[7]_lut_out, mclk, VCC, , , , );
+
+
+--E1_safe_q[1] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[1]
+--operation mode is arithmetic
+
+E1_safe_q[1]_carry_eqn = E1L3;
+E1_safe_q[1]_lut_out = E1_safe_q[1] $ E1_safe_q[1]_carry_eqn;
+E1_safe_q[1] = DFFEA(E1_safe_q[1]_lut_out, mclk, VCC, , , , );
+
+--E1L5 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[1]~COUT
+--operation mode is arithmetic
+
+E1L5 = CARRY(!E1L3 # !E1_safe_q[1]);
+
+
+--E1_safe_q[3] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[3]
+--operation mode is arithmetic
+
+E1_safe_q[3]_carry_eqn = E1L7;
+E1_safe_q[3]_lut_out = E1_safe_q[3] $ E1_safe_q[3]_carry_eqn;
+E1_safe_q[3] = DFFEA(E1_safe_q[3]_lut_out, mclk, VCC, , , , );
+
+--E1L9 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[3]~COUT
+--operation mode is arithmetic
+
+E1L9 = CARRY(!E1L7 # !E1_safe_q[3]);
+
+
+--B1_out_reg1[0] is i2sx4_aes:inst|out_reg1[0]
+--operation mode is normal
+
+B1_out_reg1[0]_lut_out = B1_out_reg1[1];
+B1_out_reg1[0] = DFFEA(B1_out_reg1[0]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_bitx1 is i2sx4_aes:inst|bitx1
+--operation mode is normal
+
+B1_bitx1 = mclk & !B1_bit_counter[1] & !B1_bit_counter[0];
+
+
+--B1L314 is i2sx4_aes:inst|load~35
+--operation mode is normal
+
+B1L314 = B1_bit_counter[2] # B1_bit_counter[7] # B1_bit_counter[3] # B1_bit_counter[0];
+
+
+--B1L214 is i2sx4_aes:inst|load~7
+--operation mode is normal
+
+B1L214 = B1_bit_counter[1] # B1L314 # !B1L456;
+
+
+--E1_safe_q[4] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[4]
+--operation mode is arithmetic
+
+E1_safe_q[4]_carry_eqn = E1L9;
+E1_safe_q[4]_lut_out = E1_safe_q[4] $ !E1_safe_q[4]_carry_eqn;
+E1_safe_q[4] = DFFEA(E1_safe_q[4]_lut_out, mclk, VCC, , , , );
+
+--E1L11 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[4]~COUT
+--operation mode is arithmetic
+
+E1L11 = CARRY(E1_safe_q[4] & !E1L9);
+
+
+--E1_safe_q[6] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[6]
+--operation mode is arithmetic
+
+E1_safe_q[6]_carry_eqn = E1L31;
+E1_safe_q[6]_lut_out = E1_safe_q[6] $ !E1_safe_q[6]_carry_eqn;
+E1_safe_q[6] = DFFEA(E1_safe_q[6]_lut_out, mclk, VCC, , , , );
+
+--E1L51 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[6]~COUT
+--operation mode is arithmetic
+
+E1L51 = CARRY(E1_safe_q[6] & !E1L31);
+
+
+--E1_safe_q[5] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[5]
+--operation mode is arithmetic
+
+E1_safe_q[5]_carry_eqn = E1L11;
+E1_safe_q[5]_lut_out = E1_safe_q[5] $ E1_safe_q[5]_carry_eqn;
+E1_safe_q[5] = DFFEA(E1_safe_q[5]_lut_out, mclk, VCC, , , , );
+
+--E1L31 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[5]~COUT
+--operation mode is arithmetic
+
+E1L31 = CARRY(!E1L11 # !E1_safe_q[5]);
+
+
+--E1_safe_q[0] is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|safe_q[0]
+--operation mode is arithmetic
+
+E1_safe_q[0]_lut_out = !E1_safe_q[0];
+E1_safe_q[0] = DFFEA(E1_safe_q[0]_lut_out, mclk, VCC, , , , );
+
+--E1L3 is i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter|counter_cell[0]~COUT
+--operation mode is arithmetic
+
+E1L3 = CARRY(E1_safe_q[0]);
+
+
+--B1_out_reg2[0] is i2sx4_aes:inst|out_reg2[0]
+--operation mode is normal
+
+B1_out_reg2[0]_lut_out = B1_out_reg2[1];
+B1_out_reg2[0] = DFFEA(B1_out_reg2[0]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[0] is i2sx4_aes:inst|out_reg3[0]
+--operation mode is normal
+
+B1_out_reg3[0]_lut_out = B1_out_reg3[1];
+B1_out_reg3[0] = DFFEA(B1_out_reg3[0]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[0] is i2sx4_aes:inst|out_reg4[0]
+--operation mode is normal
+
+B1_out_reg4[0]_lut_out = B1_out_reg4[1];
+B1_out_reg4[0] = DFFEA(B1_out_reg4[0]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[1] is i2sx4_aes:inst|out_reg1[1]
+--operation mode is normal
+
+B1_out_reg1[1]_lut_out = B1_out_reg1[2];
+B1_out_reg1[1] = DFFEA(B1_out_reg1[1]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[1] is i2sx4_aes:inst|out_reg2[1]
+--operation mode is normal
+
+B1_out_reg2[1]_lut_out = B1_out_reg2[2];
+B1_out_reg2[1] = DFFEA(B1_out_reg2[1]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[1] is i2sx4_aes:inst|out_reg3[1]
+--operation mode is normal
+
+B1_out_reg3[1]_lut_out = B1_out_reg3[2];
+B1_out_reg3[1] = DFFEA(B1_out_reg3[1]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[1] is i2sx4_aes:inst|out_reg4[1]
+--operation mode is normal
+
+B1_out_reg4[1]_lut_out = B1_out_reg4[2];
+B1_out_reg4[1] = DFFEA(B1_out_reg4[1]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[2] is i2sx4_aes:inst|out_reg1[2]
+--operation mode is normal
+
+B1_out_reg1[2]_lut_out = B1_out_reg1[3];
+B1_out_reg1[2] = DFFEA(B1_out_reg1[2]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[2] is i2sx4_aes:inst|out_reg2[2]
+--operation mode is normal
+
+B1_out_reg2[2]_lut_out = B1_out_reg2[3];
+B1_out_reg2[2] = DFFEA(B1_out_reg2[2]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[2] is i2sx4_aes:inst|out_reg3[2]
+--operation mode is normal
+
+B1_out_reg3[2]_lut_out = B1_out_reg3[3];
+B1_out_reg3[2] = DFFEA(B1_out_reg3[2]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[2] is i2sx4_aes:inst|out_reg4[2]
+--operation mode is normal
+
+B1_out_reg4[2]_lut_out = B1_out_reg4[3];
+B1_out_reg4[2] = DFFEA(B1_out_reg4[2]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[3] is i2sx4_aes:inst|out_reg1[3]
+--operation mode is normal
+
+B1_out_reg1[3]_lut_out = B1_out_reg1[4] & (B1_buffer1[7] # B1L214) # !B1_out_reg1[4] & B1_buffer1[7] & !B1L214;
+B1_out_reg1[3] = DFFEA(B1_out_reg1[3]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg2[3] is i2sx4_aes:inst|out_reg2[3]
+--operation mode is normal
+
+B1_out_reg2[3]_lut_out = B1_out_reg2[4] & (B1_buffer2[7] # B1L214) # !B1_out_reg2[4] & B1_buffer2[7] & !B1L214;
+B1_out_reg2[3] = DFFEA(B1_out_reg2[3]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg3[3] is i2sx4_aes:inst|out_reg3[3]
+--operation mode is normal
+
+B1_out_reg3[3]_lut_out = B1_out_reg3[4] & (B1_buffer3[7] # B1L214) # !B1_out_reg3[4] & B1_buffer3[7] & !B1L214;
+B1_out_reg3[3] = DFFEA(B1_out_reg3[3]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg4[3] is i2sx4_aes:inst|out_reg4[3]
+--operation mode is normal
+
+B1_out_reg4[3]_lut_out = B1_out_reg4[4] & (B1_buffer4[7] # B1L214) # !B1_out_reg4[4] & B1_buffer4[7] & !B1L214;
+B1_out_reg4[3] = DFFEA(B1_out_reg4[3]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg1[4] is i2sx4_aes:inst|out_reg1[4]
+--operation mode is normal
+
+B1_out_reg1[4]_lut_out = B1_out_reg1[5] & (B1_buffer1[8] # B1L214) # !B1_out_reg1[5] & B1_buffer1[8] & !B1L214;
+B1_out_reg1[4] = DFFEA(B1_out_reg1[4]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[7] is i2sx4_aes:inst|buffer1[7]
+--operation mode is normal
+
+B1_buffer1[7]_lut_out = G1_q_b[0];
+B1_buffer1[7] = DFFEA(B1_buffer1[7]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg2[4] is i2sx4_aes:inst|out_reg2[4]
+--operation mode is normal
+
+B1_out_reg2[4]_lut_out = B1_out_reg2[5] & (B1_buffer2[8] # B1L214) # !B1_out_reg2[5] & B1_buffer2[8] & !B1L214;
+B1_out_reg2[4] = DFFEA(B1_out_reg2[4]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[7] is i2sx4_aes:inst|buffer2[7]
+--operation mode is normal
+
+B1_buffer2[7]_lut_out = G1_q_b[1];
+B1_buffer2[7] = DFFEA(B1_buffer2[7]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg3[4] is i2sx4_aes:inst|out_reg3[4]
+--operation mode is normal
+
+B1_out_reg3[4]_lut_out = B1_out_reg3[5] & (B1_buffer3[8] # B1L214) # !B1_out_reg3[5] & B1_buffer3[8] & !B1L214;
+B1_out_reg3[4] = DFFEA(B1_out_reg3[4]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[7] is i2sx4_aes:inst|buffer3[7]
+--operation mode is normal
+
+B1_buffer3[7]_lut_out = G1_q_b[2];
+B1_buffer3[7] = DFFEA(B1_buffer3[7]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg4[4] is i2sx4_aes:inst|out_reg4[4]
+--operation mode is normal
+
+B1_out_reg4[4]_lut_out = B1_out_reg4[5] & (B1_buffer4[8] # B1L214) # !B1_out_reg4[5] & B1_buffer4[8] & !B1L214;
+B1_out_reg4[4] = DFFEA(B1_out_reg4[4]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[7] is i2sx4_aes:inst|buffer4[7]
+--operation mode is normal
+
+B1_buffer4[7]_lut_out = G1_q_b[3];
+B1_buffer4[7] = DFFEA(B1_buffer4[7]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg1[5] is i2sx4_aes:inst|out_reg1[5]
+--operation mode is normal
+
+B1_out_reg1[5]_lut_out = B1_out_reg1[6] & (B1_buffer1[9] # B1L214) # !B1_out_reg1[6] & B1_buffer1[9] & !B1L214;
+B1_out_reg1[5] = DFFEA(B1_out_reg1[5]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[8] is i2sx4_aes:inst|buffer1[8]
+--operation mode is normal
+
+B1_buffer1[8]_lut_out = B1_in_reg1[8];
+B1_buffer1[8] = DFFEA(B1_buffer1[8]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--G1_q_b[0] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|altsyncram_kqu:altsyncram2|q_b[0]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+G1_q_b[0]_PORT_A_data_in = i21;
+G1_q_b[0]_PORT_A_data_in_reg = DFFE(G1_q_b[0]_PORT_A_data_in, G1_q_b[0]_clock_0, , , );
+G1_q_b[0]_PORT_A_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[0]_PORT_A_address_reg = DFFE(G1_q_b[0]_PORT_A_address, G1_q_b[0]_clock_0, , , );
+G1_q_b[0]_PORT_B_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[0]_PORT_B_address_reg = DFFE(G1_q_b[0]_PORT_B_address, G1_q_b[0]_clock_0, , , );
+G1_q_b[0]_PORT_A_write_enable = VCC;
+G1_q_b[0]_PORT_A_write_enable_reg = DFFE(G1_q_b[0]_PORT_A_write_enable, G1_q_b[0]_clock_0, , , );
+G1_q_b[0]_PORT_B_read_enable = VCC;
+G1_q_b[0]_PORT_B_read_enable_reg = DFFE(G1_q_b[0]_PORT_B_read_enable, G1_q_b[0]_clock_0, , , );
+G1_q_b[0]_clock_0 = sclk;
+G1_q_b[0]_PORT_B_data_out = MEMORY(G1_q_b[0]_PORT_A_data_in_reg, , G1_q_b[0]_PORT_A_address_reg, G1_q_b[0]_PORT_B_address_reg, G1_q_b[0]_PORT_A_write_enable_reg, G1_q_b[0]_PORT_B_read_enable_reg, , , G1_q_b[0]_clock_0, , , , , );
+G1_q_b[0]_PORT_B_data_out_reg = DFFE(G1_q_b[0]_PORT_B_data_out, G1_q_b[0]_clock_0, , , );
+G1_q_b[0] = G1_q_b[0]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg2[5] is i2sx4_aes:inst|out_reg2[5]
+--operation mode is normal
+
+B1_out_reg2[5]_lut_out = B1_out_reg2[6] & (B1_buffer2[9] # B1L214) # !B1_out_reg2[6] & B1_buffer2[9] & !B1L214;
+B1_out_reg2[5] = DFFEA(B1_out_reg2[5]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[8] is i2sx4_aes:inst|buffer2[8]
+--operation mode is normal
+
+B1_buffer2[8]_lut_out = B1_in_reg2[8];
+B1_buffer2[8] = DFFEA(B1_buffer2[8]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--G1_q_b[1] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|altsyncram_kqu:altsyncram2|q_b[1]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+G1_q_b[1]_PORT_A_data_in = i22;
+G1_q_b[1]_PORT_A_data_in_reg = DFFE(G1_q_b[1]_PORT_A_data_in, G1_q_b[1]_clock_0, , , );
+G1_q_b[1]_PORT_A_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[1]_PORT_A_address_reg = DFFE(G1_q_b[1]_PORT_A_address, G1_q_b[1]_clock_0, , , );
+G1_q_b[1]_PORT_B_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[1]_PORT_B_address_reg = DFFE(G1_q_b[1]_PORT_B_address, G1_q_b[1]_clock_0, , , );
+G1_q_b[1]_PORT_A_write_enable = VCC;
+G1_q_b[1]_PORT_A_write_enable_reg = DFFE(G1_q_b[1]_PORT_A_write_enable, G1_q_b[1]_clock_0, , , );
+G1_q_b[1]_PORT_B_read_enable = VCC;
+G1_q_b[1]_PORT_B_read_enable_reg = DFFE(G1_q_b[1]_PORT_B_read_enable, G1_q_b[1]_clock_0, , , );
+G1_q_b[1]_clock_0 = sclk;
+G1_q_b[1]_PORT_B_data_out = MEMORY(G1_q_b[1]_PORT_A_data_in_reg, , G1_q_b[1]_PORT_A_address_reg, G1_q_b[1]_PORT_B_address_reg, G1_q_b[1]_PORT_A_write_enable_reg, G1_q_b[1]_PORT_B_read_enable_reg, , , G1_q_b[1]_clock_0, , , , , );
+G1_q_b[1]_PORT_B_data_out_reg = DFFE(G1_q_b[1]_PORT_B_data_out, G1_q_b[1]_clock_0, , , );
+G1_q_b[1] = G1_q_b[1]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg3[5] is i2sx4_aes:inst|out_reg3[5]
+--operation mode is normal
+
+B1_out_reg3[5]_lut_out = B1_out_reg3[6] & (B1_buffer3[9] # B1L214) # !B1_out_reg3[6] & B1_buffer3[9] & !B1L214;
+B1_out_reg3[5] = DFFEA(B1_out_reg3[5]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[8] is i2sx4_aes:inst|buffer3[8]
+--operation mode is normal
+
+B1_buffer3[8]_lut_out = B1_in_reg3[8];
+B1_buffer3[8] = DFFEA(B1_buffer3[8]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--G1_q_b[2] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|altsyncram_kqu:altsyncram2|q_b[2]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+G1_q_b[2]_PORT_A_data_in = i23;
+G1_q_b[2]_PORT_A_data_in_reg = DFFE(G1_q_b[2]_PORT_A_data_in, G1_q_b[2]_clock_0, , , );
+G1_q_b[2]_PORT_A_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[2]_PORT_A_address_reg = DFFE(G1_q_b[2]_PORT_A_address, G1_q_b[2]_clock_0, , , );
+G1_q_b[2]_PORT_B_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[2]_PORT_B_address_reg = DFFE(G1_q_b[2]_PORT_B_address, G1_q_b[2]_clock_0, , , );
+G1_q_b[2]_PORT_A_write_enable = VCC;
+G1_q_b[2]_PORT_A_write_enable_reg = DFFE(G1_q_b[2]_PORT_A_write_enable, G1_q_b[2]_clock_0, , , );
+G1_q_b[2]_PORT_B_read_enable = VCC;
+G1_q_b[2]_PORT_B_read_enable_reg = DFFE(G1_q_b[2]_PORT_B_read_enable, G1_q_b[2]_clock_0, , , );
+G1_q_b[2]_clock_0 = sclk;
+G1_q_b[2]_PORT_B_data_out = MEMORY(G1_q_b[2]_PORT_A_data_in_reg, , G1_q_b[2]_PORT_A_address_reg, G1_q_b[2]_PORT_B_address_reg, G1_q_b[2]_PORT_A_write_enable_reg, G1_q_b[2]_PORT_B_read_enable_reg, , , G1_q_b[2]_clock_0, , , , , );
+G1_q_b[2]_PORT_B_data_out_reg = DFFE(G1_q_b[2]_PORT_B_data_out, G1_q_b[2]_clock_0, , , );
+G1_q_b[2] = G1_q_b[2]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg4[5] is i2sx4_aes:inst|out_reg4[5]
+--operation mode is normal
+
+B1_out_reg4[5]_lut_out = B1_out_reg4[6] & (B1_buffer4[9] # B1L214) # !B1_out_reg4[6] & B1_buffer4[9] & !B1L214;
+B1_out_reg4[5] = DFFEA(B1_out_reg4[5]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[8] is i2sx4_aes:inst|buffer4[8]
+--operation mode is normal
+
+B1_buffer4[8]_lut_out = B1_in_reg4[8];
+B1_buffer4[8] = DFFEA(B1_buffer4[8]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--G1_q_b[3] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|altsyncram_kqu:altsyncram2|q_b[3]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+G1_q_b[3]_PORT_A_data_in = i24;
+G1_q_b[3]_PORT_A_data_in_reg = DFFE(G1_q_b[3]_PORT_A_data_in, G1_q_b[3]_clock_0, , , );
+G1_q_b[3]_PORT_A_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[3]_PORT_A_address_reg = DFFE(G1_q_b[3]_PORT_A_address, G1_q_b[3]_clock_0, , , );
+G1_q_b[3]_PORT_B_address = BUS(H1_safe_q[0], H1_safe_q[1], H1_safe_q[2]);
+G1_q_b[3]_PORT_B_address_reg = DFFE(G1_q_b[3]_PORT_B_address, G1_q_b[3]_clock_0, , , );
+G1_q_b[3]_PORT_A_write_enable = VCC;
+G1_q_b[3]_PORT_A_write_enable_reg = DFFE(G1_q_b[3]_PORT_A_write_enable, G1_q_b[3]_clock_0, , , );
+G1_q_b[3]_PORT_B_read_enable = VCC;
+G1_q_b[3]_PORT_B_read_enable_reg = DFFE(G1_q_b[3]_PORT_B_read_enable, G1_q_b[3]_clock_0, , , );
+G1_q_b[3]_clock_0 = sclk;
+G1_q_b[3]_PORT_B_data_out = MEMORY(G1_q_b[3]_PORT_A_data_in_reg, , G1_q_b[3]_PORT_A_address_reg, G1_q_b[3]_PORT_B_address_reg, G1_q_b[3]_PORT_A_write_enable_reg, G1_q_b[3]_PORT_B_read_enable_reg, , , G1_q_b[3]_clock_0, , , , , );
+G1_q_b[3]_PORT_B_data_out_reg = DFFE(G1_q_b[3]_PORT_B_data_out, G1_q_b[3]_clock_0, , , );
+G1_q_b[3] = G1_q_b[3]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg1[6] is i2sx4_aes:inst|out_reg1[6]
+--operation mode is normal
+
+B1_out_reg1[6]_lut_out = B1_out_reg1[7] & (B1_buffer1[10] # B1L214) # !B1_out_reg1[7] & B1_buffer1[10] & !B1L214;
+B1_out_reg1[6] = DFFEA(B1_out_reg1[6]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[9] is i2sx4_aes:inst|buffer1[9]
+--operation mode is normal
+
+B1_buffer1[9]_lut_out = B1_in_reg1[9];
+B1_buffer1[9] = DFFEA(B1_buffer1[9]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[8] is i2sx4_aes:inst|in_reg1[8]
+--operation mode is normal
+
+B1_in_reg1[8]_lut_out = G1_q_b[0];
+B1_in_reg1[8] = DFFEA(B1_in_reg1[8]_lut_out, sclk, VCC, , , , );
+
+
+--H1_safe_q[0] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|safe_q[0]
+--operation mode is arithmetic
+
+H1_safe_q[0]_lut_out = !H1_safe_q[0];
+H1_safe_q[0]_sload_eqn = (H1_modulus_trigger & ~GND) # (!H1_modulus_trigger & H1_safe_q[0]_lut_out);
+H1_safe_q[0] = DFFEA(H1_safe_q[0]_sload_eqn, sclk, VCC, , , , );
+
+--H1L3 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|counter_cella0~COUT
+--operation mode is arithmetic
+
+H1L3 = CARRY(H1_safe_q[0]);
+
+
+--H1_safe_q[1] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|safe_q[1]
+--operation mode is arithmetic
+
+H1_safe_q[1]_carry_eqn = H1L3;
+H1_safe_q[1]_lut_out = H1_safe_q[1] $ H1_safe_q[1]_carry_eqn;
+H1_safe_q[1]_sload_eqn = (H1_modulus_trigger & ~GND) # (!H1_modulus_trigger & H1_safe_q[1]_lut_out);
+H1_safe_q[1] = DFFEA(H1_safe_q[1]_sload_eqn, sclk, VCC, , , , );
+
+--H1L5 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|counter_cella1~COUT
+--operation mode is arithmetic
+
+H1L5 = CARRY(!H1L3 # !H1_safe_q[1]);
+
+
+--H1_safe_q[2] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|safe_q[2]
+--operation mode is arithmetic
+
+H1_safe_q[2]_carry_eqn = H1L5;
+H1_safe_q[2]_lut_out = H1_safe_q[2] $ !H1_safe_q[2]_carry_eqn;
+H1_safe_q[2]_sload_eqn = (H1_modulus_trigger & ~GND) # (!H1_modulus_trigger & H1_safe_q[2]_lut_out);
+H1_safe_q[2] = DFFEA(H1_safe_q[2]_sload_eqn, sclk, VCC, , , , );
+
+--H1L7 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|counter_cella2~COUT
+--operation mode is arithmetic
+
+H1L7 = CARRY(H1_safe_q[2] & !H1L5);
+
+
+--B1_out_reg2[6] is i2sx4_aes:inst|out_reg2[6]
+--operation mode is normal
+
+B1_out_reg2[6]_lut_out = B1_out_reg2[7] & (B1_buffer2[10] # B1L214) # !B1_out_reg2[7] & B1_buffer2[10] & !B1L214;
+B1_out_reg2[6] = DFFEA(B1_out_reg2[6]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[9] is i2sx4_aes:inst|buffer2[9]
+--operation mode is normal
+
+B1_buffer2[9]_lut_out = B1_in_reg2[9];
+B1_buffer2[9] = DFFEA(B1_buffer2[9]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[8] is i2sx4_aes:inst|in_reg2[8]
+--operation mode is normal
+
+B1_in_reg2[8]_lut_out = G1_q_b[1];
+B1_in_reg2[8] = DFFEA(B1_in_reg2[8]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[6] is i2sx4_aes:inst|out_reg3[6]
+--operation mode is normal
+
+B1_out_reg3[6]_lut_out = B1_out_reg3[7] & (B1_buffer3[10] # B1L214) # !B1_out_reg3[7] & B1_buffer3[10] & !B1L214;
+B1_out_reg3[6] = DFFEA(B1_out_reg3[6]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[9] is i2sx4_aes:inst|buffer3[9]
+--operation mode is normal
+
+B1_buffer3[9]_lut_out = B1_in_reg3[9];
+B1_buffer3[9] = DFFEA(B1_buffer3[9]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[8] is i2sx4_aes:inst|in_reg3[8]
+--operation mode is normal
+
+B1_in_reg3[8]_lut_out = G1_q_b[2];
+B1_in_reg3[8] = DFFEA(B1_in_reg3[8]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[6] is i2sx4_aes:inst|out_reg4[6]
+--operation mode is normal
+
+B1_out_reg4[6]_lut_out = B1_out_reg4[7] & (B1_buffer4[10] # B1L214) # !B1_out_reg4[7] & B1_buffer4[10] & !B1L214;
+B1_out_reg4[6] = DFFEA(B1_out_reg4[6]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[9] is i2sx4_aes:inst|buffer4[9]
+--operation mode is normal
+
+B1_buffer4[9]_lut_out = B1_in_reg4[9];
+B1_buffer4[9] = DFFEA(B1_buffer4[9]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[8] is i2sx4_aes:inst|in_reg4[8]
+--operation mode is normal
+
+B1_in_reg4[8]_lut_out = G1_q_b[3];
+B1_in_reg4[8] = DFFEA(B1_in_reg4[8]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[7] is i2sx4_aes:inst|out_reg1[7]
+--operation mode is normal
+
+B1_out_reg1[7]_lut_out = B1_out_reg1[8] & (B1_buffer1[11] # B1L214) # !B1_out_reg1[8] & B1_buffer1[11] & !B1L214;
+B1_out_reg1[7] = DFFEA(B1_out_reg1[7]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[10] is i2sx4_aes:inst|buffer1[10]
+--operation mode is normal
+
+B1_buffer1[10]_lut_out = B1_in_reg1[10];
+B1_buffer1[10] = DFFEA(B1_buffer1[10]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[9] is i2sx4_aes:inst|in_reg1[9]
+--operation mode is normal
+
+B1_in_reg1[9]_lut_out = B1_in_reg1[8];
+B1_in_reg1[9] = DFFEA(B1_in_reg1[9]_lut_out, sclk, VCC, , , , );
+
+
+--H1_modulus_trigger is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|modulus_trigger
+--operation mode is normal
+
+H1_modulus_trigger_carry_eqn = H1L7;
+H1_modulus_trigger = H1L1 # H1_modulus_trigger_carry_eqn;
+
+
+--B1_out_reg2[7] is i2sx4_aes:inst|out_reg2[7]
+--operation mode is normal
+
+B1_out_reg2[7]_lut_out = B1_out_reg2[8] & (B1_buffer2[11] # B1L214) # !B1_out_reg2[8] & B1_buffer2[11] & !B1L214;
+B1_out_reg2[7] = DFFEA(B1_out_reg2[7]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[10] is i2sx4_aes:inst|buffer2[10]
+--operation mode is normal
+
+B1_buffer2[10]_lut_out = B1_in_reg2[10];
+B1_buffer2[10] = DFFEA(B1_buffer2[10]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[9] is i2sx4_aes:inst|in_reg2[9]
+--operation mode is normal
+
+B1_in_reg2[9]_lut_out = B1_in_reg2[8];
+B1_in_reg2[9] = DFFEA(B1_in_reg2[9]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[7] is i2sx4_aes:inst|out_reg3[7]
+--operation mode is normal
+
+B1_out_reg3[7]_lut_out = B1_out_reg3[8] & (B1_buffer3[11] # B1L214) # !B1_out_reg3[8] & B1_buffer3[11] & !B1L214;
+B1_out_reg3[7] = DFFEA(B1_out_reg3[7]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[10] is i2sx4_aes:inst|buffer3[10]
+--operation mode is normal
+
+B1_buffer3[10]_lut_out = B1_in_reg3[10];
+B1_buffer3[10] = DFFEA(B1_buffer3[10]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[9] is i2sx4_aes:inst|in_reg3[9]
+--operation mode is normal
+
+B1_in_reg3[9]_lut_out = B1_in_reg3[8];
+B1_in_reg3[9] = DFFEA(B1_in_reg3[9]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[7] is i2sx4_aes:inst|out_reg4[7]
+--operation mode is normal
+
+B1_out_reg4[7]_lut_out = B1_out_reg4[8] & (B1_buffer4[11] # B1L214) # !B1_out_reg4[8] & B1_buffer4[11] & !B1L214;
+B1_out_reg4[7] = DFFEA(B1_out_reg4[7]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[10] is i2sx4_aes:inst|buffer4[10]
+--operation mode is normal
+
+B1_buffer4[10]_lut_out = B1_in_reg4[10];
+B1_buffer4[10] = DFFEA(B1_buffer4[10]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[9] is i2sx4_aes:inst|in_reg4[9]
+--operation mode is normal
+
+B1_in_reg4[9]_lut_out = B1_in_reg4[8];
+B1_in_reg4[9] = DFFEA(B1_in_reg4[9]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[8] is i2sx4_aes:inst|out_reg1[8]
+--operation mode is normal
+
+B1_out_reg1[8]_lut_out = B1_out_reg1[9] & (B1_buffer1[12] # B1L214) # !B1_out_reg1[9] & B1_buffer1[12] & !B1L214;
+B1_out_reg1[8] = DFFEA(B1_out_reg1[8]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[11] is i2sx4_aes:inst|buffer1[11]
+--operation mode is normal
+
+B1_buffer1[11]_lut_out = B1_in_reg1[11];
+B1_buffer1[11] = DFFEA(B1_buffer1[11]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[10] is i2sx4_aes:inst|in_reg1[10]
+--operation mode is normal
+
+B1_in_reg1[10]_lut_out = B1_in_reg1[9];
+B1_in_reg1[10] = DFFEA(B1_in_reg1[10]_lut_out, sclk, VCC, , , , );
+
+
+--H1L1 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1|cmpr4_aeb_int~21
+--operation mode is normal
+
+H1L1 = H1_safe_q[0] & H1_safe_q[2] & !H1_safe_q[1];
+
+
+--B1_out_reg2[8] is i2sx4_aes:inst|out_reg2[8]
+--operation mode is normal
+
+B1_out_reg2[8]_lut_out = B1_out_reg2[9] & (B1_buffer2[12] # B1L214) # !B1_out_reg2[9] & B1_buffer2[12] & !B1L214;
+B1_out_reg2[8] = DFFEA(B1_out_reg2[8]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[11] is i2sx4_aes:inst|buffer2[11]
+--operation mode is normal
+
+B1_buffer2[11]_lut_out = B1_in_reg2[11];
+B1_buffer2[11] = DFFEA(B1_buffer2[11]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[10] is i2sx4_aes:inst|in_reg2[10]
+--operation mode is normal
+
+B1_in_reg2[10]_lut_out = B1_in_reg2[9];
+B1_in_reg2[10] = DFFEA(B1_in_reg2[10]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[8] is i2sx4_aes:inst|out_reg3[8]
+--operation mode is normal
+
+B1_out_reg3[8]_lut_out = B1_out_reg3[9] & (B1_buffer3[12] # B1L214) # !B1_out_reg3[9] & B1_buffer3[12] & !B1L214;
+B1_out_reg3[8] = DFFEA(B1_out_reg3[8]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[11] is i2sx4_aes:inst|buffer3[11]
+--operation mode is normal
+
+B1_buffer3[11]_lut_out = B1_in_reg3[11];
+B1_buffer3[11] = DFFEA(B1_buffer3[11]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[10] is i2sx4_aes:inst|in_reg3[10]
+--operation mode is normal
+
+B1_in_reg3[10]_lut_out = B1_in_reg3[9];
+B1_in_reg3[10] = DFFEA(B1_in_reg3[10]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[8] is i2sx4_aes:inst|out_reg4[8]
+--operation mode is normal
+
+B1_out_reg4[8]_lut_out = B1_out_reg4[9] & (B1_buffer4[12] # B1L214) # !B1_out_reg4[9] & B1_buffer4[12] & !B1L214;
+B1_out_reg4[8] = DFFEA(B1_out_reg4[8]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[11] is i2sx4_aes:inst|buffer4[11]
+--operation mode is normal
+
+B1_buffer4[11]_lut_out = B1_in_reg4[11];
+B1_buffer4[11] = DFFEA(B1_buffer4[11]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[10] is i2sx4_aes:inst|in_reg4[10]
+--operation mode is normal
+
+B1_in_reg4[10]_lut_out = B1_in_reg4[9];
+B1_in_reg4[10] = DFFEA(B1_in_reg4[10]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[9] is i2sx4_aes:inst|out_reg1[9]
+--operation mode is normal
+
+B1_out_reg1[9]_lut_out = B1_out_reg1[10] & (B1_buffer1[13] # B1L214) # !B1_out_reg1[10] & B1_buffer1[13] & !B1L214;
+B1_out_reg1[9] = DFFEA(B1_out_reg1[9]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[12] is i2sx4_aes:inst|buffer1[12]
+--operation mode is normal
+
+B1_buffer1[12]_lut_out = B1_in_reg1[12];
+B1_buffer1[12] = DFFEA(B1_buffer1[12]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[11] is i2sx4_aes:inst|in_reg1[11]
+--operation mode is normal
+
+B1_in_reg1[11]_lut_out = B1_in_reg1[10];
+B1_in_reg1[11] = DFFEA(B1_in_reg1[11]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[9] is i2sx4_aes:inst|out_reg2[9]
+--operation mode is normal
+
+B1_out_reg2[9]_lut_out = B1_out_reg2[10] & (B1_buffer2[13] # B1L214) # !B1_out_reg2[10] & B1_buffer2[13] & !B1L214;
+B1_out_reg2[9] = DFFEA(B1_out_reg2[9]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[12] is i2sx4_aes:inst|buffer2[12]
+--operation mode is normal
+
+B1_buffer2[12]_lut_out = B1_in_reg2[12];
+B1_buffer2[12] = DFFEA(B1_buffer2[12]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[11] is i2sx4_aes:inst|in_reg2[11]
+--operation mode is normal
+
+B1_in_reg2[11]_lut_out = B1_in_reg2[10];
+B1_in_reg2[11] = DFFEA(B1_in_reg2[11]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[9] is i2sx4_aes:inst|out_reg3[9]
+--operation mode is normal
+
+B1_out_reg3[9]_lut_out = B1_out_reg3[10] & (B1_buffer3[13] # B1L214) # !B1_out_reg3[10] & B1_buffer3[13] & !B1L214;
+B1_out_reg3[9] = DFFEA(B1_out_reg3[9]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[12] is i2sx4_aes:inst|buffer3[12]
+--operation mode is normal
+
+B1_buffer3[12]_lut_out = B1_in_reg3[12];
+B1_buffer3[12] = DFFEA(B1_buffer3[12]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[11] is i2sx4_aes:inst|in_reg3[11]
+--operation mode is normal
+
+B1_in_reg3[11]_lut_out = B1_in_reg3[10];
+B1_in_reg3[11] = DFFEA(B1_in_reg3[11]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[9] is i2sx4_aes:inst|out_reg4[9]
+--operation mode is normal
+
+B1_out_reg4[9]_lut_out = B1_out_reg4[10] & (B1_buffer4[13] # B1L214) # !B1_out_reg4[10] & B1_buffer4[13] & !B1L214;
+B1_out_reg4[9] = DFFEA(B1_out_reg4[9]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[12] is i2sx4_aes:inst|buffer4[12]
+--operation mode is normal
+
+B1_buffer4[12]_lut_out = B1_in_reg4[12];
+B1_buffer4[12] = DFFEA(B1_buffer4[12]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[11] is i2sx4_aes:inst|in_reg4[11]
+--operation mode is normal
+
+B1_in_reg4[11]_lut_out = B1_in_reg4[10];
+B1_in_reg4[11] = DFFEA(B1_in_reg4[11]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[10] is i2sx4_aes:inst|out_reg1[10]
+--operation mode is normal
+
+B1_out_reg1[10]_lut_out = B1_out_reg1[11] & (B1_buffer1[14] # B1L214) # !B1_out_reg1[11] & B1_buffer1[14] & !B1L214;
+B1_out_reg1[10] = DFFEA(B1_out_reg1[10]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[13] is i2sx4_aes:inst|buffer1[13]
+--operation mode is normal
+
+B1_buffer1[13]_lut_out = B1_in_reg1[13];
+B1_buffer1[13] = DFFEA(B1_buffer1[13]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[12] is i2sx4_aes:inst|in_reg1[12]
+--operation mode is normal
+
+B1_in_reg1[12]_lut_out = B1_in_reg1[11];
+B1_in_reg1[12] = DFFEA(B1_in_reg1[12]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[10] is i2sx4_aes:inst|out_reg2[10]
+--operation mode is normal
+
+B1_out_reg2[10]_lut_out = B1_out_reg2[11] & (B1_buffer2[14] # B1L214) # !B1_out_reg2[11] & B1_buffer2[14] & !B1L214;
+B1_out_reg2[10] = DFFEA(B1_out_reg2[10]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[13] is i2sx4_aes:inst|buffer2[13]
+--operation mode is normal
+
+B1_buffer2[13]_lut_out = B1_in_reg2[13];
+B1_buffer2[13] = DFFEA(B1_buffer2[13]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[12] is i2sx4_aes:inst|in_reg2[12]
+--operation mode is normal
+
+B1_in_reg2[12]_lut_out = B1_in_reg2[11];
+B1_in_reg2[12] = DFFEA(B1_in_reg2[12]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[10] is i2sx4_aes:inst|out_reg3[10]
+--operation mode is normal
+
+B1_out_reg3[10]_lut_out = B1_out_reg3[11] & (B1_buffer3[14] # B1L214) # !B1_out_reg3[11] & B1_buffer3[14] & !B1L214;
+B1_out_reg3[10] = DFFEA(B1_out_reg3[10]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[13] is i2sx4_aes:inst|buffer3[13]
+--operation mode is normal
+
+B1_buffer3[13]_lut_out = B1_in_reg3[13];
+B1_buffer3[13] = DFFEA(B1_buffer3[13]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[12] is i2sx4_aes:inst|in_reg3[12]
+--operation mode is normal
+
+B1_in_reg3[12]_lut_out = B1_in_reg3[11];
+B1_in_reg3[12] = DFFEA(B1_in_reg3[12]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[10] is i2sx4_aes:inst|out_reg4[10]
+--operation mode is normal
+
+B1_out_reg4[10]_lut_out = B1_out_reg4[11] & (B1_buffer4[14] # B1L214) # !B1_out_reg4[11] & B1_buffer4[14] & !B1L214;
+B1_out_reg4[10] = DFFEA(B1_out_reg4[10]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[13] is i2sx4_aes:inst|buffer4[13]
+--operation mode is normal
+
+B1_buffer4[13]_lut_out = B1_in_reg4[13];
+B1_buffer4[13] = DFFEA(B1_buffer4[13]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[12] is i2sx4_aes:inst|in_reg4[12]
+--operation mode is normal
+
+B1_in_reg4[12]_lut_out = B1_in_reg4[11];
+B1_in_reg4[12] = DFFEA(B1_in_reg4[12]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[11] is i2sx4_aes:inst|out_reg1[11]
+--operation mode is normal
+
+B1_out_reg1[11]_lut_out = B1_out_reg1[12] & (B1_buffer1[15] # B1L214) # !B1_out_reg1[12] & B1_buffer1[15] & !B1L214;
+B1_out_reg1[11] = DFFEA(B1_out_reg1[11]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[14] is i2sx4_aes:inst|buffer1[14]
+--operation mode is normal
+
+B1_buffer1[14]_lut_out = B1_in_reg1[14];
+B1_buffer1[14] = DFFEA(B1_buffer1[14]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[13] is i2sx4_aes:inst|in_reg1[13]
+--operation mode is normal
+
+B1_in_reg1[13]_lut_out = B1_in_reg1[12];
+B1_in_reg1[13] = DFFEA(B1_in_reg1[13]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[11] is i2sx4_aes:inst|out_reg2[11]
+--operation mode is normal
+
+B1_out_reg2[11]_lut_out = B1_out_reg2[12] & (B1_buffer2[15] # B1L214) # !B1_out_reg2[12] & B1_buffer2[15] & !B1L214;
+B1_out_reg2[11] = DFFEA(B1_out_reg2[11]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[14] is i2sx4_aes:inst|buffer2[14]
+--operation mode is normal
+
+B1_buffer2[14]_lut_out = B1_in_reg2[14];
+B1_buffer2[14] = DFFEA(B1_buffer2[14]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[13] is i2sx4_aes:inst|in_reg2[13]
+--operation mode is normal
+
+B1_in_reg2[13]_lut_out = B1_in_reg2[12];
+B1_in_reg2[13] = DFFEA(B1_in_reg2[13]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[11] is i2sx4_aes:inst|out_reg3[11]
+--operation mode is normal
+
+B1_out_reg3[11]_lut_out = B1_out_reg3[12] & (B1_buffer3[15] # B1L214) # !B1_out_reg3[12] & B1_buffer3[15] & !B1L214;
+B1_out_reg3[11] = DFFEA(B1_out_reg3[11]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[14] is i2sx4_aes:inst|buffer3[14]
+--operation mode is normal
+
+B1_buffer3[14]_lut_out = B1_in_reg3[14];
+B1_buffer3[14] = DFFEA(B1_buffer3[14]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[13] is i2sx4_aes:inst|in_reg3[13]
+--operation mode is normal
+
+B1_in_reg3[13]_lut_out = B1_in_reg3[12];
+B1_in_reg3[13] = DFFEA(B1_in_reg3[13]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[11] is i2sx4_aes:inst|out_reg4[11]
+--operation mode is normal
+
+B1_out_reg4[11]_lut_out = B1_out_reg4[12] & (B1_buffer4[15] # B1L214) # !B1_out_reg4[12] & B1_buffer4[15] & !B1L214;
+B1_out_reg4[11] = DFFEA(B1_out_reg4[11]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[14] is i2sx4_aes:inst|buffer4[14]
+--operation mode is normal
+
+B1_buffer4[14]_lut_out = B1_in_reg4[14];
+B1_buffer4[14] = DFFEA(B1_buffer4[14]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[13] is i2sx4_aes:inst|in_reg4[13]
+--operation mode is normal
+
+B1_in_reg4[13]_lut_out = B1_in_reg4[12];
+B1_in_reg4[13] = DFFEA(B1_in_reg4[13]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[12] is i2sx4_aes:inst|out_reg1[12]
+--operation mode is normal
+
+B1_out_reg1[12]_lut_out = B1_out_reg1[13] & (B1_buffer1[16] # B1L214) # !B1_out_reg1[13] & B1_buffer1[16] & !B1L214;
+B1_out_reg1[12] = DFFEA(B1_out_reg1[12]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[15] is i2sx4_aes:inst|buffer1[15]
+--operation mode is normal
+
+B1_buffer1[15]_lut_out = B1_in_reg1[15];
+B1_buffer1[15] = DFFEA(B1_buffer1[15]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[14] is i2sx4_aes:inst|in_reg1[14]
+--operation mode is normal
+
+B1_in_reg1[14]_lut_out = B1_in_reg1[13];
+B1_in_reg1[14] = DFFEA(B1_in_reg1[14]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[12] is i2sx4_aes:inst|out_reg2[12]
+--operation mode is normal
+
+B1_out_reg2[12]_lut_out = B1_out_reg2[13] & (B1_buffer2[16] # B1L214) # !B1_out_reg2[13] & B1_buffer2[16] & !B1L214;
+B1_out_reg2[12] = DFFEA(B1_out_reg2[12]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[15] is i2sx4_aes:inst|buffer2[15]
+--operation mode is normal
+
+B1_buffer2[15]_lut_out = B1_in_reg2[15];
+B1_buffer2[15] = DFFEA(B1_buffer2[15]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[14] is i2sx4_aes:inst|in_reg2[14]
+--operation mode is normal
+
+B1_in_reg2[14]_lut_out = B1_in_reg2[13];
+B1_in_reg2[14] = DFFEA(B1_in_reg2[14]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[12] is i2sx4_aes:inst|out_reg3[12]
+--operation mode is normal
+
+B1_out_reg3[12]_lut_out = B1_out_reg3[13] & (B1_buffer3[16] # B1L214) # !B1_out_reg3[13] & B1_buffer3[16] & !B1L214;
+B1_out_reg3[12] = DFFEA(B1_out_reg3[12]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[15] is i2sx4_aes:inst|buffer3[15]
+--operation mode is normal
+
+B1_buffer3[15]_lut_out = B1_in_reg3[15];
+B1_buffer3[15] = DFFEA(B1_buffer3[15]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[14] is i2sx4_aes:inst|in_reg3[14]
+--operation mode is normal
+
+B1_in_reg3[14]_lut_out = B1_in_reg3[13];
+B1_in_reg3[14] = DFFEA(B1_in_reg3[14]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[12] is i2sx4_aes:inst|out_reg4[12]
+--operation mode is normal
+
+B1_out_reg4[12]_lut_out = B1_out_reg4[13] & (B1_buffer4[16] # B1L214) # !B1_out_reg4[13] & B1_buffer4[16] & !B1L214;
+B1_out_reg4[12] = DFFEA(B1_out_reg4[12]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[15] is i2sx4_aes:inst|buffer4[15]
+--operation mode is normal
+
+B1_buffer4[15]_lut_out = B1_in_reg4[15];
+B1_buffer4[15] = DFFEA(B1_buffer4[15]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[14] is i2sx4_aes:inst|in_reg4[14]
+--operation mode is normal
+
+B1_in_reg4[14]_lut_out = B1_in_reg4[13];
+B1_in_reg4[14] = DFFEA(B1_in_reg4[14]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[13] is i2sx4_aes:inst|out_reg1[13]
+--operation mode is normal
+
+B1_out_reg1[13]_lut_out = B1_out_reg1[14] & (B1_buffer1[17] # B1L214) # !B1_out_reg1[14] & B1_buffer1[17] & !B1L214;
+B1_out_reg1[13] = DFFEA(B1_out_reg1[13]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[16] is i2sx4_aes:inst|buffer1[16]
+--operation mode is normal
+
+B1_buffer1[16]_lut_out = B1_in_reg1[16];
+B1_buffer1[16] = DFFEA(B1_buffer1[16]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[15] is i2sx4_aes:inst|in_reg1[15]
+--operation mode is normal
+
+B1_in_reg1[15]_lut_out = B1_in_reg1[14];
+B1_in_reg1[15] = DFFEA(B1_in_reg1[15]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[13] is i2sx4_aes:inst|out_reg2[13]
+--operation mode is normal
+
+B1_out_reg2[13]_lut_out = B1_out_reg2[14] & (B1_buffer2[17] # B1L214) # !B1_out_reg2[14] & B1_buffer2[17] & !B1L214;
+B1_out_reg2[13] = DFFEA(B1_out_reg2[13]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[16] is i2sx4_aes:inst|buffer2[16]
+--operation mode is normal
+
+B1_buffer2[16]_lut_out = B1_in_reg2[16];
+B1_buffer2[16] = DFFEA(B1_buffer2[16]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[15] is i2sx4_aes:inst|in_reg2[15]
+--operation mode is normal
+
+B1_in_reg2[15]_lut_out = B1_in_reg2[14];
+B1_in_reg2[15] = DFFEA(B1_in_reg2[15]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[13] is i2sx4_aes:inst|out_reg3[13]
+--operation mode is normal
+
+B1_out_reg3[13]_lut_out = B1_out_reg3[14] & (B1_buffer3[17] # B1L214) # !B1_out_reg3[14] & B1_buffer3[17] & !B1L214;
+B1_out_reg3[13] = DFFEA(B1_out_reg3[13]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[16] is i2sx4_aes:inst|buffer3[16]
+--operation mode is normal
+
+B1_buffer3[16]_lut_out = B1_in_reg3[16];
+B1_buffer3[16] = DFFEA(B1_buffer3[16]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[15] is i2sx4_aes:inst|in_reg3[15]
+--operation mode is normal
+
+B1_in_reg3[15]_lut_out = B1_in_reg3[14];
+B1_in_reg3[15] = DFFEA(B1_in_reg3[15]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[13] is i2sx4_aes:inst|out_reg4[13]
+--operation mode is normal
+
+B1_out_reg4[13]_lut_out = B1_out_reg4[14] & (B1_buffer4[17] # B1L214) # !B1_out_reg4[14] & B1_buffer4[17] & !B1L214;
+B1_out_reg4[13] = DFFEA(B1_out_reg4[13]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[16] is i2sx4_aes:inst|buffer4[16]
+--operation mode is normal
+
+B1_buffer4[16]_lut_out = B1_in_reg4[16];
+B1_buffer4[16] = DFFEA(B1_buffer4[16]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[15] is i2sx4_aes:inst|in_reg4[15]
+--operation mode is normal
+
+B1_in_reg4[15]_lut_out = B1_in_reg4[14];
+B1_in_reg4[15] = DFFEA(B1_in_reg4[15]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[14] is i2sx4_aes:inst|out_reg1[14]
+--operation mode is normal
+
+B1_out_reg1[14]_lut_out = B1_out_reg1[15] & (B1_buffer1[18] # B1L214) # !B1_out_reg1[15] & B1_buffer1[18] & !B1L214;
+B1_out_reg1[14] = DFFEA(B1_out_reg1[14]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[17] is i2sx4_aes:inst|buffer1[17]
+--operation mode is normal
+
+B1_buffer1[17]_lut_out = B1_in_reg1[17];
+B1_buffer1[17] = DFFEA(B1_buffer1[17]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[16] is i2sx4_aes:inst|in_reg1[16]
+--operation mode is normal
+
+B1_in_reg1[16]_lut_out = B1_in_reg1[15];
+B1_in_reg1[16] = DFFEA(B1_in_reg1[16]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[14] is i2sx4_aes:inst|out_reg2[14]
+--operation mode is normal
+
+B1_out_reg2[14]_lut_out = B1_out_reg2[15] & (B1_buffer2[18] # B1L214) # !B1_out_reg2[15] & B1_buffer2[18] & !B1L214;
+B1_out_reg2[14] = DFFEA(B1_out_reg2[14]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[17] is i2sx4_aes:inst|buffer2[17]
+--operation mode is normal
+
+B1_buffer2[17]_lut_out = B1_in_reg2[17];
+B1_buffer2[17] = DFFEA(B1_buffer2[17]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[16] is i2sx4_aes:inst|in_reg2[16]
+--operation mode is normal
+
+B1_in_reg2[16]_lut_out = B1_in_reg2[15];
+B1_in_reg2[16] = DFFEA(B1_in_reg2[16]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[14] is i2sx4_aes:inst|out_reg3[14]
+--operation mode is normal
+
+B1_out_reg3[14]_lut_out = B1_out_reg3[15] & (B1_buffer3[18] # B1L214) # !B1_out_reg3[15] & B1_buffer3[18] & !B1L214;
+B1_out_reg3[14] = DFFEA(B1_out_reg3[14]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[17] is i2sx4_aes:inst|buffer3[17]
+--operation mode is normal
+
+B1_buffer3[17]_lut_out = B1_in_reg3[17];
+B1_buffer3[17] = DFFEA(B1_buffer3[17]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[16] is i2sx4_aes:inst|in_reg3[16]
+--operation mode is normal
+
+B1_in_reg3[16]_lut_out = B1_in_reg3[15];
+B1_in_reg3[16] = DFFEA(B1_in_reg3[16]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[14] is i2sx4_aes:inst|out_reg4[14]
+--operation mode is normal
+
+B1_out_reg4[14]_lut_out = B1_out_reg4[15] & (B1_buffer4[18] # B1L214) # !B1_out_reg4[15] & B1_buffer4[18] & !B1L214;
+B1_out_reg4[14] = DFFEA(B1_out_reg4[14]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[17] is i2sx4_aes:inst|buffer4[17]
+--operation mode is normal
+
+B1_buffer4[17]_lut_out = B1_in_reg4[17];
+B1_buffer4[17] = DFFEA(B1_buffer4[17]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[16] is i2sx4_aes:inst|in_reg4[16]
+--operation mode is normal
+
+B1_in_reg4[16]_lut_out = B1_in_reg4[15];
+B1_in_reg4[16] = DFFEA(B1_in_reg4[16]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[15] is i2sx4_aes:inst|out_reg1[15]
+--operation mode is normal
+
+B1_out_reg1[15]_lut_out = B1_out_reg1[16] & (B1_buffer1[19] # B1L214) # !B1_out_reg1[16] & B1_buffer1[19] & !B1L214;
+B1_out_reg1[15] = DFFEA(B1_out_reg1[15]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[18] is i2sx4_aes:inst|buffer1[18]
+--operation mode is normal
+
+B1_buffer1[18]_lut_out = B1_in_reg1[18];
+B1_buffer1[18] = DFFEA(B1_buffer1[18]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[17] is i2sx4_aes:inst|in_reg1[17]
+--operation mode is normal
+
+B1_in_reg1[17]_lut_out = B1_in_reg1[16];
+B1_in_reg1[17] = DFFEA(B1_in_reg1[17]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[15] is i2sx4_aes:inst|out_reg2[15]
+--operation mode is normal
+
+B1_out_reg2[15]_lut_out = B1_out_reg2[16] & (B1_buffer2[19] # B1L214) # !B1_out_reg2[16] & B1_buffer2[19] & !B1L214;
+B1_out_reg2[15] = DFFEA(B1_out_reg2[15]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[18] is i2sx4_aes:inst|buffer2[18]
+--operation mode is normal
+
+B1_buffer2[18]_lut_out = B1_in_reg2[18];
+B1_buffer2[18] = DFFEA(B1_buffer2[18]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[17] is i2sx4_aes:inst|in_reg2[17]
+--operation mode is normal
+
+B1_in_reg2[17]_lut_out = B1_in_reg2[16];
+B1_in_reg2[17] = DFFEA(B1_in_reg2[17]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[15] is i2sx4_aes:inst|out_reg3[15]
+--operation mode is normal
+
+B1_out_reg3[15]_lut_out = B1_out_reg3[16] & (B1_buffer3[19] # B1L214) # !B1_out_reg3[16] & B1_buffer3[19] & !B1L214;
+B1_out_reg3[15] = DFFEA(B1_out_reg3[15]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[18] is i2sx4_aes:inst|buffer3[18]
+--operation mode is normal
+
+B1_buffer3[18]_lut_out = B1_in_reg3[18];
+B1_buffer3[18] = DFFEA(B1_buffer3[18]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[17] is i2sx4_aes:inst|in_reg3[17]
+--operation mode is normal
+
+B1_in_reg3[17]_lut_out = B1_in_reg3[16];
+B1_in_reg3[17] = DFFEA(B1_in_reg3[17]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[15] is i2sx4_aes:inst|out_reg4[15]
+--operation mode is normal
+
+B1_out_reg4[15]_lut_out = B1_out_reg4[16] & (B1_buffer4[19] # B1L214) # !B1_out_reg4[16] & B1_buffer4[19] & !B1L214;
+B1_out_reg4[15] = DFFEA(B1_out_reg4[15]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[18] is i2sx4_aes:inst|buffer4[18]
+--operation mode is normal
+
+B1_buffer4[18]_lut_out = B1_in_reg4[18];
+B1_buffer4[18] = DFFEA(B1_buffer4[18]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[17] is i2sx4_aes:inst|in_reg4[17]
+--operation mode is normal
+
+B1_in_reg4[17]_lut_out = B1_in_reg4[16];
+B1_in_reg4[17] = DFFEA(B1_in_reg4[17]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[16] is i2sx4_aes:inst|out_reg1[16]
+--operation mode is normal
+
+B1_out_reg1[16]_lut_out = B1_out_reg1[17] & (B1_buffer1[20] # B1L214) # !B1_out_reg1[17] & B1_buffer1[20] & !B1L214;
+B1_out_reg1[16] = DFFEA(B1_out_reg1[16]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[19] is i2sx4_aes:inst|buffer1[19]
+--operation mode is normal
+
+B1_buffer1[19]_lut_out = B1_in_reg1[19];
+B1_buffer1[19] = DFFEA(B1_buffer1[19]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[18] is i2sx4_aes:inst|in_reg1[18]
+--operation mode is normal
+
+B1_in_reg1[18]_lut_out = B1_in_reg1[17];
+B1_in_reg1[18] = DFFEA(B1_in_reg1[18]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[16] is i2sx4_aes:inst|out_reg2[16]
+--operation mode is normal
+
+B1_out_reg2[16]_lut_out = B1_out_reg2[17] & (B1_buffer2[20] # B1L214) # !B1_out_reg2[17] & B1_buffer2[20] & !B1L214;
+B1_out_reg2[16] = DFFEA(B1_out_reg2[16]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[19] is i2sx4_aes:inst|buffer2[19]
+--operation mode is normal
+
+B1_buffer2[19]_lut_out = B1_in_reg2[19];
+B1_buffer2[19] = DFFEA(B1_buffer2[19]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[18] is i2sx4_aes:inst|in_reg2[18]
+--operation mode is normal
+
+B1_in_reg2[18]_lut_out = B1_in_reg2[17];
+B1_in_reg2[18] = DFFEA(B1_in_reg2[18]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[16] is i2sx4_aes:inst|out_reg3[16]
+--operation mode is normal
+
+B1_out_reg3[16]_lut_out = B1_out_reg3[17] & (B1_buffer3[20] # B1L214) # !B1_out_reg3[17] & B1_buffer3[20] & !B1L214;
+B1_out_reg3[16] = DFFEA(B1_out_reg3[16]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[19] is i2sx4_aes:inst|buffer3[19]
+--operation mode is normal
+
+B1_buffer3[19]_lut_out = B1_in_reg3[19];
+B1_buffer3[19] = DFFEA(B1_buffer3[19]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[18] is i2sx4_aes:inst|in_reg3[18]
+--operation mode is normal
+
+B1_in_reg3[18]_lut_out = B1_in_reg3[17];
+B1_in_reg3[18] = DFFEA(B1_in_reg3[18]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[16] is i2sx4_aes:inst|out_reg4[16]
+--operation mode is normal
+
+B1_out_reg4[16]_lut_out = B1_out_reg4[17] & (B1_buffer4[20] # B1L214) # !B1_out_reg4[17] & B1_buffer4[20] & !B1L214;
+B1_out_reg4[16] = DFFEA(B1_out_reg4[16]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[19] is i2sx4_aes:inst|buffer4[19]
+--operation mode is normal
+
+B1_buffer4[19]_lut_out = B1_in_reg4[19];
+B1_buffer4[19] = DFFEA(B1_buffer4[19]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[18] is i2sx4_aes:inst|in_reg4[18]
+--operation mode is normal
+
+B1_in_reg4[18]_lut_out = B1_in_reg4[17];
+B1_in_reg4[18] = DFFEA(B1_in_reg4[18]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[17] is i2sx4_aes:inst|out_reg1[17]
+--operation mode is normal
+
+B1_out_reg1[17]_lut_out = B1_out_reg1[18] & (B1_buffer1[21] # B1L214) # !B1_out_reg1[18] & B1_buffer1[21] & !B1L214;
+B1_out_reg1[17] = DFFEA(B1_out_reg1[17]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[20] is i2sx4_aes:inst|buffer1[20]
+--operation mode is normal
+
+B1_buffer1[20]_lut_out = B1_in_reg1[20];
+B1_buffer1[20] = DFFEA(B1_buffer1[20]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[19] is i2sx4_aes:inst|in_reg1[19]
+--operation mode is normal
+
+B1_in_reg1[19]_lut_out = B1_in_reg1[18];
+B1_in_reg1[19] = DFFEA(B1_in_reg1[19]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[17] is i2sx4_aes:inst|out_reg2[17]
+--operation mode is normal
+
+B1_out_reg2[17]_lut_out = B1_out_reg2[18] & (B1_buffer2[21] # B1L214) # !B1_out_reg2[18] & B1_buffer2[21] & !B1L214;
+B1_out_reg2[17] = DFFEA(B1_out_reg2[17]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[20] is i2sx4_aes:inst|buffer2[20]
+--operation mode is normal
+
+B1_buffer2[20]_lut_out = B1_in_reg2[20];
+B1_buffer2[20] = DFFEA(B1_buffer2[20]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[19] is i2sx4_aes:inst|in_reg2[19]
+--operation mode is normal
+
+B1_in_reg2[19]_lut_out = B1_in_reg2[18];
+B1_in_reg2[19] = DFFEA(B1_in_reg2[19]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[17] is i2sx4_aes:inst|out_reg3[17]
+--operation mode is normal
+
+B1_out_reg3[17]_lut_out = B1_out_reg3[18] & (B1_buffer3[21] # B1L214) # !B1_out_reg3[18] & B1_buffer3[21] & !B1L214;
+B1_out_reg3[17] = DFFEA(B1_out_reg3[17]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[20] is i2sx4_aes:inst|buffer3[20]
+--operation mode is normal
+
+B1_buffer3[20]_lut_out = B1_in_reg3[20];
+B1_buffer3[20] = DFFEA(B1_buffer3[20]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[19] is i2sx4_aes:inst|in_reg3[19]
+--operation mode is normal
+
+B1_in_reg3[19]_lut_out = B1_in_reg3[18];
+B1_in_reg3[19] = DFFEA(B1_in_reg3[19]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[17] is i2sx4_aes:inst|out_reg4[17]
+--operation mode is normal
+
+B1_out_reg4[17]_lut_out = B1_out_reg4[18] & (B1_buffer4[21] # B1L214) # !B1_out_reg4[18] & B1_buffer4[21] & !B1L214;
+B1_out_reg4[17] = DFFEA(B1_out_reg4[17]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[20] is i2sx4_aes:inst|buffer4[20]
+--operation mode is normal
+
+B1_buffer4[20]_lut_out = B1_in_reg4[20];
+B1_buffer4[20] = DFFEA(B1_buffer4[20]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[19] is i2sx4_aes:inst|in_reg4[19]
+--operation mode is normal
+
+B1_in_reg4[19]_lut_out = B1_in_reg4[18];
+B1_in_reg4[19] = DFFEA(B1_in_reg4[19]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[18] is i2sx4_aes:inst|out_reg1[18]
+--operation mode is normal
+
+B1_out_reg1[18]_lut_out = B1_out_reg1[19] & (B1_buffer1[22] # B1L214) # !B1_out_reg1[19] & B1_buffer1[22] & !B1L214;
+B1_out_reg1[18] = DFFEA(B1_out_reg1[18]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[21] is i2sx4_aes:inst|buffer1[21]
+--operation mode is normal
+
+B1_buffer1[21]_lut_out = B1_in_reg1[21];
+B1_buffer1[21] = DFFEA(B1_buffer1[21]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[20] is i2sx4_aes:inst|in_reg1[20]
+--operation mode is normal
+
+B1_in_reg1[20]_lut_out = B1_in_reg1[19];
+B1_in_reg1[20] = DFFEA(B1_in_reg1[20]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[18] is i2sx4_aes:inst|out_reg2[18]
+--operation mode is normal
+
+B1_out_reg2[18]_lut_out = B1_out_reg2[19] & (B1_buffer2[22] # B1L214) # !B1_out_reg2[19] & B1_buffer2[22] & !B1L214;
+B1_out_reg2[18] = DFFEA(B1_out_reg2[18]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[21] is i2sx4_aes:inst|buffer2[21]
+--operation mode is normal
+
+B1_buffer2[21]_lut_out = B1_in_reg2[21];
+B1_buffer2[21] = DFFEA(B1_buffer2[21]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[20] is i2sx4_aes:inst|in_reg2[20]
+--operation mode is normal
+
+B1_in_reg2[20]_lut_out = B1_in_reg2[19];
+B1_in_reg2[20] = DFFEA(B1_in_reg2[20]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[18] is i2sx4_aes:inst|out_reg3[18]
+--operation mode is normal
+
+B1_out_reg3[18]_lut_out = B1_out_reg3[19] & (B1_buffer3[22] # B1L214) # !B1_out_reg3[19] & B1_buffer3[22] & !B1L214;
+B1_out_reg3[18] = DFFEA(B1_out_reg3[18]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[21] is i2sx4_aes:inst|buffer3[21]
+--operation mode is normal
+
+B1_buffer3[21]_lut_out = B1_in_reg3[21];
+B1_buffer3[21] = DFFEA(B1_buffer3[21]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[20] is i2sx4_aes:inst|in_reg3[20]
+--operation mode is normal
+
+B1_in_reg3[20]_lut_out = B1_in_reg3[19];
+B1_in_reg3[20] = DFFEA(B1_in_reg3[20]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[18] is i2sx4_aes:inst|out_reg4[18]
+--operation mode is normal
+
+B1_out_reg4[18]_lut_out = B1_out_reg4[19] & (B1_buffer4[22] # B1L214) # !B1_out_reg4[19] & B1_buffer4[22] & !B1L214;
+B1_out_reg4[18] = DFFEA(B1_out_reg4[18]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[21] is i2sx4_aes:inst|buffer4[21]
+--operation mode is normal
+
+B1_buffer4[21]_lut_out = B1_in_reg4[21];
+B1_buffer4[21] = DFFEA(B1_buffer4[21]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[20] is i2sx4_aes:inst|in_reg4[20]
+--operation mode is normal
+
+B1_in_reg4[20]_lut_out = B1_in_reg4[19];
+B1_in_reg4[20] = DFFEA(B1_in_reg4[20]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[19] is i2sx4_aes:inst|out_reg1[19]
+--operation mode is normal
+
+B1_out_reg1[19]_lut_out = B1_out_reg1[20] & (B1_buffer1[23] # B1L214) # !B1_out_reg1[20] & B1_buffer1[23] & !B1L214;
+B1_out_reg1[19] = DFFEA(B1_out_reg1[19]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[22] is i2sx4_aes:inst|buffer1[22]
+--operation mode is normal
+
+B1_buffer1[22]_lut_out = B1_in_reg1[22];
+B1_buffer1[22] = DFFEA(B1_buffer1[22]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[21] is i2sx4_aes:inst|in_reg1[21]
+--operation mode is normal
+
+B1_in_reg1[21]_lut_out = B1_in_reg1[20];
+B1_in_reg1[21] = DFFEA(B1_in_reg1[21]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[19] is i2sx4_aes:inst|out_reg2[19]
+--operation mode is normal
+
+B1_out_reg2[19]_lut_out = B1_out_reg2[20] & (B1_buffer2[23] # B1L214) # !B1_out_reg2[20] & B1_buffer2[23] & !B1L214;
+B1_out_reg2[19] = DFFEA(B1_out_reg2[19]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[22] is i2sx4_aes:inst|buffer2[22]
+--operation mode is normal
+
+B1_buffer2[22]_lut_out = B1_in_reg2[22];
+B1_buffer2[22] = DFFEA(B1_buffer2[22]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[21] is i2sx4_aes:inst|in_reg2[21]
+--operation mode is normal
+
+B1_in_reg2[21]_lut_out = B1_in_reg2[20];
+B1_in_reg2[21] = DFFEA(B1_in_reg2[21]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[19] is i2sx4_aes:inst|out_reg3[19]
+--operation mode is normal
+
+B1_out_reg3[19]_lut_out = B1_out_reg3[20] & (B1_buffer3[23] # B1L214) # !B1_out_reg3[20] & B1_buffer3[23] & !B1L214;
+B1_out_reg3[19] = DFFEA(B1_out_reg3[19]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[22] is i2sx4_aes:inst|buffer3[22]
+--operation mode is normal
+
+B1_buffer3[22]_lut_out = B1_in_reg3[22];
+B1_buffer3[22] = DFFEA(B1_buffer3[22]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[21] is i2sx4_aes:inst|in_reg3[21]
+--operation mode is normal
+
+B1_in_reg3[21]_lut_out = B1_in_reg3[20];
+B1_in_reg3[21] = DFFEA(B1_in_reg3[21]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[19] is i2sx4_aes:inst|out_reg4[19]
+--operation mode is normal
+
+B1_out_reg4[19]_lut_out = B1_out_reg4[20] & (B1_buffer4[23] # B1L214) # !B1_out_reg4[20] & B1_buffer4[23] & !B1L214;
+B1_out_reg4[19] = DFFEA(B1_out_reg4[19]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[22] is i2sx4_aes:inst|buffer4[22]
+--operation mode is normal
+
+B1_buffer4[22]_lut_out = B1_in_reg4[22];
+B1_buffer4[22] = DFFEA(B1_buffer4[22]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[21] is i2sx4_aes:inst|in_reg4[21]
+--operation mode is normal
+
+B1_in_reg4[21]_lut_out = B1_in_reg4[20];
+B1_in_reg4[21] = DFFEA(B1_in_reg4[21]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[20] is i2sx4_aes:inst|out_reg1[20]
+--operation mode is normal
+
+B1_out_reg1[20]_lut_out = B1_out_reg1[21] & (B1_buffer1[24] # B1L214) # !B1_out_reg1[21] & B1_buffer1[24] & !B1L214;
+B1_out_reg1[20] = DFFEA(B1_out_reg1[20]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[23] is i2sx4_aes:inst|buffer1[23]
+--operation mode is normal
+
+B1_buffer1[23]_lut_out = B1_in_reg1[23];
+B1_buffer1[23] = DFFEA(B1_buffer1[23]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[22] is i2sx4_aes:inst|in_reg1[22]
+--operation mode is normal
+
+B1_in_reg1[22]_lut_out = B1_in_reg1[21];
+B1_in_reg1[22] = DFFEA(B1_in_reg1[22]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[20] is i2sx4_aes:inst|out_reg2[20]
+--operation mode is normal
+
+B1_out_reg2[20]_lut_out = B1_out_reg2[21] & (B1_buffer2[24] # B1L214) # !B1_out_reg2[21] & B1_buffer2[24] & !B1L214;
+B1_out_reg2[20] = DFFEA(B1_out_reg2[20]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[23] is i2sx4_aes:inst|buffer2[23]
+--operation mode is normal
+
+B1_buffer2[23]_lut_out = B1_in_reg2[23];
+B1_buffer2[23] = DFFEA(B1_buffer2[23]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[22] is i2sx4_aes:inst|in_reg2[22]
+--operation mode is normal
+
+B1_in_reg2[22]_lut_out = B1_in_reg2[21];
+B1_in_reg2[22] = DFFEA(B1_in_reg2[22]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[20] is i2sx4_aes:inst|out_reg3[20]
+--operation mode is normal
+
+B1_out_reg3[20]_lut_out = B1_out_reg3[21] & (B1_buffer3[24] # B1L214) # !B1_out_reg3[21] & B1_buffer3[24] & !B1L214;
+B1_out_reg3[20] = DFFEA(B1_out_reg3[20]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[23] is i2sx4_aes:inst|buffer3[23]
+--operation mode is normal
+
+B1_buffer3[23]_lut_out = B1_in_reg3[23];
+B1_buffer3[23] = DFFEA(B1_buffer3[23]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[22] is i2sx4_aes:inst|in_reg3[22]
+--operation mode is normal
+
+B1_in_reg3[22]_lut_out = B1_in_reg3[21];
+B1_in_reg3[22] = DFFEA(B1_in_reg3[22]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[20] is i2sx4_aes:inst|out_reg4[20]
+--operation mode is normal
+
+B1_out_reg4[20]_lut_out = B1_out_reg4[21] & (B1_buffer4[24] # B1L214) # !B1_out_reg4[21] & B1_buffer4[24] & !B1L214;
+B1_out_reg4[20] = DFFEA(B1_out_reg4[20]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[23] is i2sx4_aes:inst|buffer4[23]
+--operation mode is normal
+
+B1_buffer4[23]_lut_out = B1_in_reg4[23];
+B1_buffer4[23] = DFFEA(B1_buffer4[23]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[22] is i2sx4_aes:inst|in_reg4[22]
+--operation mode is normal
+
+B1_in_reg4[22]_lut_out = B1_in_reg4[21];
+B1_in_reg4[22] = DFFEA(B1_in_reg4[22]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[21] is i2sx4_aes:inst|out_reg1[21]
+--operation mode is normal
+
+B1_out_reg1[21]_lut_out = B1_out_reg1[22] & (B1_buffer1[25] # B1L214) # !B1_out_reg1[22] & B1_buffer1[25] & !B1L214;
+B1_out_reg1[21] = DFFEA(B1_out_reg1[21]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[24] is i2sx4_aes:inst|buffer1[24]
+--operation mode is normal
+
+B1_buffer1[24]_lut_out = B1_in_reg1[24];
+B1_buffer1[24] = DFFEA(B1_buffer1[24]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[23] is i2sx4_aes:inst|in_reg1[23]
+--operation mode is normal
+
+B1_in_reg1[23]_lut_out = B1_in_reg1[22];
+B1_in_reg1[23] = DFFEA(B1_in_reg1[23]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[21] is i2sx4_aes:inst|out_reg2[21]
+--operation mode is normal
+
+B1_out_reg2[21]_lut_out = B1_out_reg2[22] & (B1_buffer2[25] # B1L214) # !B1_out_reg2[22] & B1_buffer2[25] & !B1L214;
+B1_out_reg2[21] = DFFEA(B1_out_reg2[21]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[24] is i2sx4_aes:inst|buffer2[24]
+--operation mode is normal
+
+B1_buffer2[24]_lut_out = B1_in_reg2[24];
+B1_buffer2[24] = DFFEA(B1_buffer2[24]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[23] is i2sx4_aes:inst|in_reg2[23]
+--operation mode is normal
+
+B1_in_reg2[23]_lut_out = B1_in_reg2[22];
+B1_in_reg2[23] = DFFEA(B1_in_reg2[23]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[21] is i2sx4_aes:inst|out_reg3[21]
+--operation mode is normal
+
+B1_out_reg3[21]_lut_out = B1_out_reg3[22] & (B1_buffer3[25] # B1L214) # !B1_out_reg3[22] & B1_buffer3[25] & !B1L214;
+B1_out_reg3[21] = DFFEA(B1_out_reg3[21]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[24] is i2sx4_aes:inst|buffer3[24]
+--operation mode is normal
+
+B1_buffer3[24]_lut_out = B1_in_reg3[24];
+B1_buffer3[24] = DFFEA(B1_buffer3[24]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[23] is i2sx4_aes:inst|in_reg3[23]
+--operation mode is normal
+
+B1_in_reg3[23]_lut_out = B1_in_reg3[22];
+B1_in_reg3[23] = DFFEA(B1_in_reg3[23]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[21] is i2sx4_aes:inst|out_reg4[21]
+--operation mode is normal
+
+B1_out_reg4[21]_lut_out = B1_out_reg4[22] & (B1_buffer4[25] # B1L214) # !B1_out_reg4[22] & B1_buffer4[25] & !B1L214;
+B1_out_reg4[21] = DFFEA(B1_out_reg4[21]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[24] is i2sx4_aes:inst|buffer4[24]
+--operation mode is normal
+
+B1_buffer4[24]_lut_out = B1_in_reg4[24];
+B1_buffer4[24] = DFFEA(B1_buffer4[24]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[23] is i2sx4_aes:inst|in_reg4[23]
+--operation mode is normal
+
+B1_in_reg4[23]_lut_out = B1_in_reg4[22];
+B1_in_reg4[23] = DFFEA(B1_in_reg4[23]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[22] is i2sx4_aes:inst|out_reg1[22]
+--operation mode is normal
+
+B1_out_reg1[22]_lut_out = B1_out_reg1[23] & (B1_buffer1[26] # B1L214) # !B1_out_reg1[23] & B1_buffer1[26] & !B1L214;
+B1_out_reg1[22] = DFFEA(B1_out_reg1[22]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[25] is i2sx4_aes:inst|buffer1[25]
+--operation mode is normal
+
+B1_buffer1[25]_lut_out = B1_in_reg1[25];
+B1_buffer1[25] = DFFEA(B1_buffer1[25]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[24] is i2sx4_aes:inst|in_reg1[24]
+--operation mode is normal
+
+B1_in_reg1[24]_lut_out = B1_in_reg1[23];
+B1_in_reg1[24] = DFFEA(B1_in_reg1[24]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[22] is i2sx4_aes:inst|out_reg2[22]
+--operation mode is normal
+
+B1_out_reg2[22]_lut_out = B1_out_reg2[23] & (B1_buffer2[26] # B1L214) # !B1_out_reg2[23] & B1_buffer2[26] & !B1L214;
+B1_out_reg2[22] = DFFEA(B1_out_reg2[22]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[25] is i2sx4_aes:inst|buffer2[25]
+--operation mode is normal
+
+B1_buffer2[25]_lut_out = B1_in_reg2[25];
+B1_buffer2[25] = DFFEA(B1_buffer2[25]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[24] is i2sx4_aes:inst|in_reg2[24]
+--operation mode is normal
+
+B1_in_reg2[24]_lut_out = B1_in_reg2[23];
+B1_in_reg2[24] = DFFEA(B1_in_reg2[24]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[22] is i2sx4_aes:inst|out_reg3[22]
+--operation mode is normal
+
+B1_out_reg3[22]_lut_out = B1_out_reg3[23] & (B1_buffer3[26] # B1L214) # !B1_out_reg3[23] & B1_buffer3[26] & !B1L214;
+B1_out_reg3[22] = DFFEA(B1_out_reg3[22]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[25] is i2sx4_aes:inst|buffer3[25]
+--operation mode is normal
+
+B1_buffer3[25]_lut_out = B1_in_reg3[25];
+B1_buffer3[25] = DFFEA(B1_buffer3[25]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[24] is i2sx4_aes:inst|in_reg3[24]
+--operation mode is normal
+
+B1_in_reg3[24]_lut_out = B1_in_reg3[23];
+B1_in_reg3[24] = DFFEA(B1_in_reg3[24]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[22] is i2sx4_aes:inst|out_reg4[22]
+--operation mode is normal
+
+B1_out_reg4[22]_lut_out = B1_out_reg4[23] & (B1_buffer4[26] # B1L214) # !B1_out_reg4[23] & B1_buffer4[26] & !B1L214;
+B1_out_reg4[22] = DFFEA(B1_out_reg4[22]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[25] is i2sx4_aes:inst|buffer4[25]
+--operation mode is normal
+
+B1_buffer4[25]_lut_out = B1_in_reg4[25];
+B1_buffer4[25] = DFFEA(B1_buffer4[25]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[24] is i2sx4_aes:inst|in_reg4[24]
+--operation mode is normal
+
+B1_in_reg4[24]_lut_out = B1_in_reg4[23];
+B1_in_reg4[24] = DFFEA(B1_in_reg4[24]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[23] is i2sx4_aes:inst|out_reg1[23]
+--operation mode is normal
+
+B1_out_reg1[23]_lut_out = B1_out_reg1[24] & (B1_buffer1[27] # B1L214) # !B1_out_reg1[24] & B1_buffer1[27] & !B1L214;
+B1_out_reg1[23] = DFFEA(B1_out_reg1[23]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[26] is i2sx4_aes:inst|buffer1[26]
+--operation mode is normal
+
+B1_buffer1[26]_lut_out = B1_in_reg1[26];
+B1_buffer1[26] = DFFEA(B1_buffer1[26]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[25] is i2sx4_aes:inst|in_reg1[25]
+--operation mode is normal
+
+B1_in_reg1[25]_lut_out = B1_in_reg1[24];
+B1_in_reg1[25] = DFFEA(B1_in_reg1[25]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[23] is i2sx4_aes:inst|out_reg2[23]
+--operation mode is normal
+
+B1_out_reg2[23]_lut_out = B1_out_reg2[24] & (B1_buffer2[27] # B1L214) # !B1_out_reg2[24] & B1_buffer2[27] & !B1L214;
+B1_out_reg2[23] = DFFEA(B1_out_reg2[23]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[26] is i2sx4_aes:inst|buffer2[26]
+--operation mode is normal
+
+B1_buffer2[26]_lut_out = B1_in_reg2[26];
+B1_buffer2[26] = DFFEA(B1_buffer2[26]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[25] is i2sx4_aes:inst|in_reg2[25]
+--operation mode is normal
+
+B1_in_reg2[25]_lut_out = B1_in_reg2[24];
+B1_in_reg2[25] = DFFEA(B1_in_reg2[25]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[23] is i2sx4_aes:inst|out_reg3[23]
+--operation mode is normal
+
+B1_out_reg3[23]_lut_out = B1_out_reg3[24] & (B1_buffer3[27] # B1L214) # !B1_out_reg3[24] & B1_buffer3[27] & !B1L214;
+B1_out_reg3[23] = DFFEA(B1_out_reg3[23]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[26] is i2sx4_aes:inst|buffer3[26]
+--operation mode is normal
+
+B1_buffer3[26]_lut_out = B1_in_reg3[26];
+B1_buffer3[26] = DFFEA(B1_buffer3[26]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[25] is i2sx4_aes:inst|in_reg3[25]
+--operation mode is normal
+
+B1_in_reg3[25]_lut_out = B1_in_reg3[24];
+B1_in_reg3[25] = DFFEA(B1_in_reg3[25]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[23] is i2sx4_aes:inst|out_reg4[23]
+--operation mode is normal
+
+B1_out_reg4[23]_lut_out = B1_out_reg4[24] & (B1_buffer4[27] # B1L214) # !B1_out_reg4[24] & B1_buffer4[27] & !B1L214;
+B1_out_reg4[23] = DFFEA(B1_out_reg4[23]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[26] is i2sx4_aes:inst|buffer4[26]
+--operation mode is normal
+
+B1_buffer4[26]_lut_out = B1_in_reg4[26];
+B1_buffer4[26] = DFFEA(B1_buffer4[26]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[25] is i2sx4_aes:inst|in_reg4[25]
+--operation mode is normal
+
+B1_in_reg4[25]_lut_out = B1_in_reg4[24];
+B1_in_reg4[25] = DFFEA(B1_in_reg4[25]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[24] is i2sx4_aes:inst|out_reg1[24]
+--operation mode is normal
+
+B1_out_reg1[24]_lut_out = B1_out_reg1[25] & (B1_buffer1[28] # B1L214) # !B1_out_reg1[25] & B1_buffer1[28] & !B1L214;
+B1_out_reg1[24] = DFFEA(B1_out_reg1[24]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[27] is i2sx4_aes:inst|buffer1[27]
+--operation mode is normal
+
+B1_buffer1[27]_lut_out = B1_in_reg1[27];
+B1_buffer1[27] = DFFEA(B1_buffer1[27]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[26] is i2sx4_aes:inst|in_reg1[26]
+--operation mode is normal
+
+B1_in_reg1[26]_lut_out = B1_in_reg1[25];
+B1_in_reg1[26] = DFFEA(B1_in_reg1[26]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[24] is i2sx4_aes:inst|out_reg2[24]
+--operation mode is normal
+
+B1_out_reg2[24]_lut_out = B1_out_reg2[25] & (B1_buffer2[28] # B1L214) # !B1_out_reg2[25] & B1_buffer2[28] & !B1L214;
+B1_out_reg2[24] = DFFEA(B1_out_reg2[24]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[27] is i2sx4_aes:inst|buffer2[27]
+--operation mode is normal
+
+B1_buffer2[27]_lut_out = B1_in_reg2[27];
+B1_buffer2[27] = DFFEA(B1_buffer2[27]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[26] is i2sx4_aes:inst|in_reg2[26]
+--operation mode is normal
+
+B1_in_reg2[26]_lut_out = B1_in_reg2[25];
+B1_in_reg2[26] = DFFEA(B1_in_reg2[26]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[24] is i2sx4_aes:inst|out_reg3[24]
+--operation mode is normal
+
+B1_out_reg3[24]_lut_out = B1_out_reg3[25] & (B1_buffer3[28] # B1L214) # !B1_out_reg3[25] & B1_buffer3[28] & !B1L214;
+B1_out_reg3[24] = DFFEA(B1_out_reg3[24]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[27] is i2sx4_aes:inst|buffer3[27]
+--operation mode is normal
+
+B1_buffer3[27]_lut_out = B1_in_reg3[27];
+B1_buffer3[27] = DFFEA(B1_buffer3[27]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[26] is i2sx4_aes:inst|in_reg3[26]
+--operation mode is normal
+
+B1_in_reg3[26]_lut_out = B1_in_reg3[25];
+B1_in_reg3[26] = DFFEA(B1_in_reg3[26]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[24] is i2sx4_aes:inst|out_reg4[24]
+--operation mode is normal
+
+B1_out_reg4[24]_lut_out = B1_out_reg4[25] & (B1_buffer4[28] # B1L214) # !B1_out_reg4[25] & B1_buffer4[28] & !B1L214;
+B1_out_reg4[24] = DFFEA(B1_out_reg4[24]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[27] is i2sx4_aes:inst|buffer4[27]
+--operation mode is normal
+
+B1_buffer4[27]_lut_out = B1_in_reg4[27];
+B1_buffer4[27] = DFFEA(B1_buffer4[27]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[26] is i2sx4_aes:inst|in_reg4[26]
+--operation mode is normal
+
+B1_in_reg4[26]_lut_out = B1_in_reg4[25];
+B1_in_reg4[26] = DFFEA(B1_in_reg4[26]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[25] is i2sx4_aes:inst|out_reg1[25]
+--operation mode is normal
+
+B1_out_reg1[25]_lut_out = B1_out_reg1[26] & (B1_buffer1[29] # B1L214) # !B1_out_reg1[26] & B1_buffer1[29] & !B1L214;
+B1_out_reg1[25] = DFFEA(B1_out_reg1[25]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[28] is i2sx4_aes:inst|buffer1[28]
+--operation mode is normal
+
+B1_buffer1[28]_lut_out = B1_in_reg1[28];
+B1_buffer1[28] = DFFEA(B1_buffer1[28]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[27] is i2sx4_aes:inst|in_reg1[27]
+--operation mode is normal
+
+B1_in_reg1[27]_lut_out = B1_in_reg1[26];
+B1_in_reg1[27] = DFFEA(B1_in_reg1[27]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[25] is i2sx4_aes:inst|out_reg2[25]
+--operation mode is normal
+
+B1_out_reg2[25]_lut_out = B1_out_reg2[26] & (B1_buffer2[29] # B1L214) # !B1_out_reg2[26] & B1_buffer2[29] & !B1L214;
+B1_out_reg2[25] = DFFEA(B1_out_reg2[25]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[28] is i2sx4_aes:inst|buffer2[28]
+--operation mode is normal
+
+B1_buffer2[28]_lut_out = B1_in_reg2[28];
+B1_buffer2[28] = DFFEA(B1_buffer2[28]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[27] is i2sx4_aes:inst|in_reg2[27]
+--operation mode is normal
+
+B1_in_reg2[27]_lut_out = B1_in_reg2[26];
+B1_in_reg2[27] = DFFEA(B1_in_reg2[27]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[25] is i2sx4_aes:inst|out_reg3[25]
+--operation mode is normal
+
+B1_out_reg3[25]_lut_out = B1_out_reg3[26] & (B1_buffer3[29] # B1L214) # !B1_out_reg3[26] & B1_buffer3[29] & !B1L214;
+B1_out_reg3[25] = DFFEA(B1_out_reg3[25]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[28] is i2sx4_aes:inst|buffer3[28]
+--operation mode is normal
+
+B1_buffer3[28]_lut_out = B1_in_reg3[28];
+B1_buffer3[28] = DFFEA(B1_buffer3[28]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[27] is i2sx4_aes:inst|in_reg3[27]
+--operation mode is normal
+
+B1_in_reg3[27]_lut_out = B1_in_reg3[26];
+B1_in_reg3[27] = DFFEA(B1_in_reg3[27]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[25] is i2sx4_aes:inst|out_reg4[25]
+--operation mode is normal
+
+B1_out_reg4[25]_lut_out = B1_out_reg4[26] & (B1_buffer4[29] # B1L214) # !B1_out_reg4[26] & B1_buffer4[29] & !B1L214;
+B1_out_reg4[25] = DFFEA(B1_out_reg4[25]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[28] is i2sx4_aes:inst|buffer4[28]
+--operation mode is normal
+
+B1_buffer4[28]_lut_out = B1_in_reg4[28];
+B1_buffer4[28] = DFFEA(B1_buffer4[28]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[27] is i2sx4_aes:inst|in_reg4[27]
+--operation mode is normal
+
+B1_in_reg4[27]_lut_out = B1_in_reg4[26];
+B1_in_reg4[27] = DFFEA(B1_in_reg4[27]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[26] is i2sx4_aes:inst|out_reg1[26]
+--operation mode is normal
+
+B1_out_reg1[26]_lut_out = B1_out_reg1[27] & (B1_buffer1[30] # B1L214) # !B1_out_reg1[27] & B1_buffer1[30] & !B1L214;
+B1_out_reg1[26] = DFFEA(B1_out_reg1[26]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[29] is i2sx4_aes:inst|buffer1[29]
+--operation mode is normal
+
+B1_buffer1[29]_lut_out = B1_in_reg1[29];
+B1_buffer1[29] = DFFEA(B1_buffer1[29]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[28] is i2sx4_aes:inst|in_reg1[28]
+--operation mode is normal
+
+B1_in_reg1[28]_lut_out = B1_in_reg1[27];
+B1_in_reg1[28] = DFFEA(B1_in_reg1[28]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[26] is i2sx4_aes:inst|out_reg2[26]
+--operation mode is normal
+
+B1_out_reg2[26]_lut_out = B1_out_reg2[27] & (B1_buffer2[30] # B1L214) # !B1_out_reg2[27] & B1_buffer2[30] & !B1L214;
+B1_out_reg2[26] = DFFEA(B1_out_reg2[26]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[29] is i2sx4_aes:inst|buffer2[29]
+--operation mode is normal
+
+B1_buffer2[29]_lut_out = B1_in_reg2[29];
+B1_buffer2[29] = DFFEA(B1_buffer2[29]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[28] is i2sx4_aes:inst|in_reg2[28]
+--operation mode is normal
+
+B1_in_reg2[28]_lut_out = B1_in_reg2[27];
+B1_in_reg2[28] = DFFEA(B1_in_reg2[28]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[26] is i2sx4_aes:inst|out_reg3[26]
+--operation mode is normal
+
+B1_out_reg3[26]_lut_out = B1_out_reg3[27] & (B1_buffer3[30] # B1L214) # !B1_out_reg3[27] & B1_buffer3[30] & !B1L214;
+B1_out_reg3[26] = DFFEA(B1_out_reg3[26]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[29] is i2sx4_aes:inst|buffer3[29]
+--operation mode is normal
+
+B1_buffer3[29]_lut_out = B1_in_reg3[29];
+B1_buffer3[29] = DFFEA(B1_buffer3[29]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[28] is i2sx4_aes:inst|in_reg3[28]
+--operation mode is normal
+
+B1_in_reg3[28]_lut_out = B1_in_reg3[27];
+B1_in_reg3[28] = DFFEA(B1_in_reg3[28]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[26] is i2sx4_aes:inst|out_reg4[26]
+--operation mode is normal
+
+B1_out_reg4[26]_lut_out = B1_out_reg4[27] & (B1_buffer4[30] # B1L214) # !B1_out_reg4[27] & B1_buffer4[30] & !B1L214;
+B1_out_reg4[26] = DFFEA(B1_out_reg4[26]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[29] is i2sx4_aes:inst|buffer4[29]
+--operation mode is normal
+
+B1_buffer4[29]_lut_out = B1_in_reg4[29];
+B1_buffer4[29] = DFFEA(B1_buffer4[29]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[28] is i2sx4_aes:inst|in_reg4[28]
+--operation mode is normal
+
+B1_in_reg4[28]_lut_out = B1_in_reg4[27];
+B1_in_reg4[28] = DFFEA(B1_in_reg4[28]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[27] is i2sx4_aes:inst|out_reg1[27]
+--operation mode is normal
+
+B1_out_reg1[27]_lut_out = B1_out_reg1[28] & (B1_bit_counter[1] # B1L314 # !B1L456);
+B1_out_reg1[27] = DFFEA(B1_out_reg1[27]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[30] is i2sx4_aes:inst|buffer1[30]
+--operation mode is normal
+
+B1_buffer1[30]_lut_out = B1_in_reg1[30];
+B1_buffer1[30] = DFFEA(B1_buffer1[30]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[29] is i2sx4_aes:inst|in_reg1[29]
+--operation mode is normal
+
+B1_in_reg1[29]_lut_out = B1_in_reg1[28];
+B1_in_reg1[29] = DFFEA(B1_in_reg1[29]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[27] is i2sx4_aes:inst|out_reg2[27]
+--operation mode is normal
+
+B1_out_reg2[27]_lut_out = B1_out_reg2[28];
+B1_out_reg2[27] = DFFEA(B1_out_reg2[27]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_buffer2[30] is i2sx4_aes:inst|buffer2[30]
+--operation mode is normal
+
+B1_buffer2[30]_lut_out = B1_in_reg2[30];
+B1_buffer2[30] = DFFEA(B1_buffer2[30]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[29] is i2sx4_aes:inst|in_reg2[29]
+--operation mode is normal
+
+B1_in_reg2[29]_lut_out = B1_in_reg2[28];
+B1_in_reg2[29] = DFFEA(B1_in_reg2[29]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[27] is i2sx4_aes:inst|out_reg3[27]
+--operation mode is normal
+
+B1_out_reg3[27]_lut_out = B1_out_reg3[28];
+B1_out_reg3[27] = DFFEA(B1_out_reg3[27]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_buffer3[30] is i2sx4_aes:inst|buffer3[30]
+--operation mode is normal
+
+B1_buffer3[30]_lut_out = B1_in_reg3[30];
+B1_buffer3[30] = DFFEA(B1_buffer3[30]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[29] is i2sx4_aes:inst|in_reg3[29]
+--operation mode is normal
+
+B1_in_reg3[29]_lut_out = B1_in_reg3[28];
+B1_in_reg3[29] = DFFEA(B1_in_reg3[29]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[27] is i2sx4_aes:inst|out_reg4[27]
+--operation mode is normal
+
+B1_out_reg4[27]_lut_out = B1_out_reg4[28];
+B1_out_reg4[27] = DFFEA(B1_out_reg4[27]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_buffer4[30] is i2sx4_aes:inst|buffer4[30]
+--operation mode is normal
+
+B1_buffer4[30]_lut_out = B1_in_reg4[30];
+B1_buffer4[30] = DFFEA(B1_buffer4[30]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[29] is i2sx4_aes:inst|in_reg4[29]
+--operation mode is normal
+
+B1_in_reg4[29]_lut_out = B1_in_reg4[28];
+B1_in_reg4[29] = DFFEA(B1_in_reg4[29]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[28] is i2sx4_aes:inst|out_reg1[28]
+--operation mode is normal
+
+B1_out_reg1[28]_lut_out = B1_out_reg1[29] & (B1_bit_counter[1] # B1L314 # !B1L456);
+B1_out_reg1[28] = DFFEA(B1_out_reg1[28]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_in_reg1[30] is i2sx4_aes:inst|in_reg1[30]
+--operation mode is normal
+
+B1_in_reg1[30]_lut_out = B1_in_reg1[29];
+B1_in_reg1[30] = DFFEA(B1_in_reg1[30]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[28] is i2sx4_aes:inst|out_reg2[28]
+--operation mode is normal
+
+B1_out_reg2[28]_lut_out = B1_out_reg2[29];
+B1_out_reg2[28] = DFFEA(B1_out_reg2[28]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_in_reg2[30] is i2sx4_aes:inst|in_reg2[30]
+--operation mode is normal
+
+B1_in_reg2[30]_lut_out = B1_in_reg2[29];
+B1_in_reg2[30] = DFFEA(B1_in_reg2[30]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[28] is i2sx4_aes:inst|out_reg3[28]
+--operation mode is normal
+
+B1_out_reg3[28]_lut_out = B1_out_reg3[29];
+B1_out_reg3[28] = DFFEA(B1_out_reg3[28]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_in_reg3[30] is i2sx4_aes:inst|in_reg3[30]
+--operation mode is normal
+
+B1_in_reg3[30]_lut_out = B1_in_reg3[29];
+B1_in_reg3[30] = DFFEA(B1_in_reg3[30]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[28] is i2sx4_aes:inst|out_reg4[28]
+--operation mode is normal
+
+B1_out_reg4[28]_lut_out = B1_out_reg4[29];
+B1_out_reg4[28] = DFFEA(B1_out_reg4[28]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_in_reg4[30] is i2sx4_aes:inst|in_reg4[30]
+--operation mode is normal
+
+B1_in_reg4[30]_lut_out = B1_in_reg4[29];
+B1_in_reg4[30] = DFFEA(B1_in_reg4[30]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[29] is i2sx4_aes:inst|out_reg1[29]
+--operation mode is normal
+
+B1_out_reg1[29]_lut_out = B1_out_reg1[30] & (B1_bit_counter[1] # B1L314 # !B1L456);
+B1_out_reg1[29] = DFFEA(B1_out_reg1[29]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg2[29] is i2sx4_aes:inst|out_reg2[29]
+--operation mode is normal
+
+B1_out_reg2[29]_lut_out = B1_out_reg2[30];
+B1_out_reg2[29] = DFFEA(B1_out_reg2[29]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[29] is i2sx4_aes:inst|out_reg3[29]
+--operation mode is normal
+
+B1_out_reg3[29]_lut_out = B1_out_reg3[30];
+B1_out_reg3[29] = DFFEA(B1_out_reg3[29]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[29] is i2sx4_aes:inst|out_reg4[29]
+--operation mode is normal
+
+B1_out_reg4[29]_lut_out = B1_out_reg4[30];
+B1_out_reg4[29] = DFFEA(B1_out_reg4[29]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[30] is i2sx4_aes:inst|out_reg1[30]
+--operation mode is normal
+
+B1_out_reg1[30]_lut_out = B1_out_reg1[31];
+B1_out_reg1[30] = DFFEA(B1_out_reg1[30]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[30] is i2sx4_aes:inst|out_reg2[30]
+--operation mode is normal
+
+B1_out_reg2[30]_lut_out = B1_out_reg2[31];
+B1_out_reg2[30] = DFFEA(B1_out_reg2[30]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[30] is i2sx4_aes:inst|out_reg3[30]
+--operation mode is normal
+
+B1_out_reg3[30]_lut_out = B1_out_reg3[31];
+B1_out_reg3[30] = DFFEA(B1_out_reg3[30]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[30] is i2sx4_aes:inst|out_reg4[30]
+--operation mode is normal
+
+B1_out_reg4[30]_lut_out = B1_out_reg4[31];
+B1_out_reg4[30] = DFFEA(B1_out_reg4[30]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[31] is i2sx4_aes:inst|out_reg1[31]
+--operation mode is normal
+
+B1_out_reg1[31]_lut_out = B1_out_reg1[32];
+B1_out_reg1[31] = DFFEA(B1_out_reg1[31]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[31] is i2sx4_aes:inst|out_reg2[31]
+--operation mode is normal
+
+B1_out_reg2[31]_lut_out = B1_out_reg2[32];
+B1_out_reg2[31] = DFFEA(B1_out_reg2[31]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[31] is i2sx4_aes:inst|out_reg3[31]
+--operation mode is normal
+
+B1_out_reg3[31]_lut_out = B1_out_reg3[32];
+B1_out_reg3[31] = DFFEA(B1_out_reg3[31]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[31] is i2sx4_aes:inst|out_reg4[31]
+--operation mode is normal
+
+B1_out_reg4[31]_lut_out = B1_out_reg4[32];
+B1_out_reg4[31] = DFFEA(B1_out_reg4[31]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[32] is i2sx4_aes:inst|out_reg1[32]
+--operation mode is normal
+
+B1_out_reg1[32]_lut_out = B1_out_reg1[33];
+B1_out_reg1[32] = DFFEA(B1_out_reg1[32]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[32] is i2sx4_aes:inst|out_reg2[32]
+--operation mode is normal
+
+B1_out_reg2[32]_lut_out = B1_out_reg2[33];
+B1_out_reg2[32] = DFFEA(B1_out_reg2[32]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[32] is i2sx4_aes:inst|out_reg3[32]
+--operation mode is normal
+
+B1_out_reg3[32]_lut_out = B1_out_reg3[33];
+B1_out_reg3[32] = DFFEA(B1_out_reg3[32]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[32] is i2sx4_aes:inst|out_reg4[32]
+--operation mode is normal
+
+B1_out_reg4[32]_lut_out = B1_out_reg4[33];
+B1_out_reg4[32] = DFFEA(B1_out_reg4[32]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[33] is i2sx4_aes:inst|out_reg1[33]
+--operation mode is normal
+
+B1_out_reg1[33]_lut_out = B1_out_reg1[34];
+B1_out_reg1[33] = DFFEA(B1_out_reg1[33]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[33] is i2sx4_aes:inst|out_reg2[33]
+--operation mode is normal
+
+B1_out_reg2[33]_lut_out = B1_out_reg2[34];
+B1_out_reg2[33] = DFFEA(B1_out_reg2[33]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[33] is i2sx4_aes:inst|out_reg3[33]
+--operation mode is normal
+
+B1_out_reg3[33]_lut_out = B1_out_reg3[34];
+B1_out_reg3[33] = DFFEA(B1_out_reg3[33]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[33] is i2sx4_aes:inst|out_reg4[33]
+--operation mode is normal
+
+B1_out_reg4[33]_lut_out = B1_out_reg4[34];
+B1_out_reg4[33] = DFFEA(B1_out_reg4[33]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[34] is i2sx4_aes:inst|out_reg1[34]
+--operation mode is normal
+
+B1_out_reg1[34]_lut_out = B1_out_reg1[35];
+B1_out_reg1[34] = DFFEA(B1_out_reg1[34]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg2[34] is i2sx4_aes:inst|out_reg2[34]
+--operation mode is normal
+
+B1_out_reg2[34]_lut_out = B1_out_reg2[35];
+B1_out_reg2[34] = DFFEA(B1_out_reg2[34]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg3[34] is i2sx4_aes:inst|out_reg3[34]
+--operation mode is normal
+
+B1_out_reg3[34]_lut_out = B1_out_reg3[35];
+B1_out_reg3[34] = DFFEA(B1_out_reg3[34]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg4[34] is i2sx4_aes:inst|out_reg4[34]
+--operation mode is normal
+
+B1_out_reg4[34]_lut_out = B1_out_reg4[35];
+B1_out_reg4[34] = DFFEA(B1_out_reg4[34]_lut_out, B1_bitx1, VCC, , B1L214, , );
+
+
+--B1_out_reg1[35] is i2sx4_aes:inst|out_reg1[35]
+--operation mode is normal
+
+B1_out_reg1[35]_lut_out = B1_out_reg1[36] & (B1_buffer1[39] # B1L214) # !B1_out_reg1[36] & B1_buffer1[39] & !B1L214;
+B1_out_reg1[35] = DFFEA(B1_out_reg1[35]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg2[35] is i2sx4_aes:inst|out_reg2[35]
+--operation mode is normal
+
+B1_out_reg2[35]_lut_out = B1_out_reg2[36] & (B1_buffer2[39] # B1L214) # !B1_out_reg2[36] & B1_buffer2[39] & !B1L214;
+B1_out_reg2[35] = DFFEA(B1_out_reg2[35]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg3[35] is i2sx4_aes:inst|out_reg3[35]
+--operation mode is normal
+
+B1_out_reg3[35]_lut_out = B1_out_reg3[36] & (B1_buffer3[39] # B1L214) # !B1_out_reg3[36] & B1_buffer3[39] & !B1L214;
+B1_out_reg3[35] = DFFEA(B1_out_reg3[35]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg4[35] is i2sx4_aes:inst|out_reg4[35]
+--operation mode is normal
+
+B1_out_reg4[35]_lut_out = B1_out_reg4[36] & (B1_buffer4[39] # B1L214) # !B1_out_reg4[36] & B1_buffer4[39] & !B1L214;
+B1_out_reg4[35] = DFFEA(B1_out_reg4[35]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_out_reg1[36] is i2sx4_aes:inst|out_reg1[36]
+--operation mode is normal
+
+B1_out_reg1[36]_lut_out = B1_out_reg1[37] & (B1_buffer1[40] # B1L214) # !B1_out_reg1[37] & B1_buffer1[40] & !B1L214;
+B1_out_reg1[36] = DFFEA(B1_out_reg1[36]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[39] is i2sx4_aes:inst|buffer1[39]
+--operation mode is normal
+
+B1_buffer1[39]_lut_out = K1_q_b[0];
+B1_buffer1[39] = DFFEA(B1_buffer1[39]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg2[36] is i2sx4_aes:inst|out_reg2[36]
+--operation mode is normal
+
+B1_out_reg2[36]_lut_out = B1_out_reg2[37] & (B1_buffer2[40] # B1L214) # !B1_out_reg2[37] & B1_buffer2[40] & !B1L214;
+B1_out_reg2[36] = DFFEA(B1_out_reg2[36]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[39] is i2sx4_aes:inst|buffer2[39]
+--operation mode is normal
+
+B1_buffer2[39]_lut_out = K1_q_b[1];
+B1_buffer2[39] = DFFEA(B1_buffer2[39]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg3[36] is i2sx4_aes:inst|out_reg3[36]
+--operation mode is normal
+
+B1_out_reg3[36]_lut_out = B1_out_reg3[37] & (B1_buffer3[40] # B1L214) # !B1_out_reg3[37] & B1_buffer3[40] & !B1L214;
+B1_out_reg3[36] = DFFEA(B1_out_reg3[36]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[39] is i2sx4_aes:inst|buffer3[39]
+--operation mode is normal
+
+B1_buffer3[39]_lut_out = K1_q_b[2];
+B1_buffer3[39] = DFFEA(B1_buffer3[39]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg4[36] is i2sx4_aes:inst|out_reg4[36]
+--operation mode is normal
+
+B1_out_reg4[36]_lut_out = B1_out_reg4[37] & (B1_buffer4[40] # B1L214) # !B1_out_reg4[37] & B1_buffer4[40] & !B1L214;
+B1_out_reg4[36] = DFFEA(B1_out_reg4[36]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[39] is i2sx4_aes:inst|buffer4[39]
+--operation mode is normal
+
+B1_buffer4[39]_lut_out = K1_q_b[3];
+B1_buffer4[39] = DFFEA(B1_buffer4[39]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_out_reg1[37] is i2sx4_aes:inst|out_reg1[37]
+--operation mode is normal
+
+B1_out_reg1[37]_lut_out = B1_out_reg1[38] & (B1_buffer1[41] # B1L214) # !B1_out_reg1[38] & B1_buffer1[41] & !B1L214;
+B1_out_reg1[37] = DFFEA(B1_out_reg1[37]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[40] is i2sx4_aes:inst|buffer1[40]
+--operation mode is normal
+
+B1_buffer1[40]_lut_out = B1_in_reg1[40];
+B1_buffer1[40] = DFFEA(B1_buffer1[40]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--K1_q_b[0] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|altsyncram_mqu:altsyncram2|q_b[0]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+K1_q_b[0]_PORT_A_data_in = B1_in_reg1[30];
+K1_q_b[0]_PORT_A_data_in_reg = DFFE(K1_q_b[0]_PORT_A_data_in, K1_q_b[0]_clock_0, , , );
+K1_q_b[0]_PORT_A_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[0]_PORT_A_address_reg = DFFE(K1_q_b[0]_PORT_A_address, K1_q_b[0]_clock_0, , , );
+K1_q_b[0]_PORT_B_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[0]_PORT_B_address_reg = DFFE(K1_q_b[0]_PORT_B_address, K1_q_b[0]_clock_0, , , );
+K1_q_b[0]_PORT_A_write_enable = VCC;
+K1_q_b[0]_PORT_A_write_enable_reg = DFFE(K1_q_b[0]_PORT_A_write_enable, K1_q_b[0]_clock_0, , , );
+K1_q_b[0]_PORT_B_read_enable = VCC;
+K1_q_b[0]_PORT_B_read_enable_reg = DFFE(K1_q_b[0]_PORT_B_read_enable, K1_q_b[0]_clock_0, , , );
+K1_q_b[0]_clock_0 = sclk;
+K1_q_b[0]_PORT_B_data_out = MEMORY(K1_q_b[0]_PORT_A_data_in_reg, , K1_q_b[0]_PORT_A_address_reg, K1_q_b[0]_PORT_B_address_reg, K1_q_b[0]_PORT_A_write_enable_reg, K1_q_b[0]_PORT_B_read_enable_reg, , , K1_q_b[0]_clock_0, , , , , );
+K1_q_b[0]_PORT_B_data_out_reg = DFFE(K1_q_b[0]_PORT_B_data_out, K1_q_b[0]_clock_0, , , );
+K1_q_b[0] = K1_q_b[0]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg2[37] is i2sx4_aes:inst|out_reg2[37]
+--operation mode is normal
+
+B1_out_reg2[37]_lut_out = B1_out_reg2[38] & (B1_buffer2[41] # B1L214) # !B1_out_reg2[38] & B1_buffer2[41] & !B1L214;
+B1_out_reg2[37] = DFFEA(B1_out_reg2[37]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[40] is i2sx4_aes:inst|buffer2[40]
+--operation mode is normal
+
+B1_buffer2[40]_lut_out = B1_in_reg2[40];
+B1_buffer2[40] = DFFEA(B1_buffer2[40]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--K1_q_b[1] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|altsyncram_mqu:altsyncram2|q_b[1]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+K1_q_b[1]_PORT_A_data_in = B1_in_reg2[30];
+K1_q_b[1]_PORT_A_data_in_reg = DFFE(K1_q_b[1]_PORT_A_data_in, K1_q_b[1]_clock_0, , , );
+K1_q_b[1]_PORT_A_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[1]_PORT_A_address_reg = DFFE(K1_q_b[1]_PORT_A_address, K1_q_b[1]_clock_0, , , );
+K1_q_b[1]_PORT_B_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[1]_PORT_B_address_reg = DFFE(K1_q_b[1]_PORT_B_address, K1_q_b[1]_clock_0, , , );
+K1_q_b[1]_PORT_A_write_enable = VCC;
+K1_q_b[1]_PORT_A_write_enable_reg = DFFE(K1_q_b[1]_PORT_A_write_enable, K1_q_b[1]_clock_0, , , );
+K1_q_b[1]_PORT_B_read_enable = VCC;
+K1_q_b[1]_PORT_B_read_enable_reg = DFFE(K1_q_b[1]_PORT_B_read_enable, K1_q_b[1]_clock_0, , , );
+K1_q_b[1]_clock_0 = sclk;
+K1_q_b[1]_PORT_B_data_out = MEMORY(K1_q_b[1]_PORT_A_data_in_reg, , K1_q_b[1]_PORT_A_address_reg, K1_q_b[1]_PORT_B_address_reg, K1_q_b[1]_PORT_A_write_enable_reg, K1_q_b[1]_PORT_B_read_enable_reg, , , K1_q_b[1]_clock_0, , , , , );
+K1_q_b[1]_PORT_B_data_out_reg = DFFE(K1_q_b[1]_PORT_B_data_out, K1_q_b[1]_clock_0, , , );
+K1_q_b[1] = K1_q_b[1]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg3[37] is i2sx4_aes:inst|out_reg3[37]
+--operation mode is normal
+
+B1_out_reg3[37]_lut_out = B1_out_reg3[38] & (B1_buffer3[41] # B1L214) # !B1_out_reg3[38] & B1_buffer3[41] & !B1L214;
+B1_out_reg3[37] = DFFEA(B1_out_reg3[37]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[40] is i2sx4_aes:inst|buffer3[40]
+--operation mode is normal
+
+B1_buffer3[40]_lut_out = B1_in_reg3[40];
+B1_buffer3[40] = DFFEA(B1_buffer3[40]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--K1_q_b[2] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|altsyncram_mqu:altsyncram2|q_b[2]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+K1_q_b[2]_PORT_A_data_in = B1_in_reg3[30];
+K1_q_b[2]_PORT_A_data_in_reg = DFFE(K1_q_b[2]_PORT_A_data_in, K1_q_b[2]_clock_0, , , );
+K1_q_b[2]_PORT_A_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[2]_PORT_A_address_reg = DFFE(K1_q_b[2]_PORT_A_address, K1_q_b[2]_clock_0, , , );
+K1_q_b[2]_PORT_B_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[2]_PORT_B_address_reg = DFFE(K1_q_b[2]_PORT_B_address, K1_q_b[2]_clock_0, , , );
+K1_q_b[2]_PORT_A_write_enable = VCC;
+K1_q_b[2]_PORT_A_write_enable_reg = DFFE(K1_q_b[2]_PORT_A_write_enable, K1_q_b[2]_clock_0, , , );
+K1_q_b[2]_PORT_B_read_enable = VCC;
+K1_q_b[2]_PORT_B_read_enable_reg = DFFE(K1_q_b[2]_PORT_B_read_enable, K1_q_b[2]_clock_0, , , );
+K1_q_b[2]_clock_0 = sclk;
+K1_q_b[2]_PORT_B_data_out = MEMORY(K1_q_b[2]_PORT_A_data_in_reg, , K1_q_b[2]_PORT_A_address_reg, K1_q_b[2]_PORT_B_address_reg, K1_q_b[2]_PORT_A_write_enable_reg, K1_q_b[2]_PORT_B_read_enable_reg, , , K1_q_b[2]_clock_0, , , , , );
+K1_q_b[2]_PORT_B_data_out_reg = DFFE(K1_q_b[2]_PORT_B_data_out, K1_q_b[2]_clock_0, , , );
+K1_q_b[2] = K1_q_b[2]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg4[37] is i2sx4_aes:inst|out_reg4[37]
+--operation mode is normal
+
+B1_out_reg4[37]_lut_out = B1_out_reg4[38] & (B1_buffer4[41] # B1L214) # !B1_out_reg4[38] & B1_buffer4[41] & !B1L214;
+B1_out_reg4[37] = DFFEA(B1_out_reg4[37]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[40] is i2sx4_aes:inst|buffer4[40]
+--operation mode is normal
+
+B1_buffer4[40]_lut_out = B1_in_reg4[40];
+B1_buffer4[40] = DFFEA(B1_buffer4[40]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--K1_q_b[3] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|altsyncram_mqu:altsyncram2|q_b[3]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+K1_q_b[3]_PORT_A_data_in = B1_in_reg4[30];
+K1_q_b[3]_PORT_A_data_in_reg = DFFE(K1_q_b[3]_PORT_A_data_in, K1_q_b[3]_clock_0, , , );
+K1_q_b[3]_PORT_A_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[3]_PORT_A_address_reg = DFFE(K1_q_b[3]_PORT_A_address, K1_q_b[3]_clock_0, , , );
+K1_q_b[3]_PORT_B_address = BUS(L1_safe_q[0], L1_safe_q[1], L1_safe_q[2]);
+K1_q_b[3]_PORT_B_address_reg = DFFE(K1_q_b[3]_PORT_B_address, K1_q_b[3]_clock_0, , , );
+K1_q_b[3]_PORT_A_write_enable = VCC;
+K1_q_b[3]_PORT_A_write_enable_reg = DFFE(K1_q_b[3]_PORT_A_write_enable, K1_q_b[3]_clock_0, , , );
+K1_q_b[3]_PORT_B_read_enable = VCC;
+K1_q_b[3]_PORT_B_read_enable_reg = DFFE(K1_q_b[3]_PORT_B_read_enable, K1_q_b[3]_clock_0, , , );
+K1_q_b[3]_clock_0 = sclk;
+K1_q_b[3]_PORT_B_data_out = MEMORY(K1_q_b[3]_PORT_A_data_in_reg, , K1_q_b[3]_PORT_A_address_reg, K1_q_b[3]_PORT_B_address_reg, K1_q_b[3]_PORT_A_write_enable_reg, K1_q_b[3]_PORT_B_read_enable_reg, , , K1_q_b[3]_clock_0, , , , , );
+K1_q_b[3]_PORT_B_data_out_reg = DFFE(K1_q_b[3]_PORT_B_data_out, K1_q_b[3]_clock_0, , , );
+K1_q_b[3] = K1_q_b[3]_PORT_B_data_out_reg[0];
+
+
+--B1_out_reg1[38] is i2sx4_aes:inst|out_reg1[38]
+--operation mode is normal
+
+B1_out_reg1[38]_lut_out = B1_out_reg1[39] & (B1_buffer1[42] # B1L214) # !B1_out_reg1[39] & B1_buffer1[42] & !B1L214;
+B1_out_reg1[38] = DFFEA(B1_out_reg1[38]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[41] is i2sx4_aes:inst|buffer1[41]
+--operation mode is normal
+
+B1_buffer1[41]_lut_out = B1_in_reg1[41];
+B1_buffer1[41] = DFFEA(B1_buffer1[41]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[40] is i2sx4_aes:inst|in_reg1[40]
+--operation mode is normal
+
+B1_in_reg1[40]_lut_out = K1_q_b[0];
+B1_in_reg1[40] = DFFEA(B1_in_reg1[40]_lut_out, sclk, VCC, , , , );
+
+
+--L1_safe_q[0] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|safe_q[0]
+--operation mode is arithmetic
+
+L1_safe_q[0]_lut_out = !L1_safe_q[0];
+L1_safe_q[0]_sload_eqn = (L1_modulus_trigger & ~GND) # (!L1_modulus_trigger & L1_safe_q[0]_lut_out);
+L1_safe_q[0] = DFFEA(L1_safe_q[0]_sload_eqn, sclk, VCC, , , , );
+
+--L1L3 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|counter_cella0~COUT
+--operation mode is arithmetic
+
+L1L3 = CARRY(L1_safe_q[0]);
+
+
+--L1_safe_q[1] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|safe_q[1]
+--operation mode is arithmetic
+
+L1_safe_q[1]_carry_eqn = L1L3;
+L1_safe_q[1]_lut_out = L1_safe_q[1] $ L1_safe_q[1]_carry_eqn;
+L1_safe_q[1]_sload_eqn = (L1_modulus_trigger & ~GND) # (!L1_modulus_trigger & L1_safe_q[1]_lut_out);
+L1_safe_q[1] = DFFEA(L1_safe_q[1]_sload_eqn, sclk, VCC, , , , );
+
+--L1L5 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|counter_cella1~COUT
+--operation mode is arithmetic
+
+L1L5 = CARRY(!L1L3 # !L1_safe_q[1]);
+
+
+--L1_safe_q[2] is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|safe_q[2]
+--operation mode is arithmetic
+
+L1_safe_q[2]_carry_eqn = L1L5;
+L1_safe_q[2]_lut_out = L1_safe_q[2] $ !L1_safe_q[2]_carry_eqn;
+L1_safe_q[2]_sload_eqn = (L1_modulus_trigger & ~GND) # (!L1_modulus_trigger & L1_safe_q[2]_lut_out);
+L1_safe_q[2] = DFFEA(L1_safe_q[2]_sload_eqn, sclk, VCC, , , , );
+
+--L1L7 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|counter_cella2~COUT
+--operation mode is arithmetic
+
+L1L7 = CARRY(L1_safe_q[2] & !L1L5);
+
+
+--B1_out_reg2[38] is i2sx4_aes:inst|out_reg2[38]
+--operation mode is normal
+
+B1_out_reg2[38]_lut_out = B1_out_reg2[39] & (B1_buffer2[42] # B1L214) # !B1_out_reg2[39] & B1_buffer2[42] & !B1L214;
+B1_out_reg2[38] = DFFEA(B1_out_reg2[38]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[41] is i2sx4_aes:inst|buffer2[41]
+--operation mode is normal
+
+B1_buffer2[41]_lut_out = B1_in_reg2[41];
+B1_buffer2[41] = DFFEA(B1_buffer2[41]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[40] is i2sx4_aes:inst|in_reg2[40]
+--operation mode is normal
+
+B1_in_reg2[40]_lut_out = K1_q_b[1];
+B1_in_reg2[40] = DFFEA(B1_in_reg2[40]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[38] is i2sx4_aes:inst|out_reg3[38]
+--operation mode is normal
+
+B1_out_reg3[38]_lut_out = B1_out_reg3[39] & (B1_buffer3[42] # B1L214) # !B1_out_reg3[39] & B1_buffer3[42] & !B1L214;
+B1_out_reg3[38] = DFFEA(B1_out_reg3[38]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[41] is i2sx4_aes:inst|buffer3[41]
+--operation mode is normal
+
+B1_buffer3[41]_lut_out = B1_in_reg3[41];
+B1_buffer3[41] = DFFEA(B1_buffer3[41]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[40] is i2sx4_aes:inst|in_reg3[40]
+--operation mode is normal
+
+B1_in_reg3[40]_lut_out = K1_q_b[2];
+B1_in_reg3[40] = DFFEA(B1_in_reg3[40]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[38] is i2sx4_aes:inst|out_reg4[38]
+--operation mode is normal
+
+B1_out_reg4[38]_lut_out = B1_out_reg4[39] & (B1_buffer4[42] # B1L214) # !B1_out_reg4[39] & B1_buffer4[42] & !B1L214;
+B1_out_reg4[38] = DFFEA(B1_out_reg4[38]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[41] is i2sx4_aes:inst|buffer4[41]
+--operation mode is normal
+
+B1_buffer4[41]_lut_out = B1_in_reg4[41];
+B1_buffer4[41] = DFFEA(B1_buffer4[41]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[40] is i2sx4_aes:inst|in_reg4[40]
+--operation mode is normal
+
+B1_in_reg4[40]_lut_out = K1_q_b[3];
+B1_in_reg4[40] = DFFEA(B1_in_reg4[40]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[39] is i2sx4_aes:inst|out_reg1[39]
+--operation mode is normal
+
+B1_out_reg1[39]_lut_out = B1_out_reg1[40] & (B1_buffer1[43] # B1L214) # !B1_out_reg1[40] & B1_buffer1[43] & !B1L214;
+B1_out_reg1[39] = DFFEA(B1_out_reg1[39]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[42] is i2sx4_aes:inst|buffer1[42]
+--operation mode is normal
+
+B1_buffer1[42]_lut_out = B1_in_reg1[42];
+B1_buffer1[42] = DFFEA(B1_buffer1[42]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[41] is i2sx4_aes:inst|in_reg1[41]
+--operation mode is normal
+
+B1_in_reg1[41]_lut_out = B1_in_reg1[40];
+B1_in_reg1[41] = DFFEA(B1_in_reg1[41]_lut_out, sclk, VCC, , , , );
+
+
+--L1_modulus_trigger is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|modulus_trigger
+--operation mode is normal
+
+L1_modulus_trigger_carry_eqn = L1L7;
+L1_modulus_trigger = L1L1 # L1_modulus_trigger_carry_eqn;
+
+
+--B1_out_reg2[39] is i2sx4_aes:inst|out_reg2[39]
+--operation mode is normal
+
+B1_out_reg2[39]_lut_out = B1_out_reg2[40] & (B1_buffer2[43] # B1L214) # !B1_out_reg2[40] & B1_buffer2[43] & !B1L214;
+B1_out_reg2[39] = DFFEA(B1_out_reg2[39]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[42] is i2sx4_aes:inst|buffer2[42]
+--operation mode is normal
+
+B1_buffer2[42]_lut_out = B1_in_reg2[42];
+B1_buffer2[42] = DFFEA(B1_buffer2[42]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[41] is i2sx4_aes:inst|in_reg2[41]
+--operation mode is normal
+
+B1_in_reg2[41]_lut_out = B1_in_reg2[40];
+B1_in_reg2[41] = DFFEA(B1_in_reg2[41]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[39] is i2sx4_aes:inst|out_reg3[39]
+--operation mode is normal
+
+B1_out_reg3[39]_lut_out = B1_out_reg3[40] & (B1_buffer3[43] # B1L214) # !B1_out_reg3[40] & B1_buffer3[43] & !B1L214;
+B1_out_reg3[39] = DFFEA(B1_out_reg3[39]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[42] is i2sx4_aes:inst|buffer3[42]
+--operation mode is normal
+
+B1_buffer3[42]_lut_out = B1_in_reg3[42];
+B1_buffer3[42] = DFFEA(B1_buffer3[42]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[41] is i2sx4_aes:inst|in_reg3[41]
+--operation mode is normal
+
+B1_in_reg3[41]_lut_out = B1_in_reg3[40];
+B1_in_reg3[41] = DFFEA(B1_in_reg3[41]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[39] is i2sx4_aes:inst|out_reg4[39]
+--operation mode is normal
+
+B1_out_reg4[39]_lut_out = B1_out_reg4[40] & (B1_buffer4[43] # B1L214) # !B1_out_reg4[40] & B1_buffer4[43] & !B1L214;
+B1_out_reg4[39] = DFFEA(B1_out_reg4[39]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[42] is i2sx4_aes:inst|buffer4[42]
+--operation mode is normal
+
+B1_buffer4[42]_lut_out = B1_in_reg4[42];
+B1_buffer4[42] = DFFEA(B1_buffer4[42]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[41] is i2sx4_aes:inst|in_reg4[41]
+--operation mode is normal
+
+B1_in_reg4[41]_lut_out = B1_in_reg4[40];
+B1_in_reg4[41] = DFFEA(B1_in_reg4[41]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[40] is i2sx4_aes:inst|out_reg1[40]
+--operation mode is normal
+
+B1_out_reg1[40]_lut_out = B1_out_reg1[41] & (B1_buffer1[44] # B1L214) # !B1_out_reg1[41] & B1_buffer1[44] & !B1L214;
+B1_out_reg1[40] = DFFEA(B1_out_reg1[40]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[43] is i2sx4_aes:inst|buffer1[43]
+--operation mode is normal
+
+B1_buffer1[43]_lut_out = B1_in_reg1[43];
+B1_buffer1[43] = DFFEA(B1_buffer1[43]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[42] is i2sx4_aes:inst|in_reg1[42]
+--operation mode is normal
+
+B1_in_reg1[42]_lut_out = B1_in_reg1[41];
+B1_in_reg1[42] = DFFEA(B1_in_reg1[42]_lut_out, sclk, VCC, , , , );
+
+
+--L1L1 is i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1|cmpr4_aeb_int~21
+--operation mode is normal
+
+L1L1 = L1_safe_q[1] & L1_safe_q[2] & !L1_safe_q[0];
+
+
+--B1_out_reg2[40] is i2sx4_aes:inst|out_reg2[40]
+--operation mode is normal
+
+B1_out_reg2[40]_lut_out = B1_out_reg2[41] & (B1_buffer2[44] # B1L214) # !B1_out_reg2[41] & B1_buffer2[44] & !B1L214;
+B1_out_reg2[40] = DFFEA(B1_out_reg2[40]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[43] is i2sx4_aes:inst|buffer2[43]
+--operation mode is normal
+
+B1_buffer2[43]_lut_out = B1_in_reg2[43];
+B1_buffer2[43] = DFFEA(B1_buffer2[43]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[42] is i2sx4_aes:inst|in_reg2[42]
+--operation mode is normal
+
+B1_in_reg2[42]_lut_out = B1_in_reg2[41];
+B1_in_reg2[42] = DFFEA(B1_in_reg2[42]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[40] is i2sx4_aes:inst|out_reg3[40]
+--operation mode is normal
+
+B1_out_reg3[40]_lut_out = B1_out_reg3[41] & (B1_buffer3[44] # B1L214) # !B1_out_reg3[41] & B1_buffer3[44] & !B1L214;
+B1_out_reg3[40] = DFFEA(B1_out_reg3[40]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[43] is i2sx4_aes:inst|buffer3[43]
+--operation mode is normal
+
+B1_buffer3[43]_lut_out = B1_in_reg3[43];
+B1_buffer3[43] = DFFEA(B1_buffer3[43]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[42] is i2sx4_aes:inst|in_reg3[42]
+--operation mode is normal
+
+B1_in_reg3[42]_lut_out = B1_in_reg3[41];
+B1_in_reg3[42] = DFFEA(B1_in_reg3[42]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[40] is i2sx4_aes:inst|out_reg4[40]
+--operation mode is normal
+
+B1_out_reg4[40]_lut_out = B1_out_reg4[41] & (B1_buffer4[44] # B1L214) # !B1_out_reg4[41] & B1_buffer4[44] & !B1L214;
+B1_out_reg4[40] = DFFEA(B1_out_reg4[40]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[43] is i2sx4_aes:inst|buffer4[43]
+--operation mode is normal
+
+B1_buffer4[43]_lut_out = B1_in_reg4[43];
+B1_buffer4[43] = DFFEA(B1_buffer4[43]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[42] is i2sx4_aes:inst|in_reg4[42]
+--operation mode is normal
+
+B1_in_reg4[42]_lut_out = B1_in_reg4[41];
+B1_in_reg4[42] = DFFEA(B1_in_reg4[42]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[41] is i2sx4_aes:inst|out_reg1[41]
+--operation mode is normal
+
+B1_out_reg1[41]_lut_out = B1_out_reg1[42] & (B1_buffer1[45] # B1L214) # !B1_out_reg1[42] & B1_buffer1[45] & !B1L214;
+B1_out_reg1[41] = DFFEA(B1_out_reg1[41]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[44] is i2sx4_aes:inst|buffer1[44]
+--operation mode is normal
+
+B1_buffer1[44]_lut_out = B1_in_reg1[44];
+B1_buffer1[44] = DFFEA(B1_buffer1[44]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[43] is i2sx4_aes:inst|in_reg1[43]
+--operation mode is normal
+
+B1_in_reg1[43]_lut_out = B1_in_reg1[42];
+B1_in_reg1[43] = DFFEA(B1_in_reg1[43]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[41] is i2sx4_aes:inst|out_reg2[41]
+--operation mode is normal
+
+B1_out_reg2[41]_lut_out = B1_out_reg2[42] & (B1_buffer2[45] # B1L214) # !B1_out_reg2[42] & B1_buffer2[45] & !B1L214;
+B1_out_reg2[41] = DFFEA(B1_out_reg2[41]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[44] is i2sx4_aes:inst|buffer2[44]
+--operation mode is normal
+
+B1_buffer2[44]_lut_out = B1_in_reg2[44];
+B1_buffer2[44] = DFFEA(B1_buffer2[44]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[43] is i2sx4_aes:inst|in_reg2[43]
+--operation mode is normal
+
+B1_in_reg2[43]_lut_out = B1_in_reg2[42];
+B1_in_reg2[43] = DFFEA(B1_in_reg2[43]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[41] is i2sx4_aes:inst|out_reg3[41]
+--operation mode is normal
+
+B1_out_reg3[41]_lut_out = B1_out_reg3[42] & (B1_buffer3[45] # B1L214) # !B1_out_reg3[42] & B1_buffer3[45] & !B1L214;
+B1_out_reg3[41] = DFFEA(B1_out_reg3[41]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[44] is i2sx4_aes:inst|buffer3[44]
+--operation mode is normal
+
+B1_buffer3[44]_lut_out = B1_in_reg3[44];
+B1_buffer3[44] = DFFEA(B1_buffer3[44]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[43] is i2sx4_aes:inst|in_reg3[43]
+--operation mode is normal
+
+B1_in_reg3[43]_lut_out = B1_in_reg3[42];
+B1_in_reg3[43] = DFFEA(B1_in_reg3[43]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[41] is i2sx4_aes:inst|out_reg4[41]
+--operation mode is normal
+
+B1_out_reg4[41]_lut_out = B1_out_reg4[42] & (B1_buffer4[45] # B1L214) # !B1_out_reg4[42] & B1_buffer4[45] & !B1L214;
+B1_out_reg4[41] = DFFEA(B1_out_reg4[41]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[44] is i2sx4_aes:inst|buffer4[44]
+--operation mode is normal
+
+B1_buffer4[44]_lut_out = B1_in_reg4[44];
+B1_buffer4[44] = DFFEA(B1_buffer4[44]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[43] is i2sx4_aes:inst|in_reg4[43]
+--operation mode is normal
+
+B1_in_reg4[43]_lut_out = B1_in_reg4[42];
+B1_in_reg4[43] = DFFEA(B1_in_reg4[43]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[42] is i2sx4_aes:inst|out_reg1[42]
+--operation mode is normal
+
+B1_out_reg1[42]_lut_out = B1_out_reg1[43] & (B1_buffer1[46] # B1L214) # !B1_out_reg1[43] & B1_buffer1[46] & !B1L214;
+B1_out_reg1[42] = DFFEA(B1_out_reg1[42]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[45] is i2sx4_aes:inst|buffer1[45]
+--operation mode is normal
+
+B1_buffer1[45]_lut_out = B1_in_reg1[45];
+B1_buffer1[45] = DFFEA(B1_buffer1[45]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[44] is i2sx4_aes:inst|in_reg1[44]
+--operation mode is normal
+
+B1_in_reg1[44]_lut_out = B1_in_reg1[43];
+B1_in_reg1[44] = DFFEA(B1_in_reg1[44]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[42] is i2sx4_aes:inst|out_reg2[42]
+--operation mode is normal
+
+B1_out_reg2[42]_lut_out = B1_out_reg2[43] & (B1_buffer2[46] # B1L214) # !B1_out_reg2[43] & B1_buffer2[46] & !B1L214;
+B1_out_reg2[42] = DFFEA(B1_out_reg2[42]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[45] is i2sx4_aes:inst|buffer2[45]
+--operation mode is normal
+
+B1_buffer2[45]_lut_out = B1_in_reg2[45];
+B1_buffer2[45] = DFFEA(B1_buffer2[45]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[44] is i2sx4_aes:inst|in_reg2[44]
+--operation mode is normal
+
+B1_in_reg2[44]_lut_out = B1_in_reg2[43];
+B1_in_reg2[44] = DFFEA(B1_in_reg2[44]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[42] is i2sx4_aes:inst|out_reg3[42]
+--operation mode is normal
+
+B1_out_reg3[42]_lut_out = B1_out_reg3[43] & (B1_buffer3[46] # B1L214) # !B1_out_reg3[43] & B1_buffer3[46] & !B1L214;
+B1_out_reg3[42] = DFFEA(B1_out_reg3[42]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[45] is i2sx4_aes:inst|buffer3[45]
+--operation mode is normal
+
+B1_buffer3[45]_lut_out = B1_in_reg3[45];
+B1_buffer3[45] = DFFEA(B1_buffer3[45]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[44] is i2sx4_aes:inst|in_reg3[44]
+--operation mode is normal
+
+B1_in_reg3[44]_lut_out = B1_in_reg3[43];
+B1_in_reg3[44] = DFFEA(B1_in_reg3[44]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[42] is i2sx4_aes:inst|out_reg4[42]
+--operation mode is normal
+
+B1_out_reg4[42]_lut_out = B1_out_reg4[43] & (B1_buffer4[46] # B1L214) # !B1_out_reg4[43] & B1_buffer4[46] & !B1L214;
+B1_out_reg4[42] = DFFEA(B1_out_reg4[42]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[45] is i2sx4_aes:inst|buffer4[45]
+--operation mode is normal
+
+B1_buffer4[45]_lut_out = B1_in_reg4[45];
+B1_buffer4[45] = DFFEA(B1_buffer4[45]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[44] is i2sx4_aes:inst|in_reg4[44]
+--operation mode is normal
+
+B1_in_reg4[44]_lut_out = B1_in_reg4[43];
+B1_in_reg4[44] = DFFEA(B1_in_reg4[44]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[43] is i2sx4_aes:inst|out_reg1[43]
+--operation mode is normal
+
+B1_out_reg1[43]_lut_out = B1_out_reg1[44] & (B1_buffer1[47] # B1L214) # !B1_out_reg1[44] & B1_buffer1[47] & !B1L214;
+B1_out_reg1[43] = DFFEA(B1_out_reg1[43]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[46] is i2sx4_aes:inst|buffer1[46]
+--operation mode is normal
+
+B1_buffer1[46]_lut_out = B1_in_reg1[46];
+B1_buffer1[46] = DFFEA(B1_buffer1[46]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[45] is i2sx4_aes:inst|in_reg1[45]
+--operation mode is normal
+
+B1_in_reg1[45]_lut_out = B1_in_reg1[44];
+B1_in_reg1[45] = DFFEA(B1_in_reg1[45]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[43] is i2sx4_aes:inst|out_reg2[43]
+--operation mode is normal
+
+B1_out_reg2[43]_lut_out = B1_out_reg2[44] & (B1_buffer2[47] # B1L214) # !B1_out_reg2[44] & B1_buffer2[47] & !B1L214;
+B1_out_reg2[43] = DFFEA(B1_out_reg2[43]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[46] is i2sx4_aes:inst|buffer2[46]
+--operation mode is normal
+
+B1_buffer2[46]_lut_out = B1_in_reg2[46];
+B1_buffer2[46] = DFFEA(B1_buffer2[46]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[45] is i2sx4_aes:inst|in_reg2[45]
+--operation mode is normal
+
+B1_in_reg2[45]_lut_out = B1_in_reg2[44];
+B1_in_reg2[45] = DFFEA(B1_in_reg2[45]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[43] is i2sx4_aes:inst|out_reg3[43]
+--operation mode is normal
+
+B1_out_reg3[43]_lut_out = B1_out_reg3[44] & (B1_buffer3[47] # B1L214) # !B1_out_reg3[44] & B1_buffer3[47] & !B1L214;
+B1_out_reg3[43] = DFFEA(B1_out_reg3[43]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[46] is i2sx4_aes:inst|buffer3[46]
+--operation mode is normal
+
+B1_buffer3[46]_lut_out = B1_in_reg3[46];
+B1_buffer3[46] = DFFEA(B1_buffer3[46]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[45] is i2sx4_aes:inst|in_reg3[45]
+--operation mode is normal
+
+B1_in_reg3[45]_lut_out = B1_in_reg3[44];
+B1_in_reg3[45] = DFFEA(B1_in_reg3[45]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[43] is i2sx4_aes:inst|out_reg4[43]
+--operation mode is normal
+
+B1_out_reg4[43]_lut_out = B1_out_reg4[44] & (B1_buffer4[47] # B1L214) # !B1_out_reg4[44] & B1_buffer4[47] & !B1L214;
+B1_out_reg4[43] = DFFEA(B1_out_reg4[43]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[46] is i2sx4_aes:inst|buffer4[46]
+--operation mode is normal
+
+B1_buffer4[46]_lut_out = B1_in_reg4[46];
+B1_buffer4[46] = DFFEA(B1_buffer4[46]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[45] is i2sx4_aes:inst|in_reg4[45]
+--operation mode is normal
+
+B1_in_reg4[45]_lut_out = B1_in_reg4[44];
+B1_in_reg4[45] = DFFEA(B1_in_reg4[45]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[44] is i2sx4_aes:inst|out_reg1[44]
+--operation mode is normal
+
+B1_out_reg1[44]_lut_out = B1_out_reg1[45] & (B1_buffer1[48] # B1L214) # !B1_out_reg1[45] & B1_buffer1[48] & !B1L214;
+B1_out_reg1[44] = DFFEA(B1_out_reg1[44]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[47] is i2sx4_aes:inst|buffer1[47]
+--operation mode is normal
+
+B1_buffer1[47]_lut_out = B1_in_reg1[47];
+B1_buffer1[47] = DFFEA(B1_buffer1[47]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[46] is i2sx4_aes:inst|in_reg1[46]
+--operation mode is normal
+
+B1_in_reg1[46]_lut_out = B1_in_reg1[45];
+B1_in_reg1[46] = DFFEA(B1_in_reg1[46]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[44] is i2sx4_aes:inst|out_reg2[44]
+--operation mode is normal
+
+B1_out_reg2[44]_lut_out = B1_out_reg2[45] & (B1_buffer2[48] # B1L214) # !B1_out_reg2[45] & B1_buffer2[48] & !B1L214;
+B1_out_reg2[44] = DFFEA(B1_out_reg2[44]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[47] is i2sx4_aes:inst|buffer2[47]
+--operation mode is normal
+
+B1_buffer2[47]_lut_out = B1_in_reg2[47];
+B1_buffer2[47] = DFFEA(B1_buffer2[47]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[46] is i2sx4_aes:inst|in_reg2[46]
+--operation mode is normal
+
+B1_in_reg2[46]_lut_out = B1_in_reg2[45];
+B1_in_reg2[46] = DFFEA(B1_in_reg2[46]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[44] is i2sx4_aes:inst|out_reg3[44]
+--operation mode is normal
+
+B1_out_reg3[44]_lut_out = B1_out_reg3[45] & (B1_buffer3[48] # B1L214) # !B1_out_reg3[45] & B1_buffer3[48] & !B1L214;
+B1_out_reg3[44] = DFFEA(B1_out_reg3[44]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[47] is i2sx4_aes:inst|buffer3[47]
+--operation mode is normal
+
+B1_buffer3[47]_lut_out = B1_in_reg3[47];
+B1_buffer3[47] = DFFEA(B1_buffer3[47]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[46] is i2sx4_aes:inst|in_reg3[46]
+--operation mode is normal
+
+B1_in_reg3[46]_lut_out = B1_in_reg3[45];
+B1_in_reg3[46] = DFFEA(B1_in_reg3[46]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[44] is i2sx4_aes:inst|out_reg4[44]
+--operation mode is normal
+
+B1_out_reg4[44]_lut_out = B1_out_reg4[45] & (B1_buffer4[48] # B1L214) # !B1_out_reg4[45] & B1_buffer4[48] & !B1L214;
+B1_out_reg4[44] = DFFEA(B1_out_reg4[44]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[47] is i2sx4_aes:inst|buffer4[47]
+--operation mode is normal
+
+B1_buffer4[47]_lut_out = B1_in_reg4[47];
+B1_buffer4[47] = DFFEA(B1_buffer4[47]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[46] is i2sx4_aes:inst|in_reg4[46]
+--operation mode is normal
+
+B1_in_reg4[46]_lut_out = B1_in_reg4[45];
+B1_in_reg4[46] = DFFEA(B1_in_reg4[46]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[45] is i2sx4_aes:inst|out_reg1[45]
+--operation mode is normal
+
+B1_out_reg1[45]_lut_out = B1_out_reg1[46] & (B1_buffer1[49] # B1L214) # !B1_out_reg1[46] & B1_buffer1[49] & !B1L214;
+B1_out_reg1[45] = DFFEA(B1_out_reg1[45]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[48] is i2sx4_aes:inst|buffer1[48]
+--operation mode is normal
+
+B1_buffer1[48]_lut_out = B1_in_reg1[48];
+B1_buffer1[48] = DFFEA(B1_buffer1[48]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[47] is i2sx4_aes:inst|in_reg1[47]
+--operation mode is normal
+
+B1_in_reg1[47]_lut_out = B1_in_reg1[46];
+B1_in_reg1[47] = DFFEA(B1_in_reg1[47]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[45] is i2sx4_aes:inst|out_reg2[45]
+--operation mode is normal
+
+B1_out_reg2[45]_lut_out = B1_out_reg2[46] & (B1_buffer2[49] # B1L214) # !B1_out_reg2[46] & B1_buffer2[49] & !B1L214;
+B1_out_reg2[45] = DFFEA(B1_out_reg2[45]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[48] is i2sx4_aes:inst|buffer2[48]
+--operation mode is normal
+
+B1_buffer2[48]_lut_out = B1_in_reg2[48];
+B1_buffer2[48] = DFFEA(B1_buffer2[48]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[47] is i2sx4_aes:inst|in_reg2[47]
+--operation mode is normal
+
+B1_in_reg2[47]_lut_out = B1_in_reg2[46];
+B1_in_reg2[47] = DFFEA(B1_in_reg2[47]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[45] is i2sx4_aes:inst|out_reg3[45]
+--operation mode is normal
+
+B1_out_reg3[45]_lut_out = B1_out_reg3[46] & (B1_buffer3[49] # B1L214) # !B1_out_reg3[46] & B1_buffer3[49] & !B1L214;
+B1_out_reg3[45] = DFFEA(B1_out_reg3[45]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[48] is i2sx4_aes:inst|buffer3[48]
+--operation mode is normal
+
+B1_buffer3[48]_lut_out = B1_in_reg3[48];
+B1_buffer3[48] = DFFEA(B1_buffer3[48]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[47] is i2sx4_aes:inst|in_reg3[47]
+--operation mode is normal
+
+B1_in_reg3[47]_lut_out = B1_in_reg3[46];
+B1_in_reg3[47] = DFFEA(B1_in_reg3[47]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[45] is i2sx4_aes:inst|out_reg4[45]
+--operation mode is normal
+
+B1_out_reg4[45]_lut_out = B1_out_reg4[46] & (B1_buffer4[49] # B1L214) # !B1_out_reg4[46] & B1_buffer4[49] & !B1L214;
+B1_out_reg4[45] = DFFEA(B1_out_reg4[45]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[48] is i2sx4_aes:inst|buffer4[48]
+--operation mode is normal
+
+B1_buffer4[48]_lut_out = B1_in_reg4[48];
+B1_buffer4[48] = DFFEA(B1_buffer4[48]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[47] is i2sx4_aes:inst|in_reg4[47]
+--operation mode is normal
+
+B1_in_reg4[47]_lut_out = B1_in_reg4[46];
+B1_in_reg4[47] = DFFEA(B1_in_reg4[47]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[46] is i2sx4_aes:inst|out_reg1[46]
+--operation mode is normal
+
+B1_out_reg1[46]_lut_out = B1_out_reg1[47] & (B1_buffer1[50] # B1L214) # !B1_out_reg1[47] & B1_buffer1[50] & !B1L214;
+B1_out_reg1[46] = DFFEA(B1_out_reg1[46]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[49] is i2sx4_aes:inst|buffer1[49]
+--operation mode is normal
+
+B1_buffer1[49]_lut_out = B1_in_reg1[49];
+B1_buffer1[49] = DFFEA(B1_buffer1[49]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[48] is i2sx4_aes:inst|in_reg1[48]
+--operation mode is normal
+
+B1_in_reg1[48]_lut_out = B1_in_reg1[47];
+B1_in_reg1[48] = DFFEA(B1_in_reg1[48]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[46] is i2sx4_aes:inst|out_reg2[46]
+--operation mode is normal
+
+B1_out_reg2[46]_lut_out = B1_out_reg2[47] & (B1_buffer2[50] # B1L214) # !B1_out_reg2[47] & B1_buffer2[50] & !B1L214;
+B1_out_reg2[46] = DFFEA(B1_out_reg2[46]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[49] is i2sx4_aes:inst|buffer2[49]
+--operation mode is normal
+
+B1_buffer2[49]_lut_out = B1_in_reg2[49];
+B1_buffer2[49] = DFFEA(B1_buffer2[49]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[48] is i2sx4_aes:inst|in_reg2[48]
+--operation mode is normal
+
+B1_in_reg2[48]_lut_out = B1_in_reg2[47];
+B1_in_reg2[48] = DFFEA(B1_in_reg2[48]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[46] is i2sx4_aes:inst|out_reg3[46]
+--operation mode is normal
+
+B1_out_reg3[46]_lut_out = B1_out_reg3[47] & (B1_buffer3[50] # B1L214) # !B1_out_reg3[47] & B1_buffer3[50] & !B1L214;
+B1_out_reg3[46] = DFFEA(B1_out_reg3[46]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[49] is i2sx4_aes:inst|buffer3[49]
+--operation mode is normal
+
+B1_buffer3[49]_lut_out = B1_in_reg3[49];
+B1_buffer3[49] = DFFEA(B1_buffer3[49]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[48] is i2sx4_aes:inst|in_reg3[48]
+--operation mode is normal
+
+B1_in_reg3[48]_lut_out = B1_in_reg3[47];
+B1_in_reg3[48] = DFFEA(B1_in_reg3[48]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[46] is i2sx4_aes:inst|out_reg4[46]
+--operation mode is normal
+
+B1_out_reg4[46]_lut_out = B1_out_reg4[47] & (B1_buffer4[50] # B1L214) # !B1_out_reg4[47] & B1_buffer4[50] & !B1L214;
+B1_out_reg4[46] = DFFEA(B1_out_reg4[46]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[49] is i2sx4_aes:inst|buffer4[49]
+--operation mode is normal
+
+B1_buffer4[49]_lut_out = B1_in_reg4[49];
+B1_buffer4[49] = DFFEA(B1_buffer4[49]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[48] is i2sx4_aes:inst|in_reg4[48]
+--operation mode is normal
+
+B1_in_reg4[48]_lut_out = B1_in_reg4[47];
+B1_in_reg4[48] = DFFEA(B1_in_reg4[48]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[47] is i2sx4_aes:inst|out_reg1[47]
+--operation mode is normal
+
+B1_out_reg1[47]_lut_out = B1_out_reg1[48] & (B1_buffer1[51] # B1L214) # !B1_out_reg1[48] & B1_buffer1[51] & !B1L214;
+B1_out_reg1[47] = DFFEA(B1_out_reg1[47]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[50] is i2sx4_aes:inst|buffer1[50]
+--operation mode is normal
+
+B1_buffer1[50]_lut_out = B1_in_reg1[50];
+B1_buffer1[50] = DFFEA(B1_buffer1[50]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[49] is i2sx4_aes:inst|in_reg1[49]
+--operation mode is normal
+
+B1_in_reg1[49]_lut_out = B1_in_reg1[48];
+B1_in_reg1[49] = DFFEA(B1_in_reg1[49]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[47] is i2sx4_aes:inst|out_reg2[47]
+--operation mode is normal
+
+B1_out_reg2[47]_lut_out = B1_out_reg2[48] & (B1_buffer2[51] # B1L214) # !B1_out_reg2[48] & B1_buffer2[51] & !B1L214;
+B1_out_reg2[47] = DFFEA(B1_out_reg2[47]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[50] is i2sx4_aes:inst|buffer2[50]
+--operation mode is normal
+
+B1_buffer2[50]_lut_out = B1_in_reg2[50];
+B1_buffer2[50] = DFFEA(B1_buffer2[50]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[49] is i2sx4_aes:inst|in_reg2[49]
+--operation mode is normal
+
+B1_in_reg2[49]_lut_out = B1_in_reg2[48];
+B1_in_reg2[49] = DFFEA(B1_in_reg2[49]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[47] is i2sx4_aes:inst|out_reg3[47]
+--operation mode is normal
+
+B1_out_reg3[47]_lut_out = B1_out_reg3[48] & (B1_buffer3[51] # B1L214) # !B1_out_reg3[48] & B1_buffer3[51] & !B1L214;
+B1_out_reg3[47] = DFFEA(B1_out_reg3[47]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[50] is i2sx4_aes:inst|buffer3[50]
+--operation mode is normal
+
+B1_buffer3[50]_lut_out = B1_in_reg3[50];
+B1_buffer3[50] = DFFEA(B1_buffer3[50]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[49] is i2sx4_aes:inst|in_reg3[49]
+--operation mode is normal
+
+B1_in_reg3[49]_lut_out = B1_in_reg3[48];
+B1_in_reg3[49] = DFFEA(B1_in_reg3[49]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[47] is i2sx4_aes:inst|out_reg4[47]
+--operation mode is normal
+
+B1_out_reg4[47]_lut_out = B1_out_reg4[48] & (B1_buffer4[51] # B1L214) # !B1_out_reg4[48] & B1_buffer4[51] & !B1L214;
+B1_out_reg4[47] = DFFEA(B1_out_reg4[47]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[50] is i2sx4_aes:inst|buffer4[50]
+--operation mode is normal
+
+B1_buffer4[50]_lut_out = B1_in_reg4[50];
+B1_buffer4[50] = DFFEA(B1_buffer4[50]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[49] is i2sx4_aes:inst|in_reg4[49]
+--operation mode is normal
+
+B1_in_reg4[49]_lut_out = B1_in_reg4[48];
+B1_in_reg4[49] = DFFEA(B1_in_reg4[49]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[48] is i2sx4_aes:inst|out_reg1[48]
+--operation mode is normal
+
+B1_out_reg1[48]_lut_out = B1_out_reg1[49] & (B1_buffer1[52] # B1L214) # !B1_out_reg1[49] & B1_buffer1[52] & !B1L214;
+B1_out_reg1[48] = DFFEA(B1_out_reg1[48]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[51] is i2sx4_aes:inst|buffer1[51]
+--operation mode is normal
+
+B1_buffer1[51]_lut_out = B1_in_reg1[51];
+B1_buffer1[51] = DFFEA(B1_buffer1[51]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[50] is i2sx4_aes:inst|in_reg1[50]
+--operation mode is normal
+
+B1_in_reg1[50]_lut_out = B1_in_reg1[49];
+B1_in_reg1[50] = DFFEA(B1_in_reg1[50]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[48] is i2sx4_aes:inst|out_reg2[48]
+--operation mode is normal
+
+B1_out_reg2[48]_lut_out = B1_out_reg2[49] & (B1_buffer2[52] # B1L214) # !B1_out_reg2[49] & B1_buffer2[52] & !B1L214;
+B1_out_reg2[48] = DFFEA(B1_out_reg2[48]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[51] is i2sx4_aes:inst|buffer2[51]
+--operation mode is normal
+
+B1_buffer2[51]_lut_out = B1_in_reg2[51];
+B1_buffer2[51] = DFFEA(B1_buffer2[51]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[50] is i2sx4_aes:inst|in_reg2[50]
+--operation mode is normal
+
+B1_in_reg2[50]_lut_out = B1_in_reg2[49];
+B1_in_reg2[50] = DFFEA(B1_in_reg2[50]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[48] is i2sx4_aes:inst|out_reg3[48]
+--operation mode is normal
+
+B1_out_reg3[48]_lut_out = B1_out_reg3[49] & (B1_buffer3[52] # B1L214) # !B1_out_reg3[49] & B1_buffer3[52] & !B1L214;
+B1_out_reg3[48] = DFFEA(B1_out_reg3[48]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[51] is i2sx4_aes:inst|buffer3[51]
+--operation mode is normal
+
+B1_buffer3[51]_lut_out = B1_in_reg3[51];
+B1_buffer3[51] = DFFEA(B1_buffer3[51]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[50] is i2sx4_aes:inst|in_reg3[50]
+--operation mode is normal
+
+B1_in_reg3[50]_lut_out = B1_in_reg3[49];
+B1_in_reg3[50] = DFFEA(B1_in_reg3[50]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[48] is i2sx4_aes:inst|out_reg4[48]
+--operation mode is normal
+
+B1_out_reg4[48]_lut_out = B1_out_reg4[49] & (B1_buffer4[52] # B1L214) # !B1_out_reg4[49] & B1_buffer4[52] & !B1L214;
+B1_out_reg4[48] = DFFEA(B1_out_reg4[48]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[51] is i2sx4_aes:inst|buffer4[51]
+--operation mode is normal
+
+B1_buffer4[51]_lut_out = B1_in_reg4[51];
+B1_buffer4[51] = DFFEA(B1_buffer4[51]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[50] is i2sx4_aes:inst|in_reg4[50]
+--operation mode is normal
+
+B1_in_reg4[50]_lut_out = B1_in_reg4[49];
+B1_in_reg4[50] = DFFEA(B1_in_reg4[50]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[49] is i2sx4_aes:inst|out_reg1[49]
+--operation mode is normal
+
+B1_out_reg1[49]_lut_out = B1_out_reg1[50] & (B1_buffer1[53] # B1L214) # !B1_out_reg1[50] & B1_buffer1[53] & !B1L214;
+B1_out_reg1[49] = DFFEA(B1_out_reg1[49]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[52] is i2sx4_aes:inst|buffer1[52]
+--operation mode is normal
+
+B1_buffer1[52]_lut_out = B1_in_reg1[52];
+B1_buffer1[52] = DFFEA(B1_buffer1[52]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[51] is i2sx4_aes:inst|in_reg1[51]
+--operation mode is normal
+
+B1_in_reg1[51]_lut_out = B1_in_reg1[50];
+B1_in_reg1[51] = DFFEA(B1_in_reg1[51]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[49] is i2sx4_aes:inst|out_reg2[49]
+--operation mode is normal
+
+B1_out_reg2[49]_lut_out = B1_out_reg2[50] & (B1_buffer2[53] # B1L214) # !B1_out_reg2[50] & B1_buffer2[53] & !B1L214;
+B1_out_reg2[49] = DFFEA(B1_out_reg2[49]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[52] is i2sx4_aes:inst|buffer2[52]
+--operation mode is normal
+
+B1_buffer2[52]_lut_out = B1_in_reg2[52];
+B1_buffer2[52] = DFFEA(B1_buffer2[52]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[51] is i2sx4_aes:inst|in_reg2[51]
+--operation mode is normal
+
+B1_in_reg2[51]_lut_out = B1_in_reg2[50];
+B1_in_reg2[51] = DFFEA(B1_in_reg2[51]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[49] is i2sx4_aes:inst|out_reg3[49]
+--operation mode is normal
+
+B1_out_reg3[49]_lut_out = B1_out_reg3[50] & (B1_buffer3[53] # B1L214) # !B1_out_reg3[50] & B1_buffer3[53] & !B1L214;
+B1_out_reg3[49] = DFFEA(B1_out_reg3[49]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[52] is i2sx4_aes:inst|buffer3[52]
+--operation mode is normal
+
+B1_buffer3[52]_lut_out = B1_in_reg3[52];
+B1_buffer3[52] = DFFEA(B1_buffer3[52]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[51] is i2sx4_aes:inst|in_reg3[51]
+--operation mode is normal
+
+B1_in_reg3[51]_lut_out = B1_in_reg3[50];
+B1_in_reg3[51] = DFFEA(B1_in_reg3[51]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[49] is i2sx4_aes:inst|out_reg4[49]
+--operation mode is normal
+
+B1_out_reg4[49]_lut_out = B1_out_reg4[50] & (B1_buffer4[53] # B1L214) # !B1_out_reg4[50] & B1_buffer4[53] & !B1L214;
+B1_out_reg4[49] = DFFEA(B1_out_reg4[49]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[52] is i2sx4_aes:inst|buffer4[52]
+--operation mode is normal
+
+B1_buffer4[52]_lut_out = B1_in_reg4[52];
+B1_buffer4[52] = DFFEA(B1_buffer4[52]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[51] is i2sx4_aes:inst|in_reg4[51]
+--operation mode is normal
+
+B1_in_reg4[51]_lut_out = B1_in_reg4[50];
+B1_in_reg4[51] = DFFEA(B1_in_reg4[51]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[50] is i2sx4_aes:inst|out_reg1[50]
+--operation mode is normal
+
+B1_out_reg1[50]_lut_out = B1_out_reg1[51] & (B1_buffer1[54] # B1L214) # !B1_out_reg1[51] & B1_buffer1[54] & !B1L214;
+B1_out_reg1[50] = DFFEA(B1_out_reg1[50]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[53] is i2sx4_aes:inst|buffer1[53]
+--operation mode is normal
+
+B1_buffer1[53]_lut_out = B1_in_reg1[53];
+B1_buffer1[53] = DFFEA(B1_buffer1[53]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[52] is i2sx4_aes:inst|in_reg1[52]
+--operation mode is normal
+
+B1_in_reg1[52]_lut_out = B1_in_reg1[51];
+B1_in_reg1[52] = DFFEA(B1_in_reg1[52]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[50] is i2sx4_aes:inst|out_reg2[50]
+--operation mode is normal
+
+B1_out_reg2[50]_lut_out = B1_out_reg2[51] & (B1_buffer2[54] # B1L214) # !B1_out_reg2[51] & B1_buffer2[54] & !B1L214;
+B1_out_reg2[50] = DFFEA(B1_out_reg2[50]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[53] is i2sx4_aes:inst|buffer2[53]
+--operation mode is normal
+
+B1_buffer2[53]_lut_out = B1_in_reg2[53];
+B1_buffer2[53] = DFFEA(B1_buffer2[53]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[52] is i2sx4_aes:inst|in_reg2[52]
+--operation mode is normal
+
+B1_in_reg2[52]_lut_out = B1_in_reg2[51];
+B1_in_reg2[52] = DFFEA(B1_in_reg2[52]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[50] is i2sx4_aes:inst|out_reg3[50]
+--operation mode is normal
+
+B1_out_reg3[50]_lut_out = B1_out_reg3[51] & (B1_buffer3[54] # B1L214) # !B1_out_reg3[51] & B1_buffer3[54] & !B1L214;
+B1_out_reg3[50] = DFFEA(B1_out_reg3[50]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[53] is i2sx4_aes:inst|buffer3[53]
+--operation mode is normal
+
+B1_buffer3[53]_lut_out = B1_in_reg3[53];
+B1_buffer3[53] = DFFEA(B1_buffer3[53]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[52] is i2sx4_aes:inst|in_reg3[52]
+--operation mode is normal
+
+B1_in_reg3[52]_lut_out = B1_in_reg3[51];
+B1_in_reg3[52] = DFFEA(B1_in_reg3[52]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[50] is i2sx4_aes:inst|out_reg4[50]
+--operation mode is normal
+
+B1_out_reg4[50]_lut_out = B1_out_reg4[51] & (B1_buffer4[54] # B1L214) # !B1_out_reg4[51] & B1_buffer4[54] & !B1L214;
+B1_out_reg4[50] = DFFEA(B1_out_reg4[50]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[53] is i2sx4_aes:inst|buffer4[53]
+--operation mode is normal
+
+B1_buffer4[53]_lut_out = B1_in_reg4[53];
+B1_buffer4[53] = DFFEA(B1_buffer4[53]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[52] is i2sx4_aes:inst|in_reg4[52]
+--operation mode is normal
+
+B1_in_reg4[52]_lut_out = B1_in_reg4[51];
+B1_in_reg4[52] = DFFEA(B1_in_reg4[52]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[51] is i2sx4_aes:inst|out_reg1[51]
+--operation mode is normal
+
+B1_out_reg1[51]_lut_out = B1_out_reg1[52] & (B1_buffer1[55] # B1L214) # !B1_out_reg1[52] & B1_buffer1[55] & !B1L214;
+B1_out_reg1[51] = DFFEA(B1_out_reg1[51]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[54] is i2sx4_aes:inst|buffer1[54]
+--operation mode is normal
+
+B1_buffer1[54]_lut_out = B1_in_reg1[54];
+B1_buffer1[54] = DFFEA(B1_buffer1[54]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[53] is i2sx4_aes:inst|in_reg1[53]
+--operation mode is normal
+
+B1_in_reg1[53]_lut_out = B1_in_reg1[52];
+B1_in_reg1[53] = DFFEA(B1_in_reg1[53]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[51] is i2sx4_aes:inst|out_reg2[51]
+--operation mode is normal
+
+B1_out_reg2[51]_lut_out = B1_out_reg2[52] & (B1_buffer2[55] # B1L214) # !B1_out_reg2[52] & B1_buffer2[55] & !B1L214;
+B1_out_reg2[51] = DFFEA(B1_out_reg2[51]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[54] is i2sx4_aes:inst|buffer2[54]
+--operation mode is normal
+
+B1_buffer2[54]_lut_out = B1_in_reg2[54];
+B1_buffer2[54] = DFFEA(B1_buffer2[54]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[53] is i2sx4_aes:inst|in_reg2[53]
+--operation mode is normal
+
+B1_in_reg2[53]_lut_out = B1_in_reg2[52];
+B1_in_reg2[53] = DFFEA(B1_in_reg2[53]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[51] is i2sx4_aes:inst|out_reg3[51]
+--operation mode is normal
+
+B1_out_reg3[51]_lut_out = B1_out_reg3[52] & (B1_buffer3[55] # B1L214) # !B1_out_reg3[52] & B1_buffer3[55] & !B1L214;
+B1_out_reg3[51] = DFFEA(B1_out_reg3[51]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[54] is i2sx4_aes:inst|buffer3[54]
+--operation mode is normal
+
+B1_buffer3[54]_lut_out = B1_in_reg3[54];
+B1_buffer3[54] = DFFEA(B1_buffer3[54]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[53] is i2sx4_aes:inst|in_reg3[53]
+--operation mode is normal
+
+B1_in_reg3[53]_lut_out = B1_in_reg3[52];
+B1_in_reg3[53] = DFFEA(B1_in_reg3[53]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[51] is i2sx4_aes:inst|out_reg4[51]
+--operation mode is normal
+
+B1_out_reg4[51]_lut_out = B1_out_reg4[52] & (B1_buffer4[55] # B1L214) # !B1_out_reg4[52] & B1_buffer4[55] & !B1L214;
+B1_out_reg4[51] = DFFEA(B1_out_reg4[51]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[54] is i2sx4_aes:inst|buffer4[54]
+--operation mode is normal
+
+B1_buffer4[54]_lut_out = B1_in_reg4[54];
+B1_buffer4[54] = DFFEA(B1_buffer4[54]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[53] is i2sx4_aes:inst|in_reg4[53]
+--operation mode is normal
+
+B1_in_reg4[53]_lut_out = B1_in_reg4[52];
+B1_in_reg4[53] = DFFEA(B1_in_reg4[53]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[52] is i2sx4_aes:inst|out_reg1[52]
+--operation mode is normal
+
+B1_out_reg1[52]_lut_out = B1_out_reg1[53] & (B1_buffer1[56] # B1L214) # !B1_out_reg1[53] & B1_buffer1[56] & !B1L214;
+B1_out_reg1[52] = DFFEA(B1_out_reg1[52]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[55] is i2sx4_aes:inst|buffer1[55]
+--operation mode is normal
+
+B1_buffer1[55]_lut_out = B1_in_reg1[55];
+B1_buffer1[55] = DFFEA(B1_buffer1[55]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[54] is i2sx4_aes:inst|in_reg1[54]
+--operation mode is normal
+
+B1_in_reg1[54]_lut_out = B1_in_reg1[53];
+B1_in_reg1[54] = DFFEA(B1_in_reg1[54]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[52] is i2sx4_aes:inst|out_reg2[52]
+--operation mode is normal
+
+B1_out_reg2[52]_lut_out = B1_out_reg2[53] & (B1_buffer2[56] # B1L214) # !B1_out_reg2[53] & B1_buffer2[56] & !B1L214;
+B1_out_reg2[52] = DFFEA(B1_out_reg2[52]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[55] is i2sx4_aes:inst|buffer2[55]
+--operation mode is normal
+
+B1_buffer2[55]_lut_out = B1_in_reg2[55];
+B1_buffer2[55] = DFFEA(B1_buffer2[55]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[54] is i2sx4_aes:inst|in_reg2[54]
+--operation mode is normal
+
+B1_in_reg2[54]_lut_out = B1_in_reg2[53];
+B1_in_reg2[54] = DFFEA(B1_in_reg2[54]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[52] is i2sx4_aes:inst|out_reg3[52]
+--operation mode is normal
+
+B1_out_reg3[52]_lut_out = B1_out_reg3[53] & (B1_buffer3[56] # B1L214) # !B1_out_reg3[53] & B1_buffer3[56] & !B1L214;
+B1_out_reg3[52] = DFFEA(B1_out_reg3[52]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[55] is i2sx4_aes:inst|buffer3[55]
+--operation mode is normal
+
+B1_buffer3[55]_lut_out = B1_in_reg3[55];
+B1_buffer3[55] = DFFEA(B1_buffer3[55]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[54] is i2sx4_aes:inst|in_reg3[54]
+--operation mode is normal
+
+B1_in_reg3[54]_lut_out = B1_in_reg3[53];
+B1_in_reg3[54] = DFFEA(B1_in_reg3[54]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[52] is i2sx4_aes:inst|out_reg4[52]
+--operation mode is normal
+
+B1_out_reg4[52]_lut_out = B1_out_reg4[53] & (B1_buffer4[56] # B1L214) # !B1_out_reg4[53] & B1_buffer4[56] & !B1L214;
+B1_out_reg4[52] = DFFEA(B1_out_reg4[52]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[55] is i2sx4_aes:inst|buffer4[55]
+--operation mode is normal
+
+B1_buffer4[55]_lut_out = B1_in_reg4[55];
+B1_buffer4[55] = DFFEA(B1_buffer4[55]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[54] is i2sx4_aes:inst|in_reg4[54]
+--operation mode is normal
+
+B1_in_reg4[54]_lut_out = B1_in_reg4[53];
+B1_in_reg4[54] = DFFEA(B1_in_reg4[54]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[53] is i2sx4_aes:inst|out_reg1[53]
+--operation mode is normal
+
+B1_out_reg1[53]_lut_out = B1_out_reg1[54] & (B1_buffer1[57] # B1L214) # !B1_out_reg1[54] & B1_buffer1[57] & !B1L214;
+B1_out_reg1[53] = DFFEA(B1_out_reg1[53]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[56] is i2sx4_aes:inst|buffer1[56]
+--operation mode is normal
+
+B1_buffer1[56]_lut_out = B1_in_reg1[56];
+B1_buffer1[56] = DFFEA(B1_buffer1[56]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[55] is i2sx4_aes:inst|in_reg1[55]
+--operation mode is normal
+
+B1_in_reg1[55]_lut_out = B1_in_reg1[54];
+B1_in_reg1[55] = DFFEA(B1_in_reg1[55]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[53] is i2sx4_aes:inst|out_reg2[53]
+--operation mode is normal
+
+B1_out_reg2[53]_lut_out = B1_out_reg2[54] & (B1_buffer2[57] # B1L214) # !B1_out_reg2[54] & B1_buffer2[57] & !B1L214;
+B1_out_reg2[53] = DFFEA(B1_out_reg2[53]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[56] is i2sx4_aes:inst|buffer2[56]
+--operation mode is normal
+
+B1_buffer2[56]_lut_out = B1_in_reg2[56];
+B1_buffer2[56] = DFFEA(B1_buffer2[56]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[55] is i2sx4_aes:inst|in_reg2[55]
+--operation mode is normal
+
+B1_in_reg2[55]_lut_out = B1_in_reg2[54];
+B1_in_reg2[55] = DFFEA(B1_in_reg2[55]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[53] is i2sx4_aes:inst|out_reg3[53]
+--operation mode is normal
+
+B1_out_reg3[53]_lut_out = B1_out_reg3[54] & (B1_buffer3[57] # B1L214) # !B1_out_reg3[54] & B1_buffer3[57] & !B1L214;
+B1_out_reg3[53] = DFFEA(B1_out_reg3[53]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[56] is i2sx4_aes:inst|buffer3[56]
+--operation mode is normal
+
+B1_buffer3[56]_lut_out = B1_in_reg3[56];
+B1_buffer3[56] = DFFEA(B1_buffer3[56]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[55] is i2sx4_aes:inst|in_reg3[55]
+--operation mode is normal
+
+B1_in_reg3[55]_lut_out = B1_in_reg3[54];
+B1_in_reg3[55] = DFFEA(B1_in_reg3[55]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[53] is i2sx4_aes:inst|out_reg4[53]
+--operation mode is normal
+
+B1_out_reg4[53]_lut_out = B1_out_reg4[54] & (B1_buffer4[57] # B1L214) # !B1_out_reg4[54] & B1_buffer4[57] & !B1L214;
+B1_out_reg4[53] = DFFEA(B1_out_reg4[53]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[56] is i2sx4_aes:inst|buffer4[56]
+--operation mode is normal
+
+B1_buffer4[56]_lut_out = B1_in_reg4[56];
+B1_buffer4[56] = DFFEA(B1_buffer4[56]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[55] is i2sx4_aes:inst|in_reg4[55]
+--operation mode is normal
+
+B1_in_reg4[55]_lut_out = B1_in_reg4[54];
+B1_in_reg4[55] = DFFEA(B1_in_reg4[55]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[54] is i2sx4_aes:inst|out_reg1[54]
+--operation mode is normal
+
+B1_out_reg1[54]_lut_out = B1_out_reg1[55] & (B1_buffer1[58] # B1L214) # !B1_out_reg1[55] & B1_buffer1[58] & !B1L214;
+B1_out_reg1[54] = DFFEA(B1_out_reg1[54]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[57] is i2sx4_aes:inst|buffer1[57]
+--operation mode is normal
+
+B1_buffer1[57]_lut_out = B1_in_reg1[57];
+B1_buffer1[57] = DFFEA(B1_buffer1[57]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[56] is i2sx4_aes:inst|in_reg1[56]
+--operation mode is normal
+
+B1_in_reg1[56]_lut_out = B1_in_reg1[55];
+B1_in_reg1[56] = DFFEA(B1_in_reg1[56]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[54] is i2sx4_aes:inst|out_reg2[54]
+--operation mode is normal
+
+B1_out_reg2[54]_lut_out = B1_out_reg2[55] & (B1_buffer2[58] # B1L214) # !B1_out_reg2[55] & B1_buffer2[58] & !B1L214;
+B1_out_reg2[54] = DFFEA(B1_out_reg2[54]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[57] is i2sx4_aes:inst|buffer2[57]
+--operation mode is normal
+
+B1_buffer2[57]_lut_out = B1_in_reg2[57];
+B1_buffer2[57] = DFFEA(B1_buffer2[57]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[56] is i2sx4_aes:inst|in_reg2[56]
+--operation mode is normal
+
+B1_in_reg2[56]_lut_out = B1_in_reg2[55];
+B1_in_reg2[56] = DFFEA(B1_in_reg2[56]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[54] is i2sx4_aes:inst|out_reg3[54]
+--operation mode is normal
+
+B1_out_reg3[54]_lut_out = B1_out_reg3[55] & (B1_buffer3[58] # B1L214) # !B1_out_reg3[55] & B1_buffer3[58] & !B1L214;
+B1_out_reg3[54] = DFFEA(B1_out_reg3[54]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[57] is i2sx4_aes:inst|buffer3[57]
+--operation mode is normal
+
+B1_buffer3[57]_lut_out = B1_in_reg3[57];
+B1_buffer3[57] = DFFEA(B1_buffer3[57]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[56] is i2sx4_aes:inst|in_reg3[56]
+--operation mode is normal
+
+B1_in_reg3[56]_lut_out = B1_in_reg3[55];
+B1_in_reg3[56] = DFFEA(B1_in_reg3[56]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[54] is i2sx4_aes:inst|out_reg4[54]
+--operation mode is normal
+
+B1_out_reg4[54]_lut_out = B1_out_reg4[55] & (B1_buffer4[58] # B1L214) # !B1_out_reg4[55] & B1_buffer4[58] & !B1L214;
+B1_out_reg4[54] = DFFEA(B1_out_reg4[54]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[57] is i2sx4_aes:inst|buffer4[57]
+--operation mode is normal
+
+B1_buffer4[57]_lut_out = B1_in_reg4[57];
+B1_buffer4[57] = DFFEA(B1_buffer4[57]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[56] is i2sx4_aes:inst|in_reg4[56]
+--operation mode is normal
+
+B1_in_reg4[56]_lut_out = B1_in_reg4[55];
+B1_in_reg4[56] = DFFEA(B1_in_reg4[56]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[55] is i2sx4_aes:inst|out_reg1[55]
+--operation mode is normal
+
+B1_out_reg1[55]_lut_out = B1_out_reg1[56] & (B1_buffer1[59] # B1L214) # !B1_out_reg1[56] & B1_buffer1[59] & !B1L214;
+B1_out_reg1[55] = DFFEA(B1_out_reg1[55]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[58] is i2sx4_aes:inst|buffer1[58]
+--operation mode is normal
+
+B1_buffer1[58]_lut_out = B1_in_reg1[58];
+B1_buffer1[58] = DFFEA(B1_buffer1[58]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[57] is i2sx4_aes:inst|in_reg1[57]
+--operation mode is normal
+
+B1_in_reg1[57]_lut_out = B1_in_reg1[56];
+B1_in_reg1[57] = DFFEA(B1_in_reg1[57]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[55] is i2sx4_aes:inst|out_reg2[55]
+--operation mode is normal
+
+B1_out_reg2[55]_lut_out = B1_out_reg2[56] & (B1_buffer2[59] # B1L214) # !B1_out_reg2[56] & B1_buffer2[59] & !B1L214;
+B1_out_reg2[55] = DFFEA(B1_out_reg2[55]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[58] is i2sx4_aes:inst|buffer2[58]
+--operation mode is normal
+
+B1_buffer2[58]_lut_out = B1_in_reg2[58];
+B1_buffer2[58] = DFFEA(B1_buffer2[58]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[57] is i2sx4_aes:inst|in_reg2[57]
+--operation mode is normal
+
+B1_in_reg2[57]_lut_out = B1_in_reg2[56];
+B1_in_reg2[57] = DFFEA(B1_in_reg2[57]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[55] is i2sx4_aes:inst|out_reg3[55]
+--operation mode is normal
+
+B1_out_reg3[55]_lut_out = B1_out_reg3[56] & (B1_buffer3[59] # B1L214) # !B1_out_reg3[56] & B1_buffer3[59] & !B1L214;
+B1_out_reg3[55] = DFFEA(B1_out_reg3[55]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[58] is i2sx4_aes:inst|buffer3[58]
+--operation mode is normal
+
+B1_buffer3[58]_lut_out = B1_in_reg3[58];
+B1_buffer3[58] = DFFEA(B1_buffer3[58]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[57] is i2sx4_aes:inst|in_reg3[57]
+--operation mode is normal
+
+B1_in_reg3[57]_lut_out = B1_in_reg3[56];
+B1_in_reg3[57] = DFFEA(B1_in_reg3[57]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[55] is i2sx4_aes:inst|out_reg4[55]
+--operation mode is normal
+
+B1_out_reg4[55]_lut_out = B1_out_reg4[56] & (B1_buffer4[59] # B1L214) # !B1_out_reg4[56] & B1_buffer4[59] & !B1L214;
+B1_out_reg4[55] = DFFEA(B1_out_reg4[55]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[58] is i2sx4_aes:inst|buffer4[58]
+--operation mode is normal
+
+B1_buffer4[58]_lut_out = B1_in_reg4[58];
+B1_buffer4[58] = DFFEA(B1_buffer4[58]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[57] is i2sx4_aes:inst|in_reg4[57]
+--operation mode is normal
+
+B1_in_reg4[57]_lut_out = B1_in_reg4[56];
+B1_in_reg4[57] = DFFEA(B1_in_reg4[57]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[56] is i2sx4_aes:inst|out_reg1[56]
+--operation mode is normal
+
+B1_out_reg1[56]_lut_out = B1_out_reg1[57] & (B1_buffer1[60] # B1L214) # !B1_out_reg1[57] & B1_buffer1[60] & !B1L214;
+B1_out_reg1[56] = DFFEA(B1_out_reg1[56]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[59] is i2sx4_aes:inst|buffer1[59]
+--operation mode is normal
+
+B1_buffer1[59]_lut_out = B1_in_reg1[59];
+B1_buffer1[59] = DFFEA(B1_buffer1[59]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[58] is i2sx4_aes:inst|in_reg1[58]
+--operation mode is normal
+
+B1_in_reg1[58]_lut_out = B1_in_reg1[57];
+B1_in_reg1[58] = DFFEA(B1_in_reg1[58]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[56] is i2sx4_aes:inst|out_reg2[56]
+--operation mode is normal
+
+B1_out_reg2[56]_lut_out = B1_out_reg2[57] & (B1_buffer2[60] # B1L214) # !B1_out_reg2[57] & B1_buffer2[60] & !B1L214;
+B1_out_reg2[56] = DFFEA(B1_out_reg2[56]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[59] is i2sx4_aes:inst|buffer2[59]
+--operation mode is normal
+
+B1_buffer2[59]_lut_out = B1_in_reg2[59];
+B1_buffer2[59] = DFFEA(B1_buffer2[59]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[58] is i2sx4_aes:inst|in_reg2[58]
+--operation mode is normal
+
+B1_in_reg2[58]_lut_out = B1_in_reg2[57];
+B1_in_reg2[58] = DFFEA(B1_in_reg2[58]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[56] is i2sx4_aes:inst|out_reg3[56]
+--operation mode is normal
+
+B1_out_reg3[56]_lut_out = B1_out_reg3[57] & (B1_buffer3[60] # B1L214) # !B1_out_reg3[57] & B1_buffer3[60] & !B1L214;
+B1_out_reg3[56] = DFFEA(B1_out_reg3[56]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[59] is i2sx4_aes:inst|buffer3[59]
+--operation mode is normal
+
+B1_buffer3[59]_lut_out = B1_in_reg3[59];
+B1_buffer3[59] = DFFEA(B1_buffer3[59]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[58] is i2sx4_aes:inst|in_reg3[58]
+--operation mode is normal
+
+B1_in_reg3[58]_lut_out = B1_in_reg3[57];
+B1_in_reg3[58] = DFFEA(B1_in_reg3[58]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[56] is i2sx4_aes:inst|out_reg4[56]
+--operation mode is normal
+
+B1_out_reg4[56]_lut_out = B1_out_reg4[57] & (B1_buffer4[60] # B1L214) # !B1_out_reg4[57] & B1_buffer4[60] & !B1L214;
+B1_out_reg4[56] = DFFEA(B1_out_reg4[56]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[59] is i2sx4_aes:inst|buffer4[59]
+--operation mode is normal
+
+B1_buffer4[59]_lut_out = B1_in_reg4[59];
+B1_buffer4[59] = DFFEA(B1_buffer4[59]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[58] is i2sx4_aes:inst|in_reg4[58]
+--operation mode is normal
+
+B1_in_reg4[58]_lut_out = B1_in_reg4[57];
+B1_in_reg4[58] = DFFEA(B1_in_reg4[58]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[57] is i2sx4_aes:inst|out_reg1[57]
+--operation mode is normal
+
+B1_out_reg1[57]_lut_out = B1_out_reg1[58] & (B1_buffer1[61] # B1L214) # !B1_out_reg1[58] & B1_buffer1[61] & !B1L214;
+B1_out_reg1[57] = DFFEA(B1_out_reg1[57]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[60] is i2sx4_aes:inst|buffer1[60]
+--operation mode is normal
+
+B1_buffer1[60]_lut_out = B1_in_reg1[60];
+B1_buffer1[60] = DFFEA(B1_buffer1[60]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[59] is i2sx4_aes:inst|in_reg1[59]
+--operation mode is normal
+
+B1_in_reg1[59]_lut_out = B1_in_reg1[58];
+B1_in_reg1[59] = DFFEA(B1_in_reg1[59]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[57] is i2sx4_aes:inst|out_reg2[57]
+--operation mode is normal
+
+B1_out_reg2[57]_lut_out = B1_out_reg2[58] & (B1_buffer2[61] # B1L214) # !B1_out_reg2[58] & B1_buffer2[61] & !B1L214;
+B1_out_reg2[57] = DFFEA(B1_out_reg2[57]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[60] is i2sx4_aes:inst|buffer2[60]
+--operation mode is normal
+
+B1_buffer2[60]_lut_out = B1_in_reg2[60];
+B1_buffer2[60] = DFFEA(B1_buffer2[60]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[59] is i2sx4_aes:inst|in_reg2[59]
+--operation mode is normal
+
+B1_in_reg2[59]_lut_out = B1_in_reg2[58];
+B1_in_reg2[59] = DFFEA(B1_in_reg2[59]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[57] is i2sx4_aes:inst|out_reg3[57]
+--operation mode is normal
+
+B1_out_reg3[57]_lut_out = B1_out_reg3[58] & (B1_buffer3[61] # B1L214) # !B1_out_reg3[58] & B1_buffer3[61] & !B1L214;
+B1_out_reg3[57] = DFFEA(B1_out_reg3[57]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[60] is i2sx4_aes:inst|buffer3[60]
+--operation mode is normal
+
+B1_buffer3[60]_lut_out = B1_in_reg3[60];
+B1_buffer3[60] = DFFEA(B1_buffer3[60]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[59] is i2sx4_aes:inst|in_reg3[59]
+--operation mode is normal
+
+B1_in_reg3[59]_lut_out = B1_in_reg3[58];
+B1_in_reg3[59] = DFFEA(B1_in_reg3[59]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[57] is i2sx4_aes:inst|out_reg4[57]
+--operation mode is normal
+
+B1_out_reg4[57]_lut_out = B1_out_reg4[58] & (B1_buffer4[61] # B1L214) # !B1_out_reg4[58] & B1_buffer4[61] & !B1L214;
+B1_out_reg4[57] = DFFEA(B1_out_reg4[57]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[60] is i2sx4_aes:inst|buffer4[60]
+--operation mode is normal
+
+B1_buffer4[60]_lut_out = B1_in_reg4[60];
+B1_buffer4[60] = DFFEA(B1_buffer4[60]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[59] is i2sx4_aes:inst|in_reg4[59]
+--operation mode is normal
+
+B1_in_reg4[59]_lut_out = B1_in_reg4[58];
+B1_in_reg4[59] = DFFEA(B1_in_reg4[59]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg1[58] is i2sx4_aes:inst|out_reg1[58]
+--operation mode is normal
+
+B1_out_reg1[58]_lut_out = B1L456 & B1_buffer1[62] & !B1_bit_counter[1] & !B1L314;
+B1_out_reg1[58] = DFFEA(B1_out_reg1[58]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer1[61] is i2sx4_aes:inst|buffer1[61]
+--operation mode is normal
+
+B1_buffer1[61]_lut_out = B1_in_reg1[61];
+B1_buffer1[61] = DFFEA(B1_buffer1[61]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[60] is i2sx4_aes:inst|in_reg1[60]
+--operation mode is normal
+
+B1_in_reg1[60]_lut_out = B1_in_reg1[59];
+B1_in_reg1[60] = DFFEA(B1_in_reg1[60]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg2[58] is i2sx4_aes:inst|out_reg2[58]
+--operation mode is normal
+
+B1_out_reg2[58]_lut_out = B1L456 & B1_buffer2[62] & !B1_bit_counter[1] & !B1L314;
+B1_out_reg2[58] = DFFEA(B1_out_reg2[58]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer2[61] is i2sx4_aes:inst|buffer2[61]
+--operation mode is normal
+
+B1_buffer2[61]_lut_out = B1_in_reg2[61];
+B1_buffer2[61] = DFFEA(B1_buffer2[61]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[60] is i2sx4_aes:inst|in_reg2[60]
+--operation mode is normal
+
+B1_in_reg2[60]_lut_out = B1_in_reg2[59];
+B1_in_reg2[60] = DFFEA(B1_in_reg2[60]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg3[58] is i2sx4_aes:inst|out_reg3[58]
+--operation mode is normal
+
+B1_out_reg3[58]_lut_out = B1L456 & B1_buffer3[62] & !B1_bit_counter[1] & !B1L314;
+B1_out_reg3[58] = DFFEA(B1_out_reg3[58]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer3[61] is i2sx4_aes:inst|buffer3[61]
+--operation mode is normal
+
+B1_buffer3[61]_lut_out = B1_in_reg3[61];
+B1_buffer3[61] = DFFEA(B1_buffer3[61]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[60] is i2sx4_aes:inst|in_reg3[60]
+--operation mode is normal
+
+B1_in_reg3[60]_lut_out = B1_in_reg3[59];
+B1_in_reg3[60] = DFFEA(B1_in_reg3[60]_lut_out, sclk, VCC, , , , );
+
+
+--B1_out_reg4[58] is i2sx4_aes:inst|out_reg4[58]
+--operation mode is normal
+
+B1_out_reg4[58]_lut_out = B1L456 & B1_buffer4[62] & !B1_bit_counter[1] & !B1L314;
+B1_out_reg4[58] = DFFEA(B1_out_reg4[58]_lut_out, B1_bitx1, VCC, , , , );
+
+
+--B1_buffer4[61] is i2sx4_aes:inst|buffer4[61]
+--operation mode is normal
+
+B1_buffer4[61]_lut_out = B1_in_reg4[61];
+B1_buffer4[61] = DFFEA(B1_buffer4[61]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[60] is i2sx4_aes:inst|in_reg4[60]
+--operation mode is normal
+
+B1_in_reg4[60]_lut_out = B1_in_reg4[59];
+B1_in_reg4[60] = DFFEA(B1_in_reg4[60]_lut_out, sclk, VCC, , , , );
+
+
+--B1_buffer1[62] is i2sx4_aes:inst|buffer1[62]
+--operation mode is normal
+
+B1_buffer1[62]_lut_out = B1_in_reg1[62];
+B1_buffer1[62] = DFFEA(B1_buffer1[62]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg1[61] is i2sx4_aes:inst|in_reg1[61]
+--operation mode is normal
+
+B1_in_reg1[61]_lut_out = B1_in_reg1[60];
+B1_in_reg1[61] = DFFEA(B1_in_reg1[61]_lut_out, sclk, VCC, , , , );
+
+
+--B1_buffer2[62] is i2sx4_aes:inst|buffer2[62]
+--operation mode is normal
+
+B1_buffer2[62]_lut_out = B1_in_reg2[62];
+B1_buffer2[62] = DFFEA(B1_buffer2[62]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg2[61] is i2sx4_aes:inst|in_reg2[61]
+--operation mode is normal
+
+B1_in_reg2[61]_lut_out = B1_in_reg2[60];
+B1_in_reg2[61] = DFFEA(B1_in_reg2[61]_lut_out, sclk, VCC, , , , );
+
+
+--B1_buffer3[62] is i2sx4_aes:inst|buffer3[62]
+--operation mode is normal
+
+B1_buffer3[62]_lut_out = B1_in_reg3[62];
+B1_buffer3[62] = DFFEA(B1_buffer3[62]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg3[61] is i2sx4_aes:inst|in_reg3[61]
+--operation mode is normal
+
+B1_in_reg3[61]_lut_out = B1_in_reg3[60];
+B1_in_reg3[61] = DFFEA(B1_in_reg3[61]_lut_out, sclk, VCC, , , , );
+
+
+--B1_buffer4[62] is i2sx4_aes:inst|buffer4[62]
+--operation mode is normal
+
+B1_buffer4[62]_lut_out = B1_in_reg4[62];
+B1_buffer4[62] = DFFEA(B1_buffer4[62]_lut_out, !pin_namlre6, VCC, , , , );
+
+
+--B1_in_reg4[61] is i2sx4_aes:inst|in_reg4[61]
+--operation mode is normal
+
+B1_in_reg4[61]_lut_out = B1_in_reg4[60];
+B1_in_reg4[61] = DFFEA(B1_in_reg4[61]_lut_out, sclk, VCC, , , , );
+
+
+--B1_in_reg1[62] is i2sx4_aes:inst|in_reg1[62]
+--operation mode is normal
+
+B1_in_reg1[62]_lut_out = B1_in_reg1[61];
+B1_in_reg1[62] = DFFEA(B1_in_reg1[62]_lut_out, sclk, VCC, , , , );
+
+
+--B1_in_reg2[62] is i2sx4_aes:inst|in_reg2[62]
+--operation mode is normal
+
+B1_in_reg2[62]_lut_out = B1_in_reg2[61];
+B1_in_reg2[62] = DFFEA(B1_in_reg2[62]_lut_out, sclk, VCC, , , , );
+
+
+--B1_in_reg3[62] is i2sx4_aes:inst|in_reg3[62]
+--operation mode is normal
+
+B1_in_reg3[62]_lut_out = B1_in_reg3[61];
+B1_in_reg3[62] = DFFEA(B1_in_reg3[62]_lut_out, sclk, VCC, , , , );
+
+
+--B1_in_reg4[62] is i2sx4_aes:inst|in_reg4[62]
+--operation mode is normal
+
+B1_in_reg4[62]_lut_out = B1_in_reg4[61];
+B1_in_reg4[62] = DFFEA(B1_in_reg4[62]_lut_out, sclk, VCC, , , , );
+
+
+--~GND is ~GND
+--operation mode is normal
+
+~GND = GND;
+
+
+--mclk is mclk
+--operation mode is input
+
+mclk = INPUT();
+
+
+--pin_namlre6 is pin_namlre6
+--operation mode is input
+
+pin_namlre6 = INPUT();
+
+
+--sclk is sclk
+--operation mode is input
+
+sclk = INPUT();
+
+
+--i21 is i21
+--operation mode is input
+
+i21 = INPUT();
+
+
+--i22 is i22
+--operation mode is input
+
+i22 = INPUT();
+
+
+--i23 is i23
+--operation mode is input
+
+i23 = INPUT();
+
+
+--i24 is i24
+--operation mode is input
+
+i24 = INPUT();
+
+
+--aes1 is aes1
+--operation mode is output
+
+aes1 = OUTPUT(B1_aes1_pt_t);
+
+
+--aes2 is aes2
+--operation mode is output
+
+aes2 = OUTPUT(B1_aes2_pt_t);
+
+
+--aes3 is aes3
+--operation mode is output
+
+aes3 = OUTPUT(B1_aes3_pt_t);
+
+
+--aes4 is aes4
+--operation mode is output
+
+aes4 = OUTPUT(B1_aes4_pt_t);
+
+

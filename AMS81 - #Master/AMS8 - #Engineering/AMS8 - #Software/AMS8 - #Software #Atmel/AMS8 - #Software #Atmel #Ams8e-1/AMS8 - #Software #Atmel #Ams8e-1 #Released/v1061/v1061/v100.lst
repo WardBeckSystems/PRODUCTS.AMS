@@ -1,0 +1,1920 @@
+__start:
+__text_start:
+    0054 EFCF      LDI	R28,0xFF
+    0055 E1D0      LDI	R29,0x10
+    0056 BFCD      OUT	0x3D,R28
+    0057 BFDE      OUT	0x3E,R29
+    0058 51CE      SUBI	R28,0x1E
+    0059 40D0      SBCI	R29,0
+    005A EA0A      LDI	R16,0xAA
+    005B 8308      STD	Y+0,R16
+    005C 2400      CLR	R0
+    005D E1EC      LDI	R30,0x1C
+    005E E0F1      LDI	R31,1
+    005F E011      LDI	R17,1
+    0060 34E3      CPI	R30,0x43
+    0061 07F1      CPC	R31,R17
+    0062 F011      BEQ	0x0065
+    0063 9201      ST	R0,Z+
+    0064 CFFB      RJMP	0x0060
+    0065 8300      STD	Z+0,R16
+    0066 E8EC      LDI	R30,0x8C
+    0067 E0F0      LDI	R31,0
+    0068 E0A0      LDI	R26,0
+    0069 E0B1      LDI	R27,1
+    006A E010      LDI	R17,0
+    006B 3AE8      CPI	R30,0xA8
+    006C 07F1      CPC	R31,R17
+    006D F021      BEQ	0x0072
+    006E 95C8      LPM
+    006F 9631      ADIW	R30,1
+    0070 920D      ST	R0,X+
+    0071 CFF9      RJMP	0x006B
+    0072 940E0446  CALL	_main
+_exit:
+    0074 CFFF      RJMP	_exit
+FILE: H:\DEMUX\Demux-3\software\atmel\v100\demux3_main.c
+(0001) //ICC-AVR application builder : 8/10/2005 9:50:53 AM
+(0002) // Target : M128
+(0003) // Crystal: 4.9152Mhz
+(0004) 
+(0005) //////////////////////////////////////////////////////////////////
+(0006) // 		The error flags are as follows			   	 			//
+(0007) //				  			   					   	 			//
+(0008) //  ERROR1 - N/A								   	 			//
+(0009) //  ERROR2 - 0 - indicates that 0xA0 was not received therefore //
+(0010) //		         invalid data. 		 	 	 		  			//
+(0011) //  ERROR3 - 0 - indicates that the sample count difference		//
+(0012) //		   	   	 between audio1 and audio2 > DIFFERENCE_MAX.	//
+(0013) //	ERROR4 - 0 - indicates that the sample count difference  	//
+(0014) //		   	   	 between audio3 and audio4 > DIFFERENCE_MAX.	//
+(0015) //  ERROR5 - 0 - not implemented   		   	 					//
+(0016) //	ERROR6 - 0 - not implemented							  	//
+(0017) //				 		 				   	 					//
+(0018) //  If CD = 0, ERROR3 and ERROR4 will be 0 as CD overrides 		//
+(0019) //	these errors whom must be reset upon CD = 1.		   		//
+(0020) //		  		 	 	  	 	   		   	 					//
+(0021) //  All error flags are debounced to avoid constant resetting.	//
+(0022) //////////////////////////////////////////////////////////////////
+(0023) 
+(0024) #include <iom128v.h>
+(0025) #include <macros.h>
+(0026) //
+(0027) #define STROBE_READ_LOW     PORTC &= ~0x80	 	  
+(0028) #define STROBE_READ_HIGH    PORTC |= 0x80		 
+(0029) #define STROBE_WRITE_LOW    PORTC &= ~0x40	 	  
+(0030) #define STROBE_WRITE_HIGH   PORTC |= 0x40		 
+(0031) #define ALTERA_CLOCK_LOW    PORTC &= ~0x20	 	  
+(0032) #define ALTERA_CLOCK_HIGH   PORTC |= 0x20		 
+(0033) #define DATA_READ			PINB & 0x02
+(0034) #define ALTERA_WRITE_LOW	PORTB &= ~0x40
+(0035) #define ALTERA_WRITE_HIGH   PORTB &= ~0x40
+(0036) 
+(0037) //declarations
+(0038) unsigned char ALTERA1, ALTERA2, ALTERA3, ALTERA4, ALTERA5, ALTERA6;
+(0039) unsigned char rc_byp=0, smpte=0, sd_hd=0, lock60=0, group_sel=0;
+(0040) unsigned char uart0_rx[10];
+(0041) unsigned char *uart0_pntr = &uart0_rx[0];
+(0042) 
+(0043) unsigned char ALTERA1, ALTERA2, ALTERA3, ALTERA4, ALTERA5, ALTERA6;
+(0044) unsigned char DIP_SWITCH=0, AUDIO_INFORMATION=0, RESET_VECTOR;
+(0045) unsigned char ERROR_CHECK3=1, ERROR_CHECK4=1, ERROR_CHECK5=1, ERROR_CHECK6=1;
+(0046) unsigned char ERROR1=1, ERROR2=1, ERROR3=1, ERROR4=1, ERROR5=1, ERROR6=1;
+(0047) unsigned char RESET1=0, RESET2=0, RESET3=0, RESET4=0;
+(0048) 
+(0049) unsigned char release1, release2, release3, release4;
+(0050) unsigned char switch1, switch2, switch3, switch4;
+(0051) unsigned int switch1_counter, switch2_counter, switch3_counter, switch4_counter;
+(0052) unsigned int error2_counter, error3_counter, error4_counter;
+(0053) unsigned char CD=0, AUDIO1=0, AUDIO2=0, AUDIO3=0, AUDIO4=0;
+(0054) 
+(0055) // DEFINITIONS
+(0056) #define BIT15				0x8000
+(0057) #define BIT14				0x4000
+(0058) #define BIT13				0x2000
+(0059) #define BIT12				0x1000
+(0060) #define BIT11				0x0800
+(0061) #define BIT10				0x0400
+(0062) #define BIT9				0x0200
+(0063) #define BIT8				0x0100
+(0064) 
+(0065) #define BIT7				0x80
+(0066) #define BIT6				0x40
+(0067) #define BIT5				0x20
+(0068) #define BIT4				0x10
+(0069) #define BIT3				0x08
+(0070) #define BIT2				0x04
+(0071) #define BIT1				0x02
+(0072) #define BIT0				0x01
+(0073) 
+(0074) //Signal bit mask definitions
+(0075) #define	LED_R_mask 		BIT2	//PA2
+(0076) #define	LED_Y_mask		BIT3 	//PA3
+(0077) #define	lock60_mask		BIT2	//PD2
+(0078) #define	CS_60_mask		BIT6	//PD6
+(0079) #define	SD_HD_mask		BIT7	//PD7
+(0080) #define	CD_MUTE			BIT4	//PE4
+(0081) #define	RC_BYP_mask		BIT7	//PE7
+(0082) #define	altera_reset 	BIT2	//PG2
+(0083) #define	SMPTE_mask		BIT3	//PG3
+(0084) #define	BIT20_10_mask	BIT4	//PG4
+(0085) 
+(0086) //
+(0087) #define ALIGNED_DATA			   0xA0
+(0088) #define ALIGNMENT_MASK			   0xF0
+(0089) #define RESET_MASK				   0xF0
+(0090) #define COUNT_MASK				   0x7F
+(0091) #define COUNT_DIFFERENCE_MAX	   2
+(0092) #define MIN_SAMPLE_COUNT		   30
+(0093) #define ERROR2_DEBOUNCE			   255
+(0094) #define ERROR2_MASK				   0x01
+(0095) #define ERROR3_DEBOUNCE			   500
+(0096) #define ERROR3_MASK				   0x01
+(0097) #define ERROR4_DEBOUNCE			   500
+(0098) #define ERROR4_MASK				   0x01
+(0099) 
+(0100) //
+(0101) #define Audio1_MASK	  			   0x80
+(0102) #define Audio2_MASK	  			   0x80
+(0103) #define Audio3_MASK	  			   0x80
+(0104) #define Audio4_MASK	  			   0x80
+(0105) #define SWITCH1_DEBOUNCE 		   255
+(0106) 
+(0107) //proto's
+(0108)  void ALTERA_RESET(unsigned int delay);//proto power up reset
+(0109)  void ALTERA_write(unsigned char data1, unsigned char data2);//shift 16 bits into altera
+(0110)  void ALTERA_read(void);//shift 40 bits out store in altera1-6
+(0111)  unsigned char read_data(void);//read byte from altera , used by altera read
+(0112)  void write_data(unsigned char data_out);
+(0113)  void process_uart(void);
+(0114) 
+(0115)  // these are the subroutines pertaining to SDI processing
+(0116) 
+(0117) unsigned char SDI_Carrier_Detect(unsigned char data);
+(0118) void TRANSLATE_INPUT(unsigned char data);
+(0119) void DEBOUNCE_INPUT(void);
+(0120) void TRANSLATE_ERROR2(unsigned char data);
+(0121) void DEBOUNCE_ERROR2(void);
+(0122) void TRANSLATE_ERROR3(unsigned char data);
+(0123) void DEBOUNCE_ERROR3(void);
+(0124) void TRANSLATE_ERROR4(unsigned char data);
+(0125) void DEBOUNCE_ERROR4(void);
+(0126) void PROCESS_CARRIER_DETECT(void);
+(0127) unsigned char Audio1_Detect(unsigned char data1, unsigned char data2);
+(0128) unsigned char Audio2_Detect(unsigned char data3, unsigned char data4);
+(0129) void PROCESS_AUDIO1_DETECT(void);
+(0130) void PROCESS_AUDIO2_DETECT(void);
+(0131) void PROCESS_AUDIO_INFORMATION(void);
+(0132) 
+(0133) // these are the subroutines pertaining to data manipulation
+(0134) 
+(0135) unsigned char INVERT_DATA(unsigned char data);
+(0136) unsigned char READ_SWITCHES(unsigned char data);
+(0137) unsigned char OUTPUT_LEDS(unsigned char data, unsigned char mask);
+(0138) void wait_ms(int time);
+(0139) unsigned char COMPARE_AUDIO1_AUDIO2(void);
+(0140) unsigned char COMPARE_AUDIO3_AUDIO4(void);
+(0141) unsigned char SAMPLE_COUNT(unsigned char data1, unsigned char data2);
+(0142) unsigned char SAMPLE_COMPARE(unsigned char condition, unsigned char data1, unsigned char data2);
+(0143) unsigned char ISOLATE_VECTOR(unsigned char mask, unsigned char data);
+(0144) unsigned char ISOLATE_DATA(unsigned char input, unsigned char mask, unsigned char yes_or_no);
+(0145) 
+(0146) //functions
+(0147) /*********************************************************************/
+(0148) void port_init(void)
+(0149) {
+(0150)  PORTA = 0x04;
+_port_init:
+    0075 E084      LDI	R24,4
+    0076 BB8B      OUT	0x1B,R24
+(0151)  DDRA  = 0x0C;
+    0077 E08C      LDI	R24,0xC
+    0078 BB8A      OUT	0x1A,R24
+(0152) 
+(0153)  PORTB = 0x00;		//Altera 8 through 15
+    0079 2422      CLR	R2
+    007A BA28      OUT	0x18,R2
+(0154)  DDRB  = 0xBB;		//8 and 9 outputs 10 is an input 11 through 15 reserved
+    007B EB8B      LDI	R24,0xBB
+    007C BB87      OUT	0x17,R24
+(0155) 
+(0156)  PORTC = 0xff; 		//Altera 0 through 7
+    007D EF8F      LDI	R24,0xFF
+    007E BB85      OUT	0x15,R24
+(0157)  DDRC  = 0xff;		// all outputs
+    007F BB84      OUT	0x14,R24
+(0158) 
+(0159)  PORTD = 0x40;
+    0080 E480      LDI	R24,0x40
+    0081 BB82      OUT	0x12,R24
+(0160)  DDRD  = 0x40;
+    0082 BB81      OUT	0x11,R24
+(0161) 
+(0162)  PORTE = 0x02;
+    0083 E082      LDI	R24,2
+    0084 B983      OUT	0x03,R24
+(0163)  DDRE  = 0x02;		//bit 1 tx output
+    0085 B982      OUT	0x02,R24
+(0164) 
+(0165)  PORTF = 0x08;
+    0086 E088      LDI	R24,0x8
+    0087 93800062  STS	0x62,R24
+(0166)  DDRF  = 0x0c;
+    0089 E08C      LDI	R24,0xC
+    008A 93800061  STS	0x61,R24
+(0167) 
+(0168)  PORTG = 0x10;
+    008C E180      LDI	R24,0x10
+    008D 93800065  STS	0x65,R24
+(0169)  DDRG  = 0x14;
+    008F E184      LDI	R24,0x14
+    0090 93800064  STS	0x64,R24
+    0092 9508      RET
+(0170) }
+(0171) /**********************************************************************/
+(0172) //Altera 0 through 3 = SD res 1 through 4
+(0173) //Altera 4 = SD reset global
+(0174) //Altera 5 = SD sclk
+(0175) //Altera 6 = SD strobe for shift out
+(0176) //Altera 7 = SD strobe for shift in
+(0177) //Altera 8 = SD reserved
+(0178) //Altera 9 = SD data in
+(0179) //Altera 10 = SD data out
+(0180) //Altera 11 = HD group sel0
+(0181) //Altera 12 = HD group sel1
+(0182) //Altera 13 = HD group swap
+(0183) //Altera 14 = HD 
+(0184) //Altera 15 is sd/hd demux select
+(0185) 
+(0186) /**********************************************************************/
+(0187) //Watchdog initialize
+(0188) // prescale: 32K 
+(0189) void watchdog_init(void)
+(0190) {
+(0191)  WDR(); //this prevents a timout on enabling
+_watchdog_init:
+    0093 95A8      WDR
+(0192)  WDTCR = 0x09; //WATCHDOG ENABLED - dont forget to issue WDRs
+    0094 E089      LDI	R24,0x9
+    0095 BD81      OUT	0x21,R24
+    0096 9508      RET
+(0193) }
+(0194) /**********************************************************************/
+(0195) //TIMER0 initialize - prescale:1024
+(0196) // WGM: Normal
+(0197) // desired value: 5mSec
+(0198) // actual value:  4.792mSec (4.2%)
+(0199) void timer0_init(void)
+(0200) {
+(0201)  TCCR0 = 0x00; //stop
+_timer0_init:
+    0097 2422      CLR	R2
+    0098 BE23      OUT	0x33,R2
+(0202)  ASSR  = 0x00; //set async mode
+    0099 BE20      OUT	0x30,R2
+(0203)  TCNT0 = 0xE9; //set count
+    009A EE89      LDI	R24,0xE9
+    009B BF82      OUT	0x32,R24
+(0204)  OCR0  = 0x17;
+    009C E187      LDI	R24,0x17
+    009D BF81      OUT	0x31,R24
+(0205)  TCCR0 = 0x07; //start timer
+    009E E087      LDI	R24,7
+    009F BF83      OUT	0x33,R24
+    00A0 9508      RET
+_timer0_ovf_isr:
+    00A1 938A      ST	R24,-Y
+    00A2 B78F      IN	R24,0x3F
+    00A3 938A      ST	R24,-Y
+(0206) }
+(0207) 
+(0208) #pragma interrupt_handler timer0_ovf_isr:17
+(0209) void timer0_ovf_isr(void)
+(0210) {
+(0211)  TCNT0 = 0xE9; //reload counter value
+    00A4 EE89      LDI	R24,0xE9
+    00A5 BF82      OUT	0x32,R24
+    00A6 9189      LD	R24,Y+
+    00A7 BF8F      OUT	0x3F,R24
+    00A8 9189      LD	R24,Y+
+    00A9 9518      RETI
+(0212) }
+(0213) /***********************************************************************/
+(0214) //UART0 initialize
+(0215) // desired baud rate: 9600
+(0216) // actual: baud rate:9600 (0.0%)
+(0217) // char size: 8 bit
+(0218) // parity: Disabled
+(0219) void uart0_init(void)
+(0220) {
+(0221)  UCSR0B = 0x00; //disable while setting baud rate
+_uart0_init:
+    00AA 2422      CLR	R2
+    00AB B82A      OUT	0x0A,R2
+(0222)  UCSR0A = 0x00;
+    00AC B82B      OUT	0x0B,R2
+(0223)  UCSR0C = 0x06;
+    00AD E086      LDI	R24,6
+    00AE 93800095  STS	0x95,R24
+(0224)  UBRR0L = 0x1F; //set baud rate lo
+    00B0 E18F      LDI	R24,0x1F
+    00B1 B989      OUT	0x09,R24
+(0225)  UBRR0H = 0x00; //set baud rate hi
+    00B2 92200090  STS	0x90,R2
+(0226)  UCSR0B = 0x98;
+    00B4 E988      LDI	R24,0x98
+    00B5 B98A      OUT	0x0A,R24
+    00B6 9508      RET
+_uart0_rx_isr:
+    00B7 940E04AC  CALL	push_lset
+(0227) }
+(0228) 
+(0229) #pragma interrupt_handler uart0_rx_isr:19
+(0230) void uart0_rx_isr(void)
+(0231) {
+(0232)  *uart0_pntr++=UDR0;
+    00B9 B02C      IN	R2,0x0C
+    00BA 91E00105  LDS	R30,0x105
+    00BC 91F00106  LDS	R31,0x106
+    00BE 9221      ST	R2,Z+
+    00BF 93F00106  STS	0x106,R31
+    00C1 93E00105  STS	0x105,R30
+(0233)  if (uart0_pntr==&uart0_rx[sizeof(uart0_rx)+1]){
+    00C3 E38E      LDI	R24,0x3E
+    00C4 E091      LDI	R25,1
+    00C5 17E8      CP	R30,R24
+    00C6 07F9      CPC	R31,R25
+    00C7 F439      BNE	0x00CF
+(0234)  	uart0_pntr = &uart0_rx[0];
+    00C8 E383      LDI	R24,0x33
+    00C9 E091      LDI	R25,1
+    00CA 93900106  STS	0x106,R25
+    00CC 93800105  STS	0x105,R24
+(0235) 	process_uart();
+    00CE D007      RCALL	_process_uart
+(0236) 	}
+(0237) 				
+(0238)  if ((UCSR0A & 0x20) != 0)
+    00CF 9B5D      SBIS	0x0B,5
+    00D0 C002      RJMP	0x00D3
+(0239)  	UDR0=0x30;//respond all lock for now...
+    00D1 E380      LDI	R24,0x30
+    00D2 B98C      OUT	0x0C,R24
+    00D3 940E04C3  CALL	pop_lset
+    00D5 9518      RETI
+(0240) 						
+(0241)  //uart has received a character in UDR
+(0242) }
+(0243) /**********************************************************************/
+(0244) //process uart buffer
+(0245) void process_uart(void)
+(0246) {
+(0247) unsigned char *proc_pntr = &uart0_rx[0];
+_process_uart:
+  proc_pntr            --> R16
+    00D6 E303      LDI	R16,0x33
+    00D7 E011      LDI	R17,1
+    00D8 C020      RJMP	0x00F9
+(0248) 
+(0249) while (proc_pntr != &uart0_rx[sizeof(uart0_rx)+1]){
+(0250) 	  if (*proc_pntr == 0x88)
+    00D9 01F8      MOVW	R30,R16
+    00DA 8180      LDD	R24,Z+0
+    00DB 3888      CPI	R24,0x88
+    00DC F419      BNE	0x00E0
+(0251)    	  	 UDR0=0xe0;  		   //demux is present, power up test 
+    00DD EE80      LDI	R24,0xE0
+    00DE B98C      OUT	0x0C,R24
+    00DF C015      RJMP	0x00F5
+(0252) 				
+(0253) 	  else if ((*proc_pntr & 0x80) != 0){
+    00E0 01F8      MOVW	R30,R16
+    00E1 8020      LDD	R2,Z+0
+    00E2 FE27      SBRS	R2,7
+    00E3 C011      RJMP	0x00F5
+(0254)       	 group_sel = (PINB & ~0x38);
+    00E4 B386      IN	R24,0x16
+    00E5 7C87      ANDI	R24,0xC7
+    00E6 93800104  STS	0x104,R24
+(0255) 		 group_sel = (group_sel |((*proc_pntr & 0x07)<<3));    //command byte
+    00E8 8180      LDD	R24,Z+0
+    00E9 7087      ANDI	R24,7
+    00EA 0F88      LSL	R24
+    00EB 0F88      LSL	R24
+    00EC 0F88      LSL	R24
+    00ED 90200104  LDS	R2,0x104
+    00EF 2A28      OR	R2,R24
+    00F0 92200104  STS	0x104,R2
+(0256) 		 PORTB = group_sel;
+    00F2 BA28      OUT	0x18,R2
+(0257) 					
+(0258) 		 UDR0 = 0x30;//respond all lock for now...			
+    00F3 E380      LDI	R24,0x30
+    00F4 B98C      OUT	0x0C,R24
+(0259) 		 }
+(0260) 				 
+(0261) 	  *proc_pntr++ = 0;
+    00F5 2422      CLR	R2
+    00F6 01F8      MOVW	R30,R16
+    00F7 9221      ST	R2,Z+
+    00F8 018F      MOVW	R16,R30
+    00F9 E38E      LDI	R24,0x3E
+    00FA E091      LDI	R25,1
+    00FB 1708      CP	R16,R24
+    00FC 0719      CPC	R17,R25
+    00FD F6D9      BNE	0x00D9
+    00FE 9508      RET
+(0262) 	  }
+(0263) }
+(0264) /*************************************************************************/
+(0265) //call this routine to initialize all peripherals
+(0266) void init_devices(void)
+(0267) {
+(0268)  //stop errant interrupts until set up
+(0269)  CLI(); //disable all interrupts
+_init_devices:
+    00FF 94F8      BCLR	7
+(0270)  XDIV  = 0x00; //xtal divider
+    0100 2422      CLR	R2
+    0101 BE2C      OUT	0x3C,R2
+(0271)  XMCRA = 0x00; //external memory
+    0102 9220006D  STS	0x6D,R2
+(0272)  port_init();
+    0104 DF70      RCALL	_port_init
+(0273)  watchdog_init();
+    0105 DF8D      RCALL	_watchdog_init
+(0274)  timer0_init();
+    0106 DF90      RCALL	_timer0_init
+(0275)  uart0_init();
+    0107 DFA2      RCALL	_uart0_init
+(0276) 
+(0277)  MCUCR = 0x00;
+    0108 2422      CLR	R2
+    0109 BE25      OUT	0x35,R2
+(0278)  EICRA = 0x00; //extended ext ints
+    010A 9220006A  STS	0x6A,R2
+(0279)  EICRB = 0x00; //extended ext ints
+    010C BE2A      OUT	0x3A,R2
+(0280)  EIMSK = 0x00;
+    010D BE29      OUT	0x39,R2
+(0281)  TIMSK = 0x01; //timer interrupt sources
+    010E E081      LDI	R24,1
+    010F BF87      OUT	0x37,R24
+(0282)  ETIMSK = 0x00; //extended timer interrupt sources
+    0110 9220007D  STS	0x7D,R2
+(0283)  SEI(); //re-enable interrupts
+    0112 9478      BSET	7
+    0113 9508      RET
+(0284)  //all peripherals are now initialized
+(0285) }
+(0286) /*************************************************************************/
+(0287) void ALTERA_RESET(unsigned int delay)
+(0288) {
+(0289)  
+(0290)  PORTG |= altera_reset;	   	 // altera in reset
+_ALTERA_RESET:
+  delay                --> R16
+    0114 91800065  LDS	R24,0x65
+    0116 6084      ORI	R24,4
+    0117 93800065  STS	0x65,R24
+    0119 C003      RJMP	0x011D
+(0291)  
+(0292)  while (delay != 0){
+(0293)   WDR();
+    011A 95A8      WDR
+(0294)   delay--;
+    011B 5001      SUBI	R16,1
+    011C 4010      SBCI	R17,0
+    011D 3000      CPI	R16,0
+    011E 0701      CPC	R16,R17
+    011F F7D1      BNE	0x011A
+(0295)   }
+(0296)  
+(0297)   PORTG &= ~altera_reset;	// altera out of reset
+    0120 91800065  LDS	R24,0x65
+    0122 7F8B      ANDI	R24,0xFB
+    0123 93800065  STS	0x65,R24
+(0298)   PORTC |= 0x1F; 			//SET SD RESETS
+    0125 B385      IN	R24,0x15
+    0126 618F      ORI	R24,0x1F
+    0127 BB85      OUT	0x15,R24
+    0128 9508      RET
+_ALTERA_write:
+  data2                --> R20
+  data1                --> R22
+    0129 940E04A8  CALL	push_gset2
+    012B 2F42      MOV	R20,R18
+    012C 2F60      MOV	R22,R16
+(0299) }
+(0300) /*****************************************************************/
+(0301) // call this routine to write to the audio reciever
+(0302) void ALTERA_write(unsigned char data1, unsigned char data2)
+(0303) {
+(0304)  write_data(data1);
+    012D 2F06      MOV	R16,R22
+    012E D008      RCALL	_write_data
+(0305)  write_data(data2);
+    012F 2F04      MOV	R16,R20
+    0130 D006      RCALL	_write_data
+(0306)  
+(0307)  STROBE_WRITE_LOW;
+    0131 98AE      CBI	0x15,6
+(0308)  STROBE_WRITE_HIGH;
+    0132 9AAE      SBI	0x15,6
+(0309)  STROBE_WRITE_LOW;
+    0133 98AE      CBI	0x15,6
+    0134 940E048E  CALL	pop_gset2
+    0136 9508      RET
+_write_data:
+  i                    --> R20
+  data_out             --> R16
+    0137 940E0491  CALL	push_gset1
+(0310) }
+(0311) /*****************************************************************/
+(0312) // call this routine to write data  
+(0313) void write_data(unsigned char data_out)
+(0314) {
+(0315)  unsigned char i;
+(0316)  
+(0317)  ALTERA_CLOCK_LOW;		  	  	  // have clock low
+    0139 98AD      CBI	0x15,5
+(0318)  
+(0319)  for (i=0;i<8;i++) 	  			  //BIT COUNTER = 8
+    013A 2744      CLR	R20
+    013B C009      RJMP	0x0145
+(0320)  {
+(0321)   if ((data_out & 0x80) == 0)
+    013C FD07      SBRC	R16,7
+    013D C002      RJMP	0x0140
+(0322)   	 ALTERA_WRITE_LOW;		   	  // send 0 for data
+    013E 98C6      CBI	0x18,6
+    013F C001      RJMP	0x0141
+(0323)   else
+(0324)   	 ALTERA_WRITE_HIGH;			  // send 1 for data
+    0140 98C6      CBI	0x18,6
+(0325)   
+(0326)   data_out = data_out << 1;	 	  // left shift 1 place
+    0141 0F00      LSL	R16
+(0327) 
+(0328)   ALTERA_CLOCK_HIGH;
+    0142 9AAD      SBI	0x15,5
+(0329)   ALTERA_CLOCK_LOW;
+    0143 98AD      CBI	0x15,5
+    0144 9543      INC	R20
+    0145 3048      CPI	R20,0x8
+    0146 F3A8      BCS	0x013C
+    0147 940E0494  CALL	pop_gset1
+    0149 9508      RET
+(0330)  }
+(0331) }
+(0332) /******************************************************************/
+(0333)  // call this routine to reads the ALTERA data
+(0334)  // 48 bits of data or 6 BYTES
+(0335)  
+(0336) void ALTERA_read(void)
+(0337) {
+(0338)  STROBE_READ_LOW;
+_ALTERA_read:
+    014A 98AF      CBI	0x15,7
+(0339)  STROBE_READ_HIGH;
+    014B 9AAF      SBI	0x15,7
+(0340)  STROBE_READ_LOW;
+    014C 98AF      CBI	0x15,7
+(0341)  
+(0342)  ALTERA1 = read_data();
+    014D D012      RCALL	_read_data
+    014E 93000142  STS	_ALTERA1,R16
+(0343)  ALTERA2 = read_data();
+    0150 D00F      RCALL	_read_data
+    0151 93000141  STS	_ALTERA2,R16
+(0344)  ALTERA3 = read_data();
+    0153 D00C      RCALL	_read_data
+    0154 93000140  STS	_ALTERA3,R16
+(0345)  ALTERA4 = read_data();
+    0156 D009      RCALL	_read_data
+    0157 9300013F  STS	_ALTERA4,R16
+(0346)  ALTERA5 = read_data();
+    0159 D006      RCALL	_read_data
+    015A 9300013E  STS	_ALTERA5,R16
+(0347)  ALTERA6 = read_data();
+    015C D003      RCALL	_read_data
+    015D 9300013D  STS	_ALTERA6,R16
+    015F 9508      RET
+(0348) }
+(0349) /*****************************************************************/
+(0350) // call this routine to write data  
+(0351) unsigned char read_data(void)
+(0352) {
+(0353)  unsigned char i,data_in;
+(0354) 
+(0355)  ALTERA_CLOCK_LOW;		  	 // have clock low
+_read_data:
+  i                    --> R16
+  data_in              --> R18
+    0160 98AD      CBI	0x15,5
+(0356)  data_in = 0;			  	 // reset the data register
+    0161 2722      CLR	R18
+(0357)  
+(0358)  for (i=0;i<8;i++) 			 // BIT_COUNTER = 8 
+    0162 2700      CLR	R16
+    0163 C009      RJMP	0x016D
+(0359)  {
+(0360)   ALTERA_CLOCK_HIGH; 		// CLOCK HIGH
+    0164 9AAD      SBI	0x15,5
+(0361)   ALTERA_CLOCK_LOW;	 		// CLOCK LOW
+    0165 98AD      CBI	0x15,5
+(0362)   
+(0363)   data_in = data_in << 1;	 // left shift 1 place
+    0166 0F22      LSL	R18
+(0364)   
+(0365)   if ((DATA_READ) == 0) 
+    0167 99B1      SBIC	0x16,1
+    0168 C002      RJMP	0x016B
+(0366)   	 data_in &= ~0x01;	  	 // read 0 for data
+    0169 7F2E      ANDI	R18,0xFE
+    016A C001      RJMP	0x016C
+(0367)   else
+(0368)   	 data_in |= 0x01;	  	 // read 1 for data
+    016B 6021      ORI	R18,1
+    016C 9503      INC	R16
+    016D 3008      CPI	R16,0x8
+    016E F3A8      BCS	0x0164
+(0369)  }
+(0370)  return data_in;
+    016F 2F02      MOV	R16,R18
+    0170 9508      RET
+(0371) }
+(0372) /******** THIS IS THE END OF THE ALTERA SUBROUTINES ***************/
+(0373) /******************************************************************/
+(0374) void READ_GS1560_STATUS(void)
+(0375) {
+(0376)  rc_byp = RC_BYP_mask & PINE;		
+_READ_GS1560_STATUS:
+    0171 B181      IN	R24,0x01
+    0172 7880      ANDI	R24,0x80
+    0173 93800100  STS	0x100,R24
+(0377)  lock60 = lock60_mask & PIND;		
+    0175 B380      IN	R24,0x10
+    0176 7084      ANDI	R24,4
+    0177 93800103  STS	0x103,R24
+(0378)  smpte =  SMPTE_mask & PING;		
+    0179 91800063  LDS	R24,0x63
+    017B 7088      ANDI	R24,0x8
+    017C 93800101  STS	0x101,R24
+(0379)  sd_hd =  SD_HD_mask & PIND;		
+    017E B380      IN	R24,0x10
+    017F 7880      ANDI	R24,0x80
+    0180 93800102  STS	0x102,R24
+    0182 9508      RET
+(0380) }
+(0381) /******************************************************************/
+(0382) void PROCESS_SDI_LOCK_STATUS(void)
+(0383) {
+(0384)  if ((rc_byp != 0) && (lock60 != 0) && (smpte != 0)){
+_PROCESS_SDI_LOCK_STATUS:
+    0183 90200100  LDS	R2,0x100
+    0185 2022      TST	R2
+    0186 F071      BEQ	0x0195
+    0187 90200103  LDS	R2,0x103
+    0189 2022      TST	R2
+    018A F051      BEQ	0x0195
+    018B 90200101  LDS	R2,0x101
+    018D 2022      TST	R2
+    018E F031      BEQ	0x0195
+(0385) 	PORTA |= LED_Y_mask;	 //the signal is valid yellow is on
+    018F 9ADB      SBI	0x1B,3
+(0386) 	PORTA &= ~LED_R_mask;	 //red is off
+    0190 98DA      CBI	0x1B,2
+(0387) 	CD = 1;
+    0191 E081      LDI	R24,1
+    0192 93800117  STS	0x117,R24
+(0388) 	}	 	  	 	   	  	  
+    0194 C005      RJMP	0x019A
+(0389)  else{
+(0390) 	PORTA |= LED_R_mask;	 //the signal is not valid red is on
+    0195 9ADA      SBI	0x1B,2
+(0391) 	PORTA &= ~LED_Y_mask;	 //yellow is off
+    0196 98DB      CBI	0x1B,3
+(0392) 	CD = 0;
+    0197 2422      CLR	R2
+    0198 92200117  STS	0x117,R2
+(0393) 	}	 
+    019A 9508      RET
+(0394) }
+(0395) /******************************************************************/
+(0396) void PROCESS_HD_SD_CONTROL(void)
+(0397) {
+(0398)  //Is it SD(1) or HD(0) from GS1560    
+(0399)  if (sd_hd != 0){
+_PROCESS_HD_SD_CONTROL:
+    019B 90200102  LDS	R2,0x102
+    019D 2022      TST	R2
+    019E F039      BEQ	0x01A6
+(0400) 	PORTB |= BIT7; 	   			//set ALTERA15 to select SD
+    019F 9AC7      SBI	0x18,7
+(0401) 	PORTG &= ~BIT20_10_mask;	//10 bit mode
+    01A0 91800065  LDS	R24,0x65
+    01A2 7E8F      ANDI	R24,0xEF
+    01A3 93800065  STS	0x65,R24
+(0402) 	}
+    01A5 C006      RJMP	0x01AC
+(0403)  else{
+(0404) 	PORTB &= ~BIT7;	 		    //clear ALTERA15 to select HD
+    01A6 98C7      CBI	0x18,7
+(0405) 	PORTG |= BIT20_10_mask;	    //20 bit mode
+    01A7 91800065  LDS	R24,0x65
+    01A9 6180      ORI	R24,0x10
+    01AA 93800065  STS	0x65,R24
+(0406) 	}	
+    01AC 9508      RET
+(0407) }
+(0408) /*************************************************************************/
+(0409) // 		ERROR CHECKING FUNCTIONS
+(0410) /*************************************************************************/
+(0411) void TRANSLATE_RESET_VECTOR(unsigned char error1, unsigned char error2, unsigned char error3, unsigned char error4)
+(0412) {
+(0413)  RESET_VECTOR = 0x0F;			   //assume no errors
+_TRANSLATE_RESET_VECTOR:
+  error4               --> Y+2
+  error3               --> Y+0
+  error2               --> R18
+  error1               --> R16
+    01AD E08F      LDI	R24,0xF
+    01AE 93800132  STS	_RESET_VECTOR,R24
+(0414)  
+(0415)  if (error1 == 0)				   //error has occurred if error1=0
+    01B0 2300      TST	R16
+    01B1 F419      BNE	0x01B5
+(0416)  	RESET_VECTOR &= ~0x01;		   //altera0
+    01B2 7F8E      ANDI	R24,0xFE
+    01B3 93800132  STS	_RESET_VECTOR,R24
+(0417)  if (error2 == 0)				   //error has occurred if error2=0
+    01B5 2322      TST	R18
+    01B6 F429      BNE	0x01BC
+(0418)  	RESET_VECTOR &= ~0x02;		   //altera1
+    01B7 91800132  LDS	R24,_RESET_VECTOR
+    01B9 7F8D      ANDI	R24,0xFD
+    01BA 93800132  STS	_RESET_VECTOR,R24
+(0419)  if (error3 == 0)				   //error has occurred if error3=0
+    01BC 8008      LDD	R0,Y+0
+    01BD 2000      TST	R0
+    01BE F429      BNE	0x01C4
+(0420)  	RESET_VECTOR &= ~0x04;		   //altera2
+    01BF 91800132  LDS	R24,_RESET_VECTOR
+    01C1 7F8B      ANDI	R24,0xFB
+    01C2 93800132  STS	_RESET_VECTOR,R24
+(0421)  if (error4 == 0)				   //error has occurred if error4=0
+    01C4 800A      LDD	R0,Y+2
+    01C5 2000      TST	R0
+    01C6 F429      BNE	0x01CC
+(0422)  	RESET_VECTOR &= ~0x08;		   //altera3
+    01C7 91800132  LDS	R24,_RESET_VECTOR
+    01C9 7F87      ANDI	R24,0xF7
+    01CA 93800132  STS	_RESET_VECTOR,R24
+    01CC 9508      RET
+(0423) }
+(0424) /********************************************************************/
+(0425) //	data1 = the current status of the REGISTER to be modified
+(0426) //  mask = the bits within the register not to be modified
+(0427) //  returns the modified value of the REGISTER with RESET_VECTOR
+(0428) //  e.g. PORTD=PROCESS_RESET_VECTOR(PORTD, MASK1);
+(0429) 
+(0430) unsigned char PROCESS_RESET_VECTOR(unsigned char data1, unsigned char mask)
+(0431) {
+(0432)  data1 = (data1 & mask) | RESET_VECTOR; 	 		// isolate bits with mask
+_PROCESS_RESET_VECTOR:
+  mask                 --> R18
+  data1                --> R16
+    01CD 2E20      MOV	R2,R16
+    01CE 2222      AND	R2,R18
+    01CF 90300132  LDS	R3,_RESET_VECTOR
+    01D1 2823      OR	R2,R3
+    01D2 2D02      MOV	R16,R2
+(0433)  
+(0434)  return data1;
+    01D3 9508      RET
+_ALIGNMENT_CHECK:
+  i                    --> R20
+  data                 --> R16
+    01D4 940E0491  CALL	push_gset1
+(0435) }
+(0436) /*********************************************************************/
+(0437) // data = the current status of the REGISTER that contains the ALIGNMENT DATA
+(0438) // ALIGNMENT_MASK = allows to isolate the data to be compared with ALIGNMENT DATA
+(0439) // returns the 1 if data is correct, 0 if incorrect
+(0440) // e.g. ERROR=ALIGNMENT_CHECK(ALTERA1);
+(0441) 
+(0442) unsigned char ALIGNMENT_CHECK(unsigned char data)
+(0443) {
+(0444)  unsigned char i = 1;
+    01D6 E041      LDI	R20,1
+(0445)  
+(0446)  if ((data & ALIGNMENT_MASK) != ALIGNED_DATA)
+    01D7 2F80      MOV	R24,R16
+    01D8 7F80      ANDI	R24,0xF0
+    01D9 3A80      CPI	R24,0xA0
+    01DA F009      BEQ	0x01DC
+(0447)  	i = 0; 	 				 // an error has occurred
+    01DB 2744      CLR	R20
+(0448) 	
+(0449)  return i;
+    01DC 2F04      MOV	R16,R20
+    01DD 940E0494  CALL	pop_gset1
+    01DF 9508      RET
+(0450) }
+(0451) /*********************************************************************/
+(0452) // This routine debounces the ALIGNMENT CHECK reception 0xA0. If it
+(0453) // do not receive the correct data on numerous occasions 
+(0454) // thus becoming unstable than the altera is considered 
+(0455) // not to be functioning and must be re_configured.
+(0456) 
+(0457) void PROCESS_ALIGNMENT_CHECK(void)
+(0458) {
+(0459)   	 
+(0460) 	if ((RESET2 == 0) && (switch2 == 0))
+_PROCESS_ALIGNMENT_CHECK:
+    01E0 90200114  LDS	R2,0x114
+    01E2 2022      TST	R2
+    01E3 F471      BNE	0x01F2
+    01E4 9020012C  LDS	R2,_switch2
+    01E6 2022      TST	R2
+    01E7 F451      BNE	0x01F2
+(0461)  		{
+(0462) 		 // Hold altera in RESET with altera10
+(0463) 		 // switch2 = 0, then 0xA0 has not been received in ALTERA6 byte
+(0464) 		 //CONFIGURE_ALTERA();
+(0465) 		 RESET2 = 1;			  	   	 //ALTERA HAS BEEN RESET
+    01E8 E081      LDI	R24,1
+    01E9 93800114  STS	0x114,R24
+(0466) 		 error2_counter = 0;			 //reset counter
+    01EB 2422      CLR	R2
+    01EC 2433      CLR	R3
+    01ED 92300121  STS	_error2_counter+1,R3
+    01EF 92200120  STS	_error2_counter,R2
+(0467) 		 }
+    01F1 C029      RJMP	0x021B
+(0468) 	else if ((RESET2 == 1) && (switch2 == 0))
+    01F2 91800114  LDS	R24,0x114
+    01F4 3081      CPI	R24,1
+    01F5 F4D1      BNE	0x0210
+    01F6 9020012C  LDS	R2,_switch2
+    01F8 2022      TST	R2
+    01F9 F4B1      BNE	0x0210
+(0469) 		 {
+(0470) 		 // if the altera never aligns re-configure
+(0471) 		 if (error2_counter == ERROR2_DEBOUNCE)
+    01FA 91800120  LDS	R24,_error2_counter
+    01FC 91900121  LDS	R25,_error2_counter+1
+    01FE 3F8F      CPI	R24,0xFF
+    01FF E0E0      LDI	R30,0
+    0200 079E      CPC	R25,R30
+    0201 F421      BNE	0x0206
+(0472) 		 	RESET2 = 0;
+    0202 2422      CLR	R2
+    0203 92200114  STS	0x114,R2
+    0205 C015      RJMP	0x021B
+(0473) 		 else 
+(0474) 		 	error2_counter++;  //increment counter
+    0206 91800120  LDS	R24,_error2_counter
+    0208 91900121  LDS	R25,_error2_counter+1
+    020A 9601      ADIW	R24,1
+    020B 93900121  STS	_error2_counter+1,R25
+    020D 93800120  STS	_error2_counter,R24
+(0475) 		 }
+    020F C00B      RJMP	0x021B
+(0476) 	else if ((RESET2 == 1) && (switch2 == 1))
+    0210 91800114  LDS	R24,0x114
+    0212 3081      CPI	R24,1
+    0213 F439      BNE	0x021B
+    0214 9180012C  LDS	R24,_switch2
+    0216 3081      CPI	R24,1
+    0217 F419      BNE	0x021B
+(0477) 		 {
+(0478) 	 	 // Do not hold altera in RESET with altera10
+(0479) 		 // if switch2 = 1, then 0xA0 has been received in ALTERA6 byte
+(0480) 		 RESET2 = 0;			 //ALTERA HAS BEEN (RE-)ALIGNED
+    0218 2422      CLR	R2
+    0219 92200114  STS	0x114,R2
+(0481) 		 }
+    021B 9508      RET
+(0482) }	
+(0483) /*********************************************************************/
+(0484) // This routine debounces the SAMPLE COUNT COMPARE. If the difference
+(0485) // remains too great for many reads than send the data to the RESET_VECTOR
+(0486) 
+(0487) void PROCESS_SAMPLE12_COMPARE(void)
+(0488) {
+(0489)   	 
+(0490) 	if ((RESET3 == 0) && (switch3 == 0))
+_PROCESS_SAMPLE12_COMPARE:
+    021C 90200115  LDS	R2,0x115
+    021E 2022      TST	R2
+    021F F481      BNE	0x0230
+    0220 9020012B  LDS	R2,_switch3
+    0222 2022      TST	R2
+    0223 F461      BNE	0x0230
+(0491)  		{
+(0492) 		 // Hold altera in RESET with altera10
+(0493) 		 // switch3 = 0, then sample compare is difference is
+(0494) 		 // too large
+(0495) 		 //CONFIGURE_ALTERA();
+(0496) 		 RESET3 = 1;			  	   	 //ALTERA HAS BEEN RESET
+    0224 E081      LDI	R24,1
+    0225 93800115  STS	0x115,R24
+(0497) 		 error3_counter = 0;			 //reset counter
+    0227 2422      CLR	R2
+    0228 2433      CLR	R3
+    0229 9230011F  STS	_error3_counter+1,R3
+    022B 9220011E  STS	_error3_counter,R2
+(0498) 		 ERROR3 = 0;		  				 //ERROR HAS OCCURRED
+    022D 9220010F  STS	0x10F,R2
+(0499) 		 }
+    022F C02C      RJMP	0x025C
+(0500) 	else if ((RESET3 == 1) && (switch3 == 0))
+    0230 91800115  LDS	R24,0x115
+    0232 3081      CPI	R24,1
+    0233 F4D1      BNE	0x024E
+    0234 9020012B  LDS	R2,_switch3
+    0236 2022      TST	R2
+    0237 F4B1      BNE	0x024E
+(0501) 		 {
+(0502) 		 // if the difference is still too large reset again
+(0503) 		 if (error3_counter == ERROR3_DEBOUNCE)
+    0238 9180011E  LDS	R24,_error3_counter
+    023A 9190011F  LDS	R25,_error3_counter+1
+    023C 3F84      CPI	R24,0xF4
+    023D E0E1      LDI	R30,1
+    023E 079E      CPC	R25,R30
+    023F F421      BNE	0x0244
+(0504) 		 	RESET3 = 0;
+    0240 2422      CLR	R2
+    0241 92200115  STS	0x115,R2
+    0243 C018      RJMP	0x025C
+(0505) 		 else 
+(0506) 		 	error3_counter++;  //increment counter
+    0244 9180011E  LDS	R24,_error3_counter
+    0246 9190011F  LDS	R25,_error3_counter+1
+    0248 9601      ADIW	R24,1
+    0249 9390011F  STS	_error3_counter+1,R25
+    024B 9380011E  STS	_error3_counter,R24
+(0507) 		 }
+    024D C00E      RJMP	0x025C
+(0508) 	else if ((RESET3 == 1) && (switch3 == 1))
+    024E 91800115  LDS	R24,0x115
+    0250 3081      CPI	R24,1
+    0251 F451      BNE	0x025C
+    0252 9180012B  LDS	R24,_switch3
+    0254 3081      CPI	R24,1
+    0255 F431      BNE	0x025C
+(0509) 		 {
+(0510) 	 	 // Do not hold altera in RESET with altera10
+(0511) 		 // if switch3 = 1, and the difference is within tolerance
+(0512) 		 RESET3 = 0;			//ALTERA is within tolerance
+    0256 2422      CLR	R2
+    0257 92200115  STS	0x115,R2
+(0513) 		 ERROR3 = 1;			//ERROR HAS NOT OCCURRED
+    0259 E081      LDI	R24,1
+    025A 9380010F  STS	0x10F,R24
+(0514) 		 }
+    025C 9508      RET
+(0515) }
+(0516) /*********************************************************************/
+(0517) // This routine debounces the SAMPLE COUNT COMPARE. If the difference
+(0518) // remains too great for many reads than send the data to the RESET_VECTOR
+(0519) 
+(0520) void PROCESS_SAMPLE34_COMPARE(void)
+(0521) {
+(0522)   	 
+(0523) 	if ((RESET4 == 0) && (switch4 == 0))
+_PROCESS_SAMPLE34_COMPARE:
+    025D 90200116  LDS	R2,0x116
+    025F 2022      TST	R2
+    0260 F481      BNE	0x0271
+    0261 9020012A  LDS	R2,_switch4
+    0263 2022      TST	R2
+    0264 F461      BNE	0x0271
+(0524)  		{
+(0525) 		 // Hold altera in RESET with altera10
+(0526) 		 // switch3 = 0, then sample compare is difference is
+(0527) 		 // too large
+(0528) 		 //CONFIGURE_ALTERA();
+(0529) 		 RESET4 = 1;			  	   	 //ALTERA HAS BEEN RESET
+    0265 E081      LDI	R24,1
+    0266 93800116  STS	0x116,R24
+(0530) 		 error4_counter = 0;			 //reset counter
+    0268 2422      CLR	R2
+    0269 2433      CLR	R3
+    026A 9230011D  STS	_error4_counter+1,R3
+    026C 9220011C  STS	_error4_counter,R2
+(0531) 		 ERROR4 = 0;		  				 // ERROR HAS OCCURRED
+    026E 92200110  STS	0x110,R2
+(0532) 		 }
+    0270 C02C      RJMP	0x029D
+(0533) 	else if ((RESET4 == 1) && (switch4 == 0))
+    0271 91800116  LDS	R24,0x116
+    0273 3081      CPI	R24,1
+    0274 F4D1      BNE	0x028F
+    0275 9020012A  LDS	R2,_switch4
+    0277 2022      TST	R2
+    0278 F4B1      BNE	0x028F
+(0534) 		 {
+(0535) 		 // if the difference is still too large reset again
+(0536) 		 if (error4_counter == ERROR4_DEBOUNCE)
+    0279 9180011C  LDS	R24,_error4_counter
+    027B 9190011D  LDS	R25,_error4_counter+1
+    027D 3F84      CPI	R24,0xF4
+    027E E0E1      LDI	R30,1
+    027F 079E      CPC	R25,R30
+    0280 F421      BNE	0x0285
+(0537) 		 	RESET4 = 0;
+    0281 2422      CLR	R2
+    0282 92200116  STS	0x116,R2
+    0284 C018      RJMP	0x029D
+(0538) 		 else 
+(0539) 		 	error4_counter++;  //increment counter
+    0285 9180011C  LDS	R24,_error4_counter
+    0287 9190011D  LDS	R25,_error4_counter+1
+    0289 9601      ADIW	R24,1
+    028A 9390011D  STS	_error4_counter+1,R25
+    028C 9380011C  STS	_error4_counter,R24
+(0540) 		 }
+    028E C00E      RJMP	0x029D
+(0541) 	else if ((RESET4 == 1) && (switch4 == 1))
+    028F 91800116  LDS	R24,0x116
+    0291 3081      CPI	R24,1
+    0292 F451      BNE	0x029D
+    0293 9180012A  LDS	R24,_switch4
+    0295 3081      CPI	R24,1
+    0296 F431      BNE	0x029D
+(0542) 		 {
+(0543) 	 	 // Do not hold altera in RESET with altera10
+(0544) 		 // if switch4 = 1, and the difference is within tolerance
+(0545) 		 RESET4 = 0;			 //ALTERA is within tolerance
+    0297 2422      CLR	R2
+    0298 92200116  STS	0x116,R2
+(0546) 		 ERROR4 = 1;			 // ERROR HAS NOT OCCURRED
+    029A E081      LDI	R24,1
+    029B 93800110  STS	0x110,R24
+(0547) 		 }
+    029D 9508      RET
+_Audio1_Detect:
+  i                    --> R20
+  data2                --> R18
+  data1                --> R16
+    029E 940E0491  CALL	push_gset1
+(0548) }		
+(0549) /*********************************************************************/
+(0550) // This information is to turn on the Audio1 led.
+(0551) // In one group demux mode - data1 = AES1 CHA, data2 = AES1 CHB.
+(0552) // In two group demux mode - data1 = AES1, data2 = AES2.
+(0553) // Audio1_MASK and Audio2_MASK are used to isolate the bits containing
+(0554) // the audio lock information.
+(0555) // e.g. AUDIO1 = Audio1_Detect(ALTERA1, ALTERA2);
+(0556) 
+(0557) unsigned char Audio1_Detect(unsigned char data1, unsigned char data2)
+(0558) {
+(0559)  unsigned char i;
+(0560)  	 
+(0561)  if ((((data1 & Audio1_MASK) != 0) || ((data2 & Audio2_MASK) != 0)) && (CD != 0))
+    02A0 FD07      SBRC	R16,7
+    02A1 C002      RJMP	0x02A4
+    02A2 FF27      SBRS	R18,7
+    02A3 C006      RJMP	0x02AA
+    02A4 90200117  LDS	R2,0x117
+    02A6 2022      TST	R2
+    02A7 F011      BEQ	0x02AA
+(0562)  	i = 1;		   	  // a valid AES signal is available
+    02A8 E041      LDI	R20,1
+    02A9 C001      RJMP	0x02AB
+(0563)  else
+(0564)     i = 0; 	 	   	  // audio1 is not present or invalid
+    02AA 2744      CLR	R20
+(0565) 
+(0566)  return i;
+    02AB 2F04      MOV	R16,R20
+    02AC 940E0494  CALL	pop_gset1
+    02AE 9508      RET
+(0567) }  
+(0568) /*********************************************************************/
+(0569) // This routine is used to turn on the Audio1 led.  If the AUDIO1 is a
+(0570) // non-zero byte than the audio is locked, otherwise the audio is not
+(0571) // locked.
+(0572) 
+(0573) void PROCESS_AUDIO1_DETECT(void)
+(0574) {
+(0575)   	 // Turn on AUDIO1 led 
+(0576) 	if (AUDIO1 !=0){
+_PROCESS_AUDIO1_DETECT:
+    02AF 90200118  LDS	R2,0x118
+    02B1 2022      TST	R2
+    02B2 F031      BEQ	0x02B9
+(0577)  		 //leds |= 0x40;	   		//turn on AUDIO1 led
+(0578) 		 RESET_VECTOR |= 0x01; 	// no reset necessary
+    02B3 91800132  LDS	R24,_RESET_VECTOR
+    02B5 6081      ORI	R24,1
+    02B6 93800132  STS	_RESET_VECTOR,R24
+(0579) 		 }		 
+    02B8 C005      RJMP	0x02BE
+(0580) 	else {
+(0581) 		 //leds &= ~0x40;    		//turn on AUDIO1 led
+(0582) 		 RESET_VECTOR &= ~0x01;	  // reset is necessary
+    02B9 91800132  LDS	R24,_RESET_VECTOR
+    02BB 7F8E      ANDI	R24,0xFE
+    02BC 93800132  STS	_RESET_VECTOR,R24
+(0583) 		 }
+    02BE 9508      RET
+_Audio2_Detect:
+  i                    --> R20
+  data4                --> R18
+  data3                --> R16
+    02BF 940E0491  CALL	push_gset1
+(0584) }
+(0585) /*********************************************************************/
+(0586) // This information is to turn on the Audio2 led.
+(0587) // In one group demux mode - data1 = AES2 CHA, data2 = AES2 CHB.
+(0588) // In two group demux mode - data1 = AES3, data2 = AES4.
+(0589) // Audio3_MASK and Audio4_MASK are used to isolate the bits containing
+(0590) // the audio lock information.
+(0591) // e.g. AUDIO2 = Audio2_Detect(ALTERA3, ALTERA4);
+(0592) 
+(0593) unsigned char Audio2_Detect(unsigned char data3, unsigned char data4)
+(0594) {
+(0595)  unsigned char i;
+(0596)  	 
+(0597)  if ((((data3 & Audio3_MASK) != 0) || ((data4 & Audio4_MASK) != 0)) && (CD != 0))
+    02C1 FD07      SBRC	R16,7
+    02C2 C002      RJMP	0x02C5
+    02C3 FF27      SBRS	R18,7
+    02C4 C006      RJMP	0x02CB
+    02C5 90200117  LDS	R2,0x117
+    02C7 2022      TST	R2
+    02C8 F011      BEQ	0x02CB
+(0598)  	i = 1;		   	  // a valid AES signal is available
+    02C9 E041      LDI	R20,1
+    02CA C001      RJMP	0x02CC
+(0599)  else
+(0600)     i = 0; 	 	   	  // audio1 is not present or invalid
+    02CB 2744      CLR	R20
+(0601) 
+(0602)  return i;
+    02CC 2F04      MOV	R16,R20
+    02CD 940E0494  CALL	pop_gset1
+    02CF 9508      RET
+(0603) }  	
+(0604) /*********************************************************************/
+(0605) // This routine is used to turn on the Audio2 led.  If the AUDIO2 is a
+(0606) // non-zero byte than the audio is locked, otherwise the audio is not
+(0607) // locked.
+(0608) 
+(0609) void PROCESS_AUDIO2_DETECT(void)
+(0610) {
+(0611)   	 // Turn on AUDIO2 led 
+(0612) 	if (AUDIO2 !=0){ 
+_PROCESS_AUDIO2_DETECT:
+    02D0 90200119  LDS	R2,0x119
+    02D2 2022      TST	R2
+    02D3 F031      BEQ	0x02DA
+(0613)  		 //leds |= 0x20;	   //turn on AUDIO2 led
+(0614) 		 RESET_VECTOR |= 0x02; 	  // reset is not necessary
+    02D4 91800132  LDS	R24,_RESET_VECTOR
+    02D6 6082      ORI	R24,2
+    02D7 93800132  STS	_RESET_VECTOR,R24
+(0615) 		 }
+    02D9 C005      RJMP	0x02DF
+(0616) 	else {
+(0617) 		 //leds &= ~0x20;    //turn on AUDIO2 led
+(0618) 		 RESET_VECTOR &= ~0x02;	  // reset is necessary
+    02DA 91800132  LDS	R24,_RESET_VECTOR
+    02DC 7F8D      ANDI	R24,0xFD
+    02DD 93800132  STS	_RESET_VECTOR,R24
+(0619) 		 }
+    02DF 9508      RET
+_COMPARE_AUDIO1_AUDIO2:
+  sample_count2        --> R22
+  sample_count1        --> R20
+  result               --> R20
+  i                    --> R20
+    02E0 940E04A8  CALL	push_gset2
+    02E2 9721      SBIW	R28,1
+(0620) }	
+(0621) /*********************************************************************/
+(0622) // This routine is used to compare the sample count of CHA and CHB from
+(0623) // AES1.  If the difference between CHA and CHB are greater than the
+(0624) // COUNT_DIFFERENCE_MAX than send the information to the RESET_VECTOR.
+(0625) 
+(0626) unsigned char COMPARE_AUDIO1_AUDIO2(void)
+(0627) {
+(0628)  unsigned char i, result;
+(0629)  unsigned char sample_count1, sample_count2;
+(0630)  
+(0631)  sample_count1 = SAMPLE_COUNT(AUDIO1, ALTERA1);	//get the sample count for audio1
+    02E3 91200142  LDS	R18,_ALTERA1
+    02E5 91000118  LDS	R16,0x118
+    02E7 D04E      RCALL	_SAMPLE_COUNT
+    02E8 2F40      MOV	R20,R16
+(0632)  sample_count2 = SAMPLE_COUNT(AUDIO1, ALTERA2); //get the sample count for audio2
+    02E9 91200141  LDS	R18,_ALTERA2
+    02EB 91000118  LDS	R16,0x118
+    02ED D048      RCALL	_SAMPLE_COUNT
+    02EE 2F60      MOV	R22,R16
+(0633)  
+(0634)  // if the result is 0xFF than no audio detected, else the result is the difference
+(0635)  result = SAMPLE_COMPARE(CD, sample_count1, sample_count2);
+    02EF 8368      STD	Y+0,R22
+    02F0 2F24      MOV	R18,R20
+    02F1 91000117  LDS	R16,0x117
+    02F3 D04D      RCALL	_SAMPLE_COMPARE
+    02F4 2F40      MOV	R20,R16
+(0636)  if (result > COUNT_DIFFERENCE_MAX)
+    02F5 E082      LDI	R24,2
+    02F6 1780      CP	R24,R16
+    02F7 F410      BCC	0x02FA
+(0637)  	i = 0;	  // if the result is greater than DIFFERENCE_MAX than error
+    02F8 2744      CLR	R20
+    02F9 C001      RJMP	0x02FB
+(0638)  else
+(0639)  	i = 1;	  // NO ERROR
+    02FA E041      LDI	R20,1
+(0640) 	
+(0641)  return i;
+    02FB 2F04      MOV	R16,R20
+    02FC 9621      ADIW	R28,1
+    02FD 940E048E  CALL	pop_gset2
+    02FF 9508      RET
+_COMPARE_AUDIO3_AUDIO4:
+  sample_count4        --> R22
+  sample_count3        --> R20
+  result               --> R20
+  i                    --> R20
+    0300 940E04A8  CALL	push_gset2
+    0302 9721      SBIW	R28,1
+(0642) }
+(0643) /*********************************************************************/
+(0644) // This routine is used to compare the sample count of CHA and CHB from
+(0645) // AES2.  If the difference between CHA and CHB are greater than the
+(0646) // COUNT_DIFFERENCE_MAX than send the information to the RESET_VECTOR.
+(0647) 
+(0648) unsigned char COMPARE_AUDIO3_AUDIO4(void)
+(0649) {
+(0650)  unsigned char i, result;
+(0651)  unsigned char sample_count3, sample_count4;
+(0652)  
+(0653)  sample_count3 = SAMPLE_COUNT(AUDIO2, ALTERA3);	//get the sample count for audio3
+    0303 91200140  LDS	R18,_ALTERA3
+    0305 91000119  LDS	R16,0x119
+    0307 D02E      RCALL	_SAMPLE_COUNT
+    0308 2F40      MOV	R20,R16
+(0654)  sample_count4 = SAMPLE_COUNT(AUDIO2, ALTERA4); //get the sample count for audio4
+    0309 9120013F  LDS	R18,_ALTERA4
+    030B 91000119  LDS	R16,0x119
+    030D D028      RCALL	_SAMPLE_COUNT
+    030E 2F60      MOV	R22,R16
+(0655)  
+(0656)  // if the result is 0xFF than no audio detected, else the result is the difference
+(0657)  result = SAMPLE_COMPARE(CD, sample_count3, sample_count4);
+    030F 8368      STD	Y+0,R22
+    0310 2F24      MOV	R18,R20
+    0311 91000117  LDS	R16,0x117
+    0313 D02D      RCALL	_SAMPLE_COMPARE
+    0314 2F40      MOV	R20,R16
+(0658)  if (result > COUNT_DIFFERENCE_MAX)
+    0315 E082      LDI	R24,2
+    0316 1780      CP	R24,R16
+    0317 F410      BCC	0x031A
+(0659)  	i = 0;	  // if the result is greater than DIFFERENCE_MAX than error
+    0318 2744      CLR	R20
+    0319 C001      RJMP	0x031B
+(0660)  else
+(0661)  	i = 1;	  // NO ERROR
+    031A E041      LDI	R20,1
+(0662) 	
+(0663)  return i;
+    031B 2F04      MOV	R16,R20
+    031C 9621      ADIW	R28,1
+    031D 940E048E  CALL	pop_gset2
+    031F 9508      RET
+(0664) }
+(0665) /**************************************************************/
+(0666) // This information prepares the information about the audio for
+(0667) // the altera via the RESET_VECTOR. If the bit is a 1 that permits a reset.
+(0668)  
+(0669) void PROCESS_AUDIO_INFORMATION(void)
+(0670) {
+(0671)  AUDIO_INFORMATION = 0;				//assume audio is available
+_PROCESS_AUDIO_INFORMATION:
+    0320 2422      CLR	R2
+    0321 92200108  STS	0x108,R2
+(0672)  
+(0673)  if (AUDIO2 == 0) 
+    0323 90200119  LDS	R2,0x119
+    0325 2022      TST	R2
+    0326 F429      BNE	0x032C
+(0674)  	AUDIO_INFORMATION |= 0x01;		//no audio available in AES1, turn audio off
+    0327 91800108  LDS	R24,0x108
+    0329 6081      ORI	R24,1
+    032A 93800108  STS	0x108,R24
+(0675)  if (AUDIO1 == 0)
+    032C 90200118  LDS	R2,0x118
+    032E 2022      TST	R2
+    032F F429      BNE	0x0335
+(0676)  	AUDIO_INFORMATION |= 0x02;		//no audio available in AES2, turn audio off
+    0330 91800108  LDS	R24,0x108
+    0332 6082      ORI	R24,2
+    0333 93800108  STS	0x108,R24
+    0335 9508      RET
+_SAMPLE_COUNT:
+  i                    --> R20
+  data2                --> R18
+  data1                --> R16
+    0336 940E0491  CALL	push_gset1
+(0677) }	
+(0678) /*********************************************************************/
+(0679) // This routine isolates the data thats has the number of samples counted
+(0680) // data1 = audio lock information.
+(0681) // data2 = register that contains the audio samples information
+(0682) // COUNT_MASK = isolates the information with the audio samples
+(0683) // Only count the samples if audio is locked otherwise it is 0.
+(0684) // e.g. sample_count1 = SAMPLE_COUNT(AUDIO1, ALTERA1);
+(0685) 
+(0686) unsigned char SAMPLE_COUNT(unsigned char data1, unsigned char data2)
+(0687) {
+(0688)  unsigned char i = 0;
+    0338 2744      CLR	R20
+(0689)  
+(0690)  if (data1 != 0){ 				// ONLY CHECK IF AUDIO IS DETECTED
+    0339 2300      TST	R16
+    033A F011      BEQ	0x033D
+(0691)  	i = data2 & COUNT_MASK;		// FIND THE SAMPLE COUNT - BIT 7 IS THE AUDIO DETECT
+    033B 2F42      MOV	R20,R18
+    033C 774F      ANDI	R20,0x7F
+(0692) 	}
+(0693) 	
+(0694)  return i;
+    033D 2F04      MOV	R16,R20
+    033E 940E0494  CALL	pop_gset1
+    0340 9508      RET
+_SAMPLE_COMPARE:
+  i                    --> R20
+  data2                --> Y+2
+  data1                --> R18
+  condition            --> R16
+    0341 940E0491  CALL	push_gset1
+(0695) } 
+(0696) /*********************************************************************/
+(0697) // This routine compares the sample counts of audio1(CHA) and audio2(CHB).
+(0698) // If the condition register is not 0, than calculate the difference between
+(0699) // audio1 and audio2.  If condition = 1, than do calculation, otherwise the
+(0700) // result is 0.
+(0701) // e.g. result = SAMPLE_COMPARE(CD, sample_count1, sample_count2);
+(0702)  
+(0703) unsigned char SAMPLE_COMPARE(unsigned char condition, unsigned char data1, unsigned char data2)
+(0704) {
+(0705)  signed char i;
+(0706)  
+(0707)  i = data1 - data2;			// compare the two numbers
+    0343 2F42      MOV	R20,R18
+    0344 800A      LDD	R0,Y+2
+    0345 1940      SUB	R20,R0
+(0708) 
+(0709)  if (condition != 0){
+    0346 2300      TST	R16
+    0347 F029      BEQ	0x034D
+(0710)  	if (i < 0)	
+    0348 3040      CPI	R20,0
+    0349 F444      BGE	0x0352
+(0711) 	 i = data2 - data1;
+    034A 2D40      MOV	R20,R0
+    034B 1B42      SUB	R20,R18
+(0712) 	 }
+    034C C005      RJMP	0x0352
+(0713)  else if (condition == 0)
+    034D 2300      TST	R16
+    034E F411      BNE	0x0351
+(0714)  	 i = 0;			//data in not applicable
+    034F 2744      CLR	R20
+    0350 C001      RJMP	0x0352
+(0715)  else
+(0716)  	 i = 0xFF;
+    0351 EF4F      LDI	R20,0xFF
+(0717) 	 				
+(0718)  return i;
+    0352 2F04      MOV	R16,R20
+    0353 940E0494  CALL	pop_gset1
+    0355 9508      RET
+(0719) }  
+(0720) /**************************************************************/
+(0721) void TRANSLATE_INPUT(unsigned char data)
+(0722) {
+(0723) 	 if ((data) == 0){
+_TRANSLATE_INPUT:
+  data                 --> R16
+    0356 2300      TST	R16
+    0357 F461      BNE	0x0364
+(0724) 	 	if (release1 == 0 && switch1 == 0)
+    0358 90200131  LDS	R2,_release1
+    035A 2022      TST	R2
+    035B F479      BNE	0x036B
+    035C 9020012D  LDS	R2,_switch1
+    035E 2022      TST	R2
+    035F F459      BNE	0x036B
+(0725) 		   switch1 = 1;	   // CD is not present
+    0360 E081      LDI	R24,1
+    0361 9380012D  STS	_switch1,R24
+(0726) 		}
+    0363 C007      RJMP	0x036B
+(0727) 	 	else{
+(0728) 		if (switch1 == 1)	// CD is present
+    0364 9180012D  LDS	R24,_switch1
+    0366 3081      CPI	R24,1
+    0367 F419      BNE	0x036B
+(0729) 		   release1 = 1;
+    0368 E081      LDI	R24,1
+    0369 93800131  STS	_release1,R24
+(0730) 		}
+    036B 9508      RET
+(0731) }
+(0732) /**************************************************************/
+(0733) void DEBOUNCE_INPUT(void)
+(0734) {
+(0735)  if (release1 == 1){
+_DEBOUNCE_INPUT:
+    036C 91800131  LDS	R24,_release1
+    036E 3081      CPI	R24,1
+    036F F4C1      BNE	0x0388
+(0736)  	if (switch1_counter < SWITCH1_DEBOUNCE)
+    0370 91800128  LDS	R24,_switch1_counter
+    0372 91900129  LDS	R25,_switch1_counter+1
+    0374 3F8F      CPI	R24,0xFF
+    0375 E0E0      LDI	R30,0
+    0376 079E      CPC	R25,R30
+    0377 F430      BCC	0x037E
+(0737) 	   ++switch1_counter;
+    0378 9601      ADIW	R24,1
+    0379 93900129  STS	_switch1_counter+1,R25
+    037B 93800128  STS	_switch1_counter,R24
+    037D C00A      RJMP	0x0388
+(0738) 	else{
+(0739) 		switch1_counter = 0;
+    037E 2422      CLR	R2
+    037F 2433      CLR	R3
+    0380 92300129  STS	_switch1_counter+1,R3
+    0382 92200128  STS	_switch1_counter,R2
+(0740) 		release1 = 0;
+    0384 92200131  STS	_release1,R2
+(0741) 		switch1 = 0;
+    0386 9220012D  STS	_switch1,R2
+(0742) 		}
+(0743) 	}
+    0388 9508      RET
+_TRANSLATE_ERROR2:
+  data                 --> R20
+    0389 940E0491  CALL	push_gset1
+    038B 2F40      MOV	R20,R16
+(0744) }
+(0745) /**************************************************************/
+(0746) void TRANSLATE_ERROR2(unsigned char data)
+(0747) {
+(0748) 	 data = INVERT_DATA(data);  // invert data to debounce it errors
+    038C 2F04      MOV	R16,R20
+    038D D0AC      RCALL	_INVERT_DATA
+    038E 2F40      MOV	R20,R16
+(0749) 	 data = ERROR2_MASK & data; // isolate error2,1
+    038F 7041      ANDI	R20,1
+(0750) 	 
+(0751) 	 if ((data) == 0){
+    0390 F461      BNE	0x039D
+(0752) 	 	//if (release2 == 0 && switch2 == 0)
+(0753) 		   switch2 = 1;	   // ERROR is not present
+    0391 E081      LDI	R24,1
+    0392 9380012C  STS	_switch2,R24
+(0754) 		   switch2_counter = 0; // reset counter
+    0394 2422      CLR	R2
+    0395 2433      CLR	R3
+    0396 92300127  STS	_switch2_counter+1,R3
+    0398 92200126  STS	_switch2_counter,R2
+(0755) 		   release2 = 0;   // reset error status
+    039A 92200130  STS	_release2,R2
+(0756) 		}
+    039C C007      RJMP	0x03A4
+(0757) 	 	else{
+(0758) 		if (switch2 == 1)	// ERROR is present
+    039D 9180012C  LDS	R24,_switch2
+    039F 3081      CPI	R24,1
+    03A0 F419      BNE	0x03A4
+(0759) 		   release2 = 1;
+    03A1 E081      LDI	R24,1
+    03A2 93800130  STS	_release2,R24
+(0760) 		}
+    03A4 940E0494  CALL	pop_gset1
+    03A6 9508      RET
+(0761) }
+(0762) /**************************************************************/
+(0763) void DEBOUNCE_ERROR2(void)
+(0764) {
+(0765)  if (release2 == 1){
+_DEBOUNCE_ERROR2:
+    03A7 91800130  LDS	R24,_release2
+    03A9 3081      CPI	R24,1
+    03AA F4C1      BNE	0x03C3
+(0766)  	if (switch2_counter < SWITCH1_DEBOUNCE)
+    03AB 91800126  LDS	R24,_switch2_counter
+    03AD 91900127  LDS	R25,_switch2_counter+1
+    03AF 3F8F      CPI	R24,0xFF
+    03B0 E0E0      LDI	R30,0
+    03B1 079E      CPC	R25,R30
+    03B2 F430      BCC	0x03B9
+(0767) 	   ++switch2_counter;
+    03B3 9601      ADIW	R24,1
+    03B4 93900127  STS	_switch2_counter+1,R25
+    03B6 93800126  STS	_switch2_counter,R24
+    03B8 C00A      RJMP	0x03C3
+(0768) 	else{
+(0769) 		switch2_counter = 0;
+    03B9 2422      CLR	R2
+    03BA 2433      CLR	R3
+    03BB 92300127  STS	_switch2_counter+1,R3
+    03BD 92200126  STS	_switch2_counter,R2
+(0770) 		release2 = 0;
+    03BF 92200130  STS	_release2,R2
+(0771) 		switch2 = 0;
+    03C1 9220012C  STS	_switch2,R2
+(0772) 		}
+(0773) 	}
+    03C3 9508      RET
+_TRANSLATE_ERROR3:
+  data                 --> R20
+    03C4 940E0491  CALL	push_gset1
+    03C6 2F40      MOV	R20,R16
+(0774) }
+(0775) /**************************************************************/
+(0776) void TRANSLATE_ERROR3(unsigned char data)
+(0777) {
+(0778)      data = INVERT_DATA(data);  // invert data to debounce it errors
+    03C7 2F04      MOV	R16,R20
+    03C8 D071      RCALL	_INVERT_DATA
+    03C9 2F40      MOV	R20,R16
+(0779) 	 data = ERROR3_MASK & data; // isolate error3,1
+    03CA 7041      ANDI	R20,1
+(0780) 	 
+(0781) 	 if ((data) == 0){
+    03CB F461      BNE	0x03D8
+(0782) 	 	//if (release3 == 0 && switch3 == 0)
+(0783) 		   switch3 = 1;	   // ERROR is not present
+    03CC E081      LDI	R24,1
+    03CD 9380012B  STS	_switch3,R24
+(0784) 		   switch3_counter = 0; // reset counter
+    03CF 2422      CLR	R2
+    03D0 2433      CLR	R3
+    03D1 92300125  STS	_switch3_counter+1,R3
+    03D3 92200124  STS	_switch3_counter,R2
+(0785) 		   release3 = 0;   // reset error status
+    03D5 9220012F  STS	_release3,R2
+(0786) 		}
+    03D7 C007      RJMP	0x03DF
+(0787) 	 	else{
+(0788) 		if (switch3 == 1)	// ERROR is present
+    03D8 9180012B  LDS	R24,_switch3
+    03DA 3081      CPI	R24,1
+    03DB F419      BNE	0x03DF
+(0789) 		   release3 = 1;
+    03DC E081      LDI	R24,1
+    03DD 9380012F  STS	_release3,R24
+(0790) 		}
+    03DF 940E0494  CALL	pop_gset1
+    03E1 9508      RET
+(0791) }
+(0792) /**************************************************************/
+(0793) void DEBOUNCE_ERROR3(void)
+(0794) {
+(0795)  if (release3 == 1){
+_DEBOUNCE_ERROR3:
+    03E2 9180012F  LDS	R24,_release3
+    03E4 3081      CPI	R24,1
+    03E5 F4C1      BNE	0x03FE
+(0796)  	if (switch3_counter < SWITCH1_DEBOUNCE)
+    03E6 91800124  LDS	R24,_switch3_counter
+    03E8 91900125  LDS	R25,_switch3_counter+1
+    03EA 3F8F      CPI	R24,0xFF
+    03EB E0E0      LDI	R30,0
+    03EC 079E      CPC	R25,R30
+    03ED F430      BCC	0x03F4
+(0797) 	   ++switch3_counter;
+    03EE 9601      ADIW	R24,1
+    03EF 93900125  STS	_switch3_counter+1,R25
+    03F1 93800124  STS	_switch3_counter,R24
+    03F3 C00A      RJMP	0x03FE
+(0798) 	else{
+(0799) 		switch3_counter = 0;
+    03F4 2422      CLR	R2
+    03F5 2433      CLR	R3
+    03F6 92300125  STS	_switch3_counter+1,R3
+    03F8 92200124  STS	_switch3_counter,R2
+(0800) 		release3 = 0;
+    03FA 9220012F  STS	_release3,R2
+(0801) 		switch3 = 0;
+    03FC 9220012B  STS	_switch3,R2
+(0802) 		}
+(0803) 	}
+    03FE 9508      RET
+_TRANSLATE_ERROR4:
+  data                 --> R20
+    03FF 940E0491  CALL	push_gset1
+    0401 2F40      MOV	R20,R16
+(0804) }
+(0805) /**************************************************************/
+(0806) void TRANSLATE_ERROR4(unsigned char data)
+(0807) {
+(0808)      data = INVERT_DATA(data);  // invert data to debounce it errors
+    0402 2F04      MOV	R16,R20
+    0403 D036      RCALL	_INVERT_DATA
+    0404 2F40      MOV	R20,R16
+(0809) 	 data = ERROR4_MASK & data; // isolate error3,1
+    0405 7041      ANDI	R20,1
+(0810) 	 
+(0811) 	 if ((data) == 0){
+    0406 F461      BNE	0x0413
+(0812) 	 	//if (release3 == 0 && switch3 == 0)
+(0813) 		   switch4 = 1;	   // ERROR is not present
+    0407 E081      LDI	R24,1
+    0408 9380012A  STS	_switch4,R24
+(0814) 		   switch4_counter = 0; // reset counter
+    040A 2422      CLR	R2
+    040B 2433      CLR	R3
+    040C 92300123  STS	_switch4_counter+1,R3
+    040E 92200122  STS	_switch4_counter,R2
+(0815) 		   release4 = 0;   // reset error status
+    0410 9220012E  STS	_release4,R2
+(0816) 		}
+    0412 C007      RJMP	0x041A
+(0817) 	 	else{
+(0818) 		if (switch4 == 1)	// ERROR is present
+    0413 9180012A  LDS	R24,_switch4
+    0415 3081      CPI	R24,1
+    0416 F419      BNE	0x041A
+(0819) 		   release4 = 1;
+    0417 E081      LDI	R24,1
+    0418 9380012E  STS	_release4,R24
+(0820) 		}
+    041A 940E0494  CALL	pop_gset1
+    041C 9508      RET
+(0821) }
+(0822) /**************************************************************/
+(0823) void DEBOUNCE_ERROR4(void)
+(0824) {
+(0825)  if (release4 == 1){
+_DEBOUNCE_ERROR4:
+    041D 9180012E  LDS	R24,_release4
+    041F 3081      CPI	R24,1
+    0420 F4C1      BNE	0x0439
+(0826)  	if (switch4_counter < SWITCH1_DEBOUNCE)
+    0421 91800122  LDS	R24,_switch4_counter
+    0423 91900123  LDS	R25,_switch4_counter+1
+    0425 3F8F      CPI	R24,0xFF
+    0426 E0E0      LDI	R30,0
+    0427 079E      CPC	R25,R30
+    0428 F430      BCC	0x042F
+(0827) 	   ++switch4_counter;
+    0429 9601      ADIW	R24,1
+    042A 93900123  STS	_switch4_counter+1,R25
+    042C 93800122  STS	_switch4_counter,R24
+    042E C00A      RJMP	0x0439
+(0828) 	else{
+(0829) 		switch4_counter = 0;
+    042F 2422      CLR	R2
+    0430 2433      CLR	R3
+    0431 92300123  STS	_switch4_counter+1,R3
+    0433 92200122  STS	_switch4_counter,R2
+(0830) 		release4 = 0;
+    0435 9220012E  STS	_release4,R2
+(0831) 		switch4 = 0;
+    0437 9220012A  STS	_switch4,R2
+(0832) 		}
+(0833) 	}
+    0439 9508      RET
+_INVERT_DATA:
+  i                    --> R20
+  data                 --> R16
+    043A 940E0491  CALL	push_gset1
+(0834) }
+(0835) /*****************************************************************/
+(0836) unsigned char INVERT_DATA(unsigned char data)
+(0837) {
+(0838)  unsigned char i;
+(0839)  
+(0840)  i = data ^ 0xFF;				   //invert data
+    043C EF8F      LDI	R24,0xFF
+    043D E090      LDI	R25,0
+    043E 2F40      MOV	R20,R16
+    043F 2755      CLR	R21
+    0440 2748      EOR	R20,R24
+    0441 2759      EOR	R21,R25
+(0841) 
+(0842)  return i;
+    0442 2F04      MOV	R16,R20
+    0443 940E0494  CALL	pop_gset1
+    0445 9508      RET
+_main:
+    0446 9723      SBIW	R28,3
+(0843) }  
+(0844) 
+(0845) /*************************************************************************/
+(0846) //			MAIN PROGRAM
+(0847) /*************************************************************************/
+(0848) void main(void)
+(0849) {
+(0850)  init_devices();
+    0447 DCB7      RCALL	_init_devices
+(0851)  
+(0852)  ALTERA_RESET(1000);
+    0448 EE08      LDI	R16,0xE8
+    0449 E013      LDI	R17,3
+    044A DCC9      RCALL	_ALTERA_RESET
+    044B C03F      RJMP	0x048B
+(0853)  				
+(0854)  while(1){
+(0855)      
+(0856) 	WDR();
+    044C 95A8      WDR
+(0857) 	
+(0858)  	//read GS1560 status bits  
+(0859)  	READ_GS1560_STATUS();
+    044D DD23      RCALL	_READ_GS1560_STATUS
+(0860) 	//LOCK STATUS 
+(0861)  	PROCESS_SDI_LOCK_STATUS();
+    044E DD34      RCALL	_PROCESS_SDI_LOCK_STATUS
+(0862) 	//Is it SD(1) or HD(0) from GS1560    
+(0863)  	PROCESS_HD_SD_CONTROL();
+    044F DD4B      RCALL	_PROCESS_HD_SD_CONTROL
+(0864) 		 
+(0865) 	//altera i/o	
+(0866) 	//ALTERA_write(0,0);//
+(0867) 	//ALTERA_read();//
+(0868) 	
+(0869) 	 // add CD debounce here
+(0870) 	 TRANSLATE_INPUT(CD);				   	   // read CD
+    0450 91000117  LDS	R16,0x117
+    0452 DF03      RCALL	_TRANSLATE_INPUT
+(0871) 	 DEBOUNCE_INPUT();					   	   // if the CD is locked for 255 good SDI
+    0453 DF18      RCALL	_DEBOUNCE_INPUT
+(0872) 	 //PROCESS_CARRIER_DETECT();		   	   // process the carrier detect information
+(0873) 		 
+(0874) 	 // Read group from PortA and relay information to ALTERA
+(0875) 	 //pb_group = ISOLATE_DATA(PINA, GROUP_MASK, YES); // the isolation of the group bits
+(0876) 	 PROCESS_AUDIO_INFORMATION();				// translate the audio information for the REST_VECTOR
+    0454 DECB      RCALL	_PROCESS_AUDIO_INFORMATION
+(0877) 	 		 
+(0878) 	 // Write data to ALTERA
+(0879) 	 ALTERA_write(group_sel, AUDIO_INFORMATION);  // write data to altera
+    0455 91200108  LDS	R18,0x108
+    0457 91000104  LDS	R16,0x104
+    0459 DCCF      RCALL	_ALTERA_write
+(0880) 	 // Read data from ALTERA
+(0881) 	 ALTERA_read();	   		 			   		 // read data from altera (6 bytes)
+    045A DCEF      RCALL	_ALTERA_read
+(0882) 		 			 
+(0883) 	 //OR altera1,7 and altera2,7 for audio1 led
+(0884) 	 AUDIO1 = Audio1_Detect(ALTERA1, ALTERA2);   // READ ALTERA1,7 OR ALTERA2,7 pin
+    045B 91200141  LDS	R18,_ALTERA2
+    045D 91000142  LDS	R16,_ALTERA1
+    045F DE3E      RCALL	_Audio1_Detect
+    0460 93000118  STS	0x118,R16
+(0885) 	 PROCESS_AUDIO1_DETECT();		   	   		 // process the audio1 information
+    0462 DE4C      RCALL	_PROCESS_AUDIO1_DETECT
+(0886) 		 
+(0887) 	 //OR altera3,1 and altera4,7 for audio2 led
+(0888) 	 AUDIO2 = Audio2_Detect(ALTERA3, ALTERA4);	 // READ ALTERA3,7 OR ALTERA4,7 pin
+    0463 9120013F  LDS	R18,_ALTERA4
+    0465 91000140  LDS	R16,_ALTERA3
+    0467 DE57      RCALL	_Audio2_Detect
+    0468 93000119  STS	0x119,R16
+(0889) 	 PROCESS_AUDIO2_DETECT();		   	   		 // process the audio2 information
+    046A DE65      RCALL	_PROCESS_AUDIO2_DETECT
+(0890) 		 
+(0891) 	 WDR();
+    046B 95A8      WDR
+(0892) 		 		
+(0893) 	 // ALTERA Error Checking
+(0894) 	 ERROR2 = ALIGNMENT_CHECK(ALTERA6);			   // check if data from altera is aligned
+    046C 9100013D  LDS	R16,_ALTERA6
+    046E DD65      RCALL	_ALIGNMENT_CHECK
+    046F 9300010E  STS	0x10E,R16
+(0895) 	 TRANSLATE_ERROR2(ERROR2);				   	   // read ERROR2
+    0471 DF17      RCALL	_TRANSLATE_ERROR2
+(0896) 	 DEBOUNCE_ERROR2();					   	   	   // if the ERROR2 is ALIGNED for 255 good DATA
+    0472 DF34      RCALL	_DEBOUNCE_ERROR2
+(0897) 	 PROCESS_ALIGNMENT_CHECK();					   // if ERROR2 occurs than re-configure
+    0473 DD6C      RCALL	_PROCESS_ALIGNMENT_CHECK
+(0898) 		 
+(0899) 	 ERROR_CHECK3 = COMPARE_AUDIO1_AUDIO2();	   // check if audio1 and audio2 count are similar
+    0474 DE6B      RCALL	_COMPARE_AUDIO1_AUDIO2
+    0475 93000109  STS	0x109,R16
+(0900) 	 TRANSLATE_ERROR3(ERROR_CHECK3);			   // read ERROR3
+    0477 DF4C      RCALL	_TRANSLATE_ERROR3
+(0901) 	 DEBOUNCE_ERROR3();					   	   	   // if the ERROR3 is DIFFERENCE IS GOOD for 255 good DATA
+    0478 DF69      RCALL	_DEBOUNCE_ERROR3
+(0902) 	 PROCESS_SAMPLE12_COMPARE();				   // if ERROR3 occurs than adjust RESET_VECTOR
+    0479 DDA2      RCALL	_PROCESS_SAMPLE12_COMPARE
+(0903) 		 
+(0904) 	 ERROR_CHECK4 = COMPARE_AUDIO3_AUDIO4();	   // check if audio3 and audio4 count are similar
+    047A DE85      RCALL	_COMPARE_AUDIO3_AUDIO4
+    047B 9300010A  STS	0x10A,R16
+(0905) 	 TRANSLATE_ERROR4(ERROR_CHECK4);			   // read ERROR4
+    047D DF81      RCALL	_TRANSLATE_ERROR4
+(0906) 	 DEBOUNCE_ERROR4();					   	   	   // if the ERROR4 is DIFFERENCE IS GOOD for 255 good DATA
+    047E DF9E      RCALL	_DEBOUNCE_ERROR4
+(0907) 	 PROCESS_SAMPLE34_COMPARE();				   // if ERROR4 occurs than adjust RESET_VECTOR
+    047F DDDD      RCALL	_PROCESS_SAMPLE34_COMPARE
+(0908) 	 
+(0909) 	 TRANSLATE_RESET_VECTOR(ERROR3, ERROR4, ERROR5, ERROR6); // bring error information to the RESET_VECTOR
+FILE: <library>
+    0480 90200112  LDS	R2,0x112
+    0482 822A      STD	Y+2,R2
+    0483 90200111  LDS	R2,0x111
+    0485 8228      STD	Y+0,R2
+    0486 91200110  LDS	R18,0x110
+    0488 9100010F  LDS	R16,0x10F
+    048A DD22      RCALL	_TRANSLATE_RESET_VECTOR
+    048B CFC0      RJMP	0x044C
+    048C 9623      ADIW	R28,3
+    048D 9508      RET
+pop_gset2:
+    048E E0E2      LDI	R30,2
+    048F 940C0495  JMP	pop
+push_gset1:
+    0491 935A      ST	R21,-Y
+    0492 934A      ST	R20,-Y
+    0493 9508      RET
+pop_gset1:
+    0494 E0E1      LDI	R30,1
+pop:
+    0495 9149      LD	R20,Y+
+    0496 9159      LD	R21,Y+
+    0497 FDE0      SBRC	R30,0
+    0498 9508      RET
+    0499 9169      LD	R22,Y+
+    049A 9179      LD	R23,Y+
+    049B FDE1      SBRC	R30,1
+    049C 9508      RET
+    049D 90A9      LD	R10,Y+
+    049E 90B9      LD	R11,Y+
+    049F FDE2      SBRC	R30,2
+    04A0 9508      RET
+    04A1 90C9      LD	R12,Y+
+    04A2 90D9      LD	R13,Y+
+    04A3 FDE3      SBRC	R30,3
+    04A4 9508      RET
+    04A5 90E9      LD	R14,Y+
+    04A6 90F9      LD	R15,Y+
+    04A7 9508      RET
+push_gset2:
+    04A8 937A      ST	R23,-Y
+    04A9 936A      ST	R22,-Y
+    04AA 940C0491  JMP	push_gset1
+push_lset:
+    04AC 93FA      ST	R31,-Y
+    04AD 93EA      ST	R30,-Y
+    04AE 93BA      ST	R27,-Y
+    04AF 93AA      ST	R26,-Y
+    04B0 939A      ST	R25,-Y
+    04B1 938A      ST	R24,-Y
+    04B2 933A      ST	R19,-Y
+    04B3 932A      ST	R18,-Y
+    04B4 931A      ST	R17,-Y
+    04B5 930A      ST	R16,-Y
+    04B6 929A      ST	R9,-Y
+    04B7 928A      ST	R8,-Y
+    04B8 927A      ST	R7,-Y
+    04B9 926A      ST	R6,-Y
+    04BA 925A      ST	R5,-Y
+    04BB 924A      ST	R4,-Y
+    04BC 923A      ST	R3,-Y
+    04BD 922A      ST	R2,-Y
+    04BE 921A      ST	R1,-Y
+    04BF 920A      ST	R0,-Y
+    04C0 B60F      IN	R0,0x3F
+    04C1 920A      ST	R0,-Y
+    04C2 9508      RET
+pop_lset:
+    04C3 9009      LD	R0,Y+
+    04C4 BE0F      OUT	0x3F,R0
+    04C5 9009      LD	R0,Y+
+    04C6 9019      LD	R1,Y+
+    04C7 9029      LD	R2,Y+
+    04C8 9039      LD	R3,Y+
+    04C9 9049      LD	R4,Y+
+    04CA 9059      LD	R5,Y+
+    04CB 9069      LD	R6,Y+
+    04CC 9079      LD	R7,Y+
+    04CD 9089      LD	R8,Y+
+    04CE 9099      LD	R9,Y+
+    04CF 9109      LD	R16,Y+
+    04D0 9119      LD	R17,Y+
+    04D1 9129      LD	R18,Y+
+    04D2 9139      LD	R19,Y+
+    04D3 9189      LD	R24,Y+
+    04D4 9199      LD	R25,Y+
+    04D5 91A9      LD	R26,Y+
+    04D6 91B9      LD	R27,Y+
+    04D7 91E9      LD	R30,Y+
+    04D8 91F9      LD	R31,Y+
+    04D9 9508      RET

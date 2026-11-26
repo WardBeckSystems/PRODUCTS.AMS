@@ -1,0 +1,1459 @@
+ 0000           ;*****************************************************************************
+ 0000           ;       Bootloader for ATMEGA128(L)
+ 0000           ;       May 16, 2005
+ 0000           ;
+ 0000           ;       This Bootloader Program was originally taken from www.AVRFreaks.net 
+ 0000           ;       Design Note #032.  Has been modified to be used with WBS products
+ 0000           ;*****************************************************************************
+ 0000           
+ 0000           ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 0000           ;*****************************************************************************
+ 0000           ; CPU Register Declarations
+ 0000           ;*****************************************************************************
+ 0000           
+ 0000           ;.def   XL      = r26           ; X pointer low
+ 0000           ;.def   XH      = r27           ; X pointer high
+ 0000           ;.def   YL      = r28           ; Y pointer low
+ 0000           ;.def   YH      = r29           ; Y pointer high
+ 0000           ;.def   ZL      = r30           ; Z pointer low
+ 0000           ;.def   ZH      = r31           ; Z pointer high
+ 0000           
+ 0000           
+ 0000           ;*****************************************************************************
+ 0000           ; Data Memory Declarations
+ 0000           ;*****************************************************************************
+ 0000           
+ 0000           ;.equ   RAMEND  = $10ff         ; Highest internal data memory (SRAM) address.
+ 0000           ;.equ   EEPROMEND = $0fff       ; Highest EEPROM address.
+ 0000                   
+ 0000           ;*****************************************************************************
+ 0000           ; Program Memory Declarations
+ 0000           ;*****************************************************************************
+ 0000           
+ 0000           ;.equ    FLASHEND = $FFFF       ;  Highest program memory (flash) address
+ 0000                                           ; (When addressed as 16 bit words)
+ 0000                           
+ 0000           ;**** Boot Vectors ****
+ 0000                                    ;  byte groups
+ 0000                                    ;  /--\/--\/--\/--\ 
+ FE00            	SMALLBOOTSTART	= 0xFE00	; ($FE00) Smallest boot block is 512W
+ FC00            	SECONDBOOTSTART	= 0xFC00	; ($FC00) 2'nd boot block size is 1KW
+ F800            	THIRDBOOTSTART	= 0xF800	; ($F800) Third boot block size is 2KW
+ F000            	LARGEBOOTSTART	= 0xF000	; ($F000) Largest boot block is 4KW
+ 0000           
+ 0000           
+ 0000           ;**** Page Size ****
+ 0080           	PAGESIZE	= 128	; Number of WORDS in a page
+ 0000           
+ 0000           ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 0000           
+ 0000           ;************************************************************************************
+ 0000           ;	Byte Definitions
+ 0000           ;************************************************************************************
+ 0000           
+ 0044            DT		= 0x44	;Device Type = 0x44 (ATmega128)
+ 001E            SB1	= 0x1E	;Signature byte 1
+ 0097            SB2	= 0x97	;Signature byte 2
+ 0002            SB3	= 0x02	;Signature byte 3
+ 0000            ;UBR	= 31	;Baud Rate = 9600 kbps with FCK = 4.951
+ 0007            UBR	= 7		;Baud Rate = 38400 kbps with FCK = 4.951
+ 0000           
+ 001B            ESCAPE = 0x1B	;ESCAPE CHARACTER (27 in decimal)
+ 000D            CARRIAGE_RETURN = 0x0D	;CARRIAGE RETURN CHARACTER (13 in decimal)
+ 0000            LEAVE_BOOTLOADER = 0x0000 ;address of reset vector to restart application once 
+ 0000           							   ;bootloader is finished
+ 0033            SoftID	= 0x33
+ 0000           
+ 0000           ;***********************************************************************************
+ 0000           ;	Main Program
+ 0000           ;***********************************************************************************
+ 0000           
+ 1FFFF           FLASHEND    =0x1FFFF
+ 0FFF           E2END       =0xFFF
+ 0100           RAMSTART    =0x100
+ 10FF           RAMEND      =0x10FF
+ FFFF           XRAMEND     =0xFFFF
+ 0000           ;
+ 0000           ;
+ 0000           ; Port G
+ 0063           PING        =0x63 ; memory mapped io
+ 0064           DDRG        =0x64 ; memory mapped io
+ 0065           PORTG       =0x65 ; memory mapped io
+ 0000           ;
+ 0000           ; Port F
+ 0000           PINF        =0x00
+ 0061           DDRF        =0x61 ; memory mapped io
+ 0062           PORTF       =0x62 ; memory mapped io
+ 0000           ;
+ 0000           ; Port E
+ 0001           PINE        =0x01
+ 0002           DDRE        =0x02
+ 0003           PORTE       =0x03
+ 0000           ;
+ 0000           ; Port D
+ 0010           PIND        =0x10
+ 0011           DDRD        =0x11
+ 0012           PORTD       =0x12
+ 0000           ;
+ 0000           ; Port C
+ 0013           PINC        =0x13
+ 0014           DDRC        =0x14
+ 0015           PORTC       =0x15
+ 0000           ;
+ 0000           ; Port B
+ 0016           PINB        =0x16
+ 0017           DDRB        =0x17
+ 0018           PORTB       =0x18
+ 0000           ;
+ 0000           ; Port A
+ 0019           PINA        =0x19
+ 001A           DDRA        =0x1A
+ 001B           PORTA       =0x1B
+ 0000           ;
+ 0000           ; ADC
+ 0004           ADC         =0x04
+ 0004           ADCL        =0x04
+ 0005           ADCH        =0x05
+ 0006           ADCSRA      =0x06
+ 0007           ADEN        =7
+ 0006           ADSC        =6
+ 0005           ADFR        =5
+ 0005           ADATE       =5
+ 0004           ADIF        =4
+ 0003           ADIE        =3
+ 0002           ADPS2       =2
+ 0001           ADPS1       =1
+ 0000           ADPS0       =0
+ 0007           ADMUX       =0x07
+ 0007           REFS1       =7
+ 0006           REFS0       =6
+ 0005           ADLAR       =5
+ 0004           MUX4        =4
+ 0003           MUX3        =3
+ 0002           MUX2        =2
+ 0001           MUX1        =1
+ 0000           MUX0        =0
+ 0000           ;
+ 0000           ; Analog Comparator Control and Status Register
+ 0008           ACSR        =0x08
+ 0007           ACD         =7
+ 0006           ACBG        =6
+ 0005           ACO         =5
+ 0004           ACI         =4
+ 0003           ACIE        =3
+ 0002           ACIC        =2
+ 0001           ACIS1       =1
+ 0000           ACIS0       =0
+ 0000           ;
+ 0000           ; USART0
+ 0090           UBRR0H      =0x90 ; memory mapped io
+ 0009           UBRR0L      =0x09
+ 0095           UCSR0C      =0x95 ; memory mapped io
+ 0006           UMSEL0      =6
+ 0005           UPM01       =5
+ 0004           UPM00       =4
+ 0003           USBS0       =3
+ 0002           UCSZ01      =2
+ 0001           UCSZ00      =1
+ 0000           UCPOL0      =0
+ 000A           UCSR0B      =0x0A
+ 0007           RXCIE0      =7
+ 0006           TXCIE0      =6
+ 0005           UDRIE0      =5
+ 0004           RXEN0       =4
+ 0003           TXEN0       =3
+ 0002           UCSZ02      =2
+ 0001           RXB80       =1
+ 0000           TXB80       =0
+ 000B           UCSR0A      =0x0B
+ 0007           RXC0        =7
+ 0006           TXC0        =6
+ 0005           UDRE0       =5
+ 0004           FE0         =4
+ 0003           DOR0        =3
+ 0002           UPE0        =2
+ 0001           U2X0        =1
+ 0000           MPCM0       =0
+ 000C           UDR0        =0x0C
+ 0000           ;
+ 0000           ; USART1
+ 0098           UBRR1H      =0x98 ; memory mapped io
+ 0099           UBRR1L      =0x99 ; memory mapped io
+ 009D           UCSR1C      =0x9D ; memory mapped io
+ 0006           UMSEL1      =6
+ 0005           UPM11       =5
+ 0004           UPM10       =4
+ 0003           USBS1       =3
+ 0002           UCSZ11      =2
+ 0001           UCSZ10      =1
+ 0000           UCPOL1      =0
+ 009A           UCSR1B      =0x9A ; memory mapped io
+ 0007           RXCIE1      =7
+ 0006           TXCIE1      =6
+ 0005           UDRIE1      =5
+ 0004           RXEN1       =4
+ 0003           TXEN1       =3
+ 0002           UCSZ12      =2
+ 0001           RXB81       =1
+ 0000           TXB81       =0
+ 009B           UCSR1A      =0x9B ; memory mapped io
+ 0007           RXC1        =7
+ 0006           TXC1        =6
+ 0005           UDRE1       =5
+ 0004           FE1         =4
+ 0003           DOR1        =3
+ 0002           UPE1        =2
+ 0001           U2X1        =1
+ 0000           MPCM1       =0
+ 009C           UDR1        =0x9C ; memory mapped io
+ 0000           ;
+ 0000           ; 2-wire SI
+ 0070           TWBR        =0x70 ; memory mapped io
+ 0071           TWSR        =0x71 ; memory mapped io
+ 0001           TWPS1       =1
+ 0000           TWPS0       =0
+ 0072           TWAR        =0x72 ; memory mapped io
+ 0000           TWGCE       =0
+ 0073           TWDR        =0x73 ; memory mapped io
+ 0074           TWCR        =0x74 ; memory mapped io
+ 0007           TWINT       =7
+ 0006           TWEA        =6
+ 0005           TWSTA       =5
+ 0004           TWSTO       =4
+ 0003           TWWC        =3
+ 0002           TWEN        =2
+ 0000           TWIE        =0
+ 0000           ;
+ 0000           ; SPI
+ 000D           SPCR        =0x0D
+ 0007           SPIE        =7
+ 0006           SPE         =6
+ 0005           DORD        =5
+ 0004           MSTR        =4
+ 0003           CPOL        =3
+ 0002           CPHA        =2
+ 0001           SPR1        =1
+ 0000           SPR0        =0
+ 000E           SPSR        =0x0E
+ 0007           SPIF        =7
+ 0006           WCOL        =6
+ 0000           SPI2X       =0
+ 000F           SPDR        =0x0F
+ 0000           ;
+ 0000           ; EEPROM
+ 001C           EECR        =0x1C
+ 0003           EERIE       =3
+ 0002           EEMWE       =2
+ 0001           EEWE        =1
+ 0000           EERE        =0
+ 001D           EEDR        =0x1D
+ 001E           EEAR        =0x1E
+ 001E           EEARL       =0x1E
+ 001F           EEARH       =0x1F
+ 0000           ;
+ 0000           ; Special Function IO Register
+ 0020           SFIOR       =0x20
+ 0007           TSM         =7
+ 0004           ADHSM       =4
+ 0003           ACME        =3
+ 0002           PUD         =2
+ 0001           PSR0        =1
+ 0000           PSR321      =0
+ 0000           ;
+ 0000           ; Watchdog Timer Control Register
+ 0021           WDTCR       =0x21
+ 0004           WDCE        =4
+ 0003           WDE         =3
+ 0002           WDP2        =2
+ 0001           WDP1        =1
+ 0000           WDP0        =0
+ 0000           ;
+ 0000           ; OCDR
+ 0022           OCDR        =0x22
+ 0007           IDRD        =7
+ 0000           ;
+ 0000           ; Timer/Counter3
+ 0080           ICR3        =0x80 ; memory mapped io
+ 0080           ICR3L       =0x80 ; memory mapped io
+ 0081           ICR3H       =0x81 ; memory mapped io
+ 0082           OCR3C       =0x82 ; memory mapped io
+ 0082           OCR3CL      =0x82 ; memory mapped io
+ 0083           OCR3CH      =0x83 ; memory mapped io
+ 0084           OCR3B       =0x84 ; memory mapped io
+ 0084           OCR3BL      =0x84 ; memory mapped io
+ 0085           OCR3BH      =0x85 ; memory mapped io
+ 0086           OCR3A       =0x86 ; memory mapped io
+ 0086           OCR3AL      =0x86 ; memory mapped io
+ 0087           OCR3AH      =0x87 ; memory mapped io
+ 0088           TCNT3       =0x88 ; memory mapped io
+ 0088           TCNT3L      =0x88 ; memory mapped io
+ 0089           TCNT3H      =0x89 ; memory mapped io
+ 008C           TCCR3C      =0x8C ; memory mapped io
+ 0007           FOC3A       =7
+ 0006           FOC3B       =6
+ 0005           FOC3C       =5
+ 008A           TCCR3B      =0x8A ; memory mapped io
+ 0007           ICNC3       =7
+ 0006           ICES3       =6
+ 0004           WGM33       =4
+ 0003           WGM32       =3
+ 0002           CS32        =2
+ 0001           CS31        =1
+ 0000           CS30        =0
+ 008B           TCCR3A      =0x8B ; memory mapped io
+ 0007           COM3A1      =7
+ 0006           COM3A0      =6
+ 0005           COM3B1      =5
+ 0004           COM3B0      =4
+ 0003           COM3C1      =3
+ 0002           COM3C0      =2
+ 0001           WGM31       =1
+ 0000           WGM30       =0
+ 0000           ;
+ 0000           ; Timer/Counter2
+ 0023           OCR2        =0x23
+ 0024           TCNT2       =0x24
+ 0025           TCCR2       =0x25
+ 0007           FOC2        =7
+ 0006           WGM20       =6
+ 0005           COM21       =5
+ 0004           COM20       =4
+ 0003           WGM21       =3
+ 0002           CS22        =2
+ 0001           CS21        =1
+ 0000           CS20        =0
+ 0000           ;
+ 0000           ; Timer/Counter1
+ 0026           ICR1        =0x26
+ 0026           ICR1L       =0x26
+ 0027           ICR1H       =0x27
+ 0078           OCR1C       =0x78 ; memory mapped io
+ 0078           OCR1CL      =0x78 ; memory mapped io
+ 0079           OCR1CH      =0x79 ; memory mapped io
+ 0028           OCR1B       =0x28
+ 0028           OCR1BL      =0x28
+ 0029           OCR1BH      =0x29
+ 002A           OCR1A       =0x2A
+ 002A           OCR1AL      =0x2A
+ 002B           OCR1AH      =0x2B
+ 002C           TCNT1       =0x2C
+ 002C           TCNT1L      =0x2C
+ 002D           TCNT1H      =0x2D
+ 007A           TCCR1C      =0x7A ; memory mapped io
+ 0007           FOC1A       =7
+ 0006           FOC1B       =6
+ 0005           FOC1C       =5
+ 002E           TCCR1B      =0x2E
+ 0007           ICNC1       =7
+ 0006           ICES1       =6
+ 0004           WGM13       =4
+ 0003           WGM12       =3
+ 0002           CS12        =2
+ 0001           CS11        =1
+ 0000           CS10        =0
+ 002F           TCCR1A      =0x2F
+ 0007           COM1A1      =7
+ 0006           COM1A0      =6
+ 0005           COM1B1      =5
+ 0004           COM1B0      =4
+ 0003           COM1C1      =3
+ 0002           COM1C0      =2
+ 0001           WGM11       =1
+ 0000           WGM10       =0
+ 0000           ;
+ 0000           ; Timer/Counter 0
+ 0030           ASSR        =0x30
+ 0003           AS0         =3
+ 0002           TCN0UB      =2
+ 0001           OCR0UB      =1
+ 0000           TCR0UB      =0
+ 0031           OCR0        =0x31
+ 0032           TCNT0       =0x32
+ 0033           TCCR0       =0x33
+ 0007           FOC0        =7
+ 0006           WGM00       =6
+ 0005           COM01       =5
+ 0004           COM00       =4
+ 0003           WGM01       =3
+ 0002           CS02        =2
+ 0001           CS01        =1
+ 0000           CS00        =0
+ 0000           ;
+ 0000           ; Oscillator Calibration Register
+ 006F           OSCCAL      =0x6F ; memory mapped io
+ 0000           ;
+ 0000           ; MCU
+ 0034           MCUSR       =0x34
+ 0034           MCUCSR      =0x34
+ 0007           JTD         =7
+ 0004           JTRF        =4
+ 0003           WDRF        =3
+ 0002           BORF        =2
+ 0001           EXTRF       =1
+ 0000           PORF        =0
+ 0035           MCUCR       =0x35
+ 0007           SRE         =7
+ 0006           SRW10       =6
+ 0005           SE          =5
+ 0004           SM1         =4
+ 0003           SM0         =3
+ 0002           SM2         =2
+ 0001           IVSEL       =1
+ 0000           IVCE        =0
+ 0000           ;
+ 0000           ; SPM Control and Status Register
+ 0068           SPMCSR      =0x68 ; memory mapped io
+ 0007           SPMIE       =7
+ 0006           RWWSB       =6
+ 0004           RWWSRE      =4
+ 0003           BLBSET      =3
+ 0002           PGWRT       =2
+ 0001           PGERS       =1
+ 0000           SPMEN       =0
+ 0000           ;
+ 0000           ; Timer/Counter Interrupts
+ 0036           TIFR        =0x36
+ 0007           OCF2        =7
+ 0006           TOV2        =6
+ 0005           ICF1        =5
+ 0004           OCF1A       =4
+ 0003           OCF1B       =3
+ 0002           TOV1        =2
+ 0001           OCF0        =1
+ 0000           TOV0        =0
+ 0037           TIMSK       =0x37
+ 0007           OCIE2       =7
+ 0006           TOIE2       =6
+ 0005           TICIE1      =5
+ 0004           OCIE1A      =4
+ 0003           OCIE1B      =3
+ 0002           TOIE1       =2
+ 0001           OCIE0       =1
+ 0000           TOIE0       =0
+ 007C           ETIFR       =0x7C ; memory mapped io
+ 0005           ICF3        =5
+ 0004           OCF3A       =4
+ 0003           OCF3B       =3
+ 0002           TOV3        =2
+ 0001           OCF3C       =1
+ 0000           OCF1C       =0
+ 007D           ETIMSK      =0x7D ; memory mapped io
+ 0005           TICIE3      =5
+ 0004           OCIE3A      =4
+ 0003           OCIE3B      =3
+ 0002           TOIE3       =2
+ 0001           OCIE3C      =1
+ 0000           OCIE1C      =0
+ 0000           ; Èxternal Interrupts 
+ 0038           EIFR        =0x38
+ 0007           INTF7       =7
+ 0006           INTF6       =6
+ 0005           INTF5       =5
+ 0004           INTF4       =4
+ 0003           INTF3       =3
+ 0002           INTF2       =2
+ 0001           INTF1       =1
+ 0000           INTF0       =0
+ 0039           EIMSK       =0x39
+ 0007           INT7        =7
+ 0006           INT6        =6
+ 0005           INT5        =5
+ 0004           INT4        =4
+ 0003           INT3        =3
+ 0002           INT2        =2
+ 0001           INT1        =1
+ 0000           INT0        =0
+ 003A           EICRB       =0x3A
+ 0007           ISC71       =7
+ 0006           ISC70       =6
+ 0005           ISC61       =5
+ 0004           ISC60       =4
+ 0003           ISC51       =3
+ 0002           ISC50       =2
+ 0001           ISC41       =1
+ 0000           ISC40       =0
+ 006A           EICRA       =0x6A ; memory mapped io
+ 0007           ISC31       =7
+ 0006           ISC30       =6
+ 0005           ISC21       =5
+ 0004           ISC20       =4
+ 0003           ISC11       =3
+ 0002           ISC10       =2
+ 0001           ISC01       =1
+ 0000           ISC00       =0
+ 0000           ;
+ 0000           ; RAM page Z-pointer
+ 003B           RAMPZ       =0x3B
+ 0000           ;
+ 0000           ; XDIV Divide control register
+ 003C           XDIV        =0x3C
+ 0007           XDIVEN      =7
+ 0000           ;
+ 0000           ; Stack Pointer
+ 003D           SP          =0x3D
+ 003D           SPL         =0x3D
+ 003E           SPH         =0x3E
+ 0000           ;
+ 0000           ; Status REGister
+ 003F           SREG        =0x3F
+ 0000           ; eXternal Memory Control Register 
+ 006C           XMCRB       =0x6C ; memory mapped io
+ 0007           XMBK        =7
+ 0002           XMM2        =2
+ 0001           XMM1        =1
+ 0000           XMM0        =0
+ 006D           XMCRA       =0x6D ; memory mapped io
+ 0006           SRL2        =6
+ 0005           SRL1        =5
+ 0004           SRL0        =4
+ 0003           SRW01       =3
+ 0002           SRW00       =2
+ 0001           SRW11       =1
+ 0000           ;
+ 0000           ; Port A bits
+ 0007           PORTA7      =7
+ 0006           PORTA6      =6
+ 0005           PORTA5      =5
+ 0004           PORTA4      =4
+ 0003           PORTA3      =3
+ 0002           PORTA2      =2
+ 0001           PORTA1      =1
+ 0000           PORTA0      =0
+ 0007           PA7         =7
+ 0006           PA6         =6
+ 0005           PA5         =5
+ 0004           PA4         =4
+ 0003           PA3         =3
+ 0002           PA2         =2
+ 0001           PA1         =1
+ 0000           PA0         =0
+ 0007           DDA7        =7
+ 0006           DDA6        =6
+ 0005           DDA5        =5
+ 0004           DDA4        =4
+ 0003           DDA3        =3
+ 0002           DDA2        =2
+ 0001           DDA1        =1
+ 0000           DDA0        =0
+ 0007           PINA7       =7
+ 0006           PINA6       =6
+ 0005           PINA5       =5
+ 0004           PINA4       =4
+ 0003           PINA3       =3
+ 0002           PINA2       =2
+ 0001           PINA1       =1
+ 0000           PINA0       =0
+ 0000           ;
+ 0000           ; Port B bits
+ 0007           PORTB7      =7
+ 0006           PORTB6      =6
+ 0005           PORTB5      =5
+ 0004           PORTB4      =4
+ 0003           PORTB3      =3
+ 0002           PORTB2      =2
+ 0001           PORTB1      =1
+ 0000           PORTB0      =0
+ 0007           PB7         =7
+ 0006           PB6         =6
+ 0005           PB5         =5
+ 0004           PB4         =4
+ 0003           PB3         =3
+ 0002           PB2         =2
+ 0001           PB1         =1
+ 0000           PB0         =0
+ 0007           DDB7        =7
+ 0006           DDB6        =6
+ 0005           DDB5        =5
+ 0004           DDB4        =4
+ 0003           DDB3        =3
+ 0002           DDB2        =2
+ 0001           DDB1        =1
+ 0000           DDB0        =0
+ 0007           PINB7       =7
+ 0006           PINB6       =6
+ 0005           PINB5       =5
+ 0004           PINB4       =4
+ 0003           PINB3       =3
+ 0002           PINB2       =2
+ 0001           PINB1       =1
+ 0000           PINB0       =0
+ 0000           ;
+ 0000           ; Port C bits
+ 0007           PORTC7      =7
+ 0006           PORTC6      =6
+ 0005           PORTC5      =5
+ 0004           PORTC4      =4
+ 0003           PORTC3      =3
+ 0002           PORTC2      =2
+ 0001           PORTC1      =1
+ 0000           PORTC0      =0
+ 0007           PC7         =7
+ 0006           PC6         =6
+ 0005           PC5         =5
+ 0004           PC4         =4
+ 0003           PC3         =3
+ 0002           PC2         =2
+ 0001           PC1         =1
+ 0000           PC0         =0
+ 0007           DDC7        =7
+ 0006           DDC6        =6
+ 0005           DDC5        =5
+ 0004           DDC4        =4
+ 0003           DDC3        =3
+ 0002           DDC2        =2
+ 0001           DDC1        =1
+ 0000           DDC0        =0
+ 0007           PINC7       =7
+ 0006           PINC6       =6
+ 0005           PINC5       =5
+ 0004           PINC4       =4
+ 0003           PINC3       =3
+ 0002           PINC2       =2
+ 0001           PINC1       =1
+ 0000           PINC0       =0
+ 0000           ;
+ 0000           ; Port D bits
+ 0007           PORTD7      =7
+ 0006           PORTD6      =6
+ 0005           PORTD5      =5
+ 0004           PORTD4      =4
+ 0003           PORTD3      =3
+ 0002           PORTD2      =2
+ 0001           PORTD1      =1
+ 0000           PORTD0      =0
+ 0007           PD7         =7
+ 0006           PD6         =6
+ 0005           PD5         =5
+ 0004           PD4         =4
+ 0003           PD3         =3
+ 0002           PD2         =2
+ 0001           PD1         =1
+ 0000           PD0         =0
+ 0007           DDD7        =7
+ 0006           DDD6        =6
+ 0005           DDD5        =5
+ 0004           DDD4        =4
+ 0003           DDD3        =3
+ 0002           DDD2        =2
+ 0001           DDD1        =1
+ 0000           DDD0        =0
+ 0007           PIND7       =7
+ 0006           PIND6       =6
+ 0005           PIND5       =5
+ 0004           PIND4       =4
+ 0003           PIND3       =3
+ 0002           PIND2       =2
+ 0001           PIND1       =1
+ 0000           PIND0       =0
+ 0000           ;
+ 0000           ; Port E bits
+ 0007           PORTE7      =7
+ 0006           PORTE6      =6
+ 0005           PORTE5      =5
+ 0004           PORTE4      =4
+ 0003           PORTE3      =3
+ 0002           PORTE2      =2
+ 0001           PORTE1      =1
+ 0000           PORTE0      =0
+ 0007           PE7         =7
+ 0006           PE6         =6
+ 0005           PE5         =5
+ 0004           PE4         =4
+ 0003           PE3         =3
+ 0002           PE2         =2
+ 0001           PE1         =1
+ 0000           PE0         =0
+ 0007           DDE7        =7
+ 0006           DDE6        =6
+ 0005           DDE5        =5
+ 0004           DDE4        =4
+ 0003           DDE3        =3
+ 0002           DDE2        =2
+ 0001           DDE1        =1
+ 0000           DDE0        =0
+ 0007           PINE7       =7
+ 0006           PINE6       =6
+ 0005           PINE5       =5
+ 0004           PINE4       =4
+ 0003           PINE3       =3
+ 0002           PINE2       =2
+ 0001           PINE1       =1
+ 0000           PINE0       =0
+ 0000           ;
+ 0000           ; Port F bits
+ 0007           PORTF7      =7
+ 0006           PORTF6      =6
+ 0005           PORTF5      =5
+ 0004           PORTF4      =4
+ 0003           PORTF3      =3
+ 0002           PORTF2      =2
+ 0001           PORTF1      =1
+ 0000           PORTF0      =0
+ 0007           PF7         =7
+ 0006           PF6         =6
+ 0005           PF5         =5
+ 0004           PF4         =4
+ 0003           PF3         =3
+ 0002           PF2         =2
+ 0001           PF1         =1
+ 0000           PF0         =0
+ 0007           DDF7        =7
+ 0006           DDF6        =6
+ 0005           DDF5        =5
+ 0004           DDF4        =4
+ 0003           DDF3        =3
+ 0002           DDF2        =2
+ 0001           DDF1        =1
+ 0000           DDF0        =0
+ 0007           PINF7       =7
+ 0006           PINF6       =6
+ 0005           PINF5       =5
+ 0004           PINF4       =4
+ 0003           PINF3       =3
+ 0002           PINF2       =2
+ 0001           PINF1       =1
+ 0000           PINF0       =0
+ 0000           ;
+ 0000           ; Port G bits
+ 0004           PORTG4      =4
+ 0003           PORTG3      =3
+ 0002           PORTG2      =2
+ 0001           PORTG1      =1
+ 0000           PORTG0      =0
+ 0004           PG4         =4
+ 0003           PG3         =3
+ 0002           PG2         =2
+ 0001           PG1         =1
+ 0000           PG0         =0
+ 0004           DDG4        =4
+ 0003           DDG3        =3
+ 0002           DDG2        =2
+ 0001           DDG1        =1
+ 0000           DDG0        =0
+ 0004           PING4       =4
+ 0003           PING3       =3
+ 0002           PING2       =2
+ 0001           PING1       =1
+ 0000           PING0       =0
+ 0000           ;
+ 0000           ; Lock and Fuse Bits with LPM/SPM instructions
+ 0000           ; lock bits 
+ 0005           BLB12       =5
+ 0004           BLB11       =4
+ 0003           BLB02       =3
+ 0002           BLB01       =2
+ 0001           LB2         =1
+ 0000           LB1         =0
+ 0000           ;
+ 0000           ; fuses low bits
+ 0007           BODLEVEL    =7
+ 0006           BODEN       =6
+ 0005           SUT1        =5
+ 0004           SUT0        =4
+ 0003           CKSEL3      =3
+ 0002           CKSEL2      =2
+ 0001           CKSEL1      =1
+ 0000           CKSEL0      =0
+ 0000           ;
+ 0000           ; fuses high bits
+ 0007           OCDEN       =7
+ 0006           JTAGEN      =6
+ 0005           SPIEN       =5
+ 0004           CKOPT       =4
+ 0003           EESAVE      =3
+ 0002           BOOTSZ1     =2
+ 0001           BOOTSZ0     =1
+ 0000           BOOTRST     =0
+ 0000           ;
+ 0000           ; extended fuses
+ 0001           M103C       =1
+ 0000           WDTON       =0
+ 0000           ;
+ 0000           ;
+ 0000           ; Interrupt Vectors
+ 0000           ;
+ 0000           .macro set_vector_INT0
+ 0000            .area vector (abs)
+ 0000            .org  4
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT0
+ 0000            .area vector (abs)
+ 0000            .org  4
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT1
+ 0000            .area vector (abs)
+ 0000            .org  8
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT1
+ 0000            .area vector (abs)
+ 0000            .org  8
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT2
+ 0000            .area vector (abs)
+ 0000            .org  12
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT2
+ 0000            .area vector (abs)
+ 0000            .org  12
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT3
+ 0000            .area vector (abs)
+ 0000            .org  16
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT3
+ 0000            .area vector (abs)
+ 0000            .org  16
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT4
+ 0000            .area vector (abs)
+ 0000            .org  20
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT4
+ 0000            .area vector (abs)
+ 0000            .org  20
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT5
+ 0000            .area vector (abs)
+ 0000            .org  24
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT5
+ 0000            .area vector (abs)
+ 0000            .org  24
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT6
+ 0000            .area vector (abs)
+ 0000            .org  28
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT6
+ 0000            .area vector (abs)
+ 0000            .org  28
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_INT7
+ 0000            .area vector (abs)
+ 0000            .org  32
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EXT_INT7
+ 0000            .area vector (abs)
+ 0000            .org  32
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER2_COMPA
+ 0000            .area vector (abs)
+ 0000            .org  36
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER2_COMP
+ 0000            .area vector (abs)
+ 0000            .org  36
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM2_COMP
+ 0000            .area vector (abs)
+ 0000            .org  36
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER2_OVF
+ 0000            .area vector (abs)
+ 0000            .org  40
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM2_OVF
+ 0000            .area vector (abs)
+ 0000            .org  40
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER1_CAPT
+ 0000            .area vector (abs)
+ 0000            .org  44
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM1_CAPT
+ 0000            .area vector (abs)
+ 0000            .org  44
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER1_COMPA
+ 0000            .area vector (abs)
+ 0000            .org  48
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM1_COMPA
+ 0000            .area vector (abs)
+ 0000            .org  48
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER1_COMPB
+ 0000            .area vector (abs)
+ 0000            .org  52
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM1_COMPB
+ 0000            .area vector (abs)
+ 0000            .org  52
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER1_OVF
+ 0000            .area vector (abs)
+ 0000            .org  56
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM1_OVF
+ 0000            .area vector (abs)
+ 0000            .org  56
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER0_COMPA
+ 0000            .area vector (abs)
+ 0000            .org  60
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER0_COMP
+ 0000            .area vector (abs)
+ 0000            .org  60
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM0_COMP
+ 0000            .area vector (abs)
+ 0000            .org  60
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER0_OVF
+ 0000            .area vector (abs)
+ 0000            .org  64
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM0_OVF
+ 0000            .area vector (abs)
+ 0000            .org  64
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_SPI_STC
+ 0000            .area vector (abs)
+ 0000            .org  68
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART0_RX
+ 0000            .area vector (abs)
+ 0000            .org  72
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART0_RXC
+ 0000            .area vector (abs)
+ 0000            .org  72
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART0_DRE
+ 0000            .area vector (abs)
+ 0000            .org  76
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART0_UDRE
+ 0000            .area vector (abs)
+ 0000            .org  76
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART0_TX
+ 0000            .area vector (abs)
+ 0000            .org  80
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART0_TXC
+ 0000            .area vector (abs)
+ 0000            .org  80
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_ADC
+ 0000            .area vector (abs)
+ 0000            .org  84
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EE_RDY
+ 0000            .area vector (abs)
+ 0000            .org  88
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_EE_READY
+ 0000            .area vector (abs)
+ 0000            .org  88
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_ANA_COMP
+ 0000            .area vector (abs)
+ 0000            .org  92
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_ANALOG_COMP
+ 0000            .area vector (abs)
+ 0000            .org  92
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER1_COMPC
+ 0000            .area vector (abs)
+ 0000            .org  96
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM1_COMPC
+ 0000            .area vector (abs)
+ 0000            .org  96
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER3_CAPT
+ 0000            .area vector (abs)
+ 0000            .org  100
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM3_CAPT
+ 0000            .area vector (abs)
+ 0000            .org  100
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER3_COMPA
+ 0000            .area vector (abs)
+ 0000            .org  104
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM3_COMPA
+ 0000            .area vector (abs)
+ 0000            .org  104
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER3_COMPB
+ 0000            .area vector (abs)
+ 0000            .org  108
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM3_COMPB
+ 0000            .area vector (abs)
+ 0000            .org  108
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER3_COMPC
+ 0000            .area vector (abs)
+ 0000            .org  112
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM3_COMPC
+ 0000            .area vector (abs)
+ 0000            .org  112
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIMER3_OVF
+ 0000            .area vector (abs)
+ 0000            .org  116
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TIM3_OVF
+ 0000            .area vector (abs)
+ 0000            .org  116
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART1_RX
+ 0000            .area vector (abs)
+ 0000            .org  120
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART1_RXC
+ 0000            .area vector (abs)
+ 0000            .org  120
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART1_DRE
+ 0000            .area vector (abs)
+ 0000            .org  124
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART1_UDRE
+ 0000            .area vector (abs)
+ 0000            .org  124
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART1_TX
+ 0000            .area vector (abs)
+ 0000            .org  128
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_USART1_TXC
+ 0000            .area vector (abs)
+ 0000            .org  128
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TWI
+ 0000            .area vector (abs)
+ 0000            .org  132
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_TWSI
+ 0000            .area vector (abs)
+ 0000            .org  132
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_SPM_RDY
+ 0000            .area vector (abs)
+ 0000            .org  136
+ 0000             jmp  @0
+ 0000            .area text
+ 0000           .macro set_vector_SPM_READY
+ 0000            .area vector (abs)
+ 0000            .org  136
+ 0000             jmp  @0
+ 0000            .area text
+                        .area bootloader
+                
+ 0000           loader::
+ 0000 8FEF              ldi             R24, <(RAMEND)  ;RAMEND is the highest internal address of data memory
+ 0002 90E1              ldi             R25, >(RAMEND)
+ 0004 8DBF              out             SPL, R24
+ 0006 9EBF              out             SPH, R25                        ;SP (Stack Pointer) = RAMEND
+ 0008           
+ 0008 87E0              ldi             R24, UBR                        ;Baud Rate = 9600 or 38400
+ 000A                   
+ 000A                   ;out            UBRR1L, R24
+ 000A 80939900          sts             UBRR1L, R24
+ 000E 88E1              ldi             R24, (1<<RXEN1)|(1<<TXEN1)
+ 0010                   
+ 0010                   ;out            UCSR1B, R24                     ;Enable receiver & transmitter, 8-bit mode
+ 0010 80939A00          sts             UCSR1B, R24                     ;Enable receiver & transmitter, 8-bit mode
+ 0014 A895              wdr
+ 0016 13C0              rjmp    L15                                     ;uartSend('/r')
+ 0018           
+ 0018           L10:
+ 0018 A895              wdr
+ 001A ADD0              rcall   uartGet                         ;repeat (R16 = uartGet)
+ 001C 0B31              cpi             R16, ESCAPE                     ;while (R16 == ESCAPE)
+ 001E E1F3              breq    L10
+ 0020                   
+ 0020 0136              cpi             R16, 'a'                        ;if (R16 == 'a') 'a' = Autoincrement
+ 0022 11F4              brne    L12
+ 0024 09E5              ldi             R16, 'Y'                        ;Yes, autoincrement
+ 0026 89C0              rjmp    L70                                     ;uartSend(R16)
+ 0028           
+ 0028           L12:
+ 0028 0134              cpi             R16, 'A'                        ;else if (R16 == 'A') write address
+ 002A 29F4              brne    L14
+ 002C                   
+ 002C A4D0              rcall   uartGet
+ 002E B02F              mov             R27, R16                        ;R27 = address high byte
+ 0030                   
+ 0030 A2D0              rcall   uartGet
+ 0032 A02F              mov             R26, R16                        ;R26 = address low byte
+ 0034           
+ 0034                   ;lsl            R26                                     ;address = address << 1
+ 0034                   ;rol            R27                                     ;convert from byte address to word address
+ 0034 81C0              rjmp    L68                                     ;uartSend('/r')
+ 0036           
+ 0036           L14:
+ 0036 0336              cpi             R16, 'c'                        ;else if (R16 == 'c') write program memory, low byte
+ 0038 19F4              brne    L16
+ 003A                   
+ 003A 9DD0              rcall   uartGet
+ 003C 602F              mov             R22, R16                        ;R22 = data low byte
+ 003E           L15:	
+ 003E 7CC0              rjmp    L68                                     ;uartSend('/r')
+ 0040           
+ 0040           L16:
+ 0040 0334              cpi             R16, 'C'                        ;else if (R16 == 'C') write program memory, high byte
+ 0042 41F4              brne    L18
+ 0044                   
+ 0044 98D0              rcall   uartGet
+ 0046 702F              mov             R23, R16                        ;R23 = data high byte
+ 0048           
+ 0048 FD01              movw    R30, R26                        ;Z pointer = address
+ 004A 0B01              movw    R0,     R22                             ;R0 & R1 = data
+ 004C                   
+ 004C 81E0              ldi             R24, 1                          ;SPMCSR  = 0x01
+ 004E 0E94C300          call    Do_spm
+ 0052 72C0              rjmp    L68                                     ;uartSend('/r')
+ 0054           
+ 0054           L18:
+ 0054 0536              cpi             R16, 'e'                        ;else if (R16=='e') Chip Erase
+ 0056 89F4              brne    L28                                     ;for (address = 0; address < (2*SECONDBOOTSTART);
+ 0058                                                                           ;address += (2*PAGESIZE))
+ 0058 AA27              clr             R26                                     ;page_erase();
+ 005A BB27              clr             R27
+ 005C                   
+ 005C EE24              clr             R14                                     ;program_memory()
+ 005E FF24              clr             R15                                     
+ 0060                   ;rjmp   L24
+ 0060 A0933B00          sts             RAMPZ, R26
+ 0064                   
+ 0064           
+ 0064           L20:
+ 0064 A895              wdr
+ 0066 EA2F              mov             R30, R26        
+ 0068 FB2F              mov             R31, R27                        ;Z-pointer = address
+ 006A                   
+ 006A 83E0              ldi             R24, (1<<PGERS)|(1<<SPMEN)         ;SPMCSR = 0x03
+ 006C 8CD0              rcall   Do_spm
+ 006E                   
+ 006E 81E1              ldi             R24, (1<<RWWSRE)|(1<<SPMEN)
+ 0070 8AD0              rcall   Do_spm
+ 0072                   
+ 0072           L24:
+ 0072 B395              inc             R27                                     ;point to next page
+ 0074 B036              cpi             R27, 0x60                       ;compare page to bootloader start
+ 0076 B1F7              brne    L20                                     ;if not bootloader area, erase it
+ 0078                   
+ 0078 5FC0              rjmp    L68                                     ;uartSend('/r')
+ 007A           
+ 007A           L28:
+ 007A 0D36              cpi             R16, 'm'                        ;else if (R16=='m') Write Page
+ 007C 49F4              brne    L34
+ 007E                   ;movw   R30, R26                        ;Z-pointer = address
+ 007E F701              movw    R30, R14                        ;Z-pointer = address
+ 0080                   
+ 0080 85E0              ldi             R24, 5                          ;SPMCSR = 0x05 Write Page
+ 0082 81D0              rcall   Do_spm
+ 0084                   
+ 0084 81E1              ldi             R24, (1<<RWWSRE)|(1<<SPMEN)
+ 0086 7FD0              rcall   Do_spm
+ 0088                   
+ 0088           L32:
+ 0088 F394              inc             R15                                     ;increment page counter
+ 008A 56C0              rjmp    L68                                     ;uartSend('/r')
+ 008C           
+ 008C           L33:
+ 008C 21E0              ldi             R18, 1                          ;Leave Programming Mode after sending data
+ 008E FCCF              rjmp    L32
+ 0090                   
+ 0090           L34:
+ 0090 0035              cpi             R16, 'P'                        ;else if (R16=='P') Enter Programming Mode
+ 0092 D1F3              breq    L32                                     ;uartSend('/r')
+ 0094 0C34              cpi             R16, 'L'                        ;else if (R16=='L') Leave Programming Mode
+ 0096 D1F3              breq    L33                                     ;uartSend('/r')
+ 0098           
+ 0098 0037              cpi             R16, 'p'                        ;else if (R16=='p') Return programming type
+ 009A 11F4              brne    L38
+ 009C 03E5              ldi             R16, 'S'                        ;uartSend('S') Serial
+ 009E 4DC0              rjmp    L70                                     ;uartSend(R16)
+ 00A0           
+ 00A0           L38:
+ 00A0 0235              cpi             R16, 'R'                        ;else if (R16=='R') Read Program Memory
+ 00A2 79F4              brne    L40
+ 00A4 0DE0              ldi             R16, CARRIAGE_RETURN ;uartSend('/r')
+ 00A6 5FD0              rcall   uartSend
+ 00A8 66D0              rcall   uartGet
+ 00AA F02F              mov             R31, R16                        ;receive MSB of address first
+ 00AC 64D0              rcall   uartGet                         
+ 00AE E02F              mov             R30, R16                        ;receive LSB of address second
+ 00B0 C895              lpm
+ 00B2 802D              mov             R24, R0                         ;read program memory of LSB, store in R24 and Z pointer ++
+ 00B4 E395              inc             R30
+ 00B6 C895              lpm
+ 00B8 002D              mov             R16, R0                         ;read program memory of LSB, store in R16 and Z pointer ++
+ 00BA 55D0              rcall   uartSend                        ;uartSend(R16) MSB
+ 00BC 082F              mov             R16, R24                        ;LSB stored in R16
+ 00BE 53D0              rcall   uartSend                        ;uartSend(R16) LSB
+ 00C0 3CC0              rjmp    L70
+ 00C2                   
+ 00C2           L40:
+ 00C2 0434              cpi             R16, 'D'                        ;else if (R16=='D') Write data to EEPROM
+ 00C4 29F4              brne    L42
+ 00C6 57D0              rcall   uartGet
+ 00C8 0DBB              out             EEDR, R16                       ;EEDR = uartGet()
+ 00CA 16E0              ldi             R17, 6                          ;write EEPROM
+ 00CC 41D0              rcall   EepromTalk
+ 00CE 34C0              rjmp    L68                                     ;uartSend('/r')
+ 00D0           
+ 00D0           L42:
+ 00D0 0436              cpi             R16, 'd'                        ;else if (R16=='d') Read data from EEPROM
+ 00D2 19F4              brne    L44
+ 00D4 11E0              ldi             R17, 1                          ;read EEPROM
+ 00D6 3CD0              rcall   EepromTalk                      ;R16 = EEPROM data
+ 00D8 30C0              rjmp    L70                                     ;uartSend(R16)
+ 00DA           
+ 00DA           L44:
+ 00DA 0634              cpi             R16, 'F'                        ;else if (R16=='F') Read Fuse bits
+ 00DC 11F4              brne    L46
+ 00DE EE27              clr             R30                                     ;Z-pointer = 0000
+ 00E0 07C0              rjmp    L50                                     ;rcall readFuseAndLock
+ 00E2           
+ 00E2           L46:
+ 00E2 0237              cpi             R16, 'r'                        ;else if (R16=='r') Read Lock bits
+ 00E4 11F4              brne    L48
+ 00E6 E1E0              ldi     R30, 1                          ;Z-pointer = 0001
+ 00E8 03C0              rjmp    L50                                     ;rcall readFuseAndLock
+ 00EA           
+ 00EA           L48:
+ 00EA 0E34              cpi             R16, 'N'                        ;else if (R16=='N') Read High Fuse bits
+ 00EC 19F4              brne    L52
+ 00EE E3E0              ldi             R30, 3                          ;Z-pointer = 0003
+ 00F0           L50:
+ 00F0 29D0              rcall   readFuseAndLock
+ 00F2 23C0              rjmp    L70                                     ;uartSend(R16)
+ 00F4           
+ 00F4           L52:
+ 00F4 0437              cpi             R16, 't'                        ;else if (R16=='t') Return supported devices code
+ 00F6 21F4              brne    L54
+ 00F8 04E4              ldi             R16, DT                         ;Device Type
+ 00FA 35D0              rcall   uartSend                        ;uartSend(DT) send Device Type
+ 00FC 0027              clr             R16
+ 00FE 1DC0              rjmp    L70                                     ;uartSend(0)
+ 0100           
+ 0100           L54:						;else if ((R16=='l')||(R16=='x')||(R16=='y')||(R16=='T'))
+ 0100 0C36              cpi             R16, 'l'                        ;'l' = Write Boot Loader lockbits
+ 0102 29F0              breq    L56
+ 0104 0837              cpi             R16, 'x'                        ;'x' = set LED
+ 0106 19F0              breq    L56
+ 0108 0937              cpi             R16, 'y'                        ;'y' = clear LED
+ 010A 09F0              breq    L56
+ 010C                   ;cpi            R16, 'T'                        ;'T' = Select device type
+ 010C                   ;brne   L60
+ 010C 02C0              rjmp    L60
+ 010E                           
+ 010E           L56:
+ 010E 33D0              rcall   uartGet                         ;R16 = uartGet()
+ 0110                           ; you can insert LED Code here
+ 0110 13C0              rjmp    L68                                     ;uartSend('/r')
+ 0112           
+ 0112           L60:
+ 0112 05C0              rjmp    L63
+ 0114                   ;cpi            R16, 'S'                        ;else if (R16=='S') Return software identifier
+ 0114                   ;brne   L62
+ 0114                   ;ldi            R30, low(2*Soft_Id)
+ 0114                   ;ldi            R31, high(2*Soft_Id)
+ 0114           
+ 0114           L61:
+ 0114 0591              lpm             R16, Z+
+ 0116 0023              tst             R16
+ 0118 99F0              breq    L72                                     ;branch if end of string ((Z) == 0)
+ 011A 25D0              rcall   uartSend                        ;else send char
+ 011C FBCF              rjmp    L61
+ 011E           
+ 011E           L63:
+ 011E 0435              cpi             R16, 'T'                        ;else if (R16 == 'T') send Software Information
+ 0120 11F4              brne    L62
+ 0122           
+ 0122 03E3              ldi             R16, SoftID
+ 0124 0AC0              rjmp    L70
+ 0126                           
+ 0126           L62:
+ 0126 0635              cpi             R16, 'V'                        ;else if (R16=='V') Return Software Version
+ 0128 11F4              brne    L64
+ 012A 03E3              ldi             R16, SoftID                     ;uartSend('3')
+ 012C 06C0              rjmp    L70                                     ;uartSend(R16)
+ 012E           
+ 012E           L64:
+ 012E 0337              cpi             R16, 's'                        ;else if (R16=='s') Return Signature Byte
+ 0130 09F4              brne    L66
+ 0132                   ;ldi            R16, SB1                        ;uartSend(SB1) Signature Byte 1
+ 0132                   ;rcall  uartSend
+ 0132                   ;ldi            R16, SB2                        ;uartSend(SB2) Signature Byte 2
+ 0132                   ;rcall  uartSend
+ 0132                   ;ldi            R16, SB3                        ;uartSend(SB3) Signature Byte 3
+ 0132 03C0              rjmp    L70
+ 0134           
+ 0134           L66:
+ 0134 0FE3              ldi             R16, '?'                        ;else uartSend('?')
+ 0136 01C0              rjmp    L70                                     ;uartSend(R16)
+ 0138           L68:
+ 0138 0DE0              ldi             R16, CARRIAGE_RETURN    ;uartSend('/r')
+ 013A           L70:
+ 013A 15D0              rcall   uartSend                        ;uartSend(R16)
+ 013C 2130              cpi             R18, 1                          ;if R18 == 1, then Leave Bootloader Mode
+ 013E 09F0              breq    L73
+ 0140           L72:
+ 0140 6BCF              rjmp    L10
+ 0142           L73:
+ 0142           	;rjmp	FLASHEND+1			;else normal operation from Reset (FLASHEND + 1 = Address 0000)
+ 0142 FFCF              rjmp            L73
+ 0144                           
+ 0144           readFuseAndLock:
+ 0144 FF27              clr             R31                                     ;Z-pointer high byte = 0
+ 0146 89E0              ldi             R24, 9                          ;SPMCSR = 0x09
+ 0148 80936800          sts             SPMCSR, R24                     ;read fuse and lock
+ 014C 0491              lpm             R16, Z                          ;read program memory
+ 014E 0895              ret
+ 0150           
+ 0150           EepromTalk:				;if R17 == 6 then Write, if R17 == 1 then Read
+ 0150 AEBB              out             EEARL, R26                      ;EEARL = address low
+ 0152 BFBB              out             EEARH, R27                      ;EEARH= address high
+ 0154 1196              adiw    R26, 1                          ;address++
+ 0156 11FD              sbrc    R17, 1                          ;skip if R17 == 1 (read Eeprom)
+ 0158 E29A              sbi             EECR, EEMWE                     ;EEMWE = 1 (write Eeprom)
+ 015A 1CBB              out             EECR, R17                       ;EECR = R17 (6 write, 1 read)
+ 015C           
+ 015C           L90:
+ 015C A895              wdr
+ 015E E299              sbic    EECR, EEMWE                     ;wait until EEWE == 0
+ 0160 FDCF              rjmp    L90
+ 0162 0DB3              in              R16, EEDR                       ;R16 = EEDR
+ 0164 0895              ret
+ 0166           
+ 0166           uartSend:					;send R16
+ 0166 A895              wdr
+ 0168                   ;sbis   UCSR0A, UDRE0                   ;wait for empty transmit buffer
+ 0168                   
+ 0168 80919B00          lds             R24, UCSR1A
+ 016C 85FF              sbrs    R24, UDRE1
+ 016E                   
+ 016E FBCF              rjmp    uartSend
+ 0170                   ;out            UDR0, R16                       ;UDR = R16, start transmission
+ 0170 00939C00          sts             UDR1, R16
+ 0174 0895              ret
+ 0176           
+ 0176           uartGet:
+ 0176 A895              wdr
+ 0178                   ;sbis   UCSR0A, RXC0                    ;wait for incoming data (until RXC==1)
+ 0178                   
+ 0178 80919B00          lds             R24, UCSR1A
+ 017C 87FF              sbrs    R24, RXC1
+ 017E                                   
+ 017E FBCF              rjmp    uartGet
+ 0180                   ;in             R16, UDR0                               ;return received data in R16
+ 0180 00919C00          lds             R16, UDR1
+ 0184 0895              ret
+ 0186           
+ 0186           Do_spm:
+ 0186           	;check for previous SPM completion
+ 0186           Wait_spm1:
+ 0186 A895              wdr
+ 0188 50916800          lds       R21, SPMCSR
+ 018C 50FD              sbrc  R21, SPMEN
+ 018E FBCF              rjmp  Wait_spm1
+ 0190                   
+ 0190 F894              cli                        ;no interrupts allowed
+ 0192                   
+ 0192                   ;check that no EEPROM write access is present
+ 0192           Wait_ee:
+ 0192 A895              wdr
+ 0194 E199              sbic   EECR, EEWE
+ 0196 FDCF              rjmp   Wait_ee
+ 0198                   
+ 0198           Spm_pro:
+ 0198 80936800          sts        SPMCSR, R24
+ 019C E895              spm
+ 019E                   
+ 019E           Wait_spm2:
+ 019E A895              wdr
+ 01A0 50916800          lds       R21, SPMCSR
+ 01A4 50FD              sbrc  R21, SPMEN
+ 01A6 FBCF              rjmp  Wait_spm2
+ 01A8 0895              ret
+ 01AA                   
+ 01AA           ;Soft_Id:       .DB "AVRB128", 0
+ 01AA           
+ 01AA           ;END OF BOOT LOADER PROGRAM
+ 01AA           ;.myarea text
+ 01AA           ;.endmacro
+ 01AA                   
+ 01AA           
+ 01AA           
+ 01AA           
+ 01AA           
+ 01AA           
+ 01AA                   

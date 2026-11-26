@@ -1,0 +1,488 @@
+Version 9.0 Build 132 02/25/2009 SJ Full Version
+41
+2976
+OFF
+OFF
+OFF
+ON
+ON
+OFF
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+AMS81
+# storage
+db|AMS81.(0).cnf
+db|AMS81.(0).cnf
+# case_insensitive
+# source_file
+AMS81.bdf
+a235e73f64e21b159d28c66d623548
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# entity
+i2sx4_aes
+# storage
+db|AMS81.(1).cnf
+db|AMS81.(1).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+i2sx4_aes.vhd
+726cef77ad5eaa9e65db30c29b8dff43
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+i2sx4_aes:inst8
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+router
+# storage
+db|AMS81.(2).cnf
+db|AMS81.(2).cnf
+# case_insensitive
+# source_file
+router.bdf
+dafc70c99c7a7b5d23344f9c876268
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+router:inst
+}
+# macro_sequence
+
+# end
+# entity
+I2S_DSP_SELECTOR
+# storage
+db|AMS81.(3).cnf
+db|AMS81.(3).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+I2S_DSP_selector.vhd
+121a482bb831bd1d3964b6bd7a9e66
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+router:inst|I2S_DSP_SELECTOR:inst
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+bypass_SELECTOR
+# storage
+db|AMS81.(4).cnf
+db|AMS81.(4).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+bypass_SELECTOR.vhd
+ba9fe45ce2e5f4c72e29ec4a9b4ae23
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+router:inst|bypass_SELECTOR:inst4
+router:inst|bypass_SELECTOR:inst5
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+I2S_Generator
+# storage
+db|AMS81.(5).cnf
+db|AMS81.(5).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+I2S_Generator.vhd
+67da7f5a22f25344a88ae54f9b4b73
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+router:inst|I2S_Generator:inst2
+router:inst|I2S_Generator:inst3
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+input_i2s_SELECTOR
+# storage
+db|AMS81.(6).cnf
+db|AMS81.(6).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+input_i2s_SELECTOR.vhd
+1f4f8aaecee33236b882b7f35eee30
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+router:inst|input_i2s_SELECTOR:inst7
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+input_selector8
+# storage
+db|AMS81.(7).cnf
+db|AMS81.(7).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+input_SELECTOR8.vhd
+e940a019c269ab875a9e7ad8e86ddef
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+router:inst|input_selector8:inst1
+aes_input_router:inst2|input_selector8:inst
+aes_input_router:inst2|input_selector8:inst2
+aes_input_router:inst2|input_selector8:inst3
+aes_input_router:inst2|input_selector8:inst4
+aes_input_router:inst2|input_selector8:inst5
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+shift_in32
+# storage
+db|AMS81.(8).cnf
+db|AMS81.(8).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+shift_in32.vhd
+a8a5d84b8bb48a2306c44b3a690d0af
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+shift_in32:inst25
+shift_in32:inst6
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+tdm_i2sx5
+# storage
+db|AMS81.(9).cnf
+db|AMS81.(9).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+tdm_i2sx5.vhd
+c0ec23307a86fbc24f4f35f268d1c98e
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+tdm_i2sx5:inst4
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+i2sx5_tdm
+# storage
+db|AMS81.(10).cnf
+db|AMS81.(10).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+i2sx5_tdm.vhd
+47c0976a43b2e1a89b4e405620e4529a
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+i2sx5_tdm:inst13
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+input_SELECTOR2
+# storage
+db|AMS81.(11).cnf
+db|AMS81.(11).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+input_SELECTOR2.vhd
+ecd738012b96cc3da19f363870f0b4
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+input_SELECTOR2:inst24
+input_SELECTOR2:inst23
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+aes_input_router
+# storage
+db|AMS81.(12).cnf
+db|AMS81.(12).cnf
+# case_insensitive
+# source_file
+aes_input_router.bdf
+1367f8fa1dda17ed41f34c97fec1fb8
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+aes_input_router:inst2
+}
+# macro_sequence
+
+# end
+# entity
+quad_selector
+# storage
+db|AMS81.(13).cnf
+db|AMS81.(13).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+quad_selector.vhd
+586e538f145df3361253bbc4c58899
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+quad_selector:inst18
+quad_selector:inst21
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# entity
+brightness_ctl
+# storage
+db|AMS81.(14).cnf
+db|AMS81.(14).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_insensitive
+# source_file
+brightness_ctl.vhd
+dcf00fb44aef8ff21ce92275192ddf
+5
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+}
+# hierarchies {
+brightness_ctl:inst5
+}
+# lmf
+..|..|..|..|..|..|altera|90|quartus|lmf|maxplus2.lmf
+9a59d39b0706640b4b2718e8a1ff1f
+# macro_sequence
+
+# end
+# complete
+

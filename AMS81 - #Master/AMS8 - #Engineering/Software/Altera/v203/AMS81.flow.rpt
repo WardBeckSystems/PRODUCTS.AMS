@@ -1,0 +1,113 @@
+Flow report for AMS81
+Thu Nov 20 12:07:11 2008
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Flow Summary
+  3. Flow Settings
+  4. Flow Non-Default Global Settings
+  5. Flow Elapsed Time
+  6. Flow OS Summary
+  7. Flow Log
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2008 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------+
+; Flow Summary                                                      ;
++-------------------------+-----------------------------------------+
+; Flow Status             ; Successful - Thu Nov 20 12:07:10 2008   ;
+; Quartus II Version      ; 8.1 Build 163 10/28/2008 SJ Web Edition ;
+; Revision Name           ; AMS81                                   ;
+; Top-level Entity Name   ; AMS81                                   ;
+; Family                  ; Cyclone                                 ;
+; Device                  ; EP1C6Q240C7                             ;
+; Timing Models           ; Final                                   ;
+; Met timing requirements ; No                                      ;
+; Total logic elements    ; 2,175 / 5,980 ( 36 % )                  ;
+; Total pins              ; 127 / 185 ( 69 % )                      ;
+; Total virtual pins      ; 0                                       ;
+; Total memory bits       ; 68 / 92,160 ( < 1 % )                   ;
+; Total PLLs              ; 0 / 2 ( 0 % )                           ;
++-------------------------+-----------------------------------------+
+
+
++-----------------------------------------+
+; Flow Settings                           ;
++-------------------+---------------------+
+; Option            ; Setting             ;
++-------------------+---------------------+
+; Start date & time ; 11/20/2008 12:06:19 ;
+; Main task         ; Compilation         ;
+; Revision Name     ; AMS81               ;
++-------------------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                       ;
++------------------------------+-----------------------------+--------------------------------+-------------+------------+
+; Assignment Name              ; Value                       ; Default Value                  ; Entity Name ; Section Id ;
++------------------------------+-----------------------------+--------------------------------+-------------+------------+
+; COMPILER_SIGNATURE_ID        ; 95642762272.122720077901888 ; --                             ; --          ; --         ;
+; OPTIMIZE_HOLD_TIMING         ; All Paths                   ; IO Paths and Minimum TPD Paths ; --          ; --         ;
+; OPTIMIZE_MULTI_CORNER_TIMING ; On                          ; Off                            ; --          ; --         ;
++------------------------------+-----------------------------+--------------------------------+-------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Flow Elapsed Time                                                                                                           ;
++-------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Module Name             ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
++-------------------------+--------------+-------------------------+---------------------+------------------------------------+
+; Analysis & Synthesis    ; 00:00:12     ; 1.0                     ; 184 MB              ; 00:00:12                           ;
+; Fitter                  ; 00:00:33     ; 1.0                     ; 181 MB              ; 00:00:33                           ;
+; Assembler               ; 00:00:01     ; 1.0                     ; 151 MB              ; 00:00:01                           ;
+; Classic Timing Analyzer ; 00:00:01     ; 1.0                     ; 120 MB              ; 00:00:01                           ;
+; Total                   ; 00:00:47     ; --                      ; --                  ; 00:00:47                           ;
++-------------------------+--------------+-------------------------+---------------------+------------------------------------+
+
+
++---------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                       ;
++-------------------------+------------------+------------+------------+----------------+
+; Module Name             ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
++-------------------------+------------------+------------+------------+----------------+
+; Analysis & Synthesis    ; TimC             ; Windows XP ; 5.1        ; i686           ;
+; Fitter                  ; TimC             ; Windows XP ; 5.1        ; i686           ;
+; Assembler               ; TimC             ; Windows XP ; 5.1        ; i686           ;
+; Classic Timing Analyzer ; TimC             ; Windows XP ; 5.1        ; i686           ;
++-------------------------+------------------+------------+------------+----------------+
+
+
+------------
+; Flow Log ;
+------------
+quartus_map --read_settings_files=on --write_settings_files=off AMS81 -c AMS81
+quartus_fit --read_settings_files=off --write_settings_files=off AMS81 -c AMS81
+quartus_asm --read_settings_files=off --write_settings_files=off AMS81 -c AMS81
+quartus_tan --read_settings_files=off --write_settings_files=off AMS81 -c AMS81 --timing_analysis_only
+
+
+

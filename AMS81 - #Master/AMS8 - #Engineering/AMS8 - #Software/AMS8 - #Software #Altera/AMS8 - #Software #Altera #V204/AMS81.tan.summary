@@ -1,0 +1,226 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 7.258 ns
+From           : SRCDATA4
+To             : i2sx5_tdm:inst13|inreg5[0]
+From Clock     : --
+To Clock       : DSPCLK1
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 28.947 ns
+From           : router:inst|I2S_Generator:inst2|SCLK
+To             : SCLK1
+From Clock     : portc6
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 18.619 ns
+From           : altera39
+To             : AES8416_1
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 8.740 ns
+From           : DADM
+To             : i2sx5_tdm:inst13|inreg5[0]
+From Clock     : --
+To Clock       : portc6
+Failed Paths   : 0
+
+Type           : Worst-case Minimum tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.562 ns
+From           : i2sx4_aes:inst8|aes3_pt_t
+To             : AES_OUT_3
+From Clock     : DSPCLK1
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case Minimum tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 1.879 ns
+From           : altera_internal_jtag~TDO
+To             : altera_reserved_tdo
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Clock Setup: 'portc6'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 51.81 MHz ( period = 19.302 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : portc6
+To Clock       : portc6
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 56.47 MHz ( period = 17.708 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK1
+To Clock       : RMCK1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK2'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.33 MHz ( period = 17.444 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK2
+To Clock       : RMCK2
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK4'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.33 MHz ( period = 17.444 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK4
+To Clock       : RMCK4
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK3'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.33 MHz ( period = 17.444 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : RMCK3
+To Clock       : RMCK3
+Failed Paths   : 0
+
+Type           : Clock Setup: 'DSPCLK1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.33 MHz ( period = 17.444 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : DSPCLK1
+To Clock       : DSPCLK1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'AES5_REF_MCLK'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 57.33 MHz ( period = 17.444 ns )
+From           : i2sx5_tdm:inst13|reset4
+To             : i2sx5_tdm:inst13|outreg[1]
+From Clock     : AES5_REF_MCLK
+To Clock       : AES5_REF_MCLK
+Failed Paths   : 0
+
+Type           : Clock Setup: 'altera_internal_jtag~TCKUTAP'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 116.69 MHz ( period = 8.570 ns )
+From           : sld_hub:sld_hub_inst|irf_reg[1][3]
+To             : sld_hub:sld_hub_inst|tdo
+From Clock     : altera_internal_jtag~TCKUTAP
+To Clock       : altera_internal_jtag~TCKUTAP
+Failed Paths   : 0
+
+Type           : Clock Hold: 'portc6'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : portc6
+To Clock       : portc6
+Failed Paths   : 1186
+
+Type           : Clock Hold: 'RMCK1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : RMCK1
+To Clock       : RMCK1
+Failed Paths   : 496
+
+Type           : Clock Hold: 'AES5_REF_MCLK'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : AES5_REF_MCLK
+To Clock       : AES5_REF_MCLK
+Failed Paths   : 440
+
+Type           : Clock Hold: 'DSPCLK1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : DSPCLK1
+To Clock       : DSPCLK1
+Failed Paths   : 440
+
+Type           : Clock Hold: 'RMCK3'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : RMCK3
+To Clock       : RMCK3
+Failed Paths   : 440
+
+Type           : Clock Hold: 'RMCK4'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : RMCK4
+To Clock       : RMCK4
+Failed Paths   : 440
+
+Type           : Clock Hold: 'RMCK2'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : i2sx4_aes:inst8|aes2_pt_t
+To             : i2sx4_aes:inst8|aes2_pt_t
+From Clock     : RMCK2
+To Clock       : RMCK2
+Failed Paths   : 440
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 3882
+
+--------------------------------------------------------------------------------------
+

@@ -1,0 +1,44 @@
+                        .module AESAudio.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\Engineering\RD\RD60-AMS81AUsingAMS81-iss5PCB\software\AMS8-1B\ATMEL\AMS8E-1\v1001\AESAudio.c
+ 0000                   .dbfunc e aesReadLockStatus _aesReadLockStatus fc
+ 0000           ;           temp -> R10
+                        .even
+ 0000           _aesReadLockStatus::
+ 0000 AA92              st -y,R10
+ 0002                   .dbline -1
+ 0002                   .dbline 14
+ 0002           ; #include "AESAudio.h"
+ 0002           ; 
+ 0002           ; 
+ 0002           ; /******************************************************************************/
+ 0002           ; /* Name: aesAudioLockStatus
+ 0002           ; /* Desc: 
+ 0002           ; /*
+ 0002           ; /*
+ 0002           ; /*
+ 0002           ; /*
+ 0002           ; /*
+ 0002           ; /******************************************************************************/
+ 0002           ; unsigned char aesReadLockStatus(void)
+ 0002           ; {
+ 0002                   .dbline 15
+ 0002           ;               unsigned char temp = 0;
+ 0002                   .dbline 16
+ 0002           ;               temp = alteraRead(AESLOCKADDRESS);
+ 0002 0027              clr R16
+ 0004 0E940000          xcall _alteraRead
+ 0008 A02E              mov R10,R16
+ 000A                   .dbline 17
+ 000A           ;               return alteraRead(AESLOCKADDRESS);
+ 000A 0027              clr R16
+ 000C 0E940000          xcall _alteraRead
+ 0010                   .dbline -2
+ 0010           L1:
+ 0010                   .dbline 0 ; func end
+ 0010 A990              ld R10,y+
+ 0012 0895              ret
+ 0014                   .dbsym r temp 10 c
+ 0014                   .dbend
+ 0014           ; 
+ 0014           ; }

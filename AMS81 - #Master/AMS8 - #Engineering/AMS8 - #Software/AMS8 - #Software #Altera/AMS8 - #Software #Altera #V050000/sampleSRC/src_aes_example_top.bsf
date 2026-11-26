@@ -1,0 +1,202 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 480 240)
+	(text "src_aes_example_top" (rect 5 0 112 12)(font "Arial" ))
+	(text "inst" (rect 8 208 25 220)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "reset_n" (rect 0 0 36 12)(font "Arial" ))
+		(text "reset_n" (rect 21 27 57 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "pb[3..0]" (rect 0 0 37 12)(font "Arial" ))
+		(text "pb[3..0]" (rect 21 43 58 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 3))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "external_clock" (rect 0 0 70 12)(font "Arial" ))
+		(text "external_clock" (rect 21 59 91 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "output_sa_rate_select[2..0]" (rect 0 0 134 12)(font "Arial" ))
+		(text "output_sa_rate_select[2..0]" (rect 21 75 155 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 3))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "aes3_in[num_of_ch_pair-1..0]" (rect 0 0 146 12)(font "Arial" ))
+		(text "aes3_in[num_of_ch_pair-1..0]" (rect 21 91 167 103)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 464 32)
+		(output)
+		(text "aes3_out[num_of_ch_pair-1..0]" (rect 0 0 153 12)(font "Arial" ))
+		(text "aes3_out[num_of_ch_pair-1..0]" (rect 290 27 443 39)(font "Arial" ))
+		(line (pt 464 32)(pt 448 32)(line_width 3))
+	)
+	(port
+		(pt 464 48)
+		(output)
+		(text "i2s_sdata[num_of_ch_pair-1..0]" (rect 0 0 155 12)(font "Arial" ))
+		(text "i2s_sdata[num_of_ch_pair-1..0]" (rect 288 43 443 55)(font "Arial" ))
+		(line (pt 464 48)(pt 448 48)(line_width 3))
+	)
+	(port
+		(pt 464 64)
+		(output)
+		(text "i2s_ws" (rect 0 0 33 12)(font "Arial" ))
+		(text "i2s_ws" (rect 410 59 443 71)(font "Arial" ))
+		(line (pt 464 64)(pt 448 64)(line_width 1))
+	)
+	(port
+		(pt 464 80)
+		(output)
+		(text "i2s_sclk" (rect 0 0 40 12)(font "Arial" ))
+		(text "i2s_sclk" (rect 403 75 443 87)(font "Arial" ))
+		(line (pt 464 80)(pt 448 80)(line_width 1))
+	)
+	(port
+		(pt 464 96)
+		(output)
+		(text "audio_enable_out" (rect 0 0 84 12)(font "Arial" ))
+		(text "audio_enable_out" (rect 359 91 443 103)(font "Arial" ))
+		(line (pt 464 96)(pt 448 96)(line_width 1))
+	)
+	(port
+		(pt 464 112)
+		(output)
+		(text "audio_channel_index_out[order_num_of_ch_pair-1..0]" (rect 0 0 261 12)(font "Arial" ))
+		(text "audio_channel_index_out[order_num_of_ch_pair-1..0]" (rect 182 107 443 119)(font "Arial" ))
+		(line (pt 464 112)(pt 448 112)(line_width 3))
+	)
+	(port
+		(pt 464 128)
+		(output)
+		(text "audio_valid_out" (rect 0 0 76 12)(font "Arial" ))
+		(text "audio_valid_out" (rect 367 123 443 135)(font "Arial" ))
+		(line (pt 464 128)(pt 448 128)(line_width 1))
+	)
+	(port
+		(pt 464 144)
+		(output)
+		(text "audio_left_out[23..0]" (rect 0 0 101 12)(font "Arial" ))
+		(text "audio_left_out[23..0]" (rect 342 139 443 151)(font "Arial" ))
+		(line (pt 464 144)(pt 448 144)(line_width 3))
+	)
+	(port
+		(pt 464 160)
+		(output)
+		(text "audio_right_out[23..0]" (rect 0 0 106 12)(font "Arial" ))
+		(text "audio_right_out[23..0]" (rect 337 155 443 167)(font "Arial" ))
+		(line (pt 464 160)(pt 448 160)(line_width 3))
+	)
+	(port
+		(pt 464 176)
+		(output)
+		(text "audio_sync_err" (rect 0 0 75 12)(font "Arial" ))
+		(text "audio_sync_err" (rect 368 171 443 183)(font "Arial" ))
+		(line (pt 464 176)(pt 448 176)(line_width 1))
+	)
+	(port
+		(pt 464 192)
+		(output)
+		(text "led_monitoring[7..0]" (rect 0 0 96 12)(font "Arial" ))
+		(text "led_monitoring[7..0]" (rect 347 187 443 199)(font "Arial" ))
+		(line (pt 464 192)(pt 448 192)(line_width 3))
+	)
+	(parameter
+		"num_of_ch_pair"
+		"4"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"device"
+		"CycloneIII"
+		""
+		(type "PARAMETER_STRING")	)
+	(parameter
+		"sys_clk_freq"
+		"2"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"async_ch_indicator"
+		"00000000000000000000000000001111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"audio_TDM_input"
+		"0"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"dual_domain"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"initial_output_sa_rate"
+		"100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"check_aes3_validity_bit"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"soft_start_ena"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"keep_phase_for_i2sout"
+		"1"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"use_csb_input"
+		"0"
+		""
+		(type "PARAMETER_SIGNED_DEC")	)
+	(parameter
+		"order_num_of_ch_pair"
+		""
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(drawing
+		(rectangle (rect 16 16 448 208)(line_width 1))
+	)
+	(annotation_block (parameter)(rect 480 -64 580 16))
+)

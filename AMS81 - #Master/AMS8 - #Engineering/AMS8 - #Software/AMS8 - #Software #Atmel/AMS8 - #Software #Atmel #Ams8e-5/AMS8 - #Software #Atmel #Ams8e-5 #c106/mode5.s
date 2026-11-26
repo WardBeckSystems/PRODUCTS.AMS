@@ -1,0 +1,14116 @@
+	.module mode5.c
+	.area text(rom, con, rel)
+	.dbfile S:\Ali\AMS81\NEWFOL~1\c103\mode5.c
+	.dbfunc e MODE5_SOURCE_INCREMENT _MODE5_SOURCE_INCREMENT fV
+	.area  func_lit(rom, con, rel)
+L140:
+	.word `L5
+	.word `L14
+	.word `L23
+	.word `L32
+	.word `L41
+	.word `L50
+	.word `L59
+	.word `L68
+	.word `L77
+	.word `L86
+	.word `L95
+	.word `L104
+	.word `L113
+	.word `L122
+	.word `L131
+	.area text(rom, con, rel)
+	.even
+_MODE5_SOURCE_INCREMENT::
+	.dbline -1
+	.dbline 227
+; #include <iom128v.h>	//The ATMEGA128 header file supplied by ICC AVR
+; #include <macros.h>		//The Asm-to-C header file for common functions such as NOP, WDR etc.
+; #include <eeprom.h>		//The EEPROM read and write functions
+; #include "AMS8-5.h"
+; 
+; #define AES75						1
+; #define AES110						2
+; #define ANALOG						3
+; #define SDI12						4
+; #define SDI34						5
+; #define ASSIGNS						0
+; #define INTERNAL					0
+; #define HD							0
+; #define SD							1
+; 
+; #define NO							0
+; #define YES							1
+; 
+; #define SET1_ANALOG					10
+; #define SET1_AES75					11
+; #define SET1_AES110					12
+; #define SET1_SDI12					13
+; #define SET1_SDI34					14
+; #define SET2_ANALOG					15
+; #define SET2_AES75					16
+; #define SET2_AES110					17
+; #define SET2_SDI12					18
+; #define SET2_SDI34					19
+; #define SET3_ANALOG					20
+; #define SET3_AES75					21
+; #define SET3_AES110					22
+; #define SET3_SDI12					23
+; #define SET3_SDI34					24
+; 
+; #define SET1						1
+; #define SET2						2
+; #define SET3						3
+; #define SET4						4
+; 
+; #define MODE1				 1
+; #define MODE2				 2
+; #define MODE3				 3
+; #define MODE4				 4
+; #define MODE5				 5
+; #define MODE6				 6
+; 
+; #define LEFT						0
+; #define RIGHT						1
+; #define LEFT_AND_RIGHT				2
+; #define LEFT_PLUS_RIGHT				3
+; #define LEFT_AND_RIGHT_OFF			255
+; #define NOT_APPLICABLE				255
+; 
+; /* parameters for optrex characters */
+; 
+; #define chA	  	  		 			0x41
+; #define chB	  	  		 			0x42
+; #define chC	  	  		 			0x43
+; #define chD	  	  		 			0x44
+; #define chE  	  		 			0x45
+; #define chF	  	  		 			0x46
+; #define chG	  	  		 			0x47
+; #define chH	  	  		 			0x48
+; #define chI	  	  		 			0x49
+; #define chJ	  	  		 			0x4A
+; #define chK	  	  		 			0x4B
+; #define chL	  	  		 			0x4C
+; #define chM	  	  		 			0x4D
+; #define chN	  	  		 			0x4E
+; #define chO	  	  		 			0x4F
+; #define chP  	  		 			0x50
+; #define chQ	  	  		 			0x51
+; #define chR	  	  		 			0x52
+; #define chS	  	  		 			0x53
+; #define chT	  	  		 			0x54
+; #define chU	  	  		 			0x55
+; #define chV	  	  		 			0x56
+; #define chW	  	  		 			0x57
+; #define chX	  	  		 			0x58
+; #define chY	  	  		 			0x59
+; #define chZ	  	  		 			0x5A
+; 
+; #define cha	  	  		 			0x61
+; #define chb	  	  		 			0x62
+; #define chc	  	  		 			0x63
+; #define chd	  	  		 			0x64
+; #define che	  	  		 			0x65
+; #define chf	  	  		 			0x66
+; #define chg	  	  		 			0x67
+; #define chh	  	  		 			0x68
+; #define chi	  	  		 			0x69
+; #define chj	  	  		 			0x6A
+; #define chk	  	  		 			0x6B
+; #define chl	  	  		 			0x6C
+; #define chm	  	  		 			0x6D
+; #define chn	  	  		 			0x6E
+; #define cho	  	  		 			0x6F
+; #define chp	  	  		 			0x70
+; #define chq	  	  		 			0x71
+; #define chr	  	  		 			0x72
+; #define chs	  	  		 			0x73
+; #define cht	  	  		 			0x74
+; #define chu	  	  		 			0x75
+; #define chv	  	  		 			0x76
+; #define chw	  	  		 			0x77
+; #define chx	  	  		 			0x78
+; #define chy	  	  		 			0x79
+; #define chz	  	  		 			0x7A
+; 
+; #define NO0							0x30
+; #define NO1							0x31
+; #define NO2							0x32
+; #define NO3							0x33
+; #define NO4							0x34
+; #define NO5							0x35
+; #define NO6							0x36
+; #define NO7							0x37
+; #define NO8							0x38
+; #define NO9							0x39
+; 
+; #define SPACE						0x20
+; #define NULL						0x00
+; #define DASH						0x2D
+; #define F_SLASH						0x2F
+; #define PLUS						0x2B
+; #define OMEGA						0x12
+; 
+; #define INFORMATION_SCREEN			0
+; #define SOURCE_SCREEN				1
+; #define PRESET_SCREEN				3
+; #define VOLUME_SCREEN				10
+; #define LEFT_MIX_SCREEN				11
+; #define RIGHT_MIX_SCREEN			12
+; #define VOICE_OVER_SCREEN			13
+; 
+; #define PRESET_MASK			 0xA9
+; 
+; #define PRESETA						0
+; #define PRESETB						1
+; #define PRESETC						2
+; #define PRESETD						3
+; #define NO_PRESET					255
+; 
+; #define SYSTEM_SETUP_SCREEN			100
+; #define SETUP_SCREEN				101
+; #define INPUT_SCREEN				102
+; #define ASSIGN_SETUP_SCREEN			103
+; #define VERSION_SCREEN				104
+; #define EXIT_SCREEN					105
+; 
+; #define NO_ACTIVITY_THRESHOLD   10000
+; #define CHANGE_COMMUNICATION_THRESHOLD   1000
+; 
+; #define Audio_Offset 		 0
+; #define Preset_Offset		 7
+; 
+; unsigned char SAVE_MODE5_SOURCE(unsigned char data);
+; unsigned char MODE5_SOURCE_CHANGE(unsigned char input_source);
+; 
+; extern unsigned char mode5_input_source;
+; extern unsigned char source;
+; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled;
+; extern unsigned char sdi12_enabled, sdi34_enabled;
+; extern unsigned char inputs_enabled;
+; extern unsigned char refresh;
+; extern unsigned char screen, screen_display;
+; extern unsigned char audio_source_max, audio_source_min;
+; extern unsigned char analog_available;
+; extern unsigned char mode;
+; extern unsigned char mode5_setup;
+; extern unsigned char input_refresh;
+; extern unsigned int activity_counter;
+; extern unsigned char communication_mode;
+; extern unsigned char preset;
+; extern unsigned char input;
+; extern unsigned char preset_tally;
+; extern unsigned char input_number;
+; extern unsigned char preset_selector;
+; extern unsigned int communication_monitor_counter;
+; extern unsigned char preset_index;
+; extern unsigned char command1, command2;
+; extern unsigned char mix_channelsA_Ldata;
+; extern unsigned char mix_channelsB_Ldata;
+; extern unsigned char mix_channelsC_Ldata;
+; extern unsigned char mix_channelsD_Ldata;
+; extern unsigned char mix_channelsA_Rdata;
+; extern unsigned char mix_channelsB_Rdata;
+; extern unsigned char mix_channelsC_Rdata;
+; extern unsigned char mix_channelsD_Rdata;
+; extern unsigned char user_change;
+; extern unsigned char s_input_number;
+; extern unsigned char information_refresh;
+; extern unsigned char communication_refresh;
+; extern unsigned char HD_SD;
+; 
+; extern char InputSources[];
+; extern char presets[];
+; extern char line2[];
+; 
+; extern void STORE_MIX_CHANNELS_VALUESA_L(unsigned char data1);
+; extern void STORE_MIX_CHANNELS_VALUESB_L(unsigned char data1);
+; extern void STORE_MIX_CHANNELS_VALUESC_L(unsigned char data1);
+; extern void STORE_MIX_CHANNELS_VALUESD_L(unsigned char data1);
+; 
+; extern void STORE_MIX_CHANNELS_VALUESA_R(unsigned char data1);
+; extern void STORE_MIX_CHANNELS_VALUESB_R(unsigned char data1);
+; extern void STORE_MIX_CHANNELS_VALUESC_R(unsigned char data1);
+; extern void STORE_MIX_CHANNELS_VALUESD_R(unsigned char data1);
+; 
+; extern void REFRESH_MIX_OUTPUT_LEDSA_L(void);
+; extern void REFRESH_MIX_OUTPUT_LEDSB_L(void);
+; extern void REFRESH_MIX_OUTPUT_LEDSC_L(void);
+; extern void REFRESH_MIX_OUTPUT_LEDSD_L(void);
+; 
+; extern void REFRESH_MIX_OUTPUT_LEDSA_R(void);
+; extern void REFRESH_MIX_OUTPUT_LEDSB_R(void);
+; extern void REFRESH_MIX_OUTPUT_LEDSC_R(void);
+; extern void REFRESH_MIX_OUTPUT_LEDSD_R(void);
+; 
+; extern void SAVE_INPUT_SOURCE_INFORMATION(void);
+; extern void PROCESS_AUDIO_SOURCE(unsigned char audio_source1);
+; extern void PROCESS_PRESET_SOURCES(void);
+; extern unsigned char OUTPUT_LEDS(unsigned char data, unsigned char mask);
+; 		 			
+; /***************************************************************************/
+; void MODE5_SOURCE_INCREMENT(void)
+; {
+	.dbline 228
+;  preset_tally = 0;				 // no presets
+	clr R2
+	sts _preset_tally,R2
+	.dbline 230
+;  
+;  switch(source){
+	lds R16,_source
+	clr R17
+	cpi R16,10
+	ldi R30,0
+	cpc R17,R30
+	brge X99
+	xjmp L2
+X99:
+X0:
+	ldi R24,24
+	ldi R25,0
+	cp R24,R16
+	cpc R25,R17
+	brge X100
+	xjmp L2
+X100:
+X1:
+	ldi R24,<L140
+	ldi R25,>L140
+	movw R30,R16
+	sbiw R30,10
+	lsl R30
+	rol R31
+	add R30,R24
+	adc R31,R25
+	elpm R2,Z+
+	elpm R3,Z
+	movw R30,R2
+	 ijmp
+X2:
+	.dbfile S:\Ali\AMS81\NEWFOL~1\c103\mode5.c
+	.dbline 230
+L5:
+	.dbline 232
+;  	 case SET1_ANALOG:
+; 		 if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L6
+X3:
+	.dbline 232
+	.dbline 233
+; 		 	 source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 234
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 235
+; 			 }
+	xjmp L3
+L6:
+	.dbline 236
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L8
+X4:
+	.dbline 236
+	.dbline 237
+; 		 	 source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 238
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 239
+; 			 }
+	xjmp L3
+L8:
+	.dbline 240
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L10
+X5:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L10
+X6:
+	.dbline 240
+	.dbline 241
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 242
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 243
+; 			  }
+	xjmp L3
+L10:
+	.dbline 244
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L12
+X7:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L12
+X8:
+	.dbline 244
+	.dbline 245
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 246
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 247
+; 			  }
+	xjmp L3
+L12:
+	.dbline 248
+; 		 else{
+	.dbline 249
+; 	        source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 250
+; 			mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 251
+; 			}
+	.dbline 252
+; 		 break;
+	xjmp L3
+L14:
+	.dbline 255
+; 
+; 	  case SET1_AES75:
+; 		 if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L15
+X9:
+	.dbline 255
+	.dbline 256
+; 		 	source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 257
+; 			mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 258
+; 			}
+	xjmp L3
+L15:
+	.dbline 259
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L17
+X10:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L17
+X11:
+	.dbline 259
+	.dbline 260
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 261
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 262
+; 			 }
+	xjmp L3
+L17:
+	.dbline 263
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L19
+X12:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L19
+X13:
+	.dbline 263
+	.dbline 264
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 265
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 266
+; 			 }
+	xjmp L3
+L19:
+	.dbline 267
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L21
+X14:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L21
+X15:
+	.dbline 267
+	.dbline 268
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 269
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 270
+; 			 }
+	xjmp L3
+L21:
+	.dbline 271
+; 		 else{
+	.dbline 272
+; 		 	  source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 273
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 274
+; 			  }
+	.dbline 275
+; 		 break;
+	xjmp L3
+L23:
+	.dbline 278
+; 
+; 	 case SET1_AES110:
+; 		 if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L24
+X16:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L24
+X17:
+	.dbline 278
+	.dbline 279
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 280
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 281
+; 			  }
+	xjmp L3
+L24:
+	.dbline 282
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L26
+X18:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L26
+X19:
+	.dbline 282
+	.dbline 283
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 284
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 285
+; 			  }
+	xjmp L3
+L26:
+	.dbline 286
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L28
+X20:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L28
+X21:
+	.dbline 286
+	.dbline 287
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 288
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 289
+; 			  }
+	xjmp L3
+L28:
+	.dbline 290
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L30
+X22:
+	.dbline 290
+	.dbline 291
+; 		 	  source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 292
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 293
+; 			  }
+	xjmp L3
+L30:
+	.dbline 294
+; 		 else{
+	.dbline 295
+; 		 	 source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 296
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 297
+; 			 }
+	.dbline 298
+; 		 break;
+	xjmp L3
+L32:
+	.dbline 301
+; 		 
+; 	 case SET1_SDI12:
+; 		 if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L33
+X23:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L33
+X24:
+	.dbline 301
+	.dbline 302
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 303
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 304
+; 			  }
+	xjmp L3
+L33:
+	.dbline 305
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L35
+X25:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L35
+X26:
+	.dbline 305
+	.dbline 306
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 307
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 308
+; 			  }
+	xjmp L3
+L35:
+	.dbline 309
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L37
+X27:
+	.dbline 309
+	.dbline 310
+; 		 	 source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 311
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 312
+; 			 }
+	xjmp L3
+L37:
+	.dbline 313
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L39
+X28:
+	.dbline 313
+	.dbline 314
+; 		 	  source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 315
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 316
+; 			  }
+	xjmp L3
+L39:
+	.dbline 317
+; 		 else{
+	.dbline 318
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 319
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 320
+; 			  }
+	.dbline 321
+; 		 break;
+	xjmp L3
+L41:
+	.dbline 324
+; 
+; 	 case SET1_SDI34:
+; 		 if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L42
+X29:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L42
+X30:
+	.dbline 324
+	.dbline 325
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 326
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 327
+; 			  }
+	xjmp L3
+L42:
+	.dbline 328
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L44
+X31:
+	.dbline 328
+	.dbline 329
+; 		 	 source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 330
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 331
+; 			 }
+	xjmp L3
+L44:
+	.dbline 332
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L46
+X32:
+	.dbline 332
+	.dbline 333
+; 		 	  source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 334
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 335
+; 			  }
+	xjmp L3
+L46:
+	.dbline 336
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L48
+X33:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L48
+X34:
+	.dbline 336
+	.dbline 337
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 338
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 339
+; 			  }
+	xjmp L3
+L48:
+	.dbline 340
+; 		 else{
+	.dbline 341
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 342
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 343
+; 			  }
+	.dbline 344
+; 		 break;
+	xjmp L3
+L50:
+	.dbline 347
+; 
+;      case SET2_ANALOG:
+; 		 if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L51
+X35:
+	.dbline 347
+	.dbline 348
+; 		 	 source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 349
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 350
+; 			 }
+	xjmp L3
+L51:
+	.dbline 351
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L53
+X36:
+	.dbline 351
+	.dbline 352
+; 		 	  source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 353
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 354
+; 			  }			  
+	xjmp L3
+L53:
+	.dbline 355
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L55
+X37:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L55
+X38:
+	.dbline 355
+	.dbline 356
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 357
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 358
+; 			  }
+	xjmp L3
+L55:
+	.dbline 359
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L57
+X39:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L57
+X40:
+	.dbline 359
+	.dbline 360
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 361
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 362
+; 			  }
+	xjmp L3
+L57:
+	.dbline 363
+; 		 else{
+	.dbline 364
+; 	          source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 365
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 366
+; 			  }
+	.dbline 367
+; 		 break;
+	xjmp L3
+L59:
+	.dbline 370
+; 
+; 	  case SET2_AES75:
+; 		 if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L60
+X41:
+	.dbline 370
+	.dbline 371
+; 		 	 source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 372
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 373
+; 			 }
+	xjmp L3
+L60:
+	.dbline 374
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L62
+X42:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L62
+X43:
+	.dbline 374
+	.dbline 375
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 376
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 377
+; 			  }
+	xjmp L3
+L62:
+	.dbline 378
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L64
+X44:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L64
+X45:
+	.dbline 378
+	.dbline 379
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 380
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 381
+; 			  }
+	xjmp L3
+L64:
+	.dbline 382
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L66
+X46:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L66
+X47:
+	.dbline 382
+	.dbline 383
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 384
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 385
+; 			  }
+	xjmp L3
+L66:
+	.dbline 386
+; 		 else{
+	.dbline 387
+; 		 	  source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 388
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 389
+; 			  }
+	.dbline 390
+; 		 break;
+	xjmp L3
+L68:
+	.dbline 393
+; 
+; 	 case SET2_AES110:
+; 		 if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L69
+X48:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L69
+X49:
+	.dbline 393
+	.dbline 394
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 395
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 396
+; 			  }
+	xjmp L3
+L69:
+	.dbline 397
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L71
+X50:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L71
+X51:
+	.dbline 397
+	.dbline 398
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 399
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 400
+; 			  }
+	xjmp L3
+L71:
+	.dbline 401
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L73
+X52:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L73
+X53:
+	.dbline 401
+	.dbline 402
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 403
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 404
+; 			  }
+	xjmp L3
+L73:
+	.dbline 405
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L75
+X54:
+	.dbline 405
+	.dbline 406
+; 		 	  source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 407
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 408
+; 			  }
+	xjmp L3
+L75:
+	.dbline 409
+; 		 else{
+	.dbline 410
+; 		 	 source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 411
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 412
+; 			 }
+	.dbline 413
+; 		 break;
+	xjmp L3
+L77:
+	.dbline 417
+; 	
+; 	 
+; 	 case SET2_SDI12:
+; 		 if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L78
+X55:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L78
+X56:
+	.dbline 417
+	.dbline 418
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 419
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 420
+; 			  }
+	xjmp L3
+L78:
+	.dbline 421
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L80
+X57:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L80
+X58:
+	.dbline 421
+	.dbline 422
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 423
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 424
+; 			  }
+	xjmp L3
+L80:
+	.dbline 425
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L82
+X59:
+	.dbline 425
+	.dbline 426
+; 		 	 source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 427
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 428
+; 			 }
+	xjmp L3
+L82:
+	.dbline 429
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L84
+X60:
+	.dbline 429
+	.dbline 430
+; 		 	 source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 431
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 432
+; 			 }
+	xjmp L3
+L84:
+	.dbline 433
+; 		 else{
+	.dbline 434
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 435
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 436
+; 			  }
+	.dbline 437
+; 		 break;
+	xjmp L3
+L86:
+	.dbline 440
+; 
+; 	 case SET2_SDI34:
+; 		 if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L87
+X61:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L87
+X62:
+	.dbline 440
+	.dbline 441
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 442
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 443
+; 			  }
+	xjmp L3
+L87:
+	.dbline 444
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L89
+X63:
+	.dbline 444
+	.dbline 445
+; 		 	  source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 446
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 447
+; 			  }
+	xjmp L3
+L89:
+	.dbline 448
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L91
+X64:
+	.dbline 448
+	.dbline 449
+; 		 	  source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 450
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 451
+; 			  }
+	xjmp L3
+L91:
+	.dbline 452
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L93
+X65:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L93
+X66:
+	.dbline 452
+	.dbline 453
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 454
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 455
+; 			  }
+	xjmp L3
+L93:
+	.dbline 456
+; 		 else{
+	.dbline 457
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 458
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 459
+; 			  }
+	.dbline 460
+; 		 break;
+	xjmp L3
+L95:
+	.dbline 463
+; 
+; 	 case SET3_ANALOG:
+; 		 if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L96
+X67:
+	.dbline 463
+	.dbline 464
+; 		 	 source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 465
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 466
+; 			 }
+	xjmp L3
+L96:
+	.dbline 467
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L98
+X68:
+	.dbline 467
+	.dbline 468
+; 		 	  source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 469
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 470
+; 			  }
+	xjmp L3
+L98:
+	.dbline 471
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L100
+X69:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L100
+X70:
+	.dbline 471
+	.dbline 472
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 473
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 474
+; 			  }
+	xjmp L3
+L100:
+	.dbline 475
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L102
+X71:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L102
+X72:
+	.dbline 475
+	.dbline 476
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 477
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 478
+; 			  }
+	xjmp L3
+L102:
+	.dbline 479
+; 		 else{
+	.dbline 480
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 481
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 482
+; 			  }
+	.dbline 483
+; 		 break;
+	xjmp L3
+L104:
+	.dbline 486
+; 
+; 	 case SET3_AES75:
+; 		 if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L105
+X73:
+	.dbline 486
+	.dbline 487
+; 		 	 source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 488
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 489
+; 			 }
+	xjmp L3
+L105:
+	.dbline 490
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L107
+X74:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L107
+X75:
+	.dbline 490
+	.dbline 491
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 492
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 493
+; 			  }
+	xjmp L3
+L107:
+	.dbline 494
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L109
+X76:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L109
+X77:
+	.dbline 494
+	.dbline 495
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 496
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 497
+; 			  }
+	xjmp L3
+L109:
+	.dbline 498
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L111
+X78:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L111
+X79:
+	.dbline 498
+	.dbline 499
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 500
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 501
+; 			  }
+	xjmp L3
+L111:
+	.dbline 502
+; 		 else{
+	.dbline 503
+; 		 	  source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 504
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 505
+; 			  }
+	.dbline 506
+; 		 break;
+	xjmp L3
+L113:
+	.dbline 509
+; 
+; 	 case SET3_AES110:
+; 		 if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L114
+X80:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L114
+X81:
+	.dbline 509
+	.dbline 510
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 511
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 512
+; 			  }
+	xjmp L3
+L114:
+	.dbline 513
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L116
+X82:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L116
+X83:
+	.dbline 513
+	.dbline 514
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 515
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 516
+; 			  }
+	xjmp L3
+L116:
+	.dbline 517
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L118
+X84:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L118
+X85:
+	.dbline 517
+	.dbline 518
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 519
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 520
+; 			  }
+	xjmp L3
+L118:
+	.dbline 521
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L120
+X86:
+	.dbline 521
+	.dbline 522
+; 		 	 source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 523
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 524
+; 			 }
+	xjmp L3
+L120:
+	.dbline 525
+; 		 else{ 
+	.dbline 526
+; 		 	 source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 527
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 528
+; 			 }
+	.dbline 529
+; 		 break;
+	xjmp L3
+L122:
+	.dbline 533
+; 	
+; 	 
+; 	 case SET3_SDI12:
+; 		 if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L123
+X87:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L123
+X88:
+	.dbline 533
+	.dbline 534
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 535
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 536
+; 			  }
+	xjmp L3
+L123:
+	.dbline 537
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L125
+X89:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L125
+X90:
+	.dbline 537
+	.dbline 538
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 539
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 540
+; 			  }
+	xjmp L3
+L125:
+	.dbline 541
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L127
+X91:
+	.dbline 541
+	.dbline 542
+; 		 	 source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 543
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 544
+; 			 }
+	xjmp L3
+L127:
+	.dbline 545
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L129
+X92:
+	.dbline 545
+	.dbline 546
+; 		 	  source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 547
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 548
+; 			  }
+	xjmp L3
+L129:
+	.dbline 549
+; 		 else{
+	.dbline 550
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 551
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 552
+; 			  }
+	.dbline 553
+; 		 break;
+	xjmp L3
+L131:
+	.dbline 556
+; 
+; 	 case SET3_SDI34:
+; 		 if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L132
+X93:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L132
+X94:
+	.dbline 556
+	.dbline 557
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 558
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 559
+; 			  }
+	xjmp L3
+L132:
+	.dbline 560
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L134
+X95:
+	.dbline 560
+	.dbline 561
+; 		 	 source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 562
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 563
+; 			 }
+	xjmp L3
+L134:
+	.dbline 564
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L136
+X96:
+	.dbline 564
+	.dbline 565
+; 		 	  source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 566
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 567
+; 			  }
+	xjmp L3
+L136:
+	.dbline 568
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L138
+X97:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L138
+X98:
+	.dbline 568
+	.dbline 569
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 570
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 571
+; 			  }
+	xjmp L3
+L138:
+	.dbline 572
+; 		 else{
+	.dbline 573
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 574
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 575
+; 			  }
+	.dbline 576
+; 		 break;
+	xjmp L3
+L2:
+	.dbline 580
+; 		 
+; 	 
+; 	 default:
+; 			NOP();
+	nop
+	.dbline 581
+; 			}
+L3:
+	.dbline -2
+L1:
+	.dbline 0 ; func end
+	ret
+	.dbend
+	.dbfunc e MODE5_SOURCE_DECREMENT _MODE5_SOURCE_DECREMENT fV
+	.area  func_lit(rom, con, rel)
+L280:
+	.word `L145
+	.word `L154
+	.word `L163
+	.word `L172
+	.word `L181
+	.word `L190
+	.word `L199
+	.word `L208
+	.word `L217
+	.word `L226
+	.word `L235
+	.word `L244
+	.word `L253
+	.word `L262
+	.word `L271
+	.area text(rom, con, rel)
+	.even
+_MODE5_SOURCE_DECREMENT::
+	.dbline -1
+	.dbline 585
+; 	}
+; 	/*****************************************************************/
+; 	void MODE5_SOURCE_DECREMENT(void)
+; 	{
+	.dbline 586
+; 	 preset_tally = 0;				 // no presets
+	clr R2
+	sts _preset_tally,R2
+	.dbline 588
+;   
+; 	 switch(source){
+	lds R16,_source
+	clr R17
+	cpi R16,10
+	ldi R30,0
+	cpc R17,R30
+	brge X200
+	xjmp L142
+X200:
+X101:
+	ldi R24,24
+	ldi R25,0
+	cp R24,R16
+	cpc R25,R17
+	brge X201
+	xjmp L142
+X201:
+X102:
+	ldi R24,<L280
+	ldi R25,>L280
+	movw R30,R16
+	sbiw R30,10
+	lsl R30
+	rol R31
+	add R30,R24
+	adc R31,R25
+	elpm R2,Z+
+	elpm R3,Z
+	movw R30,R2
+	 ijmp
+X103:
+	.dbfile S:\Ali\AMS81\NEWFOL~1\c103\mode5.c
+	.dbline 588
+L145:
+	.dbline 590
+;  	 case SET1_ANALOG:
+; 		 if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L146
+X104:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L146
+X105:
+	.dbline 590
+	.dbline 591
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 592
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 593
+; 			  }
+	xjmp L143
+L146:
+	.dbline 594
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L148
+X106:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L148
+X107:
+	.dbline 594
+	.dbline 595
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 596
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 597
+; 			  }
+	xjmp L143
+L148:
+	.dbline 598
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L150
+X108:
+	.dbline 598
+	.dbline 599
+; 		 	  source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 600
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 601
+; 			  }
+	xjmp L143
+L150:
+	.dbline 602
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L152
+X109:
+	.dbline 602
+	.dbline 603
+; 		 	 source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 604
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 605
+; 			 }
+	xjmp L143
+L152:
+	.dbline 606
+; 		 else{
+	.dbline 607
+; 	          source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 608
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 609
+; 			  }
+	.dbline 610
+; 		 break;
+	xjmp L143
+L154:
+	.dbline 613
+; 
+; 	  case SET1_AES75:
+; 		 if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L155
+X110:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L155
+X111:
+	.dbline 613
+	.dbline 614
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 615
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 616
+; 			  }
+	xjmp L143
+L155:
+	.dbline 617
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L157
+X112:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L157
+X113:
+	.dbline 617
+	.dbline 618
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 619
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 620
+; 			  }
+	xjmp L143
+L157:
+	.dbline 621
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L159
+X114:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L159
+X115:
+	.dbline 621
+	.dbline 622
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 623
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 624
+; 			  }
+	xjmp L143
+L159:
+	.dbline 625
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L161
+X116:
+	.dbline 625
+	.dbline 626
+; 		 	  source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 627
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 628
+; 			  }
+	xjmp L143
+L161:
+	.dbline 629
+; 		 else{
+	.dbline 630
+; 		 	  source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 631
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 632
+; 			  }
+	.dbline 633
+; 		 break;
+	xjmp L143
+L163:
+	.dbline 636
+; 
+; 	 case SET1_AES110:
+; 		 if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L164
+X117:
+	.dbline 636
+	.dbline 637
+; 		 	  source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 638
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 639
+; 			  }
+	xjmp L143
+L164:
+	.dbline 640
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L166
+X118:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L166
+X119:
+	.dbline 640
+	.dbline 641
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 642
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 643
+; 			  }
+	xjmp L143
+L166:
+	.dbline 644
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L168
+X120:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L168
+X121:
+	.dbline 644
+	.dbline 645
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 646
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 647
+; 			  }
+	xjmp L143
+L168:
+	.dbline 648
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L170
+X122:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L170
+X123:
+	.dbline 648
+	.dbline 649
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 650
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 651
+; 			  }
+	xjmp L143
+L170:
+	.dbline 652
+; 		 else{
+	.dbline 653
+; 		 	 source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 654
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 655
+; 			 }
+	.dbline 656
+; 		 break;
+	xjmp L143
+L172:
+	.dbline 659
+; 		 
+; 	 case SET1_SDI12:
+; 		 if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L173
+X124:
+	.dbline 659
+	.dbline 660
+; 		 	 source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 661
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 662
+; 			 }
+	xjmp L143
+L173:
+	.dbline 663
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L175
+X125:
+	.dbline 663
+	.dbline 664
+; 		 	 source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 665
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 666
+; 			 }
+	xjmp L143
+L175:
+	.dbline 667
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L177
+X126:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L177
+X127:
+	.dbline 667
+	.dbline 668
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 669
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 670
+; 			  }
+	xjmp L143
+L177:
+	.dbline 671
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L179
+X128:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L179
+X129:
+	.dbline 671
+	.dbline 672
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 673
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 674
+; 			  }
+	xjmp L143
+L179:
+	.dbline 675
+; 		 else{
+	.dbline 676
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 677
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 678
+; 			  }
+	.dbline 679
+; 		 break;
+	xjmp L143
+L181:
+	.dbline 682
+; 
+; 	 case SET1_SDI34:
+; 		 if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L182
+X130:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L182
+X131:
+	.dbline 682
+	.dbline 683
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 684
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 685
+; 			  }
+	xjmp L143
+L182:
+	.dbline 686
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L184
+X132:
+	.dbline 686
+	.dbline 687
+; 		 	  source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 688
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 689
+; 			  }
+	xjmp L143
+L184:
+	.dbline 690
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L186
+X133:
+	.dbline 690
+	.dbline 691
+; 		 	 source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 692
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 693
+; 			 }
+	xjmp L143
+L186:
+	.dbline 694
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L188
+X134:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L188
+X135:
+	.dbline 694
+	.dbline 695
+; 		 	  source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 696
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 697
+; 			  }
+	xjmp L143
+L188:
+	.dbline 698
+; 		 else{
+	.dbline 699
+; 		 	  source = SET3_SDI34;
+	ldi R24,24
+	sts _source,R24
+	.dbline 700
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 701
+; 			  }
+	.dbline 702
+; 		 break;
+	xjmp L143
+L190:
+	.dbline 705
+; 
+;      case SET2_ANALOG:
+; 		 if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L191
+X136:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L191
+X137:
+	.dbline 705
+	.dbline 706
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 707
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 708
+; 			  }
+	xjmp L143
+L191:
+	.dbline 709
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L193
+X138:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L193
+X139:
+	.dbline 709
+	.dbline 710
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 711
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 712
+; 			  }
+	xjmp L143
+L193:
+	.dbline 713
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L195
+X140:
+	.dbline 713
+	.dbline 714
+; 		 	  source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 715
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 716
+; 			  }
+	xjmp L143
+L195:
+	.dbline 717
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L197
+X141:
+	.dbline 717
+	.dbline 718
+; 		 	  source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 719
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 720
+; 			  }
+	xjmp L143
+L197:
+	.dbline 721
+; 		 else{
+	.dbline 722
+; 	          source = SET1_ANALOG;
+	ldi R24,10
+	sts _source,R24
+	.dbline 723
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 724
+; 			  }
+	.dbline 725
+; 		 break;
+	xjmp L143
+L199:
+	.dbline 728
+; 
+; 	  case SET2_AES75:
+; 		 if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L200
+X142:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L200
+X143:
+	.dbline 728
+	.dbline 729
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 730
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 731
+; 			  }
+	xjmp L143
+L200:
+	.dbline 732
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L202
+X144:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L202
+X145:
+	.dbline 732
+	.dbline 733
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 734
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 735
+; 			  }
+	xjmp L143
+L202:
+	.dbline 736
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L204
+X146:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L204
+X147:
+	.dbline 736
+	.dbline 737
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 738
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 739
+; 			  }
+	xjmp L143
+L204:
+	.dbline 740
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L206
+X148:
+	.dbline 740
+	.dbline 741
+; 		 	  source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 742
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 743
+; 			  }
+	xjmp L143
+L206:
+	.dbline 744
+; 		 else{
+	.dbline 745
+; 		 	  source = SET1_AES75;
+	ldi R24,11
+	sts _source,R24
+	.dbline 746
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 747
+; 			  }
+	.dbline 748
+; 		 break;
+	xjmp L143
+L208:
+	.dbline 751
+; 
+; 	 case SET2_AES110:
+; 		 if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L209
+X149:
+	.dbline 751
+	.dbline 752
+; 		 	  source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 753
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 754
+; 			  }
+	xjmp L143
+L209:
+	.dbline 755
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L211
+X150:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L211
+X151:
+	.dbline 755
+	.dbline 756
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 757
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 758
+; 			  }
+	xjmp L143
+L211:
+	.dbline 759
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L213
+X152:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L213
+X153:
+	.dbline 759
+	.dbline 760
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 761
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 762
+; 			  }
+	xjmp L143
+L213:
+	.dbline 763
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L215
+X154:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L215
+X155:
+	.dbline 763
+	.dbline 764
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 765
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 766
+; 			  }
+	xjmp L143
+L215:
+	.dbline 767
+; 		 else{
+	.dbline 768
+; 		 	 source = SET1_AES110;
+	ldi R24,12
+	sts _source,R24
+	.dbline 769
+; 			 mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 770
+; 			 }
+	.dbline 771
+; 		 break;
+	xjmp L143
+L217:
+	.dbline 775
+; 	
+; 	 
+; 	 case SET2_SDI12:
+; 		 if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L218
+X156:
+	.dbline 775
+	.dbline 776
+; 		 	 source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 777
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 778
+; 			 }
+	xjmp L143
+L218:
+	.dbline 779
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L220
+X157:
+	.dbline 779
+	.dbline 780
+; 		 	 source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 781
+; 			 mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 782
+; 			 }
+	xjmp L143
+L220:
+	.dbline 783
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L222
+X158:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L222
+X159:
+	.dbline 783
+	.dbline 784
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 785
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 786
+; 			  }
+	xjmp L143
+L222:
+	.dbline 787
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L224
+X160:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L224
+X161:
+	.dbline 787
+	.dbline 788
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 789
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 790
+; 			  }
+	xjmp L143
+L224:
+	.dbline 791
+; 		 else{
+	.dbline 792
+; 		 	  source = SET1_SDI12;
+	ldi R24,13
+	sts _source,R24
+	.dbline 793
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 794
+; 			  }
+	.dbline 795
+; 		 break;
+	xjmp L143
+L226:
+	.dbline 798
+; 
+; 	 case SET2_SDI34:
+; 		 if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L227
+X162:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L227
+X163:
+	.dbline 798
+	.dbline 799
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 800
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 801
+; 			  }
+	xjmp L143
+L227:
+	.dbline 802
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L229
+X164:
+	.dbline 802
+	.dbline 803
+; 		 	  source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 804
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 805
+; 			  }
+	xjmp L143
+L229:
+	.dbline 806
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L231
+X165:
+	.dbline 806
+	.dbline 807
+; 		 	  source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 808
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 809
+; 			  }
+	xjmp L143
+L231:
+	.dbline 810
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L233
+X166:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L233
+X167:
+	.dbline 810
+	.dbline 811
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 812
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 813
+; 			  }
+	xjmp L143
+L233:
+	.dbline 814
+; 		 else{
+	.dbline 815
+; 		 	  source = SET1_SDI34;
+	ldi R24,14
+	sts _source,R24
+	.dbline 816
+; 			  mode5_setup = SET1;
+	ldi R24,1
+	sts _mode5_setup,R24
+	.dbline 817
+; 			  }
+	.dbline 818
+; 		 break;
+	xjmp L143
+L235:
+	.dbline 821
+; 
+; 	 case SET3_ANALOG:
+; 		 if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L236
+X168:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L236
+X169:
+	.dbline 821
+	.dbline 822
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 823
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 824
+; 			  }
+	xjmp L143
+L236:
+	.dbline 825
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L238
+X170:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L238
+X171:
+	.dbline 825
+	.dbline 826
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 827
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 828
+; 			  }
+	xjmp L143
+L238:
+	.dbline 829
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L240
+X172:
+	.dbline 829
+	.dbline 830
+; 		 	  source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 831
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 832
+; 			  }
+	xjmp L143
+L240:
+	.dbline 833
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L242
+X173:
+	.dbline 833
+	.dbline 834
+; 		 	  source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 835
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 836
+; 			  }
+	xjmp L143
+L242:
+	.dbline 837
+; 		 else{
+	.dbline 838
+; 		 	  source = SET2_ANALOG;
+	ldi R24,15
+	sts _source,R24
+	.dbline 839
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 840
+; 			  }
+	.dbline 841
+; 		 break;
+	xjmp L143
+L244:
+	.dbline 844
+; 
+; 	 case SET3_AES75:
+; 		 if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L245
+X174:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L245
+X175:
+	.dbline 844
+	.dbline 845
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 846
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 847
+; 			  }
+	xjmp L143
+L245:
+	.dbline 848
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L247
+X176:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L247
+X177:
+	.dbline 848
+	.dbline 849
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 850
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 851
+; 			  }
+	xjmp L143
+L247:
+	.dbline 852
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L249
+X178:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L249
+X179:
+	.dbline 852
+	.dbline 853
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 854
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 855
+; 			  }
+	xjmp L143
+L249:
+	.dbline 856
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L251
+X180:
+	.dbline 856
+	.dbline 857
+; 		 	  source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 858
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 859
+; 			  }
+	xjmp L143
+L251:
+	.dbline 860
+; 		 else{
+	.dbline 861
+; 		 	  source = SET2_AES75;
+	ldi R24,16
+	sts _source,R24
+	.dbline 862
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 863
+; 			  } 
+	.dbline 864
+; 		 break;
+	xjmp L143
+L253:
+	.dbline 867
+; 
+; 	 case SET3_AES110:
+; 		 if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L254
+X181:
+	.dbline 867
+	.dbline 868
+; 		 	 source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 869
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 870
+; 			 }
+	xjmp L143
+L254:
+	.dbline 871
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L256
+X182:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L256
+X183:
+	.dbline 871
+	.dbline 872
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 873
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 874
+; 			  }
+	xjmp L143
+L256:
+	.dbline 875
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L258
+X184:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L258
+X185:
+	.dbline 875
+	.dbline 876
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 877
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 878
+; 			  }
+	xjmp L143
+L258:
+	.dbline 879
+; 		 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L260
+X186:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L260
+X187:
+	.dbline 879
+	.dbline 880
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 881
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 882
+; 			  }
+	xjmp L143
+L260:
+	.dbline 883
+; 		 else{ 
+	.dbline 884
+; 		 	   source = SET2_AES110;
+	ldi R24,17
+	sts _source,R24
+	.dbline 885
+; 			   mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 886
+; 			   }
+	.dbline 887
+; 		 break;
+	xjmp L143
+L262:
+	.dbline 891
+; 	
+; 	 
+; 	 case SET3_SDI12:
+; 		 if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L263
+X188:
+	.dbline 891
+	.dbline 892
+; 		 	 source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 893
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 894
+; 			 }
+	xjmp L143
+L263:
+	.dbline 895
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L265
+X189:
+	.dbline 895
+	.dbline 896
+; 		 	 source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 897
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 898
+; 			 }
+	xjmp L143
+L265:
+	.dbline 899
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L267
+X190:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L267
+X191:
+	.dbline 899
+	.dbline 900
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 901
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 902
+; 			  }
+	xjmp L143
+L267:
+	.dbline 903
+; 		 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi34_enabled
+	cpi R24,1
+	brne L269
+X192:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L269
+X193:
+	.dbline 903
+	.dbline 904
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 905
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 906
+; 			  }
+	xjmp L143
+L269:
+	.dbline 907
+; 		 else{
+	.dbline 908
+; 		 	  source = SET2_SDI12;
+	ldi R24,18
+	sts _source,R24
+	.dbline 909
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 910
+; 			  }
+	.dbline 911
+; 		 break;
+	xjmp L143
+L271:
+	.dbline 914
+; 
+; 	 case SET3_SDI34:
+; 		 if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+	lds R24,_sdi12_enabled
+	cpi R24,1
+	brne L272
+X194:
+	lds R24,_audio_source_max
+	cpi R24,5
+	brne L272
+X195:
+	.dbline 914
+	.dbline 915
+; 		 	  source = SET3_SDI12;
+	ldi R24,23
+	sts _source,R24
+	.dbline 916
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 917
+; 			  }
+	xjmp L143
+L272:
+	.dbline 918
+; 		 else if (aes110_enabled == YES){
+	lds R24,_aes110_enabled
+	cpi R24,1
+	brne L274
+X196:
+	.dbline 918
+	.dbline 919
+; 		 	  source = SET3_AES110;
+	ldi R24,22
+	sts _source,R24
+	.dbline 920
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 921
+; 			  }
+	xjmp L143
+L274:
+	.dbline 922
+; 		 else if (aes75_enabled == YES){
+	lds R24,_aes75_enabled
+	cpi R24,1
+	brne L276
+X197:
+	.dbline 922
+	.dbline 923
+; 		 	 source = SET3_AES75;
+	ldi R24,21
+	sts _source,R24
+	.dbline 924
+; 			 mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 925
+; 			 }
+	xjmp L143
+L276:
+	.dbline 926
+; 		 else if ((analog_enabled == YES) && (analog_available == YES)){
+	lds R24,_analog_enabled
+	cpi R24,1
+	brne L278
+X198:
+	lds R24,_analog_available
+	cpi R24,1
+	brne L278
+X199:
+	.dbline 926
+	.dbline 927
+; 		 	  source = SET3_ANALOG;
+	ldi R24,20
+	sts _source,R24
+	.dbline 928
+; 			  mode5_setup = SET3;
+	ldi R24,3
+	sts _mode5_setup,R24
+	.dbline 929
+; 			  }
+	xjmp L143
+L278:
+	.dbline 930
+; 		 else{
+	.dbline 931
+; 		 	  source = SET2_SDI34;
+	ldi R24,19
+	sts _source,R24
+	.dbline 932
+; 			  mode5_setup = SET2;
+	ldi R24,2
+	sts _mode5_setup,R24
+	.dbline 933
+; 			  }
+	.dbline 934
+; 		 break;
+	xjmp L143
+L142:
+	.dbline 938
+; 		 
+; 	 
+; 	 default:
+; 			NOP();
+	nop
+	.dbline 939
+; 			}
+L143:
+	.dbline -2
+L141:
+	.dbline 0 ; func end
+	ret
+	.dbend
+	.dbfunc e MODE5_TRANSLATE_PUSHBUTTONS _MODE5_TRANSLATE_PUSHBUTTONS fV
+;          data1 -> R10
+	.even
+_MODE5_TRANSLATE_PUSHBUTTONS::
+	xcall push_xgset300C
+	mov R10,R16
+	.dbline -1
+	.dbline 943
+; 	}
+; /**************************************************************************/
+; void MODE5_TRANSLATE_PUSHBUTTONS(unsigned char data1)
+; {
+	.dbline 944
+;  if ((mode5_setup == SET2) || (mode5_setup == SET1)){
+	lds R2,_mode5_setup
+	mov R24,R2
+	cpi R24,2
+	breq L284
+X202:
+	cpi R24,1
+	breq X467
+	xjmp L282
+X467:
+X203:
+L284:
+	.dbline 944
+	.dbline 945
+;  	if (input_refresh == YES){
+	lds R24,_input_refresh
+	cpi R24,1
+	breq X468
+	xjmp L283
+X468:
+X204:
+	.dbline 945
+	.dbline 946
+;  	   switch (screen){
+	lds R20,_screen
+	clr R21
+	cpi R20,11
+	ldi R30,0
+	cpc R21,R30
+	brne X469
+	xjmp L382
+X469:
+X205:
+	cpi R20,12
+	ldi R30,0
+	cpc R21,R30
+	brne X470
+	xjmp L396
+X470:
+X206:
+	ldi R24,12
+	ldi R25,0
+	cp R24,R20
+	cpc R25,R21
+	brlt L440
+X207:
+L439:
+	cpi R20,1
+	ldi R30,0
+	cpc R21,R30
+	breq L290
+X208:
+	cpi R20,3
+	ldi R30,0
+	cpc R21,R30
+	brne X471
+	xjmp L325
+X471:
+X209:
+	xjmp L287
+L440:
+	cpi R20,100
+	ldi R30,0
+	cpc R21,R30
+	brne X472
+	xjmp L288
+X472:
+X210:
+	cpi R20,101
+	ldi R30,0
+	cpc R21,R30
+	brne X473
+	xjmp L288
+X473:
+X211:
+	cpi R20,102
+	ldi R30,0
+	cpc R21,R30
+	brne X474
+	xjmp L288
+X474:
+X212:
+	cpi R20,103
+	ldi R30,0
+	cpc R21,R30
+	brne X475
+	xjmp L288
+X475:
+X213:
+	cpi R20,104
+	ldi R30,0
+	cpc R21,R30
+	brne X476
+	xjmp L288
+X476:
+X214:
+	xjmp L287
+L290:
+	.dbline 948
+; 	   case SOURCE_SCREEN:			// different source inputs
+; 		 activity_counter = 0;		//reset the counter for supplementary screens
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 950
+; 		 
+; 		 communication_mode = SOURCE_SCREEN;
+	ldi R24,1
+	sts _communication_mode,R24
+	.dbline 952
+; 		 
+;  		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L291
+X215:
+	.dbline 952
+	.dbline 953
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	sts _refresh,R24
+	.dbline 955
+; 		 
+; 			preset = 0;
+	sts _preset,R2
+	.dbline 956
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 957
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 959
+; 			
+; 			if ((input & 0x40) == 0){
+	sbrc R24,6
+	rjmp L293
+X216:
+	.dbline 959
+	.dbline 960
+; 			   input |=  0x40;	 // turn on input 4
+	ori R24,64
+	sts _input,R24
+	.dbline 961
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 962
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 963
+; 			   s_input_number = NO4;
+	sts _s_input_number,R24
+	.dbline 967
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 			   //	  s_input_number = NO2;
+; 				  
+; 			}
+L293:
+	.dbline 968
+; 		 }
+L291:
+	.dbline 970
+;  		 
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L295
+X217:
+	.dbline 970
+	.dbline 971
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 973
+; 		 
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 974
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 975
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 977
+; 			
+; 			if ((input & 0x10) == 0){
+	sbrc R24,4
+	rjmp L297
+X218:
+	.dbline 977
+	.dbline 978
+; 			   input |= 0x10;	 // turn on input 3
+	ori R24,16
+	sts _input,R24
+	.dbline 979
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 980
+; 			   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 981
+; 			   s_input_number = NO3;
+	sts _s_input_number,R24
+	.dbline 985
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 			   //	  s_input_number = NO1;
+; 				  
+; 			}
+L297:
+	.dbline 986
+; 		  }
+L295:
+	.dbline 988
+;  		 
+; 		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L299
+X219:
+	.dbline 988
+	.dbline 989
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 991
+; 		 
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 992
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 993
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 995
+; 			
+; 			if ((input & 0x04) == 0){
+	sbrc R24,2
+	rjmp L301
+X220:
+	.dbline 995
+	.dbline 996
+; 			   input |= 0x04;	 // turn on input 2
+	ori R24,4
+	sts _input,R24
+	.dbline 997
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 998
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 999
+; 			   s_input_number = NO2;
+	sts _s_input_number,R24
+	.dbline 1001
+; 			   
+; 			}
+L301:
+	.dbline 1002
+; 		 }
+L299:
+	.dbline 1004
+;  		 
+; 		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L303
+X221:
+	.dbline 1004
+	.dbline 1005
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1007
+; 		 
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1008
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1009
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1011
+; 			
+; 			if ((input & 0x02) == 0){
+	sbrc R24,1
+	rjmp L305
+X222:
+	.dbline 1011
+	.dbline 1012
+; 			   input |= 0x02;	 // turn on input 1
+	ori R24,2
+	sts _input,R24
+	.dbline 1013
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 1014
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 1015
+; 			   s_input_number = NO1;
+	sts _s_input_number,R24
+	.dbline 1016
+; 			}
+L305:
+	.dbline 1017
+; 		 }
+L303:
+	.dbline 1021
+;  		 
+; 		 // PRESET CHANGES
+; 		 
+; 		 if (mode5_setup != SET1){
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne X477
+	xjmp L307
+X477:
+X223:
+	.dbline 1021
+	.dbline 1022
+; 			if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L309
+X224:
+	.dbline 1022
+	.dbline 1023
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1024
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1025
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1027
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 1029
+; 		 
+; 		 	   if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L311
+X225:
+	.dbline 1029
+	.dbline 1030
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1031
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1032
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1033
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1034
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1035
+; 			   	  }
+L311:
+	.dbline 1036
+; 		 	}
+L309:
+	.dbline 1038
+; 		 	
+; 			if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L313
+X226:
+	.dbline 1038
+	.dbline 1039
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1040
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1042
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1044
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 1046
+; 		 
+; 		 	   if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L315
+X227:
+	.dbline 1046
+	.dbline 1047
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 1048
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1049
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1050
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1051
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1052
+; 			   	  }
+L315:
+	.dbline 1053
+; 		 	}
+L313:
+	.dbline 1055
+; 		 	
+; 			if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L317
+X228:
+	.dbline 1055
+	.dbline 1056
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1057
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1059
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1061
+; 		 
+; 		 	   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 1063
+; 		 
+; 		 	   if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L319
+X229:
+	.dbline 1063
+	.dbline 1064
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 1065
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1066
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1067
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1068
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1069
+; 			   	  }
+L319:
+	.dbline 1070
+; 		 	}
+L317:
+	.dbline 1072
+; 		 	
+; 			if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L321
+X230:
+	.dbline 1072
+	.dbline 1073
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1074
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1076
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1078
+; 		 
+; 		 	   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 1080
+; 		 
+; 		 	   if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L323
+X231:
+	.dbline 1080
+	.dbline 1081
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 1082
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1083
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1084
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1085
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1086
+; 			   	  }
+L323:
+	.dbline 1087
+; 		    }
+L321:
+	.dbline 1088
+; 		   }
+L307:
+	.dbline 1090
+; 		   
+; 		 SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 1091
+; 		 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 1093
+; 		 
+; 		 break;
+	xjmp L288
+L325:
+	.dbline 1096
+; 		 
+; 	case PRESET_SCREEN:			// different mix inputs
+; 		 activity_counter = 0;
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 1097
+; 		 screen_display = PRESET_SCREEN;	 // display the source screen
+	ldi R24,3
+	sts _screen_display,R24
+	.dbline 1100
+;  		 //information_refresh = YES; // send preset information
+; 		 
+; 		 communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1101
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 1103
+; 		 
+;  		 if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L326
+X232:
+	.dbline 1103
+	.dbline 1104
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1105
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1106
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1107
+;  	   	 	   if (((input & 0x80) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L328
+X233:
+	lds R2,_preset_selector
+	tst R2
+	brne L328
+X234:
+	.dbline 1107
+	.dbline 1108
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	lds R24,_input
+	ori R24,128
+	sts _input,R24
+	.dbline 1109
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1110
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1111
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1112
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 1113
+; 			   	  }
+	xjmp L329
+L328:
+	.dbline 1114
+; 			   else if (((input & 0x80) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L330
+X235:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L330
+X236:
+	.dbline 1114
+	.dbline 1115
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1116
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1117
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1118
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1119
+; 			   	  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 1120
+; 			 	  }
+	xjmp L331
+L330:
+	.dbline 1121
+; 			   else if (((input & 0x80) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L332
+X237:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L332
+X238:
+	.dbline 1121
+	.dbline 1122
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1123
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1124
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1125
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1126
+; 			   	  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 1127
+; 			 	  }
+	xjmp L333
+L332:
+	.dbline 1128
+; 			   else if (((input & 0x80) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L334
+X239:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L334
+X240:
+	.dbline 1128
+	.dbline 1129
+; 			   	  input &= ~0x80;		// turn off preset D
+	mov R24,R2
+	andi R24,127
+	sts _input,R24
+	.dbline 1130
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1131
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1132
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 1133
+; 			   	  }
+	xjmp L335
+L334:
+	.dbline 1134
+; 			   else{
+	.dbline 1135
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	lds R24,_input
+	ori R24,128
+	sts _input,R24
+	.dbline 1136
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1137
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1138
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1139
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1140
+; 			   	  }
+L335:
+L333:
+L331:
+L329:
+	.dbline 1141
+; 		 	}
+L326:
+	.dbline 1142
+; 		 	if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L336
+X241:
+	.dbline 1142
+	.dbline 1143
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1144
+; 		 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1145
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1147
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   if (((input & 0x20) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L338
+X242:
+	lds R2,_preset_selector
+	tst R2
+	brne L338
+X243:
+	.dbline 1147
+	.dbline 1148
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	lds R24,_input
+	ori R24,32
+	sts _input,R24
+	.dbline 1149
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1150
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1151
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1152
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 1153
+; 			   	  }
+	xjmp L339
+L338:
+	.dbline 1154
+; 			   else if (((input & 0x20) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L340
+X244:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L340
+X245:
+	.dbline 1154
+	.dbline 1155
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 1156
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1157
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1158
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1159
+; 				  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 1160
+; 			   	  }
+	xjmp L341
+L340:
+	.dbline 1161
+; 			   else if (((input & 0x20) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L342
+X246:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L342
+X247:
+	.dbline 1161
+	.dbline 1162
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 1163
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1164
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1165
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1166
+; 				  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 1167
+; 			   	  }
+	xjmp L343
+L342:
+	.dbline 1168
+; 			   else if (((input & 0x20) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L344
+X248:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L344
+X249:
+	.dbline 1168
+	.dbline 1169
+; 			   	  input &= ~0x20;		// turn off preset C
+	mov R24,R2
+	andi R24,223
+	sts _input,R24
+	.dbline 1170
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1171
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1172
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 1173
+; 			   	  }
+	xjmp L345
+L344:
+	.dbline 1174
+; 			   else{
+	.dbline 1175
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	lds R24,_input
+	ori R24,32
+	sts _input,R24
+	.dbline 1176
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1177
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1178
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1179
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1180
+; 			   	  }
+L345:
+L343:
+L341:
+L339:
+	.dbline 1181
+; 		 	}
+L336:
+	.dbline 1182
+; 		 	if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L346
+X250:
+	.dbline 1182
+	.dbline 1183
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1184
+; 		 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1185
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1187
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   if (((input & 0x08) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L348
+X251:
+	lds R2,_preset_selector
+	tst R2
+	brne L348
+X252:
+	.dbline 1187
+	.dbline 1188
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	lds R24,_input
+	ori R24,8
+	sts _input,R24
+	.dbline 1189
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1190
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1191
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1192
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 1193
+; 			   	  }
+	xjmp L349
+L348:
+	.dbline 1194
+; 			   else if (((input & 0x08) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L350
+X253:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L350
+X254:
+	.dbline 1194
+	.dbline 1195
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 1196
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1197
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1198
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1199
+; 				  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 1200
+; 			   	  }
+	xjmp L351
+L350:
+	.dbline 1201
+; 			   else if (((input & 0x08) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L352
+X255:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L352
+X256:
+	.dbline 1201
+	.dbline 1202
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 1203
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1204
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1205
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1206
+; 				  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 1207
+; 			   	  }
+	xjmp L353
+L352:
+	.dbline 1208
+; 			   else if (((input & 0x08) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L354
+X257:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L354
+X258:
+	.dbline 1208
+	.dbline 1209
+; 			   	  input &= ~0x08;		// turn off preset B
+	mov R24,R2
+	andi R24,247
+	sts _input,R24
+	.dbline 1210
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1211
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1212
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 1213
+; 			   	  }
+	xjmp L355
+L354:
+	.dbline 1214
+; 			   else{
+	.dbline 1215
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	lds R24,_input
+	ori R24,8
+	sts _input,R24
+	.dbline 1216
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1217
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1218
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1219
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1220
+; 			   	  }
+L355:
+L353:
+L351:
+L349:
+	.dbline 1221
+; 		 	}
+L346:
+	.dbline 1222
+; 		 	if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L356
+X259:
+	.dbline 1222
+	.dbline 1223
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1224
+; 		 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1225
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1227
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   if (((input & 0x01) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L358
+X260:
+	lds R2,_preset_selector
+	tst R2
+	brne L358
+X261:
+	.dbline 1227
+	.dbline 1228
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	lds R24,_input
+	ori R24,1
+	sts _input,R24
+	.dbline 1229
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1230
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1231
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1232
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 1233
+; 			   	  }
+	xjmp L359
+L358:
+	.dbline 1234
+; 			   else if (((input & 0x01) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L360
+X262:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L360
+X263:
+	.dbline 1234
+	.dbline 1235
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 1236
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1237
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1238
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1239
+; 				  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 1240
+; 			   	  }
+	xjmp L361
+L360:
+	.dbline 1241
+; 			   else if (((input & 0x01) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L362
+X264:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L362
+X265:
+	.dbline 1241
+	.dbline 1242
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 1243
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1244
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1245
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1246
+; 				  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 1247
+; 			   	  }
+	xjmp L363
+L362:
+	.dbline 1248
+; 			   else if (((input & 0x01) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L364
+X266:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L364
+X267:
+	.dbline 1248
+	.dbline 1249
+; 			   	  input &= ~0x01;		// turn off preset A
+	mov R24,R2
+	andi R24,254
+	sts _input,R24
+	.dbline 1250
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1251
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1252
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 1253
+; 			   	  }
+	xjmp L365
+L364:
+	.dbline 1254
+; 			   else{
+	.dbline 1255
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	lds R24,_input
+	ori R24,1
+	sts _input,R24
+	.dbline 1256
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1257
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1258
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1259
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1260
+; 			   	  }
+L365:
+L363:
+L361:
+L359:
+	.dbline 1261
+; 		    }
+L356:
+	.dbline 1265
+; 		 
+; 		 // SOURCE CHANGES
+; 		 
+; 		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L366
+X268:
+	.dbline 1265
+	.dbline 1267
+;  	   	 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1268
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 1269
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 1270
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1271
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1272
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1274
+; 		 
+; 		 	communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1276
+; 		 
+; 			if ((input & 0x40) == 0){
+	lds R2,_input
+	sbrc R2,6
+	rjmp L368
+X269:
+	.dbline 1276
+	.dbline 1277
+; 			   input |=  0x40;	 // turn on input 4
+	mov R24,R2
+	ori R24,64
+	sts _input,R24
+	.dbline 1278
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 1279
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 1280
+; 			   s_input_number = NO4;
+	sts _s_input_number,R24
+	.dbline 1281
+; 			   }
+L368:
+	.dbline 1282
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1283
+; 		 }
+L366:
+	.dbline 1284
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L370
+X270:
+	.dbline 1284
+	.dbline 1286
+;  	   	 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1287
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 1288
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 1289
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1290
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1291
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1293
+; 		 
+; 		 	communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1295
+; 		 
+; 			if ((input & 0x10) == 0){
+	lds R2,_input
+	sbrc R2,4
+	rjmp L372
+X271:
+	.dbline 1295
+	.dbline 1296
+; 			   input |= 0x10;	 // turn on input 3
+	mov R24,R2
+	ori R24,16
+	sts _input,R24
+	.dbline 1297
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 1298
+; 			   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 1299
+; 			   s_input_number = NO3;
+	sts _s_input_number,R24
+	.dbline 1300
+; 			   }
+L372:
+	.dbline 1301
+; 		  PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1302
+; 		 }
+L370:
+	.dbline 1303
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L374
+X272:
+	.dbline 1303
+	.dbline 1305
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1306
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 1307
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 1308
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1309
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1310
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1312
+; 		    
+; 			communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1314
+; 		 
+; 			if ((input & 0x04) == 0){
+	lds R2,_input
+	sbrc R2,2
+	rjmp L376
+X273:
+	.dbline 1314
+	.dbline 1315
+; 			   input |= 0x04;	 // turn on input 2
+	mov R24,R2
+	ori R24,4
+	sts _input,R24
+	.dbline 1316
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 1317
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 1318
+; 			   s_input_number = NO2;
+	sts _s_input_number,R24
+	.dbline 1319
+; 			   }
+L376:
+	.dbline 1320
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1321
+; 		 }
+L374:
+	.dbline 1322
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L378
+X274:
+	.dbline 1322
+	.dbline 1324
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		    screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1325
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 1326
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 1327
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1328
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1329
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1331
+; 		 
+; 		    communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1333
+; 		 
+; 			if ((input & 0x02) == 0){
+	lds R2,_input
+	sbrc R2,1
+	rjmp L380
+X275:
+	.dbline 1333
+	.dbline 1334
+; 			   input |= 0x02;	 // turn on input 1
+	mov R24,R2
+	ori R24,2
+	sts _input,R24
+	.dbline 1335
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 1336
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 1337
+; 			   s_input_number = NO1;
+	sts _s_input_number,R24
+	.dbline 1338
+; 			   }
+L380:
+	.dbline 1339
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1340
+; 		 }
+L378:
+	.dbline 1341
+; 		 SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 1342
+; 	  	 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 1344
+; 		 
+; 		 break;
+	xjmp L288
+L382:
+	.dbline 1347
+; 	
+; 	case LEFT_MIX_SCREEN:
+; 		 refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1349
+; 		 
+; 		 communication_mode = LEFT_MIX_SCREEN;
+	ldi R24,11
+	sts _communication_mode,R24
+	.dbline 1351
+; 		 
+; 		 if (preset_index == PRESETA){
+	lds R2,_preset_index
+	tst R2
+	brne L383
+X276:
+	.dbline 1351
+	.dbline 1352
+; 			STORE_MIX_CHANNELS_VALUESA_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESA_L
+	.dbline 1353
+; 			REFRESH_MIX_OUTPUT_LEDSA_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSA_L
+	.dbline 1354
+; 			command1 = mix_channelsA_Ldata;
+	lds R2,_mix_channelsA_Ldata
+	sts _command1,R2
+	.dbline 1355
+; 			}
+L383:
+	.dbline 1357
+; 		 
+; 		 if (preset_index == PRESETB){
+	lds R24,_preset_index
+	cpi R24,1
+	brne L385
+X277:
+	.dbline 1357
+	.dbline 1358
+; 		 	STORE_MIX_CHANNELS_VALUESB_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESB_L
+	.dbline 1359
+; 			REFRESH_MIX_OUTPUT_LEDSB_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSB_L
+	.dbline 1360
+; 			command1 = mix_channelsB_Ldata;
+	lds R2,_mix_channelsB_Ldata
+	sts _command1,R2
+	.dbline 1361
+; 			}
+L385:
+	.dbline 1363
+; 		 
+; 		 if (preset_index == PRESETC){
+	lds R24,_preset_index
+	cpi R24,2
+	brne L387
+X278:
+	.dbline 1363
+	.dbline 1364
+; 		 	STORE_MIX_CHANNELS_VALUESC_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESC_L
+	.dbline 1365
+; 			REFRESH_MIX_OUTPUT_LEDSC_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSC_L
+	.dbline 1366
+; 			command1 = mix_channelsC_Ldata;
+	lds R2,_mix_channelsC_Ldata
+	sts _command1,R2
+	.dbline 1367
+; 			}
+L387:
+	.dbline 1369
+; 		 
+; 		 if (preset_index == PRESETD){
+	lds R24,_preset_index
+	cpi R24,3
+	brne L389
+X279:
+	.dbline 1369
+	.dbline 1370
+; 		 	STORE_MIX_CHANNELS_VALUESD_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESD_L
+	.dbline 1371
+; 			REFRESH_MIX_OUTPUT_LEDSD_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSD_L
+	.dbline 1372
+; 			command1 = mix_channelsD_Ldata;
+	lds R2,_mix_channelsD_Ldata
+	sts _command1,R2
+	.dbline 1373
+; 			}
+L389:
+	.dbline 1375
+; 			
+; 		 user_change = YES;		   // do not show the MIX SETUP window
+	ldi R24,1
+	sts _user_change,R24
+	.dbline 1377
+; 		 		  
+; 		 break;
+	xjmp L288
+L396:
+	.dbline 1400
+; 	
+; 	case SETUP_SCREEN:
+; 		 // if in SETUP the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case SYSTEM_SETUP_SCREEN:
+; 		 // if in SYSTEM SETUP the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case ASSIGN_SETUP_SCREEN:
+; 		 // if in ASSIGN SETUP the pushbuttons will do nothing
+; 		 break;
+; 		 
+; 	case VERSION_SCREEN:
+; 		 // if in VERSION the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case INPUT_SCREEN:
+; 		 // if in INPUT the pushbuttons will do nothing
+; 		 break;
+; 		 	 
+; 	case RIGHT_MIX_SCREEN:
+; 		 refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1402
+; 		 
+; 		 communication_mode = RIGHT_MIX_SCREEN;
+	ldi R24,12
+	sts _communication_mode,R24
+	.dbline 1404
+; 		 
+; 		 if (preset_index == PRESETA){
+	lds R2,_preset_index
+	tst R2
+	brne L397
+X280:
+	.dbline 1404
+	.dbline 1405
+; 			STORE_MIX_CHANNELS_VALUESA_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESA_R
+	.dbline 1406
+; 			REFRESH_MIX_OUTPUT_LEDSA_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSA_R
+	.dbline 1407
+; 			command2 = mix_channelsA_Rdata;
+	lds R2,_mix_channelsA_Rdata
+	sts _command2,R2
+	.dbline 1408
+; 			}
+L397:
+	.dbline 1409
+; 		 if (preset_index == PRESETB){
+	lds R24,_preset_index
+	cpi R24,1
+	brne L399
+X281:
+	.dbline 1409
+	.dbline 1410
+; 		    STORE_MIX_CHANNELS_VALUESB_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESB_R
+	.dbline 1411
+; 			REFRESH_MIX_OUTPUT_LEDSB_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSB_R
+	.dbline 1412
+; 			command2 = mix_channelsB_Rdata;
+	lds R2,_mix_channelsB_Rdata
+	sts _command2,R2
+	.dbline 1413
+; 			}
+L399:
+	.dbline 1414
+; 		 if (preset_index == PRESETC){
+	lds R24,_preset_index
+	cpi R24,2
+	brne L401
+X282:
+	.dbline 1414
+	.dbline 1415
+; 		 	STORE_MIX_CHANNELS_VALUESC_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESC_R
+	.dbline 1416
+; 			REFRESH_MIX_OUTPUT_LEDSC_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSC_R
+	.dbline 1417
+; 			command2 = mix_channelsC_Rdata;
+	lds R2,_mix_channelsC_Rdata
+	sts _command2,R2
+	.dbline 1418
+; 			}
+L401:
+	.dbline 1419
+; 		 if (preset_index == PRESETD){
+	lds R24,_preset_index
+	cpi R24,3
+	brne L403
+X283:
+	.dbline 1419
+	.dbline 1420
+; 		 	STORE_MIX_CHANNELS_VALUESD_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESD_R
+	.dbline 1421
+; 			REFRESH_MIX_OUTPUT_LEDSD_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSD_R
+	.dbline 1422
+; 			command2 = mix_channelsD_Rdata;
+	lds R2,_mix_channelsD_Rdata
+	sts _command2,R2
+	.dbline 1423
+; 			}
+L403:
+	.dbline 1425
+; 			
+; 		 user_change = YES;		   // do not show the MIX SETUP window
+	ldi R24,1
+	sts _user_change,R24
+	.dbline 1427
+; 		 		  
+; 		 break;
+	xjmp L288
+L287:
+	.dbline 1431
+; 		 
+; 	default:			// different source inputs
+;  		 //refresh = YES;	   //you must update the screen to acknowledge the change
+; 		 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 1432
+; 		 activity_counter = 0;		//reset the counter for supplementary screens
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 1434
+; 
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 1436
+; 		 		   
+; 		 if (mode5_setup != SET1){
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne X478
+	xjmp L405
+X478:
+X284:
+	.dbline 1436
+	.dbline 1437
+; 			if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L407
+X285:
+	.dbline 1437
+	.dbline 1438
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1439
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1441
+;  	   	 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1443
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1444
+; 		 	   if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L409
+X286:
+	.dbline 1444
+	.dbline 1445
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1446
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1447
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1448
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1449
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1450
+; 			   	  }
+L409:
+	.dbline 1451
+; 		 	}
+L407:
+	.dbline 1452
+; 		 	if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L411
+X287:
+	.dbline 1452
+	.dbline 1453
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1454
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1457
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1459
+; 		 			   
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1460
+; 		 	   if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L413
+X288:
+	.dbline 1460
+	.dbline 1461
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 1462
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1463
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1464
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1465
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1466
+; 			   	  }
+L413:
+	.dbline 1467
+; 		 	}
+L411:
+	.dbline 1468
+; 		 	if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L415
+X289:
+	.dbline 1468
+	.dbline 1469
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1470
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1473
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1475
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1476
+; 		 	   if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L417
+X290:
+	.dbline 1476
+	.dbline 1477
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 1478
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1479
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1480
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1481
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1482
+; 			   	  }
+L417:
+	.dbline 1483
+; 		 	}
+L415:
+	.dbline 1484
+; 		 	if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L419
+X291:
+	.dbline 1484
+	.dbline 1485
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1486
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1489
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1491
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1492
+; 		 	   if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L421
+X292:
+	.dbline 1492
+	.dbline 1493
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 1494
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1495
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1496
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1497
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 1498
+; 			   	  }
+L421:
+	.dbline 1499
+; 		    }
+L419:
+	.dbline 1500
+;  		  }
+L405:
+	.dbline 1502
+; 		  
+; 		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L423
+X293:
+	.dbline 1502
+	.dbline 1503
+;  	   	 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 1506
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1507
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1508
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1509
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1511
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 1513
+; 		    
+; 			if ((input & 0x40) == 0){
+	lds R2,_input
+	sbrc R2,6
+	rjmp L425
+X294:
+	.dbline 1513
+	.dbline 1514
+; 			   input |=  0x40;	 // turn on input 4
+	mov R24,R2
+	ori R24,64
+	sts _input,R24
+	.dbline 1515
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 1516
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 1517
+; 			   s_input_number = NO4;
+	sts _s_input_number,R24
+	.dbline 1518
+; 			   }
+L425:
+	.dbline 1519
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1520
+; 		 }
+L423:
+	.dbline 1521
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L427
+X295:
+	.dbline 1521
+	.dbline 1522
+;  	   	 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 1524
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 1528
+; 						
+; 			//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1529
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1530
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1531
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1532
+; 		 	if ((input & 0x10) == 0){
+	lds R2,_input
+	sbrc R2,4
+	rjmp L429
+X296:
+	.dbline 1532
+	.dbline 1533
+; 			   input |= 0x10;	 // turn on input 3
+	mov R24,R2
+	ori R24,16
+	sts _input,R24
+	.dbline 1534
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 1535
+; 			   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 1536
+; 			   s_input_number = NO3;
+	sts _s_input_number,R24
+	.dbline 1537
+; 			   }
+L429:
+	.dbline 1538
+; 		  PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1539
+; 		 }
+L427:
+	.dbline 1540
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L431
+X297:
+	.dbline 1540
+	.dbline 1541
+; 		 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 1543
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 1547
+; 			
+; 			//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1548
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1549
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1550
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1551
+; 		 	if ((input & 0x04) == 0){
+	lds R2,_input
+	sbrc R2,2
+	rjmp L433
+X298:
+	.dbline 1551
+	.dbline 1552
+; 			   input |= 0x04;	 // turn on input 2
+	mov R24,R2
+	ori R24,4
+	sts _input,R24
+	.dbline 1553
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 1554
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 1555
+; 			   s_input_number = NO2;
+	sts _s_input_number,R24
+	.dbline 1556
+; 			   }
+L433:
+	.dbline 1557
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1558
+; 		 }
+L431:
+	.dbline 1559
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L435
+X299:
+	.dbline 1559
+	.dbline 1560
+; 		 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 1562
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 1566
+; 			
+; 			//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		    //screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1567
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1568
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1569
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1570
+; 		    if ((input & 0x02) == 0){
+	lds R2,_input
+	sbrc R2,1
+	rjmp L437
+X300:
+	.dbline 1570
+	.dbline 1571
+; 			   input |= 0x02;	 // turn on input 1
+	mov R24,R2
+	ori R24,2
+	sts _input,R24
+	.dbline 1572
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 1573
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 1574
+; 			   s_input_number = NO1;
+	sts _s_input_number,R24
+	.dbline 1575
+; 			   }
+L437:
+	.dbline 1576
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 1577
+; 		 }
+L435:
+	.dbline 1578
+; 	  SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 1579
+; 	  PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 1580
+; 	  }
+L288:
+	.dbline 1581
+;  	 SHIFT_OUT_LEDS();
+	xcall _SHIFT_OUT_LEDS
+	.dbline 1583
+; // 	 PORTA = OUTPUT_LEDS(input, 0xFF);
+; 	 input_refresh = NO;
+	clr R2
+	sts _input_refresh,R2
+	.dbline 1584
+;  	 }
+	.dbline 1585
+;    }
+	xjmp L283
+L282:
+	.dbline 1587
+;   
+;  else if (mode5_setup == SET1){
+	lds R24,_mode5_setup
+	cpi R24,1
+	breq X479
+	xjmp L441
+X479:
+X301:
+	.dbline 1587
+	.dbline 1588
+;   if (input_refresh == YES){
+	lds R24,_input_refresh
+	cpi R24,1
+	breq X480
+	xjmp L443
+X480:
+X302:
+	.dbline 1588
+	.dbline 1589
+;  	switch (screen){
+	lds R20,_screen
+	clr R21
+	cpi R20,11
+	ldi R30,0
+	cpc R21,R30
+	brne X481
+	xjmp L514
+X481:
+X303:
+	cpi R20,12
+	ldi R30,0
+	cpc R21,R30
+	brne X482
+	xjmp L528
+X482:
+X304:
+	ldi R24,12
+	ldi R25,0
+	cp R24,R20
+	cpc R25,R21
+	brlt L572
+X305:
+L571:
+	cpi R20,1
+	ldi R30,0
+	cpc R21,R30
+	breq L448
+X306:
+	cpi R20,3
+	ldi R30,0
+	cpc R21,R30
+	brne X483
+	xjmp L481
+X483:
+X307:
+	xjmp L445
+L572:
+	cpi R20,100
+	ldi R30,0
+	cpc R21,R30
+	brne X484
+	xjmp L446
+X484:
+X308:
+	cpi R20,101
+	ldi R30,0
+	cpc R21,R30
+	brne X485
+	xjmp L446
+X485:
+X309:
+	cpi R20,102
+	ldi R30,0
+	cpc R21,R30
+	brne X486
+	xjmp L446
+X486:
+X310:
+	cpi R20,103
+	ldi R30,0
+	cpc R21,R30
+	brne X487
+	xjmp L446
+X487:
+X311:
+	cpi R20,104
+	ldi R30,0
+	cpc R21,R30
+	brne X488
+	xjmp L446
+X488:
+X312:
+	xjmp L445
+L448:
+	.dbline 1592
+; 	case SOURCE_SCREEN:			// different source inputs
+; 		 //screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 activity_counter = 0;		//reset the counter for supplementary screens
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 1594
+; 		 
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 1596
+; 		 
+;  		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L449
+X313:
+	.dbline 1596
+	.dbline 1597
+;  	   	 	preset = 0;
+	sts _preset,R2
+	.dbline 1598
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1599
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1601
+; 			
+; 			if ((input & 0x40) == 0){
+	sbrc R24,6
+	rjmp L451
+X314:
+	.dbline 1601
+	.dbline 1602
+; 			   input |=  0x40;	 // turn on input 4
+	ori R24,64
+	sts _input,R24
+	.dbline 1603
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 1604
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 1605
+; 			   s_input_number = NO4;
+	sts _s_input_number,R24
+	.dbline 1609
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 			   //	  s_input_number = NO2;
+; 				//  }
+;     		}
+L451:
+	.dbline 1610
+; 		 }
+L449:
+	.dbline 1611
+;  		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L453
+X315:
+	.dbline 1611
+	.dbline 1612
+;  	   	 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1613
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1614
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1616
+; 			
+; 			if ((input & 0x10) == 0){
+	sbrc R24,4
+	rjmp L455
+X316:
+	.dbline 1616
+	.dbline 1617
+; 			   input |= 0x10;	 // turn on input 3
+	ori R24,16
+	sts _input,R24
+	.dbline 1618
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 1619
+; 		   	   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 1620
+; 			   s_input_number = NO3;
+	sts _s_input_number,R24
+	.dbline 1624
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 			//	  s_input_number = NO1;
+; 			//	  }
+; 			}
+L455:
+	.dbline 1625
+; 		  }
+L453:
+	.dbline 1626
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L457
+X317:
+	.dbline 1626
+	.dbline 1627
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1628
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1629
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1631
+; 			
+; 			if ((input & 0x04) == 0){
+	sbrc R24,2
+	rjmp L459
+X318:
+	.dbline 1631
+	.dbline 1632
+; 			   input |= 0x04;	 // turn on input 2
+	ori R24,4
+	sts _input,R24
+	.dbline 1633
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 1634
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 1635
+; 			   s_input_number = NO2;
+	sts _s_input_number,R24
+	.dbline 1636
+; 			}
+L459:
+	.dbline 1637
+; 		 }
+L457:
+	.dbline 1638
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L461
+X319:
+	.dbline 1638
+	.dbline 1639
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1640
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 1641
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 1643
+; 			
+; 			if ((input & 0x02) == 0){
+	sbrc R24,1
+	rjmp L463
+X320:
+	.dbline 1643
+	.dbline 1644
+; 			   input |= 0x02;	 // turn on input 1
+	ori R24,2
+	sts _input,R24
+	.dbline 1645
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 1646
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 1647
+; 			   s_input_number = NO1;
+	sts _s_input_number,R24
+	.dbline 1648
+; 			}
+L463:
+	.dbline 1649
+; 		 }
+L461:
+	.dbline 1655
+;  		 
+; 		 // PRESET CHANGES
+; 		 
+; 		 //if (format > PCM){
+; 		    
+; 			if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L465
+X321:
+	.dbline 1655
+	.dbline 1656
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1657
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1660
+;  	   	 	   //information_refresh = YES; // send preset information
+; 			   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1662
+; 		 
+; 		 	   if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L467
+X322:
+	.dbline 1662
+	.dbline 1663
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1664
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1665
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1666
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1667
+; 				  preset_index = PRESETD;
+	ldi R24,3
+	sts _preset_index,R24
+	.dbline 1668
+; 			   	  }
+	xjmp L468
+L467:
+	.dbline 1669
+; 			   else{
+	.dbline 1670
+; 			   	  input &= ~0x80;		// turn off preset D
+	lds R24,_input
+	andi R24,127
+	sts _input,R24
+	.dbline 1671
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1672
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1673
+; 			   	  preset_index = PRESETD;
+	ldi R24,3
+	sts _preset_index,R24
+	.dbline 1674
+; 			   	  }
+L468:
+	.dbline 1675
+; 		 	}
+L465:
+	.dbline 1676
+; 		 	if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L469
+X323:
+	.dbline 1676
+	.dbline 1677
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1678
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1681
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1683
+; 		 
+; 			   if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L471
+X324:
+	.dbline 1683
+	.dbline 1684
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 1685
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1686
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1687
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1688
+; 			   	  preset_index = PRESETC;
+	ldi R24,2
+	sts _preset_index,R24
+	.dbline 1689
+; 			   	  }
+	xjmp L472
+L471:
+	.dbline 1690
+; 			   else{
+	.dbline 1691
+; 			   	  input &= ~0x20;		// turn off preset C
+	lds R24,_input
+	andi R24,223
+	sts _input,R24
+	.dbline 1692
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1693
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1694
+; 			   	  preset_index = PRESETC;
+	ldi R24,2
+	sts _preset_index,R24
+	.dbline 1695
+; 			   	  }
+L472:
+	.dbline 1696
+; 		 	}
+L469:
+	.dbline 1697
+; 		 	if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L473
+X325:
+	.dbline 1697
+	.dbline 1698
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1699
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1702
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1704
+; 		 
+; 			   if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L475
+X326:
+	.dbline 1704
+	.dbline 1705
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 1706
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1707
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1708
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1709
+; 			   	  preset_index = PRESETB;
+	ldi R24,1
+	sts _preset_index,R24
+	.dbline 1710
+; 			   	  }
+	xjmp L476
+L475:
+	.dbline 1711
+; 			   else{
+	.dbline 1712
+; 			   	  input &= ~0x08;		// turn off preset B
+	lds R24,_input
+	andi R24,247
+	sts _input,R24
+	.dbline 1713
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1714
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1715
+; 			   	  preset_index = PRESETB;
+	ldi R24,1
+	sts _preset_index,R24
+	.dbline 1716
+; 			   	  }
+L476:
+	.dbline 1717
+; 		 	}
+L473:
+	.dbline 1718
+; 		 	if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L477
+X327:
+	.dbline 1718
+	.dbline 1719
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1720
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1723
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1725
+; 		 
+; 			   if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L479
+X328:
+	.dbline 1725
+	.dbline 1726
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 1727
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1728
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1729
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1730
+; 			   	  preset_index = PRESETA;
+	clr R2
+	sts _preset_index,R2
+	.dbline 1731
+; 			   	  }
+	xjmp L480
+L479:
+	.dbline 1732
+; 			   else{
+	.dbline 1733
+; 			   	  input &= ~0x01;		// turn off preset A
+	lds R24,_input
+	andi R24,254
+	sts _input,R24
+	.dbline 1734
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1735
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1736
+; 			   	  preset_index = PRESETA;
+	sts _preset_index,R2
+	.dbline 1737
+; 			   	  }
+L480:
+	.dbline 1738
+; 		    }
+L477:
+	.dbline 1740
+; 			
+; 		 SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 1741
+; 		 break;
+	xjmp L446
+L481:
+	.dbline 1744
+; 			 
+; 	case PRESET_SCREEN:			// different mix inputs
+; 		 activity_counter = 0;
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 1745
+; 		 screen_display = PRESET_SCREEN;	 // display the source screen
+	ldi R24,3
+	sts _screen_display,R24
+	.dbline 1749
+;  		 //refresh = YES;	   //you must update the screen to acknowledge the change
+; 		 //information_refresh = YES; // send preset information
+; 		 
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 1750
+; 		 communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1752
+; 		 
+;  		 if ((data1 & 0x01) != 0){	// preset D
+	sbrs R10,0
+	rjmp L482
+X329:
+	.dbline 1752
+	.dbline 1753
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1754
+; 		    if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L484
+X330:
+	.dbline 1754
+	.dbline 1755
+; 			   input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1756
+; 			   input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1757
+; 			   preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1758
+; 			   preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1759
+; 			   preset_index = PRESETD;
+	ldi R24,3
+	sts _preset_index,R24
+	.dbline 1760
+; 			   }
+	xjmp L485
+L484:
+	.dbline 1761
+; 			else{
+	.dbline 1762
+; 			   input &= ~0x80;		// turn off preset D
+	lds R24,_input
+	andi R24,127
+	sts _input,R24
+	.dbline 1763
+; 			   preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1764
+; 			   preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1765
+; 			   preset_index = PRESETD;
+	ldi R24,3
+	sts _preset_index,R24
+	.dbline 1766
+; 			   }
+L485:
+	.dbline 1767
+; 		 }
+L482:
+	.dbline 1768
+;  		 if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L486
+X331:
+	.dbline 1768
+	.dbline 1769
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1770
+; 		    if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L488
+X332:
+	.dbline 1770
+	.dbline 1771
+; 			   input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 1772
+; 			   input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 1773
+; 			   preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 1774
+; 			   preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1775
+; 			   preset_index = PRESETC;
+	ldi R24,2
+	sts _preset_index,R24
+	.dbline 1776
+; 			   }
+	xjmp L489
+L488:
+	.dbline 1777
+; 			else{
+	.dbline 1778
+; 			   input &= ~0x20;		// turn off preset C
+	lds R24,_input
+	andi R24,223
+	sts _input,R24
+	.dbline 1779
+; 			   preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1780
+; 			   preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1781
+; 			   preset_index = PRESETC;
+	ldi R24,2
+	sts _preset_index,R24
+	.dbline 1782
+; 			   }
+L489:
+	.dbline 1783
+; 		 }
+L486:
+	.dbline 1784
+;  		 if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L490
+X333:
+	.dbline 1784
+	.dbline 1785
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1786
+; 		    if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L492
+X334:
+	.dbline 1786
+	.dbline 1787
+; 			   input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 1788
+; 			   input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 1789
+; 			   preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 1790
+; 			   preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1791
+; 			   preset_index = PRESETB;
+	ldi R24,1
+	sts _preset_index,R24
+	.dbline 1792
+; 			   }
+	xjmp L493
+L492:
+	.dbline 1793
+; 			else{
+	.dbline 1794
+; 			   input &= ~0x08; 		// turn off preset B
+	lds R24,_input
+	andi R24,247
+	sts _input,R24
+	.dbline 1795
+; 			   preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1796
+; 			   preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1797
+; 			   preset_index = PRESETB;
+	ldi R24,1
+	sts _preset_index,R24
+	.dbline 1798
+; 			   }
+L493:
+	.dbline 1799
+; 		 }
+L490:
+	.dbline 1800
+;  		 if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L494
+X335:
+	.dbline 1800
+	.dbline 1801
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1802
+; 		    if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L496
+X336:
+	.dbline 1802
+	.dbline 1803
+; 			   input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 1804
+; 			   input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 1805
+; 			   preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 1806
+; 			   preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1807
+; 			   preset_index = PRESETA;
+	clr R2
+	sts _preset_index,R2
+	.dbline 1808
+; 			   }
+	xjmp L497
+L496:
+	.dbline 1809
+; 			else{
+	.dbline 1810
+; 			   input &= ~0x01;		// turn off preset A
+	lds R24,_input
+	andi R24,254
+	sts _input,R24
+	.dbline 1811
+; 			   preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 1812
+; 			   preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1813
+; 			   preset_index = PRESETA;
+	sts _preset_index,R2
+	.dbline 1814
+; 			   }
+L497:
+	.dbline 1815
+; 		 }
+L494:
+	.dbline 1819
+; 		 
+; 		 // SOURCE CHANGES
+; 		 
+; 		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L498
+X337:
+	.dbline 1819
+	.dbline 1821
+;  	   	 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1823
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1825
+; 		    
+; 			communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1827
+; 		 
+; 			if ((input & 0x40) == 0){
+	lds R2,_input
+	sbrc R2,6
+	rjmp L500
+X338:
+	.dbline 1827
+	.dbline 1828
+; 			   input |=  0x40;	 // turn on input 4
+	mov R24,R2
+	ori R24,64
+	sts _input,R24
+	.dbline 1829
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 1830
+; 		   	   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 1831
+; 			   s_input_number = NO4;
+	sts _s_input_number,R24
+	.dbline 1835
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 			//	  s_input_number = NO2;
+; 				//  }
+; 			   }
+L500:
+	.dbline 1836
+; 		 }
+L498:
+	.dbline 1837
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L502
+X339:
+	.dbline 1837
+	.dbline 1839
+;  	   	 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1841
+; 		 	
+; 			communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1844
+; 		 
+; 			//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1845
+; 		    if ((input & 0x10) == 0){
+	lds R2,_input
+	sbrc R2,4
+	rjmp L504
+X340:
+	.dbline 1845
+	.dbline 1846
+; 			   input |= 0x10;	 // turn on input 3
+	mov R24,R2
+	ori R24,16
+	sts _input,R24
+	.dbline 1847
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 1848
+; 		   	   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 1849
+; 			   s_input_number = NO3;
+	sts _s_input_number,R24
+	.dbline 1853
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 				//  s_input_number = NO1;
+; 				 // }
+; 			   }
+L504:
+	.dbline 1854
+; 		  }
+L502:
+	.dbline 1855
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L506
+X341:
+	.dbline 1855
+	.dbline 1857
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1859
+; 		 	
+; 			communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1862
+; 		 
+; 			//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1863
+; 		    if ((input & 0x04) == 0){
+	lds R2,_input
+	sbrc R2,2
+	rjmp L508
+X342:
+	.dbline 1863
+	.dbline 1864
+; 			   input |= 0x04;	 // turn on input 2
+	mov R24,R2
+	ori R24,4
+	sts _input,R24
+	.dbline 1865
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 1866
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 1867
+; 			   s_input_number = NO2;
+	sts _s_input_number,R24
+	.dbline 1868
+; 			   }
+L508:
+	.dbline 1869
+; 		 }
+L506:
+	.dbline 1870
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L510
+X343:
+	.dbline 1870
+	.dbline 1872
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		    screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 1874
+; 		 	
+; 			communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 1877
+; 		 
+; 			//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1878
+; 		    if ((input & 0x02) == 0){
+	lds R2,_input
+	sbrc R2,1
+	rjmp L512
+X344:
+	.dbline 1878
+	.dbline 1879
+; 			   input |= 0x02;	 // turn on input 1
+	mov R24,R2
+	ori R24,2
+	sts _input,R24
+	.dbline 1880
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 1881
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 1882
+; 			   s_input_number = NO1;
+	sts _s_input_number,R24
+	.dbline 1883
+; 			   }
+L512:
+	.dbline 1884
+; 		 }
+L510:
+	.dbline 1885
+; 		 SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 1886
+; 		 break;
+	xjmp L446
+L514:
+	.dbline 1889
+; 	
+; 	case LEFT_MIX_SCREEN:
+; 		 refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1891
+; 		 
+; 		 communication_mode = LEFT_MIX_SCREEN;
+	ldi R24,11
+	sts _communication_mode,R24
+	.dbline 1893
+; 		 
+; 		 if (preset_index == PRESETA){
+	lds R2,_preset_index
+	tst R2
+	brne L515
+X345:
+	.dbline 1893
+	.dbline 1894
+; 			STORE_MIX_CHANNELS_VALUESA_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESA_L
+	.dbline 1895
+; 			REFRESH_MIX_OUTPUT_LEDSA_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSA_L
+	.dbline 1896
+; 			command1 = mix_channelsA_Ldata;
+	lds R2,_mix_channelsA_Ldata
+	sts _command1,R2
+	.dbline 1897
+; 			}
+L515:
+	.dbline 1899
+; 		 
+; 		 if (preset_index == PRESETB){
+	lds R24,_preset_index
+	cpi R24,1
+	brne L517
+X346:
+	.dbline 1899
+	.dbline 1900
+; 		 	STORE_MIX_CHANNELS_VALUESB_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESB_L
+	.dbline 1901
+; 			REFRESH_MIX_OUTPUT_LEDSB_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSB_L
+	.dbline 1902
+; 			command1 = mix_channelsB_Ldata;
+	lds R2,_mix_channelsB_Ldata
+	sts _command1,R2
+	.dbline 1903
+; 			}
+L517:
+	.dbline 1905
+; 		 
+; 		 if (preset_index == PRESETC){
+	lds R24,_preset_index
+	cpi R24,2
+	brne L519
+X347:
+	.dbline 1905
+	.dbline 1906
+; 		 	STORE_MIX_CHANNELS_VALUESC_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESC_L
+	.dbline 1907
+; 			REFRESH_MIX_OUTPUT_LEDSC_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSC_L
+	.dbline 1908
+; 			command1 = mix_channelsC_Ldata;
+	lds R2,_mix_channelsC_Ldata
+	sts _command1,R2
+	.dbline 1909
+; 			}
+L519:
+	.dbline 1911
+; 		 
+; 		 if (preset_index == PRESETD){
+	lds R24,_preset_index
+	cpi R24,3
+	brne L521
+X348:
+	.dbline 1911
+	.dbline 1912
+; 		 	STORE_MIX_CHANNELS_VALUESD_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESD_L
+	.dbline 1913
+; 			REFRESH_MIX_OUTPUT_LEDSD_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSD_L
+	.dbline 1914
+; 			command1 = mix_channelsD_Ldata;
+	lds R2,_mix_channelsD_Ldata
+	sts _command1,R2
+	.dbline 1915
+; 			}
+L521:
+	.dbline 1917
+; 			
+; 		 user_change = YES;		   // do not show the MIX SETUP window
+	ldi R24,1
+	sts _user_change,R24
+	.dbline 1919
+; 		 		  
+; 		 break;
+	xjmp L446
+L528:
+	.dbline 1942
+; 	
+; 	case SETUP_SCREEN:
+; 		 // if in SETUP the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case SYSTEM_SETUP_SCREEN:
+; 		 // if in SYSTEM SETUP the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case ASSIGN_SETUP_SCREEN:
+; 		 // if in ASSIGN SETUP the pushbuttons will do nothing
+; 		 break;
+; 		 
+; 	case INPUT_SCREEN:
+; 		 // if in INPUT the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case VERSION_SCREEN:
+; 		 // if in VERSION the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case RIGHT_MIX_SCREEN:
+; 		 refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1944
+; 		 
+; 		 communication_mode = RIGHT_MIX_SCREEN;
+	ldi R24,12
+	sts _communication_mode,R24
+	.dbline 1946
+; 		 
+; 		 if (preset_index == PRESETA){
+	lds R2,_preset_index
+	tst R2
+	brne L529
+X349:
+	.dbline 1946
+	.dbline 1947
+; 			STORE_MIX_CHANNELS_VALUESA_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESA_R
+	.dbline 1948
+; 			REFRESH_MIX_OUTPUT_LEDSA_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSA_R
+	.dbline 1949
+; 			command2 = mix_channelsA_Rdata;
+	lds R2,_mix_channelsA_Rdata
+	sts _command2,R2
+	.dbline 1950
+; 			}
+L529:
+	.dbline 1951
+; 		 if (preset_index == PRESETB){
+	lds R24,_preset_index
+	cpi R24,1
+	brne L531
+X350:
+	.dbline 1951
+	.dbline 1952
+; 		    STORE_MIX_CHANNELS_VALUESB_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESB_R
+	.dbline 1953
+; 			REFRESH_MIX_OUTPUT_LEDSB_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSB_R
+	.dbline 1954
+; 			command2 = mix_channelsB_Rdata;
+	lds R2,_mix_channelsB_Rdata
+	sts _command2,R2
+	.dbline 1955
+; 			}
+L531:
+	.dbline 1956
+; 		 if (preset_index == PRESETC){
+	lds R24,_preset_index
+	cpi R24,2
+	brne L533
+X351:
+	.dbline 1956
+	.dbline 1957
+; 		 	STORE_MIX_CHANNELS_VALUESC_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESC_R
+	.dbline 1958
+; 			REFRESH_MIX_OUTPUT_LEDSC_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSC_R
+	.dbline 1959
+; 			command2 = mix_channelsC_Rdata;
+	lds R2,_mix_channelsC_Rdata
+	sts _command2,R2
+	.dbline 1960
+; 			}
+L533:
+	.dbline 1961
+; 		 if (preset_index == PRESETD){
+	lds R24,_preset_index
+	cpi R24,3
+	brne L535
+X352:
+	.dbline 1961
+	.dbline 1962
+; 		 	STORE_MIX_CHANNELS_VALUESD_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESD_R
+	.dbline 1963
+; 			REFRESH_MIX_OUTPUT_LEDSD_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSD_R
+	.dbline 1964
+; 			command2 = mix_channelsD_Rdata;
+	lds R2,_mix_channelsD_Rdata
+	sts _command2,R2
+	.dbline 1965
+; 			}
+L535:
+	.dbline 1967
+; 			
+; 		 user_change = YES;		   // do not show the MIX SETUP window
+	ldi R24,1
+	sts _user_change,R24
+	.dbline 1969
+; 		 		  
+; 		 break;
+	xjmp L446
+L445:
+	.dbline 1973
+; 		 
+; 	default:			// different source inputs
+;  		 //refresh = YES;	   //you must update the screen to acknowledge the change
+; 		 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 1974
+; 		 activity_counter = 0;		//reset the counter for supplementary screens
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 1976
+; 		 
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 1980
+; 		 
+; 		 //if (format > PCM){
+; 		    
+; 			if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L537
+X353:
+	.dbline 1980
+	.dbline 1981
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 1982
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 1984
+;  	   	 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 1986
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 1987
+; 			   information_refresh = YES; // send preset information
+	sts _information_refresh,R24
+	.dbline 1989
+; 		 	   
+; 			   if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L539
+X354:
+	.dbline 1989
+	.dbline 1990
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 1991
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 1992
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 1993
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 1994
+; 			   	  preset_index = PRESETD;
+	ldi R24,3
+	sts _preset_index,R24
+	.dbline 1996
+; 				  
+; 				  command1 = mix_channelsD_Ldata;
+	lds R2,_mix_channelsD_Ldata
+	sts _command1,R2
+	.dbline 1997
+; 				  command2 = mix_channelsD_Rdata;
+	lds R2,_mix_channelsD_Rdata
+	sts _command2,R2
+	.dbline 1998
+; 				  }
+	xjmp L540
+L539:
+	.dbline 1999
+; 			   else{
+	.dbline 2000
+; 			   	  input &= ~0x80;		// turn off preset D
+	lds R24,_input
+	andi R24,127
+	sts _input,R24
+	.dbline 2001
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2002
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2003
+; 			   	  screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2004
+; 		 	   	  screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2006
+; 				  
+; 				  communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2008
+; 		 
+; 				  }
+L540:
+	.dbline 2009
+; 		 	}
+L537:
+	.dbline 2010
+; 		 	if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L541
+X355:
+	.dbline 2010
+	.dbline 2011
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2012
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2013
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2014
+; 		   	   information_refresh = YES; // send preset information
+	sts _information_refresh,R24
+	.dbline 2016
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2017
+; 		 	   communication_refresh = YES;
+	ldi R24,1
+	sts _communication_refresh,R24
+	.dbline 2019
+; 			   
+; 			   if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L543
+X356:
+	.dbline 2019
+	.dbline 2020
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 2021
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2022
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2023
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2024
+; 			   	  preset_index = PRESETC;
+	ldi R24,2
+	sts _preset_index,R24
+	.dbline 2026
+; 				  
+; 				  command1 = mix_channelsC_Ldata;
+	lds R2,_mix_channelsC_Ldata
+	sts _command1,R2
+	.dbline 2027
+; 				  command2 = mix_channelsC_Rdata;
+	lds R2,_mix_channelsC_Rdata
+	sts _command2,R2
+	.dbline 2028
+; 				  }
+	xjmp L544
+L543:
+	.dbline 2029
+; 			   else{
+	.dbline 2030
+; 			   	  input &= ~0x20;		// turn off preset C
+	lds R24,_input
+	andi R24,223
+	sts _input,R24
+	.dbline 2031
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2032
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2033
+; 			   	  screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2034
+; 		 	   	  screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2036
+; 				  
+; 				  communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2038
+; 		 	   
+; 				  }
+L544:
+	.dbline 2039
+; 		 	}
+L541:
+	.dbline 2040
+; 		 	if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L545
+X357:
+	.dbline 2040
+	.dbline 2041
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2042
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2043
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2044
+; 		 	   information_refresh = YES; // send preset information
+	sts _information_refresh,R24
+	.dbline 2046
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2047
+; 		 	   communication_refresh = YES;
+	ldi R24,1
+	sts _communication_refresh,R24
+	.dbline 2049
+; 			   
+; 			   if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L547
+X358:
+	.dbline 2049
+	.dbline 2050
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 2051
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2052
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2053
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2054
+; 			   	  preset_index = PRESETB;
+	ldi R24,1
+	sts _preset_index,R24
+	.dbline 2056
+; 				  
+; 				  command1 = mix_channelsB_Ldata;
+	lds R2,_mix_channelsB_Ldata
+	sts _command1,R2
+	.dbline 2057
+; 				  command2 = mix_channelsB_Rdata;
+	lds R2,_mix_channelsB_Rdata
+	sts _command2,R2
+	.dbline 2058
+; 				  }
+	xjmp L548
+L547:
+	.dbline 2059
+; 			   else{
+	.dbline 2060
+; 			   	  input &= ~0x08;		// turn off preset B
+	lds R24,_input
+	andi R24,247
+	sts _input,R24
+	.dbline 2061
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2062
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2063
+; 			   	  screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2064
+; 		 	   	  screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2066
+; 				  
+; 				  communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2068
+; 		 	   
+; 				  }
+L548:
+	.dbline 2069
+; 		 	}
+L545:
+	.dbline 2070
+; 		 	if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L549
+X359:
+	.dbline 2070
+	.dbline 2071
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2072
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2073
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2074
+; 		 	   information_refresh = YES; // send preset information
+	sts _information_refresh,R24
+	.dbline 2076
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2077
+; 		 	   communication_refresh = YES;
+	ldi R24,1
+	sts _communication_refresh,R24
+	.dbline 2079
+; 			   
+; 			   if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L551
+X360:
+	.dbline 2079
+	.dbline 2080
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 2081
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2082
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2083
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2084
+; 			   	  preset_index = PRESETA;
+	clr R2
+	sts _preset_index,R2
+	.dbline 2086
+; 				  
+; 				  command1 = mix_channelsA_Ldata;
+	lds R2,_mix_channelsA_Ldata
+	sts _command1,R2
+	.dbline 2087
+; 				  command2 = mix_channelsA_Rdata;
+	lds R2,_mix_channelsA_Rdata
+	sts _command2,R2
+	.dbline 2088
+; 				  }
+	xjmp L552
+L551:
+	.dbline 2089
+; 			   else{
+	.dbline 2090
+; 			   	  input &= ~0x01;		// turn off preset A
+	lds R24,_input
+	andi R24,254
+	sts _input,R24
+	.dbline 2091
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2092
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2093
+; 			   	  screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2094
+; 		 	   	  screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2096
+; 				  
+; 				  communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2098
+; 		 	   
+; 				  }
+L552:
+	.dbline 2099
+; 		    }
+L549:
+	.dbline 2101
+;  		 
+; 		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L553
+X361:
+	.dbline 2101
+	.dbline 2102
+;  	   	 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2103
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2104
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2105
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2106
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2108
+; 		 
+; 		 	communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2110
+; 			   
+; 			if ((input & 0x40) == 0){
+	lds R2,_input
+	sbrc R2,6
+	rjmp L555
+X362:
+	.dbline 2110
+	.dbline 2111
+; 			   input |=  0x40;	 // turn on input 4
+	mov R24,R2
+	ori R24,64
+	sts _input,R24
+	.dbline 2112
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 2113
+; 		   	   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 2114
+; 			   s_input_number = NO4;			   
+	sts _s_input_number,R24
+	.dbline 2118
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 				//  s_input_number = NO2;
+; 				 // }
+; 			   }
+L555:
+	.dbline 2119
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2120
+; 		 }
+L553:
+	.dbline 2121
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L557
+X363:
+	.dbline 2121
+	.dbline 2122
+;  	   	 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2124
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2126
+; 			
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2127
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2128
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2129
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2131
+; 		 
+; 			if ((input & 0x10) == 0){
+	lds R2,_input
+	sbrc R2,4
+	rjmp L559
+X364:
+	.dbline 2131
+	.dbline 2132
+; 			   input |= 0x10;	 // turn on input 3
+	mov R24,R2
+	ori R24,16
+	sts _input,R24
+	.dbline 2133
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 2134
+; 		   	   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 2135
+; 			   s_input_number = NO3;
+	sts _s_input_number,R24
+	.dbline 2139
+; 			   //if ((source == SDI12) || (source == SDI34)){
+; 			//	  s_input_number = NO1;
+; 			//	  }
+; 			   }
+L559:
+	.dbline 2140
+; 		  PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2141
+; 		 }
+L557:
+	.dbline 2142
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L561
+X365:
+	.dbline 2142
+	.dbline 2143
+; 		 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2145
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2147
+; 			
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2148
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2149
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2150
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2152
+; 		 
+; 			if ((input & 0x04) == 0){
+	lds R2,_input
+	sbrc R2,2
+	rjmp L563
+X366:
+	.dbline 2152
+	.dbline 2153
+; 			   input |= 0x04;	 // turn on input 2
+	mov R24,R2
+	ori R24,4
+	sts _input,R24
+	.dbline 2154
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 2155
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 2156
+; 			   s_input_number = NO2;
+	sts _s_input_number,R24
+	.dbline 2157
+; 			   }
+L563:
+	.dbline 2158
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2159
+; 		 }
+L561:
+	.dbline 2160
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L565
+X367:
+	.dbline 2160
+	.dbline 2161
+; 		 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2163
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2165
+; 			
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2166
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2167
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2168
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2170
+; 		 
+; 			if ((input & 0x02) == 0){
+	lds R2,_input
+	sbrc R2,1
+	rjmp L567
+X368:
+	.dbline 2170
+	.dbline 2171
+; 			   input |= 0x02;	 // turn on input 1
+	mov R24,R2
+	ori R24,2
+	sts _input,R24
+	.dbline 2172
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 2173
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 2174
+; 			   s_input_number = NO1;
+	sts _s_input_number,R24
+	.dbline 2175
+; 			   }
+L567:
+	.dbline 2176
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2177
+; 		 }
+L565:
+	.dbline 2178
+; 	  if ((screen != LEFT_MIX_SCREEN) && (screen != RIGHT_MIX_SCREEN))
+	lds R2,_screen
+	mov R24,R2
+	cpi R24,11
+	breq L569
+X369:
+	cpi R24,12
+	breq L569
+X370:
+	.dbline 2179
+; 		SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+L569:
+	.dbline 2180
+; 	  }
+L446:
+	.dbline 2181
+;  	 SHIFT_OUT_LEDS();
+	xcall _SHIFT_OUT_LEDS
+	.dbline 2183
+; //     PORTA = OUTPUT_LEDS(input, 0xFF);
+;      input_refresh = NO;
+	clr R2
+	sts _input_refresh,R2
+	.dbline 2184
+;      }
+L443:
+	.dbline 2185
+;    }
+L441:
+L283:
+	.dbline 2187
+;  
+;  if (mode5_setup == SET3){
+	lds R24,_mode5_setup
+	cpi R24,3
+	breq X489
+	xjmp L573
+X489:
+X371:
+	.dbline 2187
+	.dbline 2188
+;  	 	if (input_refresh == YES){
+	lds R24,_input_refresh
+	cpi R24,1
+	breq X490
+	xjmp L575
+X490:
+X372:
+	.dbline 2188
+	.dbline 2189
+;  	   switch (screen){
+	lds R20,_screen
+	clr R21
+	cpi R20,11
+	ldi R30,0
+	cpc R21,R30
+	brne X491
+	xjmp L670
+X491:
+X373:
+	cpi R20,12
+	ldi R30,0
+	cpc R21,R30
+	brne X492
+	xjmp L684
+X492:
+X374:
+	ldi R24,12
+	ldi R25,0
+	cp R24,R20
+	cpc R25,R21
+	brlt L726
+X375:
+L725:
+	cpi R20,1
+	ldi R30,0
+	cpc R21,R30
+	breq L580
+X376:
+	cpi R20,3
+	ldi R30,0
+	cpc R21,R30
+	brne X493
+	xjmp L613
+X493:
+X377:
+	xjmp L577
+L726:
+	cpi R20,100
+	ldi R30,0
+	cpc R21,R30
+	brne X494
+	xjmp L578
+X494:
+X378:
+	cpi R20,101
+	ldi R30,0
+	cpc R21,R30
+	brne X495
+	xjmp L578
+X495:
+X379:
+	cpi R20,102
+	ldi R30,0
+	cpc R21,R30
+	brne X496
+	xjmp L578
+X496:
+X380:
+	cpi R20,103
+	ldi R30,0
+	cpc R21,R30
+	brne X497
+	xjmp L578
+X497:
+X381:
+	cpi R20,104
+	ldi R30,0
+	cpc R21,R30
+	brne X498
+	xjmp L578
+X498:
+X382:
+	xjmp L577
+L580:
+	.dbline 2191
+; 	   case SOURCE_SCREEN:			// different source inputs
+; 		 activity_counter = 0;		//reset the counter for supplementary screens
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 2193
+; 		 
+; 		 communication_mode = SOURCE_SCREEN;
+	ldi R24,1
+	sts _communication_mode,R24
+	.dbline 2195
+; 		 
+;  		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L581
+X383:
+	.dbline 2195
+	.dbline 2196
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	sts _refresh,R24
+	.dbline 2198
+; 		 
+; 			preset = 0;
+	sts _preset,R2
+	.dbline 2199
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2200
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2202
+; 			
+; 			if ((input & 0x40) == 0){
+	sbrc R24,6
+	rjmp L583
+X384:
+	.dbline 2202
+	.dbline 2203
+; 			   input |=  0x40;	 // turn on input 4
+	ori R24,64
+	sts _input,R24
+	.dbline 2204
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 2205
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 2206
+; 			}
+L583:
+	.dbline 2207
+; 		 }
+L581:
+	.dbline 2209
+;  		 
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L585
+X385:
+	.dbline 2209
+	.dbline 2210
+;  	   	 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2212
+; 		 
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2213
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2214
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2216
+; 			
+; 			if ((input & 0x10) == 0){
+	sbrc R24,4
+	rjmp L587
+X386:
+	.dbline 2216
+	.dbline 2217
+; 			   input |= 0x10;	 // turn on input 3
+	ori R24,16
+	sts _input,R24
+	.dbline 2218
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 2219
+; 			   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 2220
+; 			}
+L587:
+	.dbline 2221
+; 		  }
+L585:
+	.dbline 2223
+;  		 
+; 		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L589
+X387:
+	.dbline 2223
+	.dbline 2224
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2226
+; 		 
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2227
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2228
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2230
+; 			
+; 			if ((input & 0x04) == 0){
+	sbrc R24,2
+	rjmp L591
+X388:
+	.dbline 2230
+	.dbline 2231
+; 			   input |= 0x04;	 // turn on input 2
+	ori R24,4
+	sts _input,R24
+	.dbline 2232
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 2233
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 2234
+; 			}
+L591:
+	.dbline 2235
+; 		 }
+L589:
+	.dbline 2237
+;  		 
+; 		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L593
+X389:
+	.dbline 2237
+	.dbline 2238
+; 		 	refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2240
+; 		 
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2241
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2242
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2244
+; 			
+; 			if ((input & 0x02) == 0){
+	sbrc R24,1
+	rjmp L595
+X390:
+	.dbline 2244
+	.dbline 2245
+; 			   input |= 0x02;	 // turn on input 1
+	ori R24,2
+	sts _input,R24
+	.dbline 2246
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 2247
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 2248
+; 			}
+L595:
+	.dbline 2249
+; 		 }
+L593:
+	.dbline 2255
+;  		 
+; 		 // PRESET CHANGES
+; 		 
+; 		 //if (format > PCM){
+; 		    
+; 			if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L597
+X391:
+	.dbline 2255
+	.dbline 2256
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2257
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2258
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2260
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2262
+; 		 
+; 		 	   if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L599
+X392:
+	.dbline 2262
+	.dbline 2263
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 2264
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 2265
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 2266
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2267
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2268
+; 			   	  }
+L599:
+	.dbline 2269
+; 		 	}
+L597:
+	.dbline 2271
+; 		 	
+; 			if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L601
+X393:
+	.dbline 2271
+	.dbline 2272
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2273
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2275
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2277
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2279
+; 		 
+; 		 	   if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L603
+X394:
+	.dbline 2279
+	.dbline 2280
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 2281
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2282
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2283
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2284
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2285
+; 			   	  }
+L603:
+	.dbline 2286
+; 		 	}
+L601:
+	.dbline 2288
+; 		 	
+; 			if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L605
+X395:
+	.dbline 2288
+	.dbline 2289
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2290
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2292
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2294
+; 		 
+; 		 	   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2296
+; 		 
+; 		 	   if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L607
+X396:
+	.dbline 2296
+	.dbline 2297
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 2298
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2299
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2300
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2301
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2302
+; 			   	  }
+L607:
+	.dbline 2303
+; 		 	}
+L605:
+	.dbline 2305
+; 		 	
+; 			if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L609
+X397:
+	.dbline 2305
+	.dbline 2306
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2307
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2309
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2311
+; 		 
+; 		 	   communication_mode = PRESET_SCREEN;
+	ldi R24,3
+	sts _communication_mode,R24
+	.dbline 2313
+; 		 
+; 		 	   if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L611
+X398:
+	.dbline 2313
+	.dbline 2314
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 2315
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2316
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2317
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2318
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2319
+; 			   	  }
+L611:
+	.dbline 2320
+; 		    }
+L609:
+	.dbline 2322
+; 			
+; 		 SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 2323
+; 		 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 2325
+; 		 
+; 		 break;
+	xjmp L578
+L613:
+	.dbline 2328
+; 		 
+; 	case PRESET_SCREEN:			// different mix inputs
+; 		 activity_counter = 0;
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 2329
+; 		 screen_display = PRESET_SCREEN;	 // display the source screen
+	ldi R24,3
+	sts _screen_display,R24
+	.dbline 2332
+;  		 //information_refresh = YES; // send preset information
+; 		 
+; 		 communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2333
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 2335
+; 		 
+;  		 if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L614
+X399:
+	.dbline 2335
+	.dbline 2336
+; 		 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2337
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2338
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2339
+;  	   	 	   if (((input & 0x80) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L616
+X400:
+	lds R2,_preset_selector
+	tst R2
+	brne L616
+X401:
+	.dbline 2339
+	.dbline 2340
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	lds R24,_input
+	ori R24,128
+	sts _input,R24
+	.dbline 2341
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 2342
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 2343
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2344
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 2345
+; 			   	  }
+	xjmp L617
+L616:
+	.dbline 2346
+; 			   else if (((input & 0x80) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L618
+X402:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L618
+X403:
+	.dbline 2346
+	.dbline 2347
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 2348
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 2349
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 2350
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2351
+; 			   	  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 2352
+; 			 	  }
+	xjmp L619
+L618:
+	.dbline 2353
+; 			   else if (((input & 0x80) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L620
+X404:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L620
+X405:
+	.dbline 2353
+	.dbline 2354
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 2355
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 2356
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 2357
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2358
+; 			   	  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 2359
+; 			 	  }
+	xjmp L621
+L620:
+	.dbline 2360
+; 			   else if (((input & 0x80) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,7
+	rjmp L622
+X406:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L622
+X407:
+	.dbline 2360
+	.dbline 2361
+; 			   	  input &= ~0x80;		// turn off preset D
+	mov R24,R2
+	andi R24,127
+	sts _input,R24
+	.dbline 2362
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2363
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2364
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 2365
+; 			   	  }
+	xjmp L623
+L622:
+	.dbline 2366
+; 			   else{
+	.dbline 2367
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	lds R24,_input
+	ori R24,128
+	sts _input,R24
+	.dbline 2368
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 2369
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 2370
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2371
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2372
+; 			   	  }
+L623:
+L621:
+L619:
+L617:
+	.dbline 2373
+; 		 	}
+L614:
+	.dbline 2374
+; 		 	if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L624
+X408:
+	.dbline 2374
+	.dbline 2375
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2376
+; 		 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2377
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2379
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   if (((input & 0x20) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L626
+X409:
+	lds R2,_preset_selector
+	tst R2
+	brne L626
+X410:
+	.dbline 2379
+	.dbline 2380
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	lds R24,_input
+	ori R24,32
+	sts _input,R24
+	.dbline 2381
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2382
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2383
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2384
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 2385
+; 			   	  }
+	xjmp L627
+L626:
+	.dbline 2386
+; 			   else if (((input & 0x20) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L628
+X411:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L628
+X412:
+	.dbline 2386
+	.dbline 2387
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 2388
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2389
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2390
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2391
+; 				  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 2392
+; 			   	  }
+	xjmp L629
+L628:
+	.dbline 2393
+; 			   else if (((input & 0x20) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L630
+X413:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L630
+X414:
+	.dbline 2393
+	.dbline 2394
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 2395
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2396
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2397
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2398
+; 				  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 2399
+; 			   	  }
+	xjmp L631
+L630:
+	.dbline 2400
+; 			   else if (((input & 0x20) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,5
+	rjmp L632
+X415:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L632
+X416:
+	.dbline 2400
+	.dbline 2401
+; 			   	  input &= ~0x20;		// turn off preset C
+	mov R24,R2
+	andi R24,223
+	sts _input,R24
+	.dbline 2402
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2403
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2404
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 2405
+; 			   	  }
+	xjmp L633
+L632:
+	.dbline 2406
+; 			   else{
+	.dbline 2407
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	lds R24,_input
+	ori R24,32
+	sts _input,R24
+	.dbline 2408
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2409
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2410
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2411
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2412
+; 			   	  }
+L633:
+L631:
+L629:
+L627:
+	.dbline 2413
+; 		 	}
+L624:
+	.dbline 2414
+; 		 	if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L634
+X417:
+	.dbline 2414
+	.dbline 2415
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2416
+; 		 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2417
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2419
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   if (((input & 0x08) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L636
+X418:
+	lds R2,_preset_selector
+	tst R2
+	brne L636
+X419:
+	.dbline 2419
+	.dbline 2420
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	lds R24,_input
+	ori R24,8
+	sts _input,R24
+	.dbline 2421
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2422
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2423
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2424
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 2425
+; 			   	  }
+	xjmp L637
+L636:
+	.dbline 2426
+; 			   else if (((input & 0x08) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L638
+X420:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L638
+X421:
+	.dbline 2426
+	.dbline 2427
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 2428
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2429
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2430
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2431
+; 				  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 2432
+; 			   	  }
+	xjmp L639
+L638:
+	.dbline 2433
+; 			   else if (((input & 0x08) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L640
+X422:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L640
+X423:
+	.dbline 2433
+	.dbline 2434
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 2435
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2436
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2437
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2438
+; 				  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 2439
+; 			   	  }
+	xjmp L641
+L640:
+	.dbline 2440
+; 			   else if (((input & 0x08) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,3
+	rjmp L642
+X424:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L642
+X425:
+	.dbline 2440
+	.dbline 2441
+; 			   	  input &= ~0x08;		// turn off preset B
+	mov R24,R2
+	andi R24,247
+	sts _input,R24
+	.dbline 2442
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2443
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2444
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 2445
+; 			   	  }
+	xjmp L643
+L642:
+	.dbline 2446
+; 			   else{
+	.dbline 2447
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	lds R24,_input
+	ori R24,8
+	sts _input,R24
+	.dbline 2448
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2449
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2450
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2451
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2452
+; 			   	  }
+L643:
+L641:
+L639:
+L637:
+	.dbline 2453
+; 		 	}
+L634:
+	.dbline 2454
+; 		 	if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L644
+X426:
+	.dbline 2454
+	.dbline 2455
+;  	   	 	   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2456
+; 		 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2457
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2459
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   if (((input & 0x01) != 0) && (preset_selector == LEFT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L646
+X427:
+	lds R2,_preset_selector
+	tst R2
+	brne L646
+X428:
+	.dbline 2459
+	.dbline 2460
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	lds R24,_input
+	ori R24,1
+	sts _input,R24
+	.dbline 2461
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2462
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2463
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2464
+; 				  preset_selector = RIGHT;
+	ldi R24,1
+	sts _preset_selector,R24
+	.dbline 2465
+; 			   	  }
+	xjmp L647
+L646:
+	.dbline 2466
+; 			   else if (((input & 0x01) != 0) && (preset_selector == RIGHT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L648
+X429:
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L648
+X430:
+	.dbline 2466
+	.dbline 2467
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 2468
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2469
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2470
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2471
+; 				  preset_selector = LEFT_AND_RIGHT;
+	ldi R24,2
+	sts _preset_selector,R24
+	.dbline 2472
+; 			   	  }
+	xjmp L649
+L648:
+	.dbline 2473
+; 			   else if (((input & 0x01) != 0) && (preset_selector == LEFT_AND_RIGHT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L650
+X431:
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L650
+X432:
+	.dbline 2473
+	.dbline 2474
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 2475
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2476
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2477
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2478
+; 				  preset_selector = LEFT_PLUS_RIGHT;
+	ldi R24,3
+	sts _preset_selector,R24
+	.dbline 2479
+; 			   	  }
+	xjmp L651
+L650:
+	.dbline 2480
+; 			   else if (((input & 0x01) != 0) && (preset_selector == LEFT_PLUS_RIGHT)){
+	lds R2,_input
+	sbrs R2,0
+	rjmp L652
+X433:
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L652
+X434:
+	.dbline 2480
+	.dbline 2481
+; 			   	  input &= ~0x01;		// turn off preset A
+	mov R24,R2
+	andi R24,254
+	sts _input,R24
+	.dbline 2482
+; 			   	  preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2483
+; 			   	  preset_tally = input & PRESET_MASK;
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2484
+; 				  preset_selector = LEFT_AND_RIGHT_OFF;
+	ldi R24,255
+	sts _preset_selector,R24
+	.dbline 2485
+; 			   	  }
+	xjmp L653
+L652:
+	.dbline 2486
+; 			   else{
+	.dbline 2487
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	lds R24,_input
+	ori R24,1
+	sts _input,R24
+	.dbline 2488
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2489
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2490
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2491
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2492
+; 			   	  }
+L653:
+L651:
+L649:
+L647:
+	.dbline 2493
+; 		    }
+L644:
+	.dbline 2497
+; 		 
+; 		 // SOURCE CHANGES
+; 		 
+; 		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L654
+X435:
+	.dbline 2497
+	.dbline 2499
+;  	   	 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 2500
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 2501
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 2502
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2503
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2504
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2506
+; 		 
+; 		 	communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 2508
+; 		 
+; 			if ((input & 0x40) == 0){
+	lds R2,_input
+	sbrc R2,6
+	rjmp L656
+X436:
+	.dbline 2508
+	.dbline 2509
+; 			   input |=  0x40;	 // turn on input 4
+	mov R24,R2
+	ori R24,64
+	sts _input,R24
+	.dbline 2510
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 2511
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 2512
+; 			   }
+L656:
+	.dbline 2513
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2514
+; 		 }
+L654:
+	.dbline 2515
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L658
+X437:
+	.dbline 2515
+	.dbline 2517
+;  	   	 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 2518
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 2519
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 2520
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2521
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2522
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2524
+; 		 
+; 		 	communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 2526
+; 		 
+; 			if ((input & 0x10) == 0){
+	lds R2,_input
+	sbrc R2,4
+	rjmp L660
+X438:
+	.dbline 2526
+	.dbline 2527
+; 			   input |= 0x10;	 // turn on input 3
+	mov R24,R2
+	ori R24,16
+	sts _input,R24
+	.dbline 2528
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 2529
+; 			   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 2530
+; 			   }
+L660:
+	.dbline 2531
+; 		  PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2532
+; 		 }
+L658:
+	.dbline 2533
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L662
+X439:
+	.dbline 2533
+	.dbline 2535
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 2536
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 2537
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 2538
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2539
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2540
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2542
+; 		    
+; 			communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 2544
+; 		 
+; 			if ((input & 0x04) == 0){
+	lds R2,_input
+	sbrc R2,2
+	rjmp L664
+X440:
+	.dbline 2544
+	.dbline 2545
+; 			   input |= 0x04;	 // turn on input 2
+	mov R24,R2
+	ori R24,4
+	sts _input,R24
+	.dbline 2546
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 2547
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 2548
+; 			   }
+L664:
+	.dbline 2549
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2550
+; 		 }
+L662:
+	.dbline 2551
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L666
+X441:
+	.dbline 2551
+	.dbline 2553
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		    screen = INFORMATION_SCREEN;	   //next time in go to source input screen
+	clr R2
+	sts _screen,R2
+	.dbline 2554
+; 		 	screen_display = INFORMATION_SCREEN;	 // display the source screen
+	sts _screen_display,R2
+	.dbline 2555
+; 		 	preset = 0;
+	sts _preset,R2
+	.dbline 2556
+; 		    input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2557
+; 		    preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2558
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2560
+; 		 
+; 		    communication_mode = INFORMATION_SCREEN;
+	sts _communication_mode,R2
+	.dbline 2562
+; 		 
+; 			if ((input & 0x02) == 0){
+	lds R2,_input
+	sbrc R2,1
+	rjmp L668
+X442:
+	.dbline 2562
+	.dbline 2563
+; 			   input |= 0x02;	 // turn on input 1
+	mov R24,R2
+	ori R24,2
+	sts _input,R24
+	.dbline 2564
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 2565
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 2566
+; 			   }
+L668:
+	.dbline 2567
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2568
+; 		 }
+L666:
+	.dbline 2569
+; 		 SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 2570
+; 	  	 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 2572
+; 		 
+; 		 break;
+	xjmp L578
+L670:
+	.dbline 2575
+; 	
+; 	case LEFT_MIX_SCREEN:
+; 		 refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2577
+; 		 
+; 		 communication_mode = LEFT_MIX_SCREEN;
+	ldi R24,11
+	sts _communication_mode,R24
+	.dbline 2579
+; 		 
+; 		 if (preset_index == PRESETA){
+	lds R2,_preset_index
+	tst R2
+	brne L671
+X443:
+	.dbline 2579
+	.dbline 2580
+; 			STORE_MIX_CHANNELS_VALUESA_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESA_L
+	.dbline 2581
+; 			REFRESH_MIX_OUTPUT_LEDSA_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSA_L
+	.dbline 2582
+; 			command1 = mix_channelsA_Ldata;
+	lds R2,_mix_channelsA_Ldata
+	sts _command1,R2
+	.dbline 2583
+; 			}
+L671:
+	.dbline 2585
+; 		 
+; 		 if (preset_index == PRESETB){
+	lds R24,_preset_index
+	cpi R24,1
+	brne L673
+X444:
+	.dbline 2585
+	.dbline 2586
+; 		 	STORE_MIX_CHANNELS_VALUESB_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESB_L
+	.dbline 2587
+; 			REFRESH_MIX_OUTPUT_LEDSB_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSB_L
+	.dbline 2588
+; 			command1 = mix_channelsB_Ldata;
+	lds R2,_mix_channelsB_Ldata
+	sts _command1,R2
+	.dbline 2589
+; 			}
+L673:
+	.dbline 2591
+; 		 
+; 		 if (preset_index == PRESETC){
+	lds R24,_preset_index
+	cpi R24,2
+	brne L675
+X445:
+	.dbline 2591
+	.dbline 2592
+; 		 	STORE_MIX_CHANNELS_VALUESC_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESC_L
+	.dbline 2593
+; 			REFRESH_MIX_OUTPUT_LEDSC_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSC_L
+	.dbline 2594
+; 			command1 = mix_channelsC_Ldata;
+	lds R2,_mix_channelsC_Ldata
+	sts _command1,R2
+	.dbline 2595
+; 			}
+L675:
+	.dbline 2597
+; 		 
+; 		 if (preset_index == PRESETD){
+	lds R24,_preset_index
+	cpi R24,3
+	brne L677
+X446:
+	.dbline 2597
+	.dbline 2598
+; 		 	STORE_MIX_CHANNELS_VALUESD_L(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESD_L
+	.dbline 2599
+; 			REFRESH_MIX_OUTPUT_LEDSD_L();
+	xcall _REFRESH_MIX_OUTPUT_LEDSD_L
+	.dbline 2600
+; 			command1 = mix_channelsD_Ldata;
+	lds R2,_mix_channelsD_Ldata
+	sts _command1,R2
+	.dbline 2601
+; 			}
+L677:
+	.dbline 2603
+; 			
+; 		 user_change = YES;		   // do not show the MIX SETUP window
+	ldi R24,1
+	sts _user_change,R24
+	.dbline 2605
+; 		 		  
+; 		 break;
+	xjmp L578
+L684:
+	.dbline 2628
+; 	
+; 	case SETUP_SCREEN:
+; 		 // if in SETUP the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case SYSTEM_SETUP_SCREEN:
+; 		 // if in SYSTEM SETUP the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case ASSIGN_SETUP_SCREEN:
+; 		 // if in ASSIGN SETUP the pushbuttons will do nothing
+; 		 break;
+; 		 
+; 	case VERSION_SCREEN:
+; 		 // if in VERSION the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case INPUT_SCREEN:
+; 		 // if in INPUT the pushbuttons will do nothing
+; 		 break;
+; 	
+; 	case RIGHT_MIX_SCREEN:
+; 		 refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2630
+; 		 
+; 		 communication_mode = RIGHT_MIX_SCREEN;
+	ldi R24,12
+	sts _communication_mode,R24
+	.dbline 2632
+; 		 
+; 		 if (preset_index == PRESETA){
+	lds R2,_preset_index
+	tst R2
+	brne L685
+X447:
+	.dbline 2632
+	.dbline 2633
+; 			STORE_MIX_CHANNELS_VALUESA_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESA_R
+	.dbline 2634
+; 			REFRESH_MIX_OUTPUT_LEDSA_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSA_R
+	.dbline 2635
+; 			command2 = mix_channelsA_Rdata;
+	lds R2,_mix_channelsA_Rdata
+	sts _command2,R2
+	.dbline 2636
+; 			}
+L685:
+	.dbline 2637
+; 		 if (preset_index == PRESETB){
+	lds R24,_preset_index
+	cpi R24,1
+	brne L687
+X448:
+	.dbline 2637
+	.dbline 2638
+; 		    STORE_MIX_CHANNELS_VALUESB_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESB_R
+	.dbline 2639
+; 			REFRESH_MIX_OUTPUT_LEDSB_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSB_R
+	.dbline 2640
+; 			command2 = mix_channelsB_Rdata;
+	lds R2,_mix_channelsB_Rdata
+	sts _command2,R2
+	.dbline 2641
+; 			}
+L687:
+	.dbline 2642
+; 		 if (preset_index == PRESETC){
+	lds R24,_preset_index
+	cpi R24,2
+	brne L689
+X449:
+	.dbline 2642
+	.dbline 2643
+; 		 	STORE_MIX_CHANNELS_VALUESC_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESC_R
+	.dbline 2644
+; 			REFRESH_MIX_OUTPUT_LEDSC_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSC_R
+	.dbline 2645
+; 			command2 = mix_channelsC_Rdata;
+	lds R2,_mix_channelsC_Rdata
+	sts _command2,R2
+	.dbline 2646
+; 			}
+L689:
+	.dbline 2647
+; 		 if (preset_index == PRESETD){
+	lds R24,_preset_index
+	cpi R24,3
+	brne L691
+X450:
+	.dbline 2647
+	.dbline 2648
+; 		 	STORE_MIX_CHANNELS_VALUESD_R(data1);
+	mov R16,R10
+	xcall _STORE_MIX_CHANNELS_VALUESD_R
+	.dbline 2649
+; 			REFRESH_MIX_OUTPUT_LEDSD_R();
+	xcall _REFRESH_MIX_OUTPUT_LEDSD_R
+	.dbline 2650
+; 			command2 = mix_channelsD_Rdata;
+	lds R2,_mix_channelsD_Rdata
+	sts _command2,R2
+	.dbline 2651
+; 			}
+L691:
+	.dbline 2653
+; 			
+; 		 user_change = YES;		   // do not show the MIX SETUP window
+	ldi R24,1
+	sts _user_change,R24
+	.dbline 2655
+; 		 		  
+; 		 break;
+	xjmp L578
+L577:
+	.dbline 2659
+; 		 
+; 	default:			// different source inputs
+;  		 //refresh = YES;	   //you must update the screen to acknowledge the change
+; 		 PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 2660
+; 		 activity_counter = 0;		//reset the counter for supplementary screens
+	clr R2
+	clr R3
+	sts _activity_counter+1,R3
+	sts _activity_counter,R2
+	.dbline 2662
+; 
+; 		 communication_monitor_counter = 0;
+	sts _communication_monitor_counter+1,R3
+	sts _communication_monitor_counter,R2
+	.dbline 2666
+; 		 		   
+; 		 //if (format > PCM){
+; 		    
+; 			if ((data1 & 0x01) != 0){	 // preset D
+	sbrs R10,0
+	rjmp L693
+X451:
+	.dbline 2666
+	.dbline 2667
+; 		 	   screen = PRESET_SCREEN;	 //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2668
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2670
+;  	   	 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2672
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2673
+; 		 	   if ((input & 0x80) == 0){
+	lds R2,_input
+	sbrc R2,7
+	rjmp L695
+X452:
+	.dbline 2673
+	.dbline 2674
+; 			   	  input |=  0x80;	  	 // turn on preset D
+	mov R24,R2
+	ori R24,128
+	sts _input,R24
+	.dbline 2675
+; 			   	  input &= ~0x29;    	 // turn off input A-C
+	andi R24,214
+	sts _input,R24
+	.dbline 2676
+; 			   	  preset = chD;
+	ldi R24,68
+	sts _preset,R24
+	.dbline 2677
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2678
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2679
+; 			   	  }
+L695:
+	.dbline 2680
+; 		 	}
+L693:
+	.dbline 2681
+; 		 	if ((data1 & 0x04) != 0){ 	// preset C
+	sbrs R10,2
+	rjmp L697
+X453:
+	.dbline 2681
+	.dbline 2682
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2683
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2686
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2688
+; 		 			   
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2689
+; 		 	   if ((input & 0x20) == 0){
+	lds R2,_input
+	sbrc R2,5
+	rjmp L699
+X454:
+	.dbline 2689
+	.dbline 2690
+; 			   	  input |=  0x20;	  	 // turn on preset C
+	mov R24,R2
+	ori R24,32
+	sts _input,R24
+	.dbline 2691
+; 			   	  input &= ~0x89;    	 // turn off input A,B,D
+	andi R24,118
+	sts _input,R24
+	.dbline 2692
+; 			   	  preset = chC;
+	ldi R24,67
+	sts _preset,R24
+	.dbline 2693
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2694
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2695
+; 			   	  }
+L699:
+	.dbline 2696
+; 		 	}
+L697:
+	.dbline 2697
+; 		 	if ((data1 & 0x10) != 0){ 	// preset B
+	sbrs R10,4
+	rjmp L701
+X455:
+	.dbline 2697
+	.dbline 2698
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2699
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2702
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2704
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2705
+; 		 	   if ((input & 0x08) == 0){
+	lds R2,_input
+	sbrc R2,3
+	rjmp L703
+X456:
+	.dbline 2705
+	.dbline 2706
+; 			   	  input |=  0x08;	  	 // turn on preset B
+	mov R24,R2
+	ori R24,8
+	sts _input,R24
+	.dbline 2707
+; 			   	  input &= ~0xA1;    	 // turn off input A,C,D
+	andi R24,94
+	sts _input,R24
+	.dbline 2708
+; 			   	  preset = chB;
+	ldi R24,66
+	sts _preset,R24
+	.dbline 2709
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2710
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2711
+; 			   	  }
+L703:
+	.dbline 2712
+; 		 	}
+L701:
+	.dbline 2713
+; 		 	if ((data1 & 0x80) != 0){ 	// preset A
+	sbrs R10,7
+	rjmp L705
+X457:
+	.dbline 2713
+	.dbline 2714
+;  	   	 	   screen = PRESET_SCREEN;	   //next time in go to preset select screen
+	ldi R24,3
+	sts _screen,R24
+	.dbline 2715
+; 		 	   screen_display = PRESET_SCREEN;	 // display the preset screen
+	sts _screen_display,R24
+	.dbline 2718
+;  	   	 	   //information_refresh = YES; // send preset information
+; 		 	   
+; 			   communication_mode = PRESET_SCREEN;
+	sts _communication_mode,R24
+	.dbline 2720
+; 		 
+; 			   refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2721
+; 		 	   if ((input & 0x01) == 0){
+	lds R2,_input
+	sbrc R2,0
+	rjmp L707
+X458:
+	.dbline 2721
+	.dbline 2722
+; 			   	  input |=  0x01;	  	 // turn on preset A
+	mov R24,R2
+	ori R24,1
+	sts _input,R24
+	.dbline 2723
+; 			   	  input &= ~0xA8;    	 // turn off input B-D
+	andi R24,87
+	sts _input,R24
+	.dbline 2724
+; 			   	  preset = chA;
+	ldi R24,65
+	sts _preset,R24
+	.dbline 2725
+; 			   	  preset_tally = input & PRESET_MASK;
+	lds R24,_input
+	andi R24,169
+	sts _preset_tally,R24
+	.dbline 2726
+; 				  preset_selector = LEFT;
+	clr R2
+	sts _preset_selector,R2
+	.dbline 2727
+; 			   	  }
+L707:
+	.dbline 2728
+; 		    }
+L705:
+	.dbline 2730
+;  		 
+; 		 if ((data1 & 0x02) != 0){ 	// input 4
+	sbrs R10,1
+	rjmp L709
+X459:
+	.dbline 2730
+	.dbline 2731
+;  	   	 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2734
+; 		 	//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2735
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2736
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2737
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2739
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2741
+; 		    
+; 			if ((input & 0x40) == 0){
+	lds R2,_input
+	sbrc R2,6
+	rjmp L711
+X460:
+	.dbline 2741
+	.dbline 2742
+; 			   input |=  0x40;	 // turn on input 4
+	mov R24,R2
+	ori R24,64
+	sts _input,R24
+	.dbline 2743
+; 			   input &= ~0x16;   // turn off input 1-3
+	andi R24,233
+	sts _input,R24
+	.dbline 2744
+; 			   input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 2745
+; 			   }
+L711:
+	.dbline 2746
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2747
+; 		 }
+L709:
+	.dbline 2748
+; 		 if ((data1 & 0x08) != 0){ 	// input 3
+	sbrs R10,3
+	rjmp L713
+X461:
+	.dbline 2748
+	.dbline 2749
+;  	   	 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2751
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2755
+; 						
+; 			//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2756
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2757
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2758
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2759
+; 		 	if ((input & 0x10) == 0){
+	lds R2,_input
+	sbrc R2,4
+	rjmp L715
+X462:
+	.dbline 2759
+	.dbline 2760
+; 			   input |= 0x10;	 // turn on input 3
+	mov R24,R2
+	ori R24,16
+	sts _input,R24
+	.dbline 2761
+; 			   input &= ~0x46;	 // turn off input 1,2 and 4
+	andi R24,185
+	sts _input,R24
+	.dbline 2762
+; 			   input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	.dbline 2763
+; 			   }
+L715:
+	.dbline 2764
+; 		  PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2765
+; 		 }
+L713:
+	.dbline 2766
+;  		 if ((data1 & 0x20) != 0){ 	// input 2
+	sbrs R10,5
+	rjmp L717
+X463:
+	.dbline 2766
+	.dbline 2767
+; 		 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2769
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2773
+; 			
+; 			//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		 	//screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2774
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2775
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2776
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2777
+; 		 	if ((input & 0x04) == 0){
+	lds R2,_input
+	sbrc R2,2
+	rjmp L719
+X464:
+	.dbline 2777
+	.dbline 2778
+; 			   input |= 0x04;	 // turn on input 2
+	mov R24,R2
+	ori R24,4
+	sts _input,R24
+	.dbline 2779
+; 			   input &= ~0x52;	 // turn off input 1,3 and 4
+	andi R24,173
+	sts _input,R24
+	.dbline 2780
+; 			   input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	.dbline 2781
+; 			   }
+L719:
+	.dbline 2782
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2783
+; 		 }
+L717:
+	.dbline 2784
+;  		 if ((data1 & 0x40) != 0){ 	// input 1
+	sbrs R10,6
+	rjmp L721
+X465:
+	.dbline 2784
+	.dbline 2785
+; 		 	activity_counter = NO_ACTIVITY_THRESHOLD - 1;
+	ldi R24,9999
+	ldi R25,39
+	sts _activity_counter+1,R25
+	sts _activity_counter,R24
+	.dbline 2787
+; 		 	
+; 			communication_monitor_counter = CHANGE_COMMUNICATION_THRESHOLD - 1;
+	ldi R24,999
+	ldi R25,3
+	sts _communication_monitor_counter+1,R25
+	sts _communication_monitor_counter,R24
+	.dbline 2791
+; 			
+; 			//screen = SOURCE_SCREEN;	   //next time in go to source input screen
+; 		    //screen_display = SOURCE_SCREEN;	 // display the source screen
+; 		 	preset = 0;
+	clr R2
+	sts _preset,R2
+	.dbline 2792
+; 		 	input &= ~0xA9;
+	lds R24,_input
+	andi R24,86
+	sts _input,R24
+	.dbline 2793
+; 			preset_tally = 0;  				 // clear presets
+	sts _preset_tally,R2
+	.dbline 2794
+; 			refresh = YES;	   //you must update the screen to acknowledge the change
+	ldi R24,1
+	sts _refresh,R24
+	.dbline 2795
+; 		    if ((input & 0x02) == 0){
+	lds R2,_input
+	sbrc R2,1
+	rjmp L723
+X466:
+	.dbline 2795
+	.dbline 2796
+; 			   input |= 0x02;	 // turn on input 1
+	mov R24,R2
+	ori R24,2
+	sts _input,R24
+	.dbline 2797
+; 			   input &= ~ 0x54;	 // turn off input 2-4
+	andi R24,171
+	sts _input,R24
+	.dbline 2798
+; 			   input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	.dbline 2799
+; 			   }
+L723:
+	.dbline 2800
+; 		 PROCESS_PRESET_SOURCES();
+	xcall _PROCESS_PRESET_SOURCES
+	.dbline 2801
+; 		 }
+L721:
+	.dbline 2802
+; 	  SAVE_INPUT_SOURCE_INFORMATION();
+	xcall _SAVE_INPUT_SOURCE_INFORMATION
+	.dbline 2803
+; 	  PROCESS_AUDIO_SOURCE(source);
+	lds R16,_source
+	xcall _PROCESS_AUDIO_SOURCE
+	.dbline 2804
+; 	  }
+L578:
+	.dbline 2805
+;  	 SHIFT_OUT_LEDS();
+	xcall _SHIFT_OUT_LEDS
+	.dbline 2807
+; // 	 PORTA = OUTPUT_LEDS(input, 0xFF);
+; 	 input_refresh = NO;
+	clr R2
+	sts _input_refresh,R2
+	.dbline 2808
+;  	 }
+L575:
+	.dbline 2809
+;    }
+L573:
+	.dbline -2
+L281:
+	.dbline 0 ; func end
+	xjmp pop_xgset300C
+	.dbsym r data1 10 c
+	.dbend
+	.dbfunc e MODE5_PRESET_SOURCES _MODE5_PRESET_SOURCES fV
+	.even
+_MODE5_PRESET_SOURCES::
+	.dbline -1
+	.dbline 2813
+; }
+; /*************************************************************/
+; void MODE5_PRESET_SOURCES(void)
+; {
+	.dbline 2814
+;  	if (input_number == NO1){
+	lds R24,_input_number
+	cpi R24,49
+	brne L728
+X499:
+	.dbline 2814
+	.dbline 2815
+; 	   *(presets + Preset_Offset - 7) = chI;
+	ldi R24,73
+	sts _presets+7-7,R24
+	.dbline 2816
+; 	   *(presets + Preset_Offset - 6) = chn;
+	ldi R24,110
+	sts _presets+7-6,R24
+	.dbline 2817
+; 	   *(presets + Preset_Offset - 5) = NO1;
+	ldi R24,49
+	sts _presets+7-5,R24
+	.dbline 2818
+; 	   }
+	xjmp L729
+L728:
+	.dbline 2819
+;  	else if (input_number == NO2){
+	lds R24,_input_number
+	cpi R24,50
+	brne L736
+X500:
+	.dbline 2819
+	.dbline 2820
+; 	   *(presets + Preset_Offset - 7) = chI;
+	ldi R24,73
+	sts _presets+7-7,R24
+	.dbline 2821
+; 	   *(presets + Preset_Offset - 6) = chn;
+	ldi R24,110
+	sts _presets+7-6,R24
+	.dbline 2822
+; 	   *(presets + Preset_Offset - 5) = NO2;
+	ldi R24,50
+	sts _presets+7-5,R24
+	.dbline 2823
+; 	   }
+	xjmp L737
+L736:
+	.dbline 2824
+;     else if (input_number == NO3){
+	lds R24,_input_number
+	cpi R24,51
+	brne L744
+X501:
+	.dbline 2824
+	.dbline 2825
+; 	   *(presets + Preset_Offset - 7) = chI;
+	ldi R24,73
+	sts _presets+7-7,R24
+	.dbline 2826
+; 	   *(presets + Preset_Offset - 6) = chn;
+	ldi R24,110
+	sts _presets+7-6,R24
+	.dbline 2827
+; 	   *(presets + Preset_Offset - 5) = NO3;
+	ldi R24,51
+	sts _presets+7-5,R24
+	.dbline 2828
+; 	   }
+	xjmp L745
+L744:
+	.dbline 2829
+;     else if (input_number == NO4){
+	lds R24,_input_number
+	cpi R24,52
+	brne L752
+X502:
+	.dbline 2829
+	.dbline 2830
+; 	   *(presets + Preset_Offset - 7) = chI;
+	ldi R24,73
+	sts _presets+7-7,R24
+	.dbline 2831
+; 	   *(presets + Preset_Offset - 6) = chn;
+	ldi R24,110
+	sts _presets+7-6,R24
+	.dbline 2832
+; 	   *(presets + Preset_Offset - 5) = NO4;
+	ldi R24,52
+	sts _presets+7-5,R24
+	.dbline 2833
+; 	   }
+L752:
+L745:
+L737:
+L729:
+	.dbline 2835
+; 	   
+;     if ((input & PRESET_MASK) == 0){
+	lds R24,_input
+	andi R24,169
+	breq X576
+	xjmp L760
+X576:
+X503:
+	.dbline 2835
+	.dbline 2836
+;  	   *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 2837
+; 	   *(presets + Preset_Offset - 3) = chL;
+	ldi R24,76
+	sts _presets+7-3,R24
+	.dbline 2838
+; 	   *(presets + Preset_Offset - 2) = cho;
+	ldi R24,111
+	sts _presets+7-2,R24
+	.dbline 2839
+; 	   *(presets + Preset_Offset - 1) = chR;
+	ldi R24,82
+	sts _presets+7-1,R24
+	.dbline 2840
+; 	   *(presets + Preset_Offset - 0) = cho;
+	ldi R24,111
+	sts _presets+7,R24
+	.dbline 2843
+; 
+; 	   
+; 	   if ((source == SET1_AES75) || (source == SET2_AES75) || (source == SET3_AES75)){
+	lds R2,_source
+	mov R24,R2
+	cpi R24,11
+	breq L774
+X504:
+	cpi R24,16
+	breq L774
+X505:
+	cpi R24,21
+	brne L771
+X506:
+L774:
+	.dbline 2843
+	.dbline 2844
+;  	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 2845
+; 	   	  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 2846
+; 	   	  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 2847
+;  	   	  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L777
+X507:
+	.dbline 2848
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L777:
+	.dbline 2849
+; 	   	  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L780
+X508:
+	.dbline 2850
+; 	  	   	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L780:
+	.dbline 2851
+; 	   	  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L783
+X509:
+	.dbline 2852
+; 	   	   	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L783:
+	.dbline 2854
+; 	
+; 	   	  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 2855
+; 	   	  *(line2 + Audio_Offset + 5) = NO7;
+	ldi R24,55
+	sts _line2+5,R24
+	.dbline 2856
+; 	   	  *(line2 + Audio_Offset + 6) = NO5;
+	ldi R24,53
+	sts _line2+6,R24
+	.dbline 2857
+;  	   	  *(line2 + Audio_Offset + 7) = OMEGA;
+	ldi R24,18
+	sts _line2+7,R24
+	.dbline 2858
+; 	   	  }
+	xjmp L761
+L771:
+	.dbline 2860
+; 	   
+; 	   else if ((source == SET2_SDI12) || (source == SET3_SDI12)){
+	lds R2,_source
+	mov R24,R2
+	cpi R24,18
+	breq L792
+X510:
+	cpi R24,23
+	brne L790
+X511:
+L792:
+	.dbline 2860
+	.dbline 2861
+; 	   	  if (HD_SD == SD)
+	lds R24,_HD_SD
+	cpi R24,1
+	brne L793
+X512:
+	.dbline 2862
+; 		  	 *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	xjmp L794
+L793:
+	.dbline 2863
+; 		  else if (HD_SD == HD)
+	lds R2,_HD_SD
+	tst R2
+	brne L795
+X513:
+	.dbline 2864
+; 		     *(line2 + Audio_Offset + 0) = chH;
+	ldi R24,72
+	sts _line2,R24
+L795:
+L794:
+	.dbline 2865
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	ldi R24,49
+	sts _line2+1,R24
+	.dbline 2866
+; 		  *(line2 + Audio_Offset + 2) = NO2;
+	ldi R24,50
+	sts _line2+2,R24
+	.dbline 2867
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 2869
+; 
+; 		  *(line2 + Audio_Offset + 4) = SPACE;
+	sts _line2+4,R24
+	.dbline 2870
+; 	   	  *(line2 + Audio_Offset + 5) = NO1;
+	ldi R24,49
+	sts _line2+5,R24
+	.dbline 2871
+; 	   	  *(line2 + Audio_Offset + 6) = DASH;
+	ldi R24,45
+	sts _line2+6,R24
+	.dbline 2872
+; 	   	  *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 2873
+; 	      }
+	xjmp L761
+L790:
+	.dbline 2874
+; 	   else if ((source == SET2_SDI34) || (source == SET3_SDI34)){
+	lds R16,_source
+	cpi R16,19
+	breq L806
+X514:
+	cpi R16,24
+	brne L804
+X515:
+L806:
+	.dbline 2874
+	.dbline 2875
+; 	   	  if (HD_SD == SD)
+	lds R24,_HD_SD
+	cpi R24,1
+	brne L807
+X516:
+	.dbline 2876
+; 		  	 *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	xjmp L808
+L807:
+	.dbline 2877
+; 		  else if (HD_SD == HD)
+	lds R2,_HD_SD
+	tst R2
+	brne L809
+X517:
+	.dbline 2878
+; 		     *(line2 + Audio_Offset + 0) = chH;
+	ldi R24,72
+	sts _line2,R24
+L809:
+L808:
+	.dbline 2879
+; 		  *(line2 + Audio_Offset + 1) = NO3;
+	ldi R24,51
+	sts _line2+1,R24
+	.dbline 2880
+; 		  *(line2 + Audio_Offset + 2) = NO4;
+	ldi R24,52
+	sts _line2+2,R24
+	.dbline 2881
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 2883
+; 
+; 		  *(line2 + Audio_Offset + 4) = SPACE;
+	sts _line2+4,R24
+	.dbline 2884
+; 	   	  *(line2 + Audio_Offset + 5) = NO5;
+	ldi R24,53
+	sts _line2+5,R24
+	.dbline 2885
+; 	   	  *(line2 + Audio_Offset + 6) = DASH;
+	ldi R24,45
+	sts _line2+6,R24
+	.dbline 2886
+; 	   	  *(line2 + Audio_Offset + 7) = NO8;
+	ldi R24,56
+	sts _line2+7,R24
+	.dbline 2887
+; 	   	  }
+	xjmp L761
+L804:
+	.dbline 2889
+; 
+; 	   else if ((source == SET1_AES110) || (source == SET2_AES110) || (source == SET3_AES110)){
+	lds R16,_source
+	cpi R16,12
+	breq L821
+X518:
+	cpi R16,17
+	breq L821
+X519:
+	cpi R16,22
+	breq X577
+	xjmp L761
+X577:
+X520:
+L821:
+	.dbline 2889
+	.dbline 2890
+;  	   		*(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 2891
+; 	   		*(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 2892
+; 	   		*(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 2893
+; 	   		if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L824
+X521:
+	.dbline 2894
+; 	   		   *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L824:
+	.dbline 2895
+; 	   		if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L827
+X522:
+	.dbline 2896
+; 	   		   *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L827:
+	.dbline 2897
+; 	   		if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L830
+X523:
+	.dbline 2898
+; 	   		   *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L830:
+	.dbline 2900
+; 	
+; 	   		*(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 2901
+; 	   		*(line2 + Audio_Offset + 5) = NO1;
+	ldi R24,49
+	sts _line2+5,R24
+	.dbline 2902
+; 	   		*(line2 + Audio_Offset + 6) = NO1;
+	sts _line2+6,R24
+	.dbline 2903
+; 	   		*(line2 + Audio_Offset + 7) = NO0;
+	ldi R24,48
+	sts _line2+7,R24
+	.dbline 2904
+; 	   		}
+	.dbline 2914
+; 	   
+; 	  
+; //	   else{
+; //	   	  *(line2 + Audio_Offset + 4) = SPACE;
+; //	   	  *(line2 + Audio_Offset + 5) = NO1;
+; //	   	  *(line2 + Audio_Offset + 6) = DASH;
+; //   	  *(line2 + Audio_Offset + 7) = NO4;
+; //	      }
+; 		  
+; 	   }
+	xjmp L761
+L760:
+	.dbline 2915
+;     else if (preset == chA){
+	lds R24,_preset
+	cpi R24,65
+	breq X578
+	xjmp L837
+X578:
+X524:
+	.dbline 2915
+	.dbline 2917
+;  	   
+; 	   if ((source == SET2_AES75) || (source == SET3_AES75)){
+	lds R16,_source
+	cpi R16,16
+	breq L841
+X525:
+	cpi R16,21
+	brne L839
+X526:
+L841:
+	.dbline 2917
+	.dbline 2918
+; 	   	  *(line2 + Audio_Offset + 0) = NO7;
+	ldi R24,55
+	sts _line2,R24
+	.dbline 2919
+; 		  *(line2 + Audio_Offset + 1) = NO5;
+	ldi R24,53
+	sts _line2+1,R24
+	.dbline 2920
+; 		  *(line2 + Audio_Offset + 2) = OMEGA;
+	ldi R24,18
+	sts _line2+2,R24
+	.dbline 2921
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 2922
+; 		  }
+	xjmp L840
+L839:
+	.dbline 2923
+; 	   else if ((source == SET2_AES110) || (source == SET3_AES110)){
+	lds R16,_source
+	cpi R16,17
+	breq L847
+X527:
+	cpi R16,22
+	brne L845
+X528:
+L847:
+	.dbline 2923
+	.dbline 2924
+; 	   	  *(line2 + Audio_Offset + 0) = NO1;
+	ldi R24,49
+	sts _line2,R24
+	.dbline 2925
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	sts _line2+1,R24
+	.dbline 2926
+; 		  *(line2 + Audio_Offset + 2) = NO0;
+	ldi R24,48
+	sts _line2+2,R24
+	.dbline 2927
+; 		  *(line2 + Audio_Offset + 3) = OMEGA;
+	ldi R24,18
+	sts _line2+3,R24
+	.dbline 2928
+; 		  }
+	xjmp L846
+L845:
+	.dbline 2929
+; 	   else if ((source == SET2_SDI12) || (source == SET3_SDI12)){
+	lds R16,_source
+	cpi R16,18
+	breq L853
+X529:
+	cpi R16,23
+	brne L851
+X530:
+L853:
+	.dbline 2929
+	.dbline 2930
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 2931
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	ldi R24,49
+	sts _line2+1,R24
+	.dbline 2932
+; 		  *(line2 + Audio_Offset + 2) = NO2;
+	ldi R24,50
+	sts _line2+2,R24
+	.dbline 2933
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 2934
+; 	      }
+	xjmp L852
+L851:
+	.dbline 2936
+; 	   
+; 	   else if ((source == SET2_SDI34) || (source == SET3_SDI34)){
+	lds R16,_source
+	cpi R16,19
+	breq L859
+X531:
+	cpi R16,24
+	brne L857
+X532:
+L859:
+	.dbline 2936
+	.dbline 2937
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 2938
+; 		  *(line2 + Audio_Offset + 1) = NO3;
+	ldi R24,51
+	sts _line2+1,R24
+	.dbline 2939
+; 		  *(line2 + Audio_Offset + 2) = NO4;
+	ldi R24,52
+	sts _line2+2,R24
+	.dbline 2940
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 2941
+; 	   	  }
+L857:
+L852:
+L846:
+L840:
+	.dbline 2943
+; 	   
+; 	   if (preset_selector == LEFT){
+	lds R2,_preset_selector
+	tst R2
+	brne L863
+X533:
+	.dbline 2943
+	.dbline 2944
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 2945
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 2946
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 2947
+; 	   	  *(presets + Preset_Offset - 1) = NO1;
+	ldi R24,49
+	sts _presets+7-1,R24
+	.dbline 2948
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 2950
+; 	   
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 2951
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 2952
+; 	   	  *(line2 + Audio_Offset + 7) = NO1;
+	ldi R24,49
+	sts _line2+7,R24
+	.dbline 2953
+; 	   	  }
+	xjmp L838
+L863:
+	.dbline 2955
+; 	   
+; 	   else if (preset_selector == RIGHT){
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L877
+X534:
+	.dbline 2955
+	.dbline 2956
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 2957
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 2958
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 2959
+; 	   	  *(presets + Preset_Offset - 1) = NO2;
+	ldi R24,50
+	sts _presets+7-1,R24
+	.dbline 2960
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 2962
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 2963
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 2964
+; 	   	  *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 2965
+; 	   	  }
+	xjmp L838
+L877:
+	.dbline 2966
+; 	   else if (preset_selector == LEFT_AND_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L891
+X535:
+	.dbline 2966
+	.dbline 2967
+; 	      *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 2968
+; 	   	  *(presets + Preset_Offset - 3) = NO1;
+	ldi R24,49
+	sts _presets+7-3,R24
+	.dbline 2969
+; 	   	  *(presets + Preset_Offset - 2) = F_SLASH;
+	ldi R24,47
+	sts _presets+7-2,R24
+	.dbline 2970
+; 	   	  *(presets + Preset_Offset - 1) = NO2;
+	ldi R24,50
+	sts _presets+7-1,R24
+	.dbline 2971
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 2973
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = NO1;
+	ldi R24,49
+	sts _line2+5,R24
+	.dbline 2974
+; 	   	  *(line2 + Audio_Offset + 6) = F_SLASH;
+	ldi R24,47
+	sts _line2+6,R24
+	.dbline 2975
+; 	   	  *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 2976
+; 	   	  }
+	xjmp L838
+L891:
+	.dbline 2977
+; 	   else if (preset_selector == LEFT_PLUS_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,3
+	breq X579
+	xjmp L838
+X579:
+X536:
+	.dbline 2977
+	.dbline 2978
+; 	      *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 2979
+; 	   	  *(presets + Preset_Offset - 3) = NO1;
+	ldi R24,49
+	sts _presets+7-3,R24
+	.dbline 2980
+; 	   	  *(presets + Preset_Offset - 2) = PLUS;
+	ldi R24,43
+	sts _presets+7-2,R24
+	.dbline 2981
+; 	   	  *(presets + Preset_Offset - 1) = NO2;
+	ldi R24,50
+	sts _presets+7-1,R24
+	.dbline 2982
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 2984
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = NO1;
+	ldi R24,49
+	sts _line2+5,R24
+	.dbline 2985
+; 	   	  *(line2 + Audio_Offset + 6) = PLUS;
+	ldi R24,43
+	sts _line2+6,R24
+	.dbline 2986
+; 	   	  *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 2987
+; 	   	  }
+	.dbline 2988
+; 	   }
+	xjmp L838
+L837:
+	.dbline 2989
+;     else if (preset == chB){
+	lds R24,_preset
+	cpi R24,66
+	breq X580
+	xjmp L919
+X580:
+X537:
+	.dbline 2989
+	.dbline 2990
+;  	   if ((source == SET2_AES75) || (source == SET3_AES75)){
+	lds R16,_source
+	cpi R16,16
+	breq L923
+X538:
+	cpi R16,21
+	brne L921
+X539:
+L923:
+	.dbline 2990
+	.dbline 2991
+; 	   	  *(line2 + Audio_Offset + 0) = NO7;
+	ldi R24,55
+	sts _line2,R24
+	.dbline 2992
+; 		  *(line2 + Audio_Offset + 1) = NO5;
+	ldi R24,53
+	sts _line2+1,R24
+	.dbline 2993
+; 		  *(line2 + Audio_Offset + 2) = OMEGA;
+	ldi R24,18
+	sts _line2+2,R24
+	.dbline 2994
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 2995
+; 		  }
+	xjmp L922
+L921:
+	.dbline 2996
+; 	   else if ((source == SET2_AES110) || (source == SET3_AES110)){
+	lds R16,_source
+	cpi R16,17
+	breq L929
+X540:
+	cpi R16,22
+	brne L927
+X541:
+L929:
+	.dbline 2996
+	.dbline 2997
+; 	   	  *(line2 + Audio_Offset + 0) = NO1;
+	ldi R24,49
+	sts _line2,R24
+	.dbline 2998
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	sts _line2+1,R24
+	.dbline 2999
+; 		  *(line2 + Audio_Offset + 2) = NO0;
+	ldi R24,48
+	sts _line2+2,R24
+	.dbline 3000
+; 		  *(line2 + Audio_Offset + 3) = OMEGA;
+	ldi R24,18
+	sts _line2+3,R24
+	.dbline 3001
+; 		  }
+	xjmp L928
+L927:
+	.dbline 3002
+; 	   else if ((source == SET2_SDI12) || (source == SET3_SDI12)){
+	lds R16,_source
+	cpi R16,18
+	breq L935
+X542:
+	cpi R16,23
+	brne L933
+X543:
+L935:
+	.dbline 3002
+	.dbline 3003
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3004
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	ldi R24,49
+	sts _line2+1,R24
+	.dbline 3005
+; 		  *(line2 + Audio_Offset + 2) = NO2;
+	ldi R24,50
+	sts _line2+2,R24
+	.dbline 3006
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3007
+; 	      }
+	xjmp L934
+L933:
+	.dbline 3008
+; 	   else if ((source == SET2_SDI34) || (source == SET3_SDI34)){
+	lds R16,_source
+	cpi R16,19
+	breq L941
+X544:
+	cpi R16,24
+	brne L939
+X545:
+L941:
+	.dbline 3008
+	.dbline 3009
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3010
+; 		  *(line2 + Audio_Offset + 1) = NO3;
+	ldi R24,51
+	sts _line2+1,R24
+	.dbline 3011
+; 		  *(line2 + Audio_Offset + 2) = NO4;
+	ldi R24,52
+	sts _line2+2,R24
+	.dbline 3012
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3013
+; 	   	  }
+L939:
+L934:
+L928:
+L922:
+	.dbline 3015
+; 	   
+; 	   if (preset_selector == LEFT){
+	lds R2,_preset_selector
+	tst R2
+	brne L945
+X546:
+	.dbline 3015
+	.dbline 3016
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3017
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 3018
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 3019
+; 	   	  *(presets + Preset_Offset - 1) = NO3;
+	ldi R24,51
+	sts _presets+7-1,R24
+	.dbline 3020
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3022
+; 		  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 3023
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 3024
+; 	   	  *(line2 + Audio_Offset + 7) = NO3;
+	ldi R24,51
+	sts _line2+7,R24
+	.dbline 3025
+; 	   	  }
+	xjmp L920
+L945:
+	.dbline 3026
+; 	   else if (preset_selector == RIGHT){
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L959
+X547:
+	.dbline 3026
+	.dbline 3027
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3028
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 3029
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 3030
+; 	   	  *(presets + Preset_Offset - 1) = NO4;
+	ldi R24,52
+	sts _presets+7-1,R24
+	.dbline 3031
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3033
+; 		  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 3034
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 3035
+; 	   	  *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3036
+; 	   	  }
+	xjmp L920
+L959:
+	.dbline 3037
+; 	   else if (preset_selector == LEFT_AND_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L973
+X548:
+	.dbline 3037
+	.dbline 3038
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3039
+; 	   	  *(presets + Preset_Offset - 3) = NO3;
+	ldi R24,51
+	sts _presets+7-3,R24
+	.dbline 3040
+; 	   	  *(presets + Preset_Offset - 2) = F_SLASH;
+	ldi R24,47
+	sts _presets+7-2,R24
+	.dbline 3041
+; 	   	  *(presets + Preset_Offset - 1) = NO4;
+	ldi R24,52
+	sts _presets+7-1,R24
+	.dbline 3042
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3044
+; 		  
+; 		  *(line2 + Audio_Offset + 5) = NO3;
+	ldi R24,51
+	sts _line2+5,R24
+	.dbline 3045
+; 	   	  *(line2 + Audio_Offset + 6) = F_SLASH;
+	ldi R24,47
+	sts _line2+6,R24
+	.dbline 3046
+; 	   	  *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3047
+; 	   	  }
+	xjmp L920
+L973:
+	.dbline 3048
+; 	   else if (preset_selector == LEFT_PLUS_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,3
+	breq X581
+	xjmp L920
+X581:
+X549:
+	.dbline 3048
+	.dbline 3049
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3050
+; 	   	  *(presets + Preset_Offset - 3) = NO3;
+	ldi R24,51
+	sts _presets+7-3,R24
+	.dbline 3051
+; 	   	  *(presets + Preset_Offset - 2) = PLUS;
+	ldi R24,43
+	sts _presets+7-2,R24
+	.dbline 3052
+; 	   	  *(presets + Preset_Offset - 1) = NO4;
+	ldi R24,52
+	sts _presets+7-1,R24
+	.dbline 3053
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3055
+; 		  
+; 		  *(line2 + Audio_Offset + 5) = NO3;
+	ldi R24,51
+	sts _line2+5,R24
+	.dbline 3056
+; 	   	  *(line2 + Audio_Offset + 6) = PLUS;
+	ldi R24,43
+	sts _line2+6,R24
+	.dbline 3057
+; 	   	  *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3058
+; 	   	  }  
+	.dbline 3059
+; 	   }
+	xjmp L920
+L919:
+	.dbline 3060
+;     else if (preset == chC){
+	lds R24,_preset
+	cpi R24,67
+	breq X582
+	xjmp L1001
+X582:
+X550:
+	.dbline 3060
+	.dbline 3061
+;  	   if ((source == SET2_AES75) || (source == SET3_AES75)){
+	lds R16,_source
+	cpi R16,16
+	breq L1005
+X551:
+	cpi R16,21
+	brne L1003
+X552:
+L1005:
+	.dbline 3061
+	.dbline 3062
+; 	   	  *(line2 + Audio_Offset + 0) = NO7;
+	ldi R24,55
+	sts _line2,R24
+	.dbline 3063
+; 		  *(line2 + Audio_Offset + 1) = NO5;
+	ldi R24,53
+	sts _line2+1,R24
+	.dbline 3064
+; 		  *(line2 + Audio_Offset + 2) = OMEGA;
+	ldi R24,18
+	sts _line2+2,R24
+	.dbline 3065
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3066
+; 		  }
+	xjmp L1004
+L1003:
+	.dbline 3067
+; 	   else if ((source == SET2_AES110) || (source == SET3_AES110)){
+	lds R16,_source
+	cpi R16,17
+	breq L1011
+X553:
+	cpi R16,22
+	brne L1009
+X554:
+L1011:
+	.dbline 3067
+	.dbline 3068
+; 	   	  *(line2 + Audio_Offset + 0) = NO1;
+	ldi R24,49
+	sts _line2,R24
+	.dbline 3069
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	sts _line2+1,R24
+	.dbline 3070
+; 		  *(line2 + Audio_Offset + 2) = NO0;
+	ldi R24,48
+	sts _line2+2,R24
+	.dbline 3071
+; 		  *(line2 + Audio_Offset + 3) = OMEGA;
+	ldi R24,18
+	sts _line2+3,R24
+	.dbline 3072
+; 		  }
+	xjmp L1010
+L1009:
+	.dbline 3073
+; 	   else if ((source == SET2_SDI12) || (source == SET3_SDI12)){
+	lds R16,_source
+	cpi R16,18
+	breq L1017
+X555:
+	cpi R16,23
+	brne L1015
+X556:
+L1017:
+	.dbline 3073
+	.dbline 3074
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3075
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	ldi R24,49
+	sts _line2+1,R24
+	.dbline 3076
+; 		  *(line2 + Audio_Offset + 2) = NO2;
+	ldi R24,50
+	sts _line2+2,R24
+	.dbline 3077
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3078
+; 	      }
+	xjmp L1016
+L1015:
+	.dbline 3079
+; 	   else if ((source == SET2_SDI34) || (source == SET3_SDI34)){
+	lds R16,_source
+	cpi R16,19
+	breq L1023
+X557:
+	cpi R16,24
+	brne L1021
+X558:
+L1023:
+	.dbline 3079
+	.dbline 3080
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3081
+; 		  *(line2 + Audio_Offset + 1) = NO3;
+	ldi R24,51
+	sts _line2+1,R24
+	.dbline 3082
+; 		  *(line2 + Audio_Offset + 2) = NO4;
+	ldi R24,52
+	sts _line2+2,R24
+	.dbline 3083
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3084
+; 	   	  }
+L1021:
+L1016:
+L1010:
+L1004:
+	.dbline 3086
+; 		  
+; 	   if (preset_selector == LEFT){
+	lds R2,_preset_selector
+	tst R2
+	brne L1027
+X559:
+	.dbline 3086
+	.dbline 3087
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3088
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 3089
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 3090
+; 	   	  *(presets + Preset_Offset - 1) = NO5;
+	ldi R24,53
+	sts _presets+7-1,R24
+	.dbline 3091
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3093
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 3094
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 3095
+; 	   	  *(line2 + Audio_Offset + 7) = NO5;
+	ldi R24,53
+	sts _line2+7,R24
+	.dbline 3096
+; 	   	  }
+	xjmp L1002
+L1027:
+	.dbline 3097
+; 	   else if (preset_selector == RIGHT){
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L1041
+X560:
+	.dbline 3097
+	.dbline 3098
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3099
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 3100
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 3101
+; 	   	  *(presets + Preset_Offset - 1) = NO6;
+	ldi R24,54
+	sts _presets+7-1,R24
+	.dbline 3102
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3104
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 3105
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 3106
+; 	   	  *(line2 + Audio_Offset + 7) = NO6;
+	ldi R24,54
+	sts _line2+7,R24
+	.dbline 3107
+; 	   	  }
+	xjmp L1002
+L1041:
+	.dbline 3108
+; 	   else if (preset_selector == LEFT_AND_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L1055
+X561:
+	.dbline 3108
+	.dbline 3109
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3110
+; 	   	  *(presets + Preset_Offset - 3) = NO5;
+	ldi R24,53
+	sts _presets+7-3,R24
+	.dbline 3111
+; 	   	  *(presets + Preset_Offset - 2) = F_SLASH;
+	ldi R24,47
+	sts _presets+7-2,R24
+	.dbline 3112
+; 	   	  *(presets + Preset_Offset - 1) = NO6;
+	ldi R24,54
+	sts _presets+7-1,R24
+	.dbline 3113
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3115
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = NO5;
+	ldi R24,53
+	sts _line2+5,R24
+	.dbline 3116
+; 	   	  *(line2 + Audio_Offset + 6) = F_SLASH;
+	ldi R24,47
+	sts _line2+6,R24
+	.dbline 3117
+; 	   	  *(line2 + Audio_Offset + 7) = NO6;
+	ldi R24,54
+	sts _line2+7,R24
+	.dbline 3118
+; 	   	  }
+	xjmp L1002
+L1055:
+	.dbline 3119
+; 		else if (preset_selector == LEFT_PLUS_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,3
+	breq X583
+	xjmp L1002
+X583:
+X562:
+	.dbline 3119
+	.dbline 3120
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3121
+; 	   	  *(presets + Preset_Offset - 3) = NO5;
+	ldi R24,53
+	sts _presets+7-3,R24
+	.dbline 3122
+; 	   	  *(presets + Preset_Offset - 2) = PLUS;
+	ldi R24,43
+	sts _presets+7-2,R24
+	.dbline 3123
+; 	   	  *(presets + Preset_Offset - 1) = NO6;
+	ldi R24,54
+	sts _presets+7-1,R24
+	.dbline 3124
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3126
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = NO5;
+	ldi R24,53
+	sts _line2+5,R24
+	.dbline 3127
+; 	   	  *(line2 + Audio_Offset + 6) = PLUS;
+	ldi R24,43
+	sts _line2+6,R24
+	.dbline 3128
+; 	   	  *(line2 + Audio_Offset + 7) = NO6;
+	ldi R24,54
+	sts _line2+7,R24
+	.dbline 3129
+; 	   	  }
+	.dbline 3130
+; 		}
+	xjmp L1002
+L1001:
+	.dbline 3131
+;     else if (preset == chD){
+	lds R24,_preset
+	cpi R24,68
+	breq X584
+	xjmp L1083
+X584:
+X563:
+	.dbline 3131
+	.dbline 3132
+;  	   if ((source == SET2_AES75) || (source == SET3_AES75)){
+	lds R16,_source
+	cpi R16,16
+	breq L1087
+X564:
+	cpi R16,21
+	brne L1085
+X565:
+L1087:
+	.dbline 3132
+	.dbline 3133
+; 	   	  *(line2 + Audio_Offset + 0) = NO7;
+	ldi R24,55
+	sts _line2,R24
+	.dbline 3134
+; 		  *(line2 + Audio_Offset + 1) = NO5;
+	ldi R24,53
+	sts _line2+1,R24
+	.dbline 3135
+; 		  *(line2 + Audio_Offset + 2) = OMEGA;
+	ldi R24,18
+	sts _line2+2,R24
+	.dbline 3136
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3137
+; 		  }
+	xjmp L1086
+L1085:
+	.dbline 3138
+; 	   else if ((source == SET2_AES110) || (source == SET3_AES110)){
+	lds R16,_source
+	cpi R16,17
+	breq L1093
+X566:
+	cpi R16,22
+	brne L1091
+X567:
+L1093:
+	.dbline 3138
+	.dbline 3139
+; 	   	  *(line2 + Audio_Offset + 0) = NO1;
+	ldi R24,49
+	sts _line2,R24
+	.dbline 3140
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	sts _line2+1,R24
+	.dbline 3141
+; 		  *(line2 + Audio_Offset + 2) = NO0;
+	ldi R24,48
+	sts _line2+2,R24
+	.dbline 3142
+; 		  *(line2 + Audio_Offset + 3) = OMEGA;
+	ldi R24,18
+	sts _line2+3,R24
+	.dbline 3143
+; 		  }
+	xjmp L1092
+L1091:
+	.dbline 3144
+; 	   else if ((source == SET2_SDI12) || (source == SET3_SDI12)){
+	lds R16,_source
+	cpi R16,18
+	breq L1099
+X568:
+	cpi R16,23
+	brne L1097
+X569:
+L1099:
+	.dbline 3144
+	.dbline 3145
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3146
+; 		  *(line2 + Audio_Offset + 1) = NO1;
+	ldi R24,49
+	sts _line2+1,R24
+	.dbline 3147
+; 		  *(line2 + Audio_Offset + 2) = NO2;
+	ldi R24,50
+	sts _line2+2,R24
+	.dbline 3148
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3149
+; 	      }
+	xjmp L1098
+L1097:
+	.dbline 3150
+; 	   else if ((source == SET2_SDI34) || (source == SET3_SDI34)){
+	lds R16,_source
+	cpi R16,19
+	breq L1105
+X570:
+	cpi R16,24
+	brne L1103
+X571:
+L1105:
+	.dbline 3150
+	.dbline 3151
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3152
+; 		  *(line2 + Audio_Offset + 1) = NO3;
+	ldi R24,51
+	sts _line2+1,R24
+	.dbline 3153
+; 		  *(line2 + Audio_Offset + 2) = NO4;
+	ldi R24,52
+	sts _line2+2,R24
+	.dbline 3154
+; 		  *(line2 + Audio_Offset + 3) = SPACE;
+	ldi R24,32
+	sts _line2+3,R24
+	.dbline 3155
+; 	   	  }
+L1103:
+L1098:
+L1092:
+L1086:
+	.dbline 3157
+; 		  
+; 	   if (preset_selector == LEFT){
+	lds R2,_preset_selector
+	tst R2
+	brne L1109
+X572:
+	.dbline 3157
+	.dbline 3158
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3159
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 3160
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 3161
+; 	   	  *(presets + Preset_Offset - 1) = NO7;
+	ldi R24,55
+	sts _presets+7-1,R24
+	.dbline 3162
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3164
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 3165
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 3166
+; 	   	  *(line2 + Audio_Offset + 7) = NO7;
+	ldi R24,55
+	sts _line2+7,R24
+	.dbline 3167
+; 	   	  }
+L1109:
+	.dbline 3168
+; 	   if (preset_selector == RIGHT){
+	lds R24,_preset_selector
+	cpi R24,1
+	brne L1123
+X573:
+	.dbline 3168
+	.dbline 3169
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3170
+; 	   	  *(presets + Preset_Offset - 3) = chC;
+	ldi R24,67
+	sts _presets+7-3,R24
+	.dbline 3171
+; 	   	  *(presets + Preset_Offset - 2) = chh;
+	ldi R24,104
+	sts _presets+7-2,R24
+	.dbline 3172
+; 	   	  *(presets + Preset_Offset - 1) = NO8;
+	ldi R24,56
+	sts _presets+7-1,R24
+	.dbline 3173
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3175
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = chC;
+	ldi R24,67
+	sts _line2+5,R24
+	.dbline 3176
+; 	   	  *(line2 + Audio_Offset + 6) = chh;
+	ldi R24,104
+	sts _line2+6,R24
+	.dbline 3177
+; 	   	  *(line2 + Audio_Offset + 7) = NO8;
+	ldi R24,56
+	sts _line2+7,R24
+	.dbline 3178
+; 	   	  }
+L1123:
+	.dbline 3179
+; 	   if (preset_selector == LEFT_AND_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,2
+	brne L1137
+X574:
+	.dbline 3179
+	.dbline 3180
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3181
+; 	   	  *(presets + Preset_Offset - 3) = NO7;
+	ldi R24,55
+	sts _presets+7-3,R24
+	.dbline 3182
+; 	   	  *(presets + Preset_Offset - 2) = F_SLASH;
+	ldi R24,47
+	sts _presets+7-2,R24
+	.dbline 3183
+; 	   	  *(presets + Preset_Offset - 1) = NO8;
+	ldi R24,56
+	sts _presets+7-1,R24
+	.dbline 3184
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3186
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = NO7;
+	ldi R24,55
+	sts _line2+5,R24
+	.dbline 3187
+; 	   	  *(line2 + Audio_Offset + 6) = F_SLASH;
+	ldi R24,47
+	sts _line2+6,R24
+	.dbline 3188
+; 	   	  *(line2 + Audio_Offset + 7) = NO8;
+	ldi R24,56
+	sts _line2+7,R24
+	.dbline 3189
+; 	   	  }
+L1137:
+	.dbline 3190
+; 		if (preset_selector == LEFT_PLUS_RIGHT){
+	lds R24,_preset_selector
+	cpi R24,3
+	brne L1151
+X575:
+	.dbline 3190
+	.dbline 3191
+; 	   	  *(presets + Preset_Offset - 4) = SPACE;
+	ldi R24,32
+	sts _presets+7-4,R24
+	.dbline 3192
+; 	   	  *(presets + Preset_Offset - 3) = NO7;
+	ldi R24,55
+	sts _presets+7-3,R24
+	.dbline 3193
+; 	   	  *(presets + Preset_Offset - 2) = PLUS;
+	ldi R24,43
+	sts _presets+7-2,R24
+	.dbline 3194
+; 	   	  *(presets + Preset_Offset - 1) = NO8;
+	ldi R24,56
+	sts _presets+7-1,R24
+	.dbline 3195
+; 	   	  *(presets + Preset_Offset - 0) = SPACE;
+	ldi R24,32
+	sts _presets+7,R24
+	.dbline 3197
+; 	   	  
+; 		  *(line2 + Audio_Offset + 5) = NO7;
+	ldi R24,55
+	sts _line2+5,R24
+	.dbline 3198
+; 	   	  *(line2 + Audio_Offset + 6) = PLUS;
+	ldi R24,43
+	sts _line2+6,R24
+	.dbline 3199
+; 	   	  *(line2 + Audio_Offset + 7) = NO8;
+	ldi R24,56
+	sts _line2+7,R24
+	.dbline 3200
+; 	   	  }
+L1151:
+	.dbline 3201
+; 	}
+L1083:
+L1002:
+L920:
+L838:
+L761:
+	.dbline -2
+L727:
+	.dbline 0 ; func end
+	ret
+	.dbend
+	.dbfunc e MODE5_INPUT_SOURCES _MODE5_INPUT_SOURCES fV
+	.even
+_MODE5_INPUT_SOURCES::
+	.dbline -1
+	.dbline 3206
+; }
+; 
+; /************************************************************/
+; void MODE5_INPUT_SOURCES(void)
+; {
+	.dbline 3208
+; // if (source == SET1_AES75){
+;   if ((source == SET1_AES75) || (source == SET2_AES75) || (source == SET3_AES75)){
+	lds R2,_source
+	mov R24,R2
+	cpi R24,11
+	breq L1169
+X585:
+	cpi R24,16
+	breq L1169
+X586:
+	cpi R24,21
+	brne L1166
+X587:
+L1169:
+	.dbline 3208
+	.dbline 3209
+;  	*(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3210
+; 	*(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3211
+; 	*(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3212
+;  	if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1172
+X588:
+	.dbline 3213
+; 	   *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1172:
+	.dbline 3214
+; 	if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1175
+X589:
+	.dbline 3215
+; 	   *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1175:
+	.dbline 3216
+; 	if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1178
+X590:
+	.dbline 3217
+; 	   *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1178:
+	.dbline 3219
+; 	
+; 	*(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3220
+; 	*(line2 + Audio_Offset + 5) = NO7;
+	ldi R24,55
+	sts _line2+5,R24
+	.dbline 3221
+; 	*(line2 + Audio_Offset + 6) = NO5;
+	ldi R24,53
+	sts _line2+6,R24
+	.dbline 3222
+;  	*(line2 + Audio_Offset + 7) = OMEGA;
+	ldi R24,18
+	sts _line2+7,R24
+	.dbline 3223
+; 	}
+	xjmp L1167
+L1166:
+	.dbline 3237
+;  
+; // else if ((source == SET2_AES75) || (source == SET3_AES75)){
+; //    if (mode5_setup == SET2)
+; //		*(line2 + Audio_Offset + 0) = NO2;
+; //	else if (mode5_setup == SET3)
+; //		*(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //	*(line2 + Audio_Offset + 1) = NO7;
+; //	*(line2 + Audio_Offset + 2) = NO5;
+; // 	*(line2 + Audio_Offset + 3) = OMEGA;
+; //	}
+;  
+; // else if (source == SET1_AES110){
+;   else if ((source == SET1_AES110) || (source == SET2_AES110) || (source == SET3_AES110)){
+	lds R2,_source
+	mov R24,R2
+	cpi R24,12
+	breq L1188
+X591:
+	cpi R24,17
+	breq L1188
+X592:
+	cpi R24,22
+	brne L1185
+X593:
+L1188:
+	.dbline 3237
+	.dbline 3238
+;  	*(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3239
+; 	*(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3240
+; 	*(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3241
+; 	if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1191
+X594:
+	.dbline 3242
+; 	   *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1191:
+	.dbline 3243
+; 	if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1194
+X595:
+	.dbline 3244
+; 	   *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1194:
+	.dbline 3245
+; 	if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1197
+X596:
+	.dbline 3246
+; 	   *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1197:
+	.dbline 3248
+; 	
+; 	*(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3249
+; 	*(line2 + Audio_Offset + 5) = NO1;
+	ldi R24,49
+	sts _line2+5,R24
+	.dbline 3250
+; 	*(line2 + Audio_Offset + 6) = NO1;
+	sts _line2+6,R24
+	.dbline 3251
+; 	*(line2 + Audio_Offset + 7) = NO0;
+	ldi R24,48
+	sts _line2+7,R24
+	.dbline 3252
+; 	}
+	xjmp L1186
+L1185:
+	.dbline 3267
+;  
+; // else if ((source == SET2_AES110) || (source == SET3_AES110)){
+; // 	if (mode5_setup == SET2)
+; //		*(line2 + Audio_Offset + 0) = NO2;
+; //	else if (mode5_setup == SET3)
+; //		*(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //	*(line2 + Audio_Offset + 1) = NO1;
+; //	*(line2 + Audio_Offset + 2) = NO1;
+; //	*(line2 + Audio_Offset + 3) = NO0;
+; //  //*(line2 + Audio_Offset + 3) = OMEGA;
+; //	}
+;  
+;  //else if (source == SET1_ANALOG){
+;  else if ((source == SET1_ANALOG) || (source == SET2_ANALOG) || (source == SET3_ANALOG)){
+	lds R16,_source
+	cpi R16,10
+	breq L1207
+X597:
+	cpi R16,15
+	breq L1207
+X598:
+	cpi R16,20
+	brne L1204
+X599:
+L1207:
+	.dbline 3267
+	.dbline 3268
+;  	*(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3269
+; 	*(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3270
+; 	*(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3271
+;  	if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1210
+X600:
+	.dbline 3272
+; 	   *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1210:
+	.dbline 3273
+; 	if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1213
+X601:
+	.dbline 3274
+; 	   *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1213:
+	.dbline 3275
+; 	if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1216
+X602:
+	.dbline 3276
+; 	   *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1216:
+	.dbline 3278
+; 	
+; 	*(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3279
+; 	*(line2 + Audio_Offset + 5) = chA;
+	ldi R24,65
+	sts _line2+5,R24
+	.dbline 3280
+; 	*(line2 + Audio_Offset + 6) = chL;
+	ldi R24,76
+	sts _line2+6,R24
+	.dbline 3281
+;  	*(line2 + Audio_Offset + 7) = chG;
+	ldi R24,71
+	sts _line2+7,R24
+	.dbline 3282
+; 	}
+	xjmp L1205
+L1204:
+	.dbline 3297
+; 	
+; // else if ((source == SET2_ANALOG) || (source == SET3_ANALOG)){
+; // 	if (mode5_setup == SET2)
+; //		*(line2 + Audio_Offset + 0) = NO2;
+; //	else if (mode5_setup == SET3)
+; //		*(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //	//*(line2 + Audio_Offset + 0) = chA;
+; //	*(line2 + Audio_Offset + 1) = chA;
+; //	*(line2 + Audio_Offset + 2) = chL;
+; // 	*(line2 + Audio_Offset + 3) = chG;
+; //	}
+;  
+;  //else if (source == SET1_SDI12){
+;  else if ((source == SET1_SDI12) || (source == SET2_SDI12) || (source == SET3_SDI12)){
+	lds R16,_source
+	cpi R16,13
+	breq L1226
+X603:
+	cpi R16,18
+	breq L1226
+X604:
+	cpi R16,23
+	breq X625
+	xjmp L1223
+X625:
+X605:
+L1226:
+	.dbline 3297
+	.dbline 3298
+;  	if (HD_SD == SD){
+	lds R24,_HD_SD
+	cpi R24,1
+	brne L1227
+X606:
+	.dbline 3298
+	.dbline 3299
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3300
+; 		  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3301
+; 	   	  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3302
+;  	   	  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1231
+X607:
+	.dbline 3303
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1231:
+	.dbline 3304
+; 		  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1234
+X608:
+	.dbline 3305
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1234:
+	.dbline 3306
+; 		  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1237
+X609:
+	.dbline 3307
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1237:
+	.dbline 3309
+; 		  
+; 		  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3310
+; 		  *(line2 + Audio_Offset + 5) = chS;
+	ldi R24,83
+	sts _line2+5,R24
+	.dbline 3311
+; 	   	  *(line2 + Audio_Offset + 6) = NO1;
+	ldi R24,49
+	sts _line2+6,R24
+	.dbline 3312
+;  	   	  *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 3313
+; 	   	  }
+	xjmp L1224
+L1227:
+	.dbline 3314
+; 	else if (HD_SD == HD){
+	lds R2,_HD_SD
+	tst R2
+	breq X626
+	xjmp L1224
+X626:
+X610:
+	.dbline 3314
+	.dbline 3315
+; 	      *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3316
+; 		  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3317
+; 	   	  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3318
+;  	   	  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1248
+X611:
+	.dbline 3319
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1248:
+	.dbline 3320
+; 		  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1251
+X612:
+	.dbline 3321
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1251:
+	.dbline 3322
+; 		  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1254
+X613:
+	.dbline 3323
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1254:
+	.dbline 3325
+; 	   	  
+; 		  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3326
+; 		  *(line2 + Audio_Offset + 5) = chH;
+	ldi R24,72
+	sts _line2+5,R24
+	.dbline 3327
+; 	   	  *(line2 + Audio_Offset + 6) = NO1;
+	ldi R24,49
+	sts _line2+6,R24
+	.dbline 3328
+;  	   	  *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 3329
+; 	   	  }
+	.dbline 3330
+; 	}
+	xjmp L1224
+L1223:
+	.dbline 3373
+;  
+; // else if ((source == SET2_SDI12) || (source == SET3_SDI12)){
+; // 	if ((input & PRESET_MASK) == 0){
+; //	   if (HD_SD == SD){
+; //	   	  if (mode5_setup == SET2)
+; //		  	   *(line2 + Audio_Offset + 0) = NO2;
+; //		  else if (mode5_setup == SET3)
+; //		  	   *(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //		  *(line2 + Audio_Offset + 1) = chS;
+; //	   	  *(line2 + Audio_Offset + 2) = chD;
+; //	   	  *(line2 + Audio_Offset + 3) = SPACE;
+; //	   	  }
+; //	   else if (HD_SD == HD){
+; //	      if (mode5_setup == SET2)
+; //		  	   *(line2 + Audio_Offset + 0) = NO2;
+; //		  else if (mode5_setup == SET3)
+; //		  	   *(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //		  //*(line2 + Audio_Offset + 0) = SPACE;
+; //	   	  *(line2 + Audio_Offset + 1) = chH;
+; //	   	  *(line2 + Audio_Offset + 2) = chD;
+; //	   	  *(line2 + Audio_Offset + 3) = SPACE;
+; //	   	  }
+; //	}
+; //	else{
+; //	   if (HD_SD == SD){
+; //		  *(line2 + Audio_Offset + 0) = chS;
+; //	   	  *(line2 + Audio_Offset + 1) = NO1;
+; //	   	  *(line2 + Audio_Offset + 2) = DASH;
+; // 	   	  *(line2 + Audio_Offset + 3) = NO4;
+; //	   	  }
+; //	   else if (HD_SD == HD){
+; //	      *(line2 + Audio_Offset + 0) = chH;
+; //	   	  *(line2 + Audio_Offset + 1) = NO1;
+; //	   	  *(line2 + Audio_Offset + 2) = DASH;
+; // 	   	  *(line2 + Audio_Offset + 3) = NO4;
+; //	   	  }
+; //	   }
+; //	}
+;  
+;  //else if (source == SET1_SDI34){
+;  else if ((source == SET1_SDI34) || (source == SET2_SDI34) || (source == SET3_SDI34)){
+	lds R16,_source
+	cpi R16,14
+	breq L1264
+X614:
+	cpi R16,19
+	breq L1264
+X615:
+	cpi R16,24
+	breq X627
+	xjmp L1261
+X627:
+X616:
+L1264:
+	.dbline 3373
+	.dbline 3374
+;  	if (HD_SD == SD){
+	lds R24,_HD_SD
+	cpi R24,1
+	brne L1265
+X617:
+	.dbline 3374
+	.dbline 3375
+; 	   	  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3376
+; 		  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3377
+; 	   	  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3378
+;  	   	  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1269
+X618:
+	.dbline 3379
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1269:
+	.dbline 3380
+; 		  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1272
+X619:
+	.dbline 3381
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1272:
+	.dbline 3382
+; 		  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1275
+X620:
+	.dbline 3383
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1275:
+	.dbline 3385
+; 		  
+; 		  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3386
+; 		  *(line2 + Audio_Offset + 5) = chS;
+	ldi R24,83
+	sts _line2+5,R24
+	.dbline 3387
+; 	   	  *(line2 + Audio_Offset + 6) = NO3;
+	ldi R24,51
+	sts _line2+6,R24
+	.dbline 3388
+;  	   	  *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3389
+; 	   	  }
+	xjmp L1266
+L1265:
+	.dbline 3390
+; 	else if (HD_SD == HD){
+	lds R2,_HD_SD
+	tst R2
+	brne L1282
+X621:
+	.dbline 3390
+	.dbline 3391
+; 	      *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3392
+; 		  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3393
+; 	   	  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3394
+;  	   	  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1286
+X622:
+	.dbline 3395
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1286:
+	.dbline 3396
+; 		  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1289
+X623:
+	.dbline 3397
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1289:
+	.dbline 3398
+; 		  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1292
+X624:
+	.dbline 3399
+; 	   	  	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1292:
+	.dbline 3401
+; 		  
+; 		  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3402
+; 		  *(line2 + Audio_Offset + 5) = chH;
+	ldi R24,72
+	sts _line2+5,R24
+	.dbline 3403
+; 	   	  *(line2 + Audio_Offset + 6) = NO3;
+	ldi R24,51
+	sts _line2+6,R24
+	.dbline 3404
+;  	   	  *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3405
+; 	   	  }
+L1282:
+L1266:
+	.dbline 3406
+; 	}
+L1261:
+L1224:
+L1205:
+L1186:
+L1167:
+	.dbline -2
+L1165:
+	.dbline 0 ; func end
+	ret
+	.dbend
+	.dbfunc e MODE5_AUDIO_SOURCE _MODE5_AUDIO_SOURCE fV
+;           temp -> R20
+;  audio_source2 -> R22
+	.even
+_MODE5_AUDIO_SOURCE::
+	st -y,R20
+	st -y,R22
+	mov R22,R16
+	.dbline -1
+	.dbline 3451
+;  
+; // else if ((source == SET2_SDI34) || (source == SET3_SDI34)){
+; // 	if ((input & PRESET_MASK) == 0){
+; //	   if (HD_SD == SD){
+; //	   	  if (mode5_setup == SET2)
+; //		  	   *(line2 + Audio_Offset + 0) = NO2;
+; //		  else if (mode5_setup == SET3)
+; //		  	   *(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //		  //*(line2 + Audio_Offset + 0) = SPACE;
+; //	   	  *(line2 + Audio_Offset + 1) = chS;
+; //	   	  *(line2 + Audio_Offset + 2) = chD;
+; // 	   	  *(line2 + Audio_Offset + 3) = SPACE;
+; //	   	  }
+; //	   else if (HD_SD == HD){
+; //	      if (mode5_setup == SET2)
+; //		  	   *(line2 + Audio_Offset + 0) = NO2;
+; //		  else if (mode5_setup == SET3)
+; //		  	   *(line2 + Audio_Offset + 0) = NO3;
+; 	
+; //		  //*(line2 + Audio_Offset + 0) = SPACE;
+; //	   	  *(line2 + Audio_Offset + 1) = chH;
+; //	   	  *(line2 + Audio_Offset + 2) = chD;
+; //	   	  *(line2 + Audio_Offset + 3) = SPACE;
+; //	   	  }
+; //	   }
+; //	else{
+; //	   if (HD_SD == SD){
+; //	   	  *(line2 + Audio_Offset + 0) = chS;
+; //	   	  *(line2 + Audio_Offset + 1) = NO5;
+; //	   	  *(line2 + Audio_Offset + 2) = DASH;
+; //	   	  *(line2 + Audio_Offset + 3) = NO8;
+; //	   	  }
+; //	   else if (HD_SD == HD){
+; //	   	  *(line2 + Audio_Offset + 0) = chH;
+; //	   	  *(line2 + Audio_Offset + 1) = NO5;
+; //	   	  *(line2 + Audio_Offset + 2) = DASH;
+; //	   	  *(line2 + Audio_Offset + 3) = NO8;
+; //	   	  }
+; //	   }
+; //	}
+; }
+; /*************************************************************/
+; void MODE5_AUDIO_SOURCE(unsigned char audio_source2)
+; {
+	.dbline 3475
+;  unsigned char temp;
+;  
+;  //switch(audio_source2){
+; /*	   	case ASSIGNS:
+; 		 	  *(line2 + Audio_Offset) = chA;
+; 			  *(line2 + Audio_Offset + 2) = SPACE;
+; 			  input = preset_tally | SOURCE_CHANGE(assigns_input_source); // the input source has changed use analog information
+; 			  
+; 			  temp = input;
+; 			  temp &= ~0xA9;
+; 			  
+; 			  if (temp == 0x02)
+; 			  	 input_number = NO1;
+; 			  else if (temp == 0x04)
+; 			  	 input_number = NO2;
+; 			  else if (temp == 0x10)
+; 			  	 input_number = NO3;
+; 			  else if (temp == 0x40)
+; 			  	 input_number = NO4;
+; 			  
+; 			  PROCESS_ASSIGNS_OUTPUT();
+; 			  break;*/
+; 		
+; 		input = preset_tally | MODE5_SOURCE_CHANGE(mode5_input_source); // the input source has changed use analog information
+	lds R16,_mode5_input_source
+	xcall _MODE5_SOURCE_CHANGE
+	lds R2,_preset_tally
+	or R2,R16
+	sts _input,R2
+	.dbline 3480
+; 		//input = MODE5_SOURCE_CHANGE(mode5_input_source); // the input source has changed use analog information
+; 			  
+; 		
+; 		//case ANALOG:
+; 		if ((audio_source2 == SET1_ANALOG) || (audio_source2 == SET2_ANALOG) || (audio_source2 == SET3_ANALOG)){
+	cpi R22,10
+	breq L1303
+X628:
+	cpi R22,15
+	breq L1303
+X629:
+	cpi R22,20
+	breq X688
+	xjmp L1300
+X688:
+X630:
+L1303:
+	.dbline 3480
+	.dbline 3497
+; 		  	 //if (mode5_setup == SET1)
+; 			 //	 	*(line2 + Audio_Offset + 0) = NO1;
+; 			 //else if (mode5_setup == SET2)
+; 			 //	 	*(line2 + Audio_Offset + 0) = NO2;
+; 			 //else if (mode5_setup == SET3)
+; 			 //	 	*(line2 + Audio_Offset + 0) = NO3;
+; 			 
+; 			 //*(line2 + Audio_Offset + 1) = SPACE;
+; 			 //*(line2 + Audio_Offset + 2) = chA;
+; 		  	 //*(line2 + Audio_Offset + 3) = chn;
+; 		  	 //*(line2 + Audio_Offset + 4) = cha;
+; 		  	 //*(line2 + Audio_Offset + 5) = chl;
+; 		  	 //*(line2 + Audio_Offset + 6) = cho;
+; 		  	 //*(line2 + Audio_Offset + 7) = chg;
+; 		  	 //*(line2 + Audio_Offset + 7) = SPACE;
+; 			 
+; 			 *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3498
+; 			 *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3499
+; 			 *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3500
+;  			 if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1306
+X631:
+	.dbline 3501
+; 	   		 	*(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1306:
+	.dbline 3502
+; 			 if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1309
+X632:
+	.dbline 3503
+; 	   		 	*(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1309:
+	.dbline 3504
+; 			 if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1312
+X633:
+	.dbline 3505
+; 	   		 	*(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1312:
+	.dbline 3507
+; 	
+; 			 *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3508
+; 			 *(line2 + Audio_Offset + 5) = chA;
+	ldi R24,65
+	sts _line2+5,R24
+	.dbline 3509
+; 			 *(line2 + Audio_Offset + 6) = chN;
+	ldi R24,78
+	sts _line2+6,R24
+	.dbline 3510
+;  			 *(line2 + Audio_Offset + 7) = chL;
+	ldi R24,76
+	sts _line2+7,R24
+	.dbline 3516
+; 	
+; 			 		  	  
+; //			  if ((mode != MODE3) && (mode != MODE4))
+; //			  	 input = preset_tally | SOURCE_CHANGE(analog_input_source); // the input source has changed use aes75 information
+; 			  
+; 			  temp = input;
+	lds R20,_input
+	.dbline 3517
+; 			  temp &= ~0xA9;
+	andi R20,86
+	.dbline 3519
+; 			  
+; 			  if (temp == 0x02)
+	cpi R20,2
+	brne L1319
+X634:
+	.dbline 3520
+; 			  	input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	xjmp L1301
+L1319:
+	.dbline 3521
+; 			  else if (temp == 0x04)
+	cpi R20,4
+	brne L1321
+X635:
+	.dbline 3522
+; 			   	input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	xjmp L1301
+L1321:
+	.dbline 3523
+; 			  else if (temp == 0x10)
+	cpi R20,16
+	brne L1323
+X636:
+	.dbline 3524
+; 			   	input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	xjmp L1301
+L1323:
+	.dbline 3525
+; 			  else if (temp == 0x40)
+	cpi R20,64
+	breq X689
+	xjmp L1301
+X689:
+X637:
+	.dbline 3526
+; 			   	input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 3527
+; 			  }
+	xjmp L1301
+L1300:
+	.dbline 3531
+; 			  //break;
+; 					  
+; 		//case AES75:
+; 		else if ((audio_source2 == SET1_AES75) || (audio_source2 == SET2_AES75) || (audio_source2 == SET3_AES75)){
+	cpi R22,11
+	breq L1330
+X638:
+	cpi R22,16
+	breq L1330
+X639:
+	cpi R22,21
+	breq X690
+	xjmp L1327
+X690:
+X640:
+L1330:
+	.dbline 3531
+	.dbline 3544
+; 			  //if (mode5_setup == SET1)
+; 			  //	 	*(line2 + Audio_Offset + 0) = NO1;
+; 			  //else if (mode5_setup == SET2)
+; 			  //	 	*(line2 + Audio_Offset + 0) = NO2;
+; 			  //else if (mode5_setup == SET3)
+; 			  //	 	*(line2 + Audio_Offset + 0) = NO3;
+; 			  	 
+; 			  //*(line2 + Audio_Offset + 1) = NO7;
+; 			  //*(line2 + Audio_Offset + 2) = NO5;
+; 			  //*(line2 + Audio_Offset + 3) = OMEGA;
+; 			  //*(line2 + Audio_Offset + 3) = SPACE;
+; 			  
+; 			  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3545
+; 			  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3546
+; 			  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3547
+;  			  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1333
+X641:
+	.dbline 3548
+; 	   		  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1333:
+	.dbline 3549
+; 			  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1336
+X642:
+	.dbline 3550
+; 	   		  	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1336:
+	.dbline 3551
+; 			  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1339
+X643:
+	.dbline 3552
+; 	   		  	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1339:
+	.dbline 3554
+; 	
+; 			  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3555
+; 			  *(line2 + Audio_Offset + 5) = NO7;
+	ldi R24,55
+	sts _line2+5,R24
+	.dbline 3556
+; 			  *(line2 + Audio_Offset + 6) = NO5;
+	ldi R24,53
+	sts _line2+6,R24
+	.dbline 3557
+;  			  *(line2 + Audio_Offset + 7) = OMEGA;
+	ldi R24,18
+	sts _line2+7,R24
+	.dbline 3582
+; 	
+; 			  
+; 			  //if (mode5_setup == SET1){
+; 			  //	 *(line2 + Audio_Offset + 0) = NO7;
+; 			  //	 *(line2 + Audio_Offset + 1) = NO5;
+; 			  //	 *(line2 + Audio_Offset + 2) = OMEGA;
+; 			  //	 *(line2 + Audio_Offset + 3) = SPACE;
+; 			  //	 *(line2 + Audio_Offset + 4) = chL;
+; 			  //	 *(line2 + Audio_Offset + 5) = F_SLASH;
+; 			  //	 *(line2 + Audio_Offset + 6) = chR;
+; 			  //	 *(line2 + Audio_Offset + 7) = SPACE;
+; 			  //	 }
+; 			  
+; 			   
+; 			  //else{
+; 			  //	 *(line2 + Audio_Offset + 4) = chL;
+; 			  //	 *(line2 + Audio_Offset + 5) = cho;
+; 			  //	 *(line2 + Audio_Offset + 6) = chR;
+; 			  //	 *(line2 + Audio_Offset + 7) = cho;
+; 			//	 }
+; 			  
+; //			  if ((mode != MODE3) && (mode != MODE4))
+; //			  	 input = preset_tally | SOURCE_CHANGE(aes75_input_source); // the input source has changed use aes75 information
+; 			  
+; 			  temp = input;
+	lds R20,_input
+	.dbline 3583
+; 			  temp &= ~0xA9;
+	andi R20,86
+	.dbline 3585
+; 			  
+; 			  if (temp == 0x02)
+	cpi R20,2
+	brne L1346
+X644:
+	.dbline 3586
+; 			  	 input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	xjmp L1328
+L1346:
+	.dbline 3587
+; 			  else if (temp == 0x04)
+	cpi R20,4
+	brne L1348
+X645:
+	.dbline 3588
+; 			  	 input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	xjmp L1328
+L1348:
+	.dbline 3589
+; 			  else if (temp == 0x10)
+	cpi R20,16
+	brne L1350
+X646:
+	.dbline 3590
+; 			  	 input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	xjmp L1328
+L1350:
+	.dbline 3591
+; 			  else if (temp == 0x40)
+	cpi R20,64
+	breq X691
+	xjmp L1328
+X691:
+X647:
+	.dbline 3592
+; 			  	 input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 3595
+; 			  
+; 			  //break;
+; 			  }
+	xjmp L1328
+L1327:
+	.dbline 3598
+; 			  
+; 		//case AES110:
+; 		else if ((audio_source2 == SET1_AES110) || (audio_source2 == SET2_AES110) || (audio_source2 == SET3_AES110)){
+	cpi R22,12
+	breq L1357
+X648:
+	cpi R22,17
+	breq L1357
+X649:
+	cpi R22,22
+	breq X692
+	xjmp L1354
+X692:
+X650:
+L1357:
+	.dbline 3598
+	.dbline 3611
+; 		 	  //if (mode5_setup == SET1)
+; 			//	 	*(line2 + Audio_Offset + 0) = NO1;
+; 			 // 	 else if (mode5_setup == SET2)
+; 			//	 	*(line2 + Audio_Offset + 0) = NO2;
+; 			 // 	 else if (mode5_setup == SET3)
+; 			//	 	*(line2 + Audio_Offset + 0) = NO3;
+; 			  
+; 			  //*(line2 + Audio_Offset + 1) = NO1;
+; 			  //*(line2 + Audio_Offset + 2) = NO1;
+; 			  //*(line2 + Audio_Offset + 3) = NO0;
+; 			  //*(line2 + Audio_Offset + 3) = OMEGA;
+; 			  
+; 			  *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3612
+; 			  *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3613
+; 			  *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3614
+;  			  if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1360
+X651:
+	.dbline 3615
+; 	   		  	 *(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+L1360:
+	.dbline 3616
+; 			  if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1363
+X652:
+	.dbline 3617
+; 	   		  	 *(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+L1363:
+	.dbline 3618
+; 			  if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1366
+X653:
+	.dbline 3619
+; 	   		  	 *(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1366:
+	.dbline 3621
+; 	
+; 			  *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3622
+; 			  *(line2 + Audio_Offset + 5) = NO1;
+	ldi R24,49
+	sts _line2+5,R24
+	.dbline 3623
+; 			  *(line2 + Audio_Offset + 6) = NO1;
+	sts _line2+6,R24
+	.dbline 3624
+;  			  *(line2 + Audio_Offset + 7) = NO0;
+	ldi R24,48
+	sts _line2+7,R24
+	.dbline 3642
+; 	
+; 			  
+; 			  //if (mode5_setup == SET1){
+; 			  //	 *(line2 + Audio_Offset + 4) = SPACE;
+; 			  //	 *(line2 + Audio_Offset + 5) = chL;
+; 			  //	 *(line2 + Audio_Offset + 6) = F_SLASH;
+; 			  //	 *(line2 + Audio_Offset + 7) = chR;
+; 			  //	 }
+; 			  			   
+; 			  //else{
+; 			  //	 *(line2 + Audio_Offset + 4) = chL;
+; 			  //	 *(line2 + Audio_Offset + 5) = cho;
+; 			  //	 *(line2 + Audio_Offset + 6) = chR;
+; 			  //	 *(line2 + Audio_Offset + 7) = cho;
+; 			//	 }
+; 			  
+; 			  
+; 			  temp = input;
+	lds R20,_input
+	.dbline 3643
+; 			  temp &= ~0xA9;
+	andi R20,86
+	.dbline 3645
+; 			  
+; 			  if (temp == 0x02)
+	cpi R20,2
+	brne L1373
+X654:
+	.dbline 3646
+; 			  	 input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	xjmp L1355
+L1373:
+	.dbline 3647
+; 			  else if (temp == 0x04)
+	cpi R20,4
+	brne L1375
+X655:
+	.dbline 3648
+; 			  	 input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	xjmp L1355
+L1375:
+	.dbline 3649
+; 			  else if (temp == 0x10)
+	cpi R20,16
+	brne L1377
+X656:
+	.dbline 3650
+; 			  	 input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	xjmp L1355
+L1377:
+	.dbline 3651
+; 			  else if (temp == 0x40)
+	cpi R20,64
+	breq X693
+	xjmp L1355
+X693:
+X657:
+	.dbline 3652
+; 			  	 input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 3655
+; 			  
+; 			  //break;
+; 			  }
+	xjmp L1355
+L1354:
+	.dbline 3658
+; 		
+; 		//case SDI12:
+; 		else if ((audio_source2 == SET1_SDI12) || (audio_source2 == SET2_SDI12) || (audio_source2 == SET3_SDI12)){
+	cpi R22,13
+	breq L1384
+X658:
+	cpi R22,18
+	breq L1384
+X659:
+	cpi R22,23
+	breq X694
+	xjmp L1381
+X694:
+X660:
+L1384:
+	.dbline 3658
+	.dbline 3659
+; 			  if (HD_SD == SD){
+	lds R24,_HD_SD
+	cpi R24,1
+	brne L1385
+X661:
+	.dbline 3659
+	.dbline 3660
+; 			  	 *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3661
+; 			  	 *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3662
+; 			  	 *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3663
+; 			  	 if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1389
+X662:
+	.dbline 3664
+; 				 	*(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+	xjmp L1390
+L1389:
+	.dbline 3665
+; 			  	 else if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1392
+X663:
+	.dbline 3666
+; 				 	*(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+	xjmp L1393
+L1392:
+	.dbline 3667
+; 			  	 else if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1395
+X664:
+	.dbline 3668
+; 				 	*(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1395:
+L1393:
+L1390:
+	.dbline 3669
+; 				 *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3670
+; 			  	 *(line2 + Audio_Offset + 5) = chS;
+	ldi R24,83
+	sts _line2+5,R24
+	.dbline 3671
+; 			  	 *(line2 + Audio_Offset + 6) = NO1;
+	ldi R24,49
+	sts _line2+6,R24
+	.dbline 3672
+; 			  	 *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 3673
+; 			  	 }
+	xjmp L1386
+L1385:
+	.dbline 3674
+; 			  else if (HD_SD == HD){
+	lds R2,_HD_SD
+	tst R2
+	brne L1402
+X665:
+	.dbline 3674
+	.dbline 3675
+; 			     *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3676
+; 			  	 *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3677
+; 			  	 *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3678
+; 			  	 if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1406
+X666:
+	.dbline 3679
+; 				 	*(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+	xjmp L1407
+L1406:
+	.dbline 3680
+; 			  	 else if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1409
+X667:
+	.dbline 3681
+; 				 	*(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+	xjmp L1410
+L1409:
+	.dbline 3682
+; 			  	 else if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1412
+X668:
+	.dbline 3683
+; 				 	*(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1412:
+L1410:
+L1407:
+	.dbline 3685
+; 			  	 
+; 				 *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3686
+; 			  	 *(line2 + Audio_Offset + 5) = chH;
+	ldi R24,72
+	sts _line2+5,R24
+	.dbline 3687
+; 			  	 *(line2 + Audio_Offset + 6) = NO1;
+	ldi R24,49
+	sts _line2+6,R24
+	.dbline 3688
+; 			  	 *(line2 + Audio_Offset + 7) = NO2;
+	ldi R24,50
+	sts _line2+7,R24
+	.dbline 3689
+; 				 }
+L1402:
+L1386:
+	.dbline 3697
+; 			  
+; //			  if ((mode != MODE3) && (mode != MODE4)){
+; //			  	 input = preset_tally | SOURCE_CHANGE(sdi12_input_source); // the input source has changed use sdi12 information
+; //				 }
+; 			  
+; 			  //if (mode == MODE2){
+; 			  //if (mode5_setup == SET1){
+; 			  	 s_input_number = input_number;
+	lds R2,_input_number
+	sts _s_input_number,R2
+	.dbline 3704
+; 				 //if (input_number == NO3)
+; 				 //	s_input_number = NO1;
+; 				 //if (input_number == NO4)
+; 				 //	s_input_number = NO2;
+; 				//}
+; 				
+; 			  temp = input;
+	lds R20,_input
+	.dbline 3705
+; 			  temp &= ~0xA9;
+	andi R20,86
+	.dbline 3707
+; 			  
+; 			  if (temp == 0x02)
+	cpi R20,2
+	brne L1419
+X669:
+	.dbline 3708
+; 			   	input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	xjmp L1382
+L1419:
+	.dbline 3709
+; 			  else if (temp == 0x04)
+	cpi R20,4
+	brne L1421
+X670:
+	.dbline 3710
+; 			   	input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	xjmp L1382
+L1421:
+	.dbline 3711
+; 			  else if (temp == 0x10)
+	cpi R20,16
+	brne L1423
+X671:
+	.dbline 3712
+; 			    input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	xjmp L1382
+L1423:
+	.dbline 3713
+; 			  else if (temp == 0x40)
+	cpi R20,64
+	breq X695
+	xjmp L1382
+X695:
+X672:
+	.dbline 3714
+; 			    input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+	.dbline 3717
+; 			      
+; 			  //break;
+; 			  }
+	xjmp L1382
+L1381:
+	.dbline 3720
+; 			  
+; 		//default:	//SDI34
+; 		else if ((audio_source2 == SET1_SDI34) || (audio_source2 == SET2_SDI34) || (audio_source2 == SET3_SDI34)){
+	cpi R22,14
+	breq L1430
+X673:
+	cpi R22,19
+	breq L1430
+X674:
+	cpi R22,24
+	breq X696
+	xjmp L1427
+X696:
+X675:
+L1430:
+	.dbline 3720
+	.dbline 3721
+; 			  if (HD_SD == SD){
+	lds R24,_HD_SD
+	cpi R24,1
+	brne L1431
+X676:
+	.dbline 3721
+	.dbline 3722
+; 			  	 *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3723
+; 			  	 *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3724
+; 			  	 *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3725
+; 			  	 if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1435
+X677:
+	.dbline 3726
+; 				 	*(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+	xjmp L1436
+L1435:
+	.dbline 3727
+; 			  	 else if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1438
+X678:
+	.dbline 3728
+; 				 	*(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+	xjmp L1439
+L1438:
+	.dbline 3729
+; 			  	 else if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1441
+X679:
+	.dbline 3730
+; 				 	*(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1441:
+L1439:
+L1436:
+	.dbline 3732
+; 			  	 
+; 			  	 *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3733
+; 				 *(line2 + Audio_Offset + 5) = chS;
+	ldi R24,83
+	sts _line2+5,R24
+	.dbline 3734
+; 			  	 *(line2 + Audio_Offset + 6) = NO3;
+	ldi R24,51
+	sts _line2+6,R24
+	.dbline 3735
+; 			  	 *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3736
+; 				 }
+	xjmp L1432
+L1431:
+	.dbline 3737
+; 			  else if (HD_SD == HD){
+	lds R2,_HD_SD
+	tst R2
+	brne L1448
+X680:
+	.dbline 3737
+	.dbline 3738
+; 			  	 *(line2 + Audio_Offset + 0) = chS;
+	ldi R24,83
+	sts _line2,R24
+	.dbline 3739
+; 			  	 *(line2 + Audio_Offset + 1) = chE;
+	ldi R24,69
+	sts _line2+1,R24
+	.dbline 3740
+; 			  	 *(line2 + Audio_Offset + 2) = chT;
+	ldi R24,84
+	sts _line2+2,R24
+	.dbline 3741
+; 			  	 if (mode5_setup == SET1)
+	lds R24,_mode5_setup
+	cpi R24,1
+	brne L1452
+X681:
+	.dbline 3742
+; 				 	*(line2 + Audio_Offset + 3) = NO1;
+	ldi R24,49
+	sts _line2+3,R24
+	xjmp L1453
+L1452:
+	.dbline 3743
+; 			  	 else if (mode5_setup == SET2)
+	lds R24,_mode5_setup
+	cpi R24,2
+	brne L1455
+X682:
+	.dbline 3744
+; 				 	*(line2 + Audio_Offset + 3) = NO2;
+	ldi R24,50
+	sts _line2+3,R24
+	xjmp L1456
+L1455:
+	.dbline 3745
+; 			  	 else if (mode5_setup == SET3)
+	lds R24,_mode5_setup
+	cpi R24,3
+	brne L1458
+X683:
+	.dbline 3746
+; 				 	*(line2 + Audio_Offset + 3) = NO3;
+	ldi R24,51
+	sts _line2+3,R24
+L1458:
+L1456:
+L1453:
+	.dbline 3748
+; 			  	 
+; 			  	 *(line2 + Audio_Offset + 4) = SPACE;
+	ldi R24,32
+	sts _line2+4,R24
+	.dbline 3749
+; 				 *(line2 + Audio_Offset + 5) = chH;
+	ldi R24,72
+	sts _line2+5,R24
+	.dbline 3750
+; 			  	 *(line2 + Audio_Offset + 6) = NO3;
+	ldi R24,51
+	sts _line2+6,R24
+	.dbline 3751
+; 			  	 *(line2 + Audio_Offset + 7) = NO4;
+	ldi R24,52
+	sts _line2+7,R24
+	.dbline 3752
+; 				 }
+L1448:
+L1432:
+	.dbline 3760
+; 			  
+; //			  if ((mode != MODE3) && (mode != MODE4)){
+; //			  	 input = preset_tally | SOURCE_CHANGE(sdi34_input_source); // the input source has changed use sdi34 information
+; //				 }
+;  			  
+; 			  //if (mode == MODE2){
+; 			  //if (mode5_setup == SET1){
+; 			  	 s_input_number = input_number;
+	lds R2,_input_number
+	sts _s_input_number,R2
+	.dbline 3767
+; 			//	 if (input_number == NO3)
+; 			//	 	s_input_number = NO1;
+; 			//	 if (input_number == NO4)
+; 			//	 	s_input_number = NO2;
+; 			//	}
+; 				
+; 			  temp = input;
+	lds R20,_input
+	.dbline 3768
+; 			  temp &= ~0xA9;
+	andi R20,86
+	.dbline 3770
+; 			  
+; 			  if (temp == 0x02)
+	cpi R20,2
+	brne L1465
+X684:
+	.dbline 3771
+; 			  	input_number = NO1;
+	ldi R24,49
+	sts _input_number,R24
+	xjmp L1466
+L1465:
+	.dbline 3772
+; 			  else if (temp == 0x04)
+	cpi R20,4
+	brne L1467
+X685:
+	.dbline 3773
+; 			   	input_number = NO2;
+	ldi R24,50
+	sts _input_number,R24
+	xjmp L1468
+L1467:
+	.dbline 3774
+; 			  else if (temp == 0x10)
+	cpi R20,16
+	brne L1469
+X686:
+	.dbline 3775
+; 			   	input_number = NO3;
+	ldi R24,51
+	sts _input_number,R24
+	xjmp L1470
+L1469:
+	.dbline 3776
+; 			  else if (temp == 0x40)
+	cpi R20,64
+	brne L1471
+X687:
+	.dbline 3777
+; 			   	input_number = NO4;
+	ldi R24,52
+	sts _input_number,R24
+L1471:
+L1470:
+L1468:
+L1466:
+	.dbline 3779
+; 			     
+; 			  }
+L1427:
+L1382:
+L1355:
+L1328:
+L1301:
+	.dbline -2
+L1299:
+	.dbline 0 ; func end
+	ld R22,y+
+	ld R20,y+
+	ret
+	.dbsym r temp 20 c
+	.dbsym r audio_source2 22 c
+	.dbend
+	.dbfunc e SAVE_MODE5_SOURCE _SAVE_MODE5_SOURCE fc
+;   input_source -> R20
+;           data -> R16
+	.even
+_SAVE_MODE5_SOURCE::
+	st -y,R20
+	.dbline -1
+	.dbline 3784
+; 		//}
+; }
+; /**************************************************************/
+; unsigned char SAVE_MODE5_SOURCE(unsigned char data)
+; {
+	.dbline 3787
+;  unsigned char input_source;
+;  
+;  if ((data & 0x40) != 0)
+	sbrs R16,6
+	rjmp L1474
+X697:
+	.dbline 3788
+; 	input_source = 4;	 // turn on input 4
+	ldi R20,4
+	xjmp L1475
+L1474:
+	.dbline 3789
+;  else if ((data & 0x10) != 0)
+	sbrs R16,4
+	rjmp L1476
+X698:
+	.dbline 3790
+; 	input_source = 3;	 // turn on input 3
+	ldi R20,3
+	xjmp L1477
+L1476:
+	.dbline 3791
+;  else if ((data & 0x04) != 0)
+	sbrs R16,2
+	rjmp L1478
+X699:
+	.dbline 3792
+; 	input_source = 2;	 // turn on input 2
+	ldi R20,2
+	xjmp L1479
+L1478:
+	.dbline 3793
+;  else if ((data & 0x02) != 0)
+	sbrs R16,1
+	rjmp L1480
+X700:
+	.dbline 3794
+; 	input_source = 1;	 // turn on input 1
+	ldi R20,1
+L1480:
+L1479:
+L1477:
+L1475:
+	.dbline 3796
+; 	
+; return input_source;
+	mov R16,R20
+	.dbline -2
+L1473:
+	.dbline 0 ; func end
+	ld R20,y+
+	ret
+	.dbsym r input_source 20 c
+	.dbsym r data 16 c
+	.dbend
+	.dbfunc e MODE5_SOURCE_CHANGE _MODE5_SOURCE_CHANGE fc
+;           data -> R20
+;   input_source -> R16
+	.even
+_MODE5_SOURCE_CHANGE::
+	st -y,R20
+	st -y,R21
+	.dbline -1
+	.dbline 3800
+; }
+; /**************************************************************/
+; unsigned char MODE5_SOURCE_CHANGE(unsigned char input_source)
+; {
+	.dbline 3803
+;  unsigned char data;
+;  
+;  	switch(input_source){
+	mov R20,R16
+	clr R21
+	cpi R20,1
+	ldi R30,0
+	cpc R21,R30
+	breq L1486
+X701:
+	cpi R20,2
+	ldi R30,0
+	cpc R21,R30
+	breq L1487
+X702:
+	cpi R20,3
+	ldi R30,0
+	cpc R21,R30
+	breq L1488
+X703:
+	xjmp L1483
+L1486:
+	.dbline 3805
+; 		case 1:
+; 			 data = 0x02;
+	ldi R20,2
+	.dbline 3806
+; 			 break;
+	xjmp L1484
+L1487:
+	.dbline 3808
+; 		case 2:
+; 			 data = 0x04;
+	ldi R20,4
+	.dbline 3809
+; 			 break;
+	xjmp L1484
+L1488:
+	.dbline 3811
+; 		case 3:
+; 			 data = 0x10;
+	ldi R20,16
+	.dbline 3812
+; 			 break;
+	xjmp L1484
+L1483:
+	.dbline 3814
+; 		default:
+; 			 data = 0x40;
+	ldi R20,64
+	.dbline 3815
+; 			 }
+L1484:
+	.dbline 3816
+;  return data;
+	mov R16,R20
+	.dbline -2
+L1482:
+	.dbline 0 ; func end
+	ld R21,y+
+	ld R20,y+
+	ret
+	.dbsym r data 20 c
+	.dbsym r input_source 16 c
+	.dbend
+; }
