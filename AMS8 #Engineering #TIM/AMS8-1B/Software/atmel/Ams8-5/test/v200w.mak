@@ -1,0 +1,26 @@
+CC = iccavr
+CFLAGS =  -IC:\icc\include\ -e -D__ICC_VERSION="7.15" -DATMEGA -DATMega128  -l -g -Wa-IC:\icc\include -MLongJump -MEnhanced -MHasMul -Wf-use_elpm 
+ASFLAGS = $(CFLAGS)  -Wa-g
+LFLAGS =  -LC:\icc\lib\ -g -e:0x20000 -ucrtatmega.o -bfunc_lit:0x8c.0x20000 -dram_end:0x10ff -bdata:0x100.0x10ff -dhwstk_size:30 -beeprom:0.4096 -fihx_coff -bbootloader:0x1F800.0x20000 -S2
+FILES = v200w.o common.o control.o AMS8-5.o eeprom.o SIEMENS8.o 
+
+V200W:	$(FILES)
+	$(CC) -o V200W $(LFLAGS) @V200W.lk   -lstudio -lcatm128
+v200w.o: H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.h C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\mode5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\cs84xx.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS83.h
+v200w.o:	H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\v200w.c
+	$(CC) -c $(CFLAGS) H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\v200w.c
+common.o: H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.h C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\mode5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\cs84xx.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS83.h
+common.o:	H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.c
+	$(CC) -c $(CFLAGS) H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.c
+control.o: H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.h C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\mode5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\cs84xx.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS83.h
+control.o:	H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\control.c
+	$(CC) -c $(CFLAGS) H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\control.c
+AMS8-5.o: H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.h C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\mode5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\cs84xx.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS83.h
+AMS8-5.o:	H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.c
+	$(CC) -c $(CFLAGS) H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.c
+eeprom.o: H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\common.h C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\AMS8-5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\mode5.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\cs84xx.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.h H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS83.h
+eeprom.o:	H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.c
+	$(CC) -c $(CFLAGS) H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\eeprom.c
+SIEMENS8.o: C:\iccv7avr\include\iom128v.h C:\iccv7avr\include\macros.h C:\iccv7avr\include\eeprom.h
+SIEMENS8.o:	H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS8.c
+	$(CC) -c $(CFLAGS) H:\AMS8\AMS8-1B\Software\atmel\Ams8-5\test\SIEMENS8.c

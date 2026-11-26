@@ -1,0 +1,841 @@
+Timing Analyzer report for AMS81
+Mon Dec 13 09:45:39 2004
+Version 4.1 Build 208 09/10/2004 Service Pack 2 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Settings
+  3. Timing Analyzer Summary
+  4. Clock Settings Summary
+  5. Clock Setup: 'RMCK1'
+  6. Clock Hold: 'RMCK1'
+  7. tsu
+  8. tco
+  9. tpd
+ 10. th
+ 11. Minimum tco
+ 12. Minimum tpd
+ 13. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2004 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++----------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                               ;
++-------------------------------------------------------+--------------------+------+----+
+; Option                                                ; Setting            ; From ; To ;
++-------------------------------------------------------+--------------------+------+----+
+; Device name                                           ; EP1C6Q240C7        ;      ;    ;
+; Timing Models                                         ; Production         ;      ;    ;
+; Number of source nodes to report per destination node ; 10                 ;      ;    ;
+; Number of destination nodes to report                 ; 10                 ;      ;    ;
+; Number of paths to report                             ; 200                ;      ;    ;
+; Run Minimum Analysis                                  ; On                 ;      ;    ;
+; Use Minimum Timing Models                             ; Off                ;      ;    ;
+; Report IO Paths Separately                            ; Off                ;      ;    ;
+; Clock Analysis Only                                   ; Off                ;      ;    ;
+; Default hold multicycle                               ; Same as Multicycle ;      ;    ;
+; Cut paths between unrelated clock domains             ; On                 ;      ;    ;
+; Cut off read during write signal paths                ; On                 ;      ;    ;
+; Cut off clear and preset signal paths                 ; On                 ;      ;    ;
+; Cut off feedback from I/O pins                        ; On                 ;      ;    ;
+; Ignore Clock Settings                                 ; Off                ;      ;    ;
+; Analyze latches as synchronous elements               ; Off                ;      ;    ;
++-------------------------------------------------------+--------------------+------+----+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                                                                ;
++------------------------------+------------------------------------------+---------------+----------------------------------+---------------------------------------+----------------------------+------------+----------+--------------+
+; Type                         ; Slack                                    ; Required Time ; Actual Time                      ; From                                  ; To                         ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+------------------------------------------+---------------+----------------------------------+---------------------------------------+----------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A                                      ; None          ; 5.565 ns                         ; DT0A                                  ; tdm_i2sx5:inst4|inreg[0]   ;            ; RMCK1    ; 0            ;
+; Worst-case tco               ; N/A                                      ; None          ; 15.665 ns                        ; i2sx4_aes:inst8|aes3_pt_t             ; AES_OUT_7                  ; RMCK1      ;          ; 0            ;
+; Worst-case tpd               ; N/A                                      ; None          ; 10.610 ns                        ; SRCDATA1                              ; EAD                        ;            ;          ; 0            ;
+; Worst-case th                ; N/A                                      ; None          ; 0.330 ns                         ; DADM                                  ; i2sx5_tdm:inst13|inreg4[0] ;            ; RMCK1    ; 0            ;
+; Worst-case Minimum tco       ; N/A                                      ; None          ; 5.737 ns                         ; router:inst6|I2S_Generator:inst2|SCLK ; SCLK1                      ; RMCK1      ;          ; 0            ;
+; Worst-case Minimum tpd       ; N/A                                      ; None          ; 4.361 ns                         ; RMCK1                                 ; DSP_clk_out                ;            ;          ; 0            ;
+; Clock Setup: 'RMCK1'         ; N/A                                      ; None          ; 55.20 MHz ( period = 18.116 ns ) ; i2sx5_tdm:inst13|reset4               ; i2sx5_tdm:inst13|outreg[1] ; RMCK1      ; RMCK1    ; 0            ;
+; Clock Hold: 'RMCK1'          ; Not operational: Clock Skew > Data Delay ; None          ; N/A                              ; i2sx4_aes:inst8|aes4_pt_t             ; i2sx4_aes:inst8|aes4_pt_t  ; RMCK1      ; RMCK1    ; 1895         ;
+; Total number of failed paths ;                                          ;               ;                                  ;                                       ;                            ;            ;          ; 1895         ;
++------------------------------+------------------------------------------+---------------+----------------------------------+---------------------------------------+----------------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                               ;
++-----------------+--------------------+----------+------------------+----------+-----------------------+---------------------+--------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ;
++-----------------+--------------------+----------+------------------+----------+-----------------------+---------------------+--------+
+; RMCK1           ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
++-----------------+--------------------+----------+------------------+----------+-----------------------+---------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'RMCK1'                                                                                                                                                                                                                                                                                                            ;
++-----------------------------------------+-----------------------------------------------------+---------------------------------------------------------------------------------------+-----------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From                                                                                  ; To                          ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+---------------------------------------------------------------------------------------+-----------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 55.20 MHz ( period = 18.116 ns )                    ; i2sx5_tdm:inst13|reset4                                                               ; i2sx5_tdm:inst13|outreg[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 58.32 MHz ( period = 17.146 ns )                    ; i2sx5_tdm:inst13|reset4                                                               ; i2sx5_tdm:inst13|reset5     ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 75.27 MHz ( period = 13.286 ns )                    ; i2sx5_tdm:inst13|inreg1[0]                                                            ; i2sx5_tdm:inst13|outreg[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 104.95 MHz ( period = 9.528 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[32] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 105.84 MHz ( period = 9.448 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[21] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 108.89 MHz ( period = 9.184 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[20] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 111.81 MHz ( period = 8.944 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[21] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 113.51 MHz ( period = 8.810 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[22] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 114.00 MHz ( period = 8.772 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[37] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 114.65 MHz ( period = 8.722 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 115.71 MHz ( period = 8.642 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[34] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 116.31 MHz ( period = 8.598 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 116.78 MHz ( period = 8.563 ns )                    ; i2sx4_aes:inst8|aes4_pt_t                                                             ; i2sx4_aes:inst8|aes4_pt_t   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 117.69 MHz ( period = 8.497 ns )                    ; i2sx4_aes:inst8|aes3_pt_t                                                             ; i2sx4_aes:inst8|aes3_pt_t   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 118.60 MHz ( period = 8.432 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[47] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.11 MHz ( period = 8.326 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[18] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.11 MHz ( period = 8.326 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[35] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.48 MHz ( period = 8.300 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[18] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.54 MHz ( period = 8.296 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.69 MHz ( period = 8.286 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.69 MHz ( period = 8.286 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 120.69 MHz ( period = 8.286 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 121.09 MHz ( period = 8.258 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[15] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 121.95 MHz ( period = 8.200 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[16] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 122.04 MHz ( period = 8.194 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[27] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 122.16 MHz ( period = 8.186 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[17] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 122.52 MHz ( period = 8.162 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[27] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 122.79 MHz ( period = 8.144 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[44] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 122.88 MHz ( period = 8.138 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[37] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 122.94 MHz ( period = 8.134 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[29] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.40 MHz ( period = 8.104 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[36] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.89 MHz ( period = 8.072 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.89 MHz ( period = 8.072 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.89 MHz ( period = 8.072 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.89 MHz ( period = 8.072 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[13] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.89 MHz ( period = 8.072 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[18] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 123.95 MHz ( period = 8.068 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[24] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 124.22 MHz ( period = 8.050 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[37] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 124.29 MHz ( period = 8.046 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[39] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 124.72 MHz ( period = 8.018 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[46] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 124.75 MHz ( period = 8.016 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[10] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 124.88 MHz ( period = 8.008 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[19] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 125.06 MHz ( period = 7.996 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[12] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 125.57 MHz ( period = 7.964 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[14] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 125.91 MHz ( period = 7.942 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[14] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 126.25 MHz ( period = 7.921 ns )                    ; i2sx4_aes:inst8|aes1_pt_t                                                             ; i2sx4_aes:inst8|aes1_pt_t   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 126.68 MHz ( period = 7.894 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[47] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 126.77 MHz ( period = 7.888 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[43] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 127.68 MHz ( period = 7.832 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 127.68 MHz ( period = 7.832 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 127.68 MHz ( period = 7.832 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[5]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 127.68 MHz ( period = 7.832 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 127.68 MHz ( period = 7.832 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.01 MHz ( period = 7.812 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[15] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.44 MHz ( period = 7.786 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[25] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.50 MHz ( period = 7.782 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[11] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.73 MHz ( period = 7.768 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.73 MHz ( period = 7.768 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.73 MHz ( period = 7.768 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.83 MHz ( period = 7.762 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[10] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 128.93 MHz ( period = 7.756 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[9]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.00 MHz ( period = 7.752 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[25] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.07 MHz ( period = 7.748 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.13 MHz ( period = 7.744 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.23 MHz ( period = 7.738 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.23 MHz ( period = 7.738 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.23 MHz ( period = 7.738 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.43 MHz ( period = 7.726 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[16] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.53 MHz ( period = 7.720 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.60 MHz ( period = 7.716 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[15] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.60 MHz ( period = 7.716 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[45] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 129.80 MHz ( period = 7.704 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[34] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[96]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[97]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[98]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[89]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[90]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[91]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[92]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[93]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[94]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.21 MHz ( period = 7.680 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[95]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.28 MHz ( period = 7.676 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[24] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.38 MHz ( period = 7.670 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[43] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.45 MHz ( period = 7.666 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[19] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 130.82 MHz ( period = 7.644 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.16 MHz ( period = 7.624 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[17] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.27 MHz ( period = 7.618 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.27 MHz ( period = 7.618 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.27 MHz ( period = 7.618 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[5]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.27 MHz ( period = 7.618 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.27 MHz ( period = 7.618 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.46 MHz ( period = 7.607 ns )                    ; i2sx4_aes:inst8|aes2_pt_t                                                             ; i2sx4_aes:inst8|aes2_pt_t   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.51 MHz ( period = 7.604 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[13] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.51 MHz ( period = 7.604 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[14] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 131.96 MHz ( period = 7.578 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[17] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 132.00 MHz ( period = 7.576 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[2] ; i2sx5_tdm:inst13|inreg4[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 132.00 MHz ( period = 7.576 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[2] ; i2sx5_tdm:inst13|inreg4[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 132.00 MHz ( period = 7.576 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[2] ; i2sx5_tdm:inst13|inreg4[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 132.42 MHz ( period = 7.552 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[38] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 132.91 MHz ( period = 7.524 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[16] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 133.01 MHz ( period = 7.518 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[13] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 133.33 MHz ( period = 7.500 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[38] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 133.55 MHz ( period = 7.488 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[36] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 133.94 MHz ( period = 7.466 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.12 MHz ( period = 7.456 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[45] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg1[38] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg5[39] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg1[40] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg5[41] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg1[42] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg5[43] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg1[44] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg5[45] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg1[46] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.55 MHz ( period = 7.432 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg5[47] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.73 MHz ( period = 7.422 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[40] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.84 MHz ( period = 7.416 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[28] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[29] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[30] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[31] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[32] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[33] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[34] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[35] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[36] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 134.99 MHz ( period = 7.408 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg4[37] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 135.43 MHz ( period = 7.384 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[30] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 135.57 MHz ( period = 7.376 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 135.76 MHz ( period = 7.366 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[22] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 135.91 MHz ( period = 7.358 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[39] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.39 MHz ( period = 7.332 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[28] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.50 MHz ( period = 7.326 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[36] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[5]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[3] ; i2sx5_tdm:inst13|inreg4[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[34]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[35]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[36]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[37]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[38]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[39]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[40]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[41]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[42]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.72 MHz ( period = 7.314 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|inreg[43]   ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 136.95 MHz ( period = 7.302 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.06 MHz ( period = 7.296 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.25 MHz ( period = 7.286 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[9]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.29 MHz ( period = 7.284 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.29 MHz ( period = 7.284 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.29 MHz ( period = 7.284 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[5]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.29 MHz ( period = 7.284 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.29 MHz ( period = 7.284 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[1] ; i2sx5_tdm:inst13|inreg4[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.51 MHz ( period = 7.272 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[26] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.59 MHz ( period = 7.268 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[17] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.70 MHz ( period = 7.262 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.85 MHz ( period = 7.254 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[8]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[5]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg2[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[11] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.93 MHz ( period = 7.250 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[22] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 137.97 MHz ( period = 7.248 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg2[29] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[0]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[1]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[2]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[3]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[4]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[5]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[6]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.01 MHz ( period = 7.246 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[0] ; i2sx5_tdm:inst13|inreg3[7]  ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.47 MHz ( period = 7.222 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg3[12] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg1[38] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg5[39] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg1[40] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg5[41] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg1[42] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg5[43] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg1[44] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg5[45] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg1[46] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.54 MHz ( period = 7.218 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg5[47] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.62 MHz ( period = 7.214 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg1[32] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.73 MHz ( period = 7.208 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[31] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.93 MHz ( period = 7.198 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[40] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 138.97 MHz ( period = 7.196 ns )                    ; i2sx5_tdm:inst13|reset5                                                               ; tdm_i2sx5:inst4|outreg4[42] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 139.00 MHz ( period = 7.194 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[32] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 139.00 MHz ( period = 7.194 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[33] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 139.00 MHz ( period = 7.194 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[34] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 139.00 MHz ( period = 7.194 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[35] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; N/A                                     ; 139.00 MHz ( period = 7.194 ns )                    ; i2sx5_tdm:inst13|lpm_counter:counter_rtl_4|alt_counter_stratix:wysi_counter|safe_q[4] ; i2sx5_tdm:inst13|inreg4[36] ; RMCK1      ; RMCK1    ; None                        ; None                      ; None                    ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                                                                                       ;                             ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+---------------------------------------------------------------------------------------+-----------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Hold: 'RMCK1'                                                                                                                                                                                                                        ;
++------------------------------------------+-----------------------------------------------------+------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+; Minimum Slack                            ; From                                                ; To                           ; From Clock ; To Clock ; Required Hold Relationship ; Required Shortest P2P Time ; Actual Shortest P2P Time ;
++------------------------------------------+-----------------------------------------------------+------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg1[11]                        ; i2sx4_aes:inst8|out_reg1[10] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[17]                         ; i2sx4_aes:inst8|out_reg4[13] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[42]                         ; i2sx4_aes:inst8|out_reg1[38] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[61]                         ; i2sx4_aes:inst8|out_reg3[57] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[53]                         ; i2sx4_aes:inst8|out_reg3[49] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[16]                         ; i2sx4_aes:inst8|out_reg4[12] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[54]                         ; i2sx4_aes:inst8|out_reg2[50] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[20]                         ; i2sx4_aes:inst8|out_reg3[16] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[11]                         ; i2sx4_aes:inst8|out_reg3[7]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[56]                         ; i2sx4_aes:inst8|out_reg3[52] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[19]                         ; i2sx4_aes:inst8|out_reg3[15] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[14]                         ; i2sx4_aes:inst8|out_reg4[10] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[3]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[19]                         ; i2sx4_aes:inst8|out_reg2[15] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[27]                         ; i2sx4_aes:inst8|out_reg1[23] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg3[52]                        ; i2sx4_aes:inst8|out_reg3[51] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg1[54]                        ; i2sx4_aes:inst8|out_reg1[53] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg4[6]                         ; i2sx4_aes:inst8|out_reg4[5]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg3[47]                        ; i2sx4_aes:inst8|out_reg3[46] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[5]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg3[54]                        ; i2sx4_aes:inst8|out_reg3[53] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[7]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[4]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[56] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[55] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg4[55] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg4[27] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg4[28] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg4[29] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg4[57] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[7]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[4]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg2[2]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[55]                         ; i2sx4_aes:inst8|out_reg3[51] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[20]                         ; i2sx4_aes:inst8|out_reg4[16] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[21]                         ; i2sx4_aes:inst8|out_reg2[17] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[47]                         ; i2sx4_aes:inst8|out_reg2[43] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[25]                         ; i2sx4_aes:inst8|out_reg1[21] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[52]                         ; i2sx4_aes:inst8|out_reg3[48] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[10]                         ; i2sx4_aes:inst8|out_reg4[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[18]                         ; i2sx4_aes:inst8|out_reg3[14] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[8]                          ; i2sx4_aes:inst8|out_reg4[4]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[57]                         ; i2sx4_aes:inst8|out_reg3[53] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[43]                         ; i2sx4_aes:inst8|out_reg3[39] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[50]                         ; i2sx4_aes:inst8|out_reg3[46] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[40]                         ; i2sx4_aes:inst8|out_reg1[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[9]                          ; i2sx4_aes:inst8|out_reg4[5]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[9]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[35] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[35] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[10]                         ; i2sx4_aes:inst8|out_reg2[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[1]                      ; i2sx4_aes:inst8|out_reg3[0]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[1]                      ; i2sx4_aes:inst8|out_reg3[1]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[1]                      ; i2sx4_aes:inst8|out_reg3[2]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[20]                         ; i2sx4_aes:inst8|out_reg2[16] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[22] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[21] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[43]                         ; i2sx4_aes:inst8|out_reg1[39] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[26] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[25] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg2[35]                        ; i2sx4_aes:inst8|out_reg2[34] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg3[35]                        ; i2sx4_aes:inst8|out_reg3[34] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg3[30]                        ; i2sx4_aes:inst8|out_reg3[29] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg4[30]                        ; i2sx4_aes:inst8|out_reg4[29] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg4[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg4[35]                        ; i2sx4_aes:inst8|out_reg4[34] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg1[35]                        ; i2sx4_aes:inst8|out_reg1[34] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[44] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[37] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[38] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[41] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[43] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[3]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[9]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[5]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[7]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[5]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[17]                         ; i2sx4_aes:inst8|out_reg3[13] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[4]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[3]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[23]                         ; i2sx4_aes:inst8|out_reg2[19] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[8]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[4]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[7]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[28]                         ; i2sx4_aes:inst8|out_reg4[24] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg2[2]                         ; i2sx4_aes:inst8|out_reg2[1]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[29]                         ; i2sx4_aes:inst8|out_reg4[25] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[6]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[51]                         ; i2sx4_aes:inst8|out_reg3[47] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[7]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[39] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[4]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[9]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg2[35] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg2[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[35] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[22] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[21] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[26] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[56]                         ; i2sx4_aes:inst8|out_reg4[52] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg1[25] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[30]                         ; i2sx4_aes:inst8|out_reg4[26] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[50]                         ; i2sx4_aes:inst8|out_reg2[46] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[54]                         ; i2sx4_aes:inst8|out_reg4[50] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[58]                         ; i2sx4_aes:inst8|out_reg4[54] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[24]                         ; i2sx4_aes:inst8|out_reg3[20] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[51]                         ; i2sx4_aes:inst8|out_reg4[47] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[55]                         ; i2sx4_aes:inst8|out_reg4[51] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[12]                         ; i2sx4_aes:inst8|out_reg3[8]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[46]                         ; i2sx4_aes:inst8|out_reg1[42] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[13]                         ; i2sx4_aes:inst8|out_reg3[9]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[14]                         ; i2sx4_aes:inst8|out_reg2[10] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[12]                         ; i2sx4_aes:inst8|out_reg1[8]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[14]                         ; i2sx4_aes:inst8|out_reg1[10] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[57]                         ; i2sx4_aes:inst8|out_reg4[53] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[17]                         ; i2sx4_aes:inst8|out_reg1[13] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[46]                         ; i2sx4_aes:inst8|out_reg4[42] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[48]                         ; i2sx4_aes:inst8|out_reg4[44] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[26]                         ; i2sx4_aes:inst8|out_reg3[22] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg4[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[58]                         ; i2sx4_aes:inst8|out_reg1[54] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[61]                         ; i2sx4_aes:inst8|out_reg4[57] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[42]                         ; i2sx4_aes:inst8|out_reg2[38] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[62]                         ; i2sx4_aes:inst8|out_reg4[58] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[25]                         ; i2sx4_aes:inst8|out_reg2[21] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[60]                         ; i2sx4_aes:inst8|out_reg2[56] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[44]                         ; i2sx4_aes:inst8|out_reg1[40] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[57]                         ; i2sx4_aes:inst8|out_reg1[53] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[47]                         ; i2sx4_aes:inst8|out_reg4[43] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[48]                         ; i2sx4_aes:inst8|out_reg1[44] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[50]                         ; i2sx4_aes:inst8|out_reg1[46] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[19]                         ; i2sx4_aes:inst8|out_reg1[15] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[23]                         ; i2sx4_aes:inst8|out_reg4[19] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[51]                         ; i2sx4_aes:inst8|out_reg1[47] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[22]                         ; i2sx4_aes:inst8|out_reg1[18] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[49]                         ; i2sx4_aes:inst8|out_reg1[45] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[55]                         ; i2sx4_aes:inst8|out_reg1[51] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[56]                         ; i2sx4_aes:inst8|out_reg1[52] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[59]                         ; i2sx4_aes:inst8|out_reg2[55] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[16]                         ; i2sx4_aes:inst8|out_reg2[12] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[21]                         ; i2sx4_aes:inst8|out_reg1[17] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[45]                         ; i2sx4_aes:inst8|out_reg1[41] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[50]                         ; i2sx4_aes:inst8|out_reg4[46] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[41]                         ; i2sx4_aes:inst8|out_reg4[37] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[49]                         ; i2sx4_aes:inst8|out_reg4[45] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[52]                         ; i2sx4_aes:inst8|out_reg1[48] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[28]                         ; i2sx4_aes:inst8|out_reg2[24] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[26]                         ; i2sx4_aes:inst8|out_reg2[22] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[47]                         ; i2sx4_aes:inst8|out_reg1[43] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg3[45]                        ; i2sx4_aes:inst8|out_reg3[44] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[54]                         ; i2sx4_aes:inst8|out_reg1[50] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[53]                         ; i2sx4_aes:inst8|out_reg1[49] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[24]                         ; i2sx4_aes:inst8|out_reg2[20] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[30]                         ; i2sx4_aes:inst8|out_reg2[26] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[60]                         ; i2sx4_aes:inst8|out_reg1[56] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg3[44] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg3[37] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[39]                         ; i2sx4_aes:inst8|out_reg1[35] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg3[38] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg3[41] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer1[13]                         ; i2sx4_aes:inst8|out_reg1[9]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg3[36] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[7]                      ; i2sx4_aes:inst8|out_reg3[43] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[46]                         ; i2sx4_aes:inst8|out_reg3[42] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[44]                         ; i2sx4_aes:inst8|out_reg3[40] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[0]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[1]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[2]                      ; i2sx4_aes:inst8|out_reg3[2]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[47]                         ; i2sx4_aes:inst8|out_reg3[43] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[25] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[23] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[26] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[21] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg3[35] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[22] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[20] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[24] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx5_tdm:inst13|reset2                             ; i2sx5_tdm:inst13|reset3      ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[17] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[19] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[13] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[12] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[15] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[14] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg1[30]                        ; i2sx4_aes:inst8|out_reg1[29] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg2[18] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|out_reg4[55]                        ; i2sx4_aes:inst8|out_reg4[54] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[8]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[10] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer3[25]                         ; i2sx4_aes:inst8|out_reg3[21] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|bit_counter[0]                      ; i2sx4_aes:inst8|out_reg1[9]  ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[27]                         ; i2sx4_aes:inst8|out_reg2[23] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer4[45]                         ; i2sx4_aes:inst8|out_reg4[41] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Not operational: Clock Skew > Data Delay ; i2sx4_aes:inst8|buffer2[41]                         ; i2sx4_aes:inst8|out_reg2[37] ; RMCK1      ; RMCK1    ; None                       ; None                       ; None                     ;
+; Timing analysis restricted to 200 rows.  ; To change the limit use Settings (Assignments menu) ;                              ;            ;          ;                            ;                            ;                          ;
++------------------------------------------+-----------------------------------------------------+------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+
+
++----------------------------------------------------------------------------------+
+; tsu                                                                              ;
++-------+--------------+------------+------+----------------------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From ; To                         ; To Clock ;
++-------+--------------+------------+------+----------------------------+----------+
+; N/A   ; None         ; 5.565 ns   ; DT0A ; tdm_i2sx5:inst4|inreg[0]   ; RMCK1    ;
+; N/A   ; None         ; 0.507 ns   ; DADA ; i2sx5_tdm:inst13|inreg1[0] ; RMCK1    ;
+; N/A   ; None         ; 0.263 ns   ; DADC ; i2sx5_tdm:inst13|inreg3[0] ; RMCK1    ;
+; N/A   ; None         ; -0.014 ns  ; DADB ; i2sx5_tdm:inst13|inreg2[0] ; RMCK1    ;
+; N/A   ; None         ; -0.284 ns  ; DADM ; i2sx5_tdm:inst13|inreg4[0] ; RMCK1    ;
++-------+--------------+------------+------+----------------------------+----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tco                                                                                                                                                   ;
++-------+--------------+------------+------------------------------------------------------------------------------------------+-----------+------------+
+; Slack ; Required tco ; Actual tco ; From                                                                                     ; To        ; From Clock ;
++-------+--------------+------------+------------------------------------------------------------------------------------------+-----------+------------+
+; N/A   ; None         ; 15.665 ns  ; i2sx4_aes:inst8|aes3_pt_t                                                                ; AES_OUT_7 ; RMCK1      ;
+; N/A   ; None         ; 15.367 ns  ; i2sx4_aes:inst8|aes1_pt_t                                                                ; AES_OUT_5 ; RMCK1      ;
+; N/A   ; None         ; 15.217 ns  ; i2sx4_aes:inst8|aes4_pt_t                                                                ; AES_OUT_8 ; RMCK1      ;
+; N/A   ; None         ; 14.948 ns  ; i2sx4_aes:inst8|aes2_pt_t                                                                ; AES_OUT_6 ; RMCK1      ;
+; N/A   ; None         ; 9.642 ns   ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; RFS0      ; RMCK1      ;
+; N/A   ; None         ; 8.870 ns   ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; LRCLK4    ; RMCK1      ;
+; N/A   ; None         ; 8.855 ns   ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; DAFS      ; RMCK1      ;
+; N/A   ; None         ; 8.734 ns   ; i2sx5_tdm:inst13|reset5                                                                  ; RFS0      ; RMCK1      ;
+; N/A   ; None         ; 8.636 ns   ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; DABC      ; RMCK1      ;
+; N/A   ; None         ; 8.147 ns   ; router:inst6|I2S_Generator:inst2|FSYNCH                                                  ; EAFS      ; RMCK1      ;
+; N/A   ; None         ; 8.130 ns   ; router:inst6|I2S_Generator:inst2|SCLK                                                    ; EABC      ; RMCK1      ;
+; N/A   ; None         ; 7.554 ns   ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; LRCLK3    ; RMCK1      ;
+; N/A   ; None         ; 7.497 ns   ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; SCLK3     ; RMCK1      ;
+; N/A   ; None         ; 7.300 ns   ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; SCLK2     ; RMCK1      ;
+; N/A   ; None         ; 7.220 ns   ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; LRCLK2    ; RMCK1      ;
+; N/A   ; None         ; 7.006 ns   ; tdm_i2sx5:inst4|lpm_counter:tdm_counter_rtl_0|alt_counter_stratix:wysi_counter|safe_q[1] ; DAC_SCLK  ; RMCK1      ;
+; N/A   ; None         ; 7.001 ns   ; i2sx5_tdm:inst13|outreg[239]                                                             ; DR0A      ; RMCK1      ;
+; N/A   ; None         ; 6.959 ns   ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; SCLK4     ; RMCK1      ;
+; N/A   ; None         ; 6.871 ns   ; router:inst6|I2S_Generator:inst2|FSYNCH                                                  ; LRCLK4    ; RMCK1      ;
+; N/A   ; None         ; 6.764 ns   ; tdm_i2sx5:inst4|lpm_counter:tdm_counter_rtl_0|alt_counter_stratix:wysi_counter|safe_q[7] ; DAC_LRCK  ; RMCK1      ;
+; N/A   ; None         ; 6.721 ns   ; tdm_i2sx5:inst4|i2s4                                                                     ; DAC_D4    ; RMCK1      ;
+; N/A   ; None         ; 6.645 ns   ; tdm_i2sx5:inst4|i2s3                                                                     ; DAC_D3    ; RMCK1      ;
+; N/A   ; None         ; 6.633 ns   ; tdm_i2sx5:inst4|i2s1                                                                     ; DAC_D1    ; RMCK1      ;
+; N/A   ; None         ; 6.613 ns   ; tdm_i2sx5:inst4|i2s2                                                                     ; DAC_D2    ; RMCK1      ;
+; N/A   ; None         ; 6.109 ns   ; router:inst6|I2S_Generator:inst2|FSYNCH                                                  ; LRCLK1    ; RMCK1      ;
+; N/A   ; None         ; 5.737 ns   ; router:inst6|I2S_Generator:inst2|SCLK                                                    ; SCLK1     ; RMCK1      ;
++-------+--------------+------------+------------------------------------------------------------------------------------------+-----------+------------+
+
+
++------------------------------------------------------------------------+
+; tpd                                                                    ;
++-------+-------------------+-----------------+----------+---------------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From     ; To            ;
++-------+-------------------+-----------------+----------+---------------+
+; N/A   ; None              ; 10.610 ns       ; SRCDATA1 ; EAD           ;
+; N/A   ; None              ; 10.376 ns       ; flag1    ; DATA_OUT_6    ;
+; N/A   ; None              ; 10.198 ns       ; flag3    ; DATA_OUT_8    ;
+; N/A   ; None              ; 10.133 ns       ; flag0    ; DATA_OUT_7    ;
+; N/A   ; None              ; 10.103 ns       ; flag2    ; DATA_OUT_5    ;
+; N/A   ; None              ; 9.851 ns        ; flag0    ; TP1           ;
+; N/A   ; None              ; 9.829 ns        ; flag1    ; TP2           ;
+; N/A   ; None              ; 9.821 ns        ; flag2    ; TP3           ;
+; N/A   ; None              ; 9.675 ns        ; AES_IN_8 ; AES-5_ref_out ;
+; N/A   ; None              ; 9.654 ns        ; AES_IN_5 ; AES8416_1     ;
+; N/A   ; None              ; 9.622 ns        ; flag3    ; TP4           ;
+; N/A   ; None              ; 9.368 ns        ; AES_IN_3 ; AES_OUT_3     ;
+; N/A   ; None              ; 9.259 ns        ; AES_IN_1 ; AES_OUT_1     ;
+; N/A   ; None              ; 9.063 ns        ; SRCDATA1 ; TP5           ;
+; N/A   ; None              ; 8.994 ns        ; AES_IN_2 ; AES_OUT_2     ;
+; N/A   ; None              ; 8.810 ns        ; AES_IN_6 ; AES8416_2     ;
+; N/A   ; None              ; 8.796 ns        ; portc6   ; RCLK1         ;
+; N/A   ; None              ; 8.792 ns        ; portc6   ; TCLK1         ;
+; N/A   ; None              ; 8.703 ns        ; AES_IN_7 ; AES8416_3     ;
+; N/A   ; None              ; 8.697 ns        ; AES_IN_4 ; AES_OUT_4     ;
+; N/A   ; None              ; 8.677 ns        ; DT1A     ; portc4        ;
+; N/A   ; None              ; 8.670 ns        ; portc7   ; RFS1          ;
+; N/A   ; None              ; 8.601 ns        ; AES_IN_8 ; AES8416_4     ;
+; N/A   ; None              ; 8.504 ns        ; portc5   ; DR1A          ;
+; N/A   ; None              ; 6.145 ns        ; DSPCLK2  ; TP7           ;
+; N/A   ; None              ; 4.397 ns        ; RMCK1    ; TCLK0         ;
+; N/A   ; None              ; 4.397 ns        ; RMCK1    ; RCLK0         ;
+; N/A   ; None              ; 4.361 ns        ; RMCK1    ; DAC_MCK       ;
+; N/A   ; None              ; 4.361 ns        ; RMCK1    ; DSP_clk_out   ;
++-------+-------------------+-----------------+----------+---------------+
+
+
++----------------------------------------------------------------------------------------+
+; th                                                                                     ;
++---------------+-------------+-----------+------+----------------------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From ; To                         ; To Clock ;
++---------------+-------------+-----------+------+----------------------------+----------+
+; N/A           ; None        ; 0.330 ns  ; DADM ; i2sx5_tdm:inst13|inreg4[0] ; RMCK1    ;
+; N/A           ; None        ; 0.060 ns  ; DADB ; i2sx5_tdm:inst13|inreg2[0] ; RMCK1    ;
+; N/A           ; None        ; -0.217 ns ; DADC ; i2sx5_tdm:inst13|inreg3[0] ; RMCK1    ;
+; N/A           ; None        ; -0.461 ns ; DADA ; i2sx5_tdm:inst13|inreg1[0] ; RMCK1    ;
+; N/A           ; None        ; -5.519 ns ; DT0A ; tdm_i2sx5:inst4|inreg[0]   ; RMCK1    ;
++---------------+-------------+-----------+------+----------------------------+----------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Minimum tco                                                                                                                                                           ;
++---------------+------------------+----------------+------------------------------------------------------------------------------------------+-----------+------------+
+; Minimum Slack ; Required Min tco ; Actual Min tco ; From                                                                                     ; To        ; From Clock ;
++---------------+------------------+----------------+------------------------------------------------------------------------------------------+-----------+------------+
+; N/A           ; None             ; 5.737 ns       ; router:inst6|I2S_Generator:inst2|SCLK                                                    ; SCLK1     ; RMCK1      ;
+; N/A           ; None             ; 6.109 ns       ; router:inst6|I2S_Generator:inst2|FSYNCH                                                  ; LRCLK1    ; RMCK1      ;
+; N/A           ; None             ; 6.613 ns       ; tdm_i2sx5:inst4|i2s2                                                                     ; DAC_D2    ; RMCK1      ;
+; N/A           ; None             ; 6.633 ns       ; tdm_i2sx5:inst4|i2s1                                                                     ; DAC_D1    ; RMCK1      ;
+; N/A           ; None             ; 6.645 ns       ; tdm_i2sx5:inst4|i2s3                                                                     ; DAC_D3    ; RMCK1      ;
+; N/A           ; None             ; 6.721 ns       ; tdm_i2sx5:inst4|i2s4                                                                     ; DAC_D4    ; RMCK1      ;
+; N/A           ; None             ; 6.764 ns       ; tdm_i2sx5:inst4|lpm_counter:tdm_counter_rtl_0|alt_counter_stratix:wysi_counter|safe_q[7] ; DAC_LRCK  ; RMCK1      ;
+; N/A           ; None             ; 6.871 ns       ; router:inst6|I2S_Generator:inst2|FSYNCH                                                  ; LRCLK4    ; RMCK1      ;
+; N/A           ; None             ; 6.959 ns       ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; SCLK4     ; RMCK1      ;
+; N/A           ; None             ; 7.001 ns       ; i2sx5_tdm:inst13|outreg[239]                                                             ; DR0A      ; RMCK1      ;
+; N/A           ; None             ; 7.006 ns       ; tdm_i2sx5:inst4|lpm_counter:tdm_counter_rtl_0|alt_counter_stratix:wysi_counter|safe_q[1] ; DAC_SCLK  ; RMCK1      ;
+; N/A           ; None             ; 7.220 ns       ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; LRCLK2    ; RMCK1      ;
+; N/A           ; None             ; 7.300 ns       ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; SCLK2     ; RMCK1      ;
+; N/A           ; None             ; 7.497 ns       ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; SCLK3     ; RMCK1      ;
+; N/A           ; None             ; 7.554 ns       ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; LRCLK3    ; RMCK1      ;
+; N/A           ; None             ; 7.613 ns       ; i2sx4_aes:inst8|aes4_pt_t                                                                ; AES_OUT_8 ; RMCK1      ;
+; N/A           ; None             ; 8.126 ns       ; i2sx4_aes:inst8|aes3_pt_t                                                                ; AES_OUT_7 ; RMCK1      ;
+; N/A           ; None             ; 8.130 ns       ; router:inst6|I2S_Generator:inst2|SCLK                                                    ; EABC      ; RMCK1      ;
+; N/A           ; None             ; 8.147 ns       ; router:inst6|I2S_Generator:inst2|FSYNCH                                                  ; EAFS      ; RMCK1      ;
+; N/A           ; None             ; 8.300 ns       ; i2sx4_aes:inst8|aes2_pt_t                                                                ; AES_OUT_6 ; RMCK1      ;
+; N/A           ; None             ; 8.405 ns       ; i2sx4_aes:inst8|aes1_pt_t                                                                ; AES_OUT_5 ; RMCK1      ;
+; N/A           ; None             ; 8.636 ns       ; router:inst6|I2S_Generator:inst3|SCLK                                                    ; DABC      ; RMCK1      ;
+; N/A           ; None             ; 8.734 ns       ; i2sx5_tdm:inst13|reset5                                                                  ; RFS0      ; RMCK1      ;
+; N/A           ; None             ; 8.855 ns       ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; DAFS      ; RMCK1      ;
+; N/A           ; None             ; 8.870 ns       ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; LRCLK4    ; RMCK1      ;
+; N/A           ; None             ; 9.642 ns       ; router:inst6|I2S_Generator:inst3|FSYNCH                                                  ; RFS0      ; RMCK1      ;
++---------------+------------------+----------------+------------------------------------------------------------------------------------------+-----------+------------+
+
+
++--------------------------------------------------------------------------------+
+; Minimum tpd                                                                    ;
++---------------+-------------------+-----------------+----------+---------------+
+; Minimum Slack ; Required P2P Time ; Actual P2P Time ; From     ; To            ;
++---------------+-------------------+-----------------+----------+---------------+
+; N/A           ; None              ; 4.361 ns        ; RMCK1    ; DSP_clk_out   ;
+; N/A           ; None              ; 4.361 ns        ; RMCK1    ; DAC_MCK       ;
+; N/A           ; None              ; 4.397 ns        ; RMCK1    ; RCLK0         ;
+; N/A           ; None              ; 4.397 ns        ; RMCK1    ; TCLK0         ;
+; N/A           ; None              ; 6.145 ns        ; DSPCLK2  ; TP7           ;
+; N/A           ; None              ; 8.504 ns        ; portc5   ; DR1A          ;
+; N/A           ; None              ; 8.601 ns        ; AES_IN_8 ; AES8416_4     ;
+; N/A           ; None              ; 8.670 ns        ; portc7   ; RFS1          ;
+; N/A           ; None              ; 8.677 ns        ; DT1A     ; portc4        ;
+; N/A           ; None              ; 8.697 ns        ; AES_IN_4 ; AES_OUT_4     ;
+; N/A           ; None              ; 8.703 ns        ; AES_IN_7 ; AES8416_3     ;
+; N/A           ; None              ; 8.792 ns        ; portc6   ; TCLK1         ;
+; N/A           ; None              ; 8.796 ns        ; portc6   ; RCLK1         ;
+; N/A           ; None              ; 8.810 ns        ; AES_IN_6 ; AES8416_2     ;
+; N/A           ; None              ; 8.994 ns        ; AES_IN_2 ; AES_OUT_2     ;
+; N/A           ; None              ; 9.063 ns        ; SRCDATA1 ; TP5           ;
+; N/A           ; None              ; 9.259 ns        ; AES_IN_1 ; AES_OUT_1     ;
+; N/A           ; None              ; 9.368 ns        ; AES_IN_3 ; AES_OUT_3     ;
+; N/A           ; None              ; 9.622 ns        ; flag3    ; TP4           ;
+; N/A           ; None              ; 9.654 ns        ; AES_IN_5 ; AES8416_1     ;
+; N/A           ; None              ; 9.675 ns        ; AES_IN_8 ; AES-5_ref_out ;
+; N/A           ; None              ; 9.821 ns        ; flag2    ; TP3           ;
+; N/A           ; None              ; 9.829 ns        ; flag1    ; TP2           ;
+; N/A           ; None              ; 9.851 ns        ; flag0    ; TP1           ;
+; N/A           ; None              ; 10.103 ns       ; flag2    ; DATA_OUT_5    ;
+; N/A           ; None              ; 10.133 ns       ; flag0    ; DATA_OUT_7    ;
+; N/A           ; None              ; 10.198 ns       ; flag3    ; DATA_OUT_8    ;
+; N/A           ; None              ; 10.376 ns       ; flag1    ; DATA_OUT_6    ;
+; N/A           ; None              ; 10.610 ns       ; SRCDATA1 ; EAD           ;
++---------------+-------------------+-----------------+----------+---------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Timing Analyzer
+    Info: Version 4.1 Build 208 09/10/2004 Service Pack 2 SJ Web Edition
+    Info: Processing started: Mon Dec 13 09:45:38 2004
+Info: Command: quartus_tan --import_settings_files=off --export_settings_files=off AMS81 -c AMS81 --timing_analysis_only
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node RMCK1 is an undefined clock
+Warning: Found 30 node(s) in clock paths which may be acting as ripple and/or gated clocks -- node(s) analyzed as buffer(s) resulting in clock skew
+    Info: Detected ripple clock i2sx5_tdm:inst13|reset3 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|data4 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes4_pt~194 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|data3 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes3_pt~194 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|data2 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes2_pt~194 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[0] as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|bitx1 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|data1 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes1_pt~651 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[2] as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes1_pt~650 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[1] as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[3] as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes1_pt~649 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[7] as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|tcb_int as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[4] as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|preamble~16 as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[5] as buffer
+    Info: Detected ripple clock i2sx4_aes:inst8|bit_counter[6] as buffer
+    Info: Detected ripple clock tdm_i2sx5:inst4|lpm_counter:tdm_counter_rtl_0|alt_counter_stratix:wysi_counter|safe_q[1] as buffer
+    Info: Detected ripple clock tdm_i2sx5:inst4|lpm_counter:tdm_counter_rtl_0|alt_counter_stratix:wysi_counter|safe_q[7] as buffer
+    Info: Detected ripple clock router:inst6|I2S_Generator:inst3|SCLK as buffer
+    Info: Detected ripple clock router:inst6|I2S_Generator:inst3|FSYNCH as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes4_pt~195 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes3_pt~195 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes2_pt~195 as buffer
+    Info: Detected gated clock i2sx4_aes:inst8|aes1_pt~652 as buffer
+Info: Clock RMCK1 has Internal fmax of 55.2 MHz between source register i2sx5_tdm:inst13|reset4 and destination register i2sx5_tdm:inst13|outreg[1] (period= 18.116 ns)
+    Info: + Longest register to register delay is 1.646 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X13_Y10_N4; Fanout = 3; REG Node = 'i2sx5_tdm:inst13|reset4'
+        Info: 2: + IC(0.661 ns) + CELL(0.101 ns) = 0.762 ns; Loc. = LC_X14_Y10_N4; Fanout = 2; COMB Node = 'i2sx5_tdm:inst13|outreg[0]~63'
+        Info: 3: + IC(0.611 ns) + CELL(0.273 ns) = 1.646 ns; Loc. = LC_X15_Y10_N1; Fanout = 1; REG Node = 'i2sx5_tdm:inst13|outreg[1]'
+        Info: Total cell delay = 0.374 ns ( 22.72 % )
+        Info: Total interconnect delay = 1.272 ns ( 77.28 % )
+    Info: - Smallest clock skew is -7.181 ns
+        Info: + Shortest clock path from clock RMCK1 to destination register is 2.341 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+            Info: 2: + IC(0.413 ns) + CELL(0.629 ns) = 2.341 ns; Loc. = LC_X15_Y10_N1; Fanout = 1; REG Node = 'i2sx5_tdm:inst13|outreg[1]'
+            Info: Total cell delay = 1.928 ns ( 82.36 % )
+            Info: Total interconnect delay = 0.413 ns ( 17.64 % )
+        Info: - Longest clock path from clock RMCK1 to source register is 9.522 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+            Info: 2: + IC(0.413 ns) + CELL(0.827 ns) = 2.539 ns; Loc. = LC_X11_Y10_N8; Fanout = 202; REG Node = 'router:inst6|I2S_Generator:inst3|SCLK'
+            Info: 3: + IC(4.365 ns) + CELL(0.827 ns) = 7.731 ns; Loc. = LC_X13_Y11_N6; Fanout = 3; REG Node = 'i2sx5_tdm:inst13|reset3'
+            Info: 4: + IC(1.162 ns) + CELL(0.629 ns) = 9.522 ns; Loc. = LC_X13_Y10_N4; Fanout = 3; REG Node = 'i2sx5_tdm:inst13|reset4'
+            Info: Total cell delay = 3.582 ns ( 37.62 % )
+            Info: Total interconnect delay = 5.940 ns ( 62.38 % )
+    Info: + Micro clock to output delay of source is 0.198 ns
+    Info: + Micro setup delay of destination is 0.033 ns
+    Info: Delay path is controlled by inverted clocks -- if clock duty cycle is 50, fmax is divided by two
+Warning: Circuit may not operate. Detected 201 non-operational path(s) clocked by clock RMCK1 with clock skew larger than data delay. See Compilation Report for details.
+Info: Found hold time violation between source  pin or register i2sx4_aes:inst8|out_reg1[11] and destination pin or register i2sx4_aes:inst8|out_reg1[10] for clock RMCK1 (Hold time is 389 ps)
+    Info: + Largest clock skew is 1.674 ns
+        Info: + Longest clock path from clock RMCK1 to destination register is 7.723 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+            Info: 2: + IC(0.407 ns) + CELL(0.827 ns) = 2.533 ns; Loc. = LC_X23_Y9_N7; Fanout = 6; REG Node = 'i2sx4_aes:inst8|bit_counter[0]'
+            Info: 3: + IC(1.484 ns) + CELL(0.258 ns) = 4.275 ns; Loc. = LC_X27_Y10_N4; Fanout = 240; COMB Node = 'i2sx4_aes:inst8|bitx1'
+            Info: 4: + IC(2.819 ns) + CELL(0.629 ns) = 7.723 ns; Loc. = LC_X23_Y13_N4; Fanout = 1; REG Node = 'i2sx4_aes:inst8|out_reg1[10]'
+            Info: Total cell delay = 3.013 ns ( 39.01 % )
+            Info: Total interconnect delay = 4.710 ns ( 60.99 % )
+        Info: - Shortest clock path from clock RMCK1 to source register is 6.049 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+            Info: 2: + IC(0.912 ns) + CELL(0.390 ns) = 2.601 ns; Loc. = LC_X27_Y10_N4; Fanout = 240; COMB Node = 'i2sx4_aes:inst8|bitx1'
+            Info: 3: + IC(2.819 ns) + CELL(0.629 ns) = 6.049 ns; Loc. = LC_X22_Y13_N5; Fanout = 1; REG Node = 'i2sx4_aes:inst8|out_reg1[11]'
+            Info: Total cell delay = 2.318 ns ( 38.32 % )
+            Info: Total interconnect delay = 3.731 ns ( 61.68 % )
+    Info: - Micro clock to output delay of source is 0.198 ns
+    Info: - Shortest register to register delay is 1.100 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X22_Y13_N5; Fanout = 1; REG Node = 'i2sx4_aes:inst8|out_reg1[11]'
+        Info: 2: + IC(0.677 ns) + CELL(0.423 ns) = 1.100 ns; Loc. = LC_X23_Y13_N4; Fanout = 1; REG Node = 'i2sx4_aes:inst8|out_reg1[10]'
+        Info: Total cell delay = 0.423 ns ( 38.45 % )
+        Info: Total interconnect delay = 0.677 ns ( 61.55 % )
+    Info: + Micro hold delay of destination is 0.013 ns
+Info: tsu for register tdm_i2sx5:inst4|inreg[0] (data pin = DT0A, clock pin = RMCK1) is 5.565 ns
+    Info: + Longest pin to register delay is 7.899 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_166; Fanout = 1; PIN Node = 'DT0A'
+        Info: 2: + IC(6.327 ns) + CELL(0.273 ns) = 7.899 ns; Loc. = LC_X10_Y15_N2; Fanout = 1; REG Node = 'tdm_i2sx5:inst4|inreg[0]'
+        Info: Total cell delay = 1.572 ns ( 19.90 % )
+        Info: Total interconnect delay = 6.327 ns ( 80.10 % )
+    Info: + Micro setup delay of destination is 0.033 ns
+    Info: - Shortest clock path from clock RMCK1 to destination register is 2.367 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+        Info: 2: + IC(0.439 ns) + CELL(0.629 ns) = 2.367 ns; Loc. = LC_X10_Y15_N2; Fanout = 1; REG Node = 'tdm_i2sx5:inst4|inreg[0]'
+        Info: Total cell delay = 1.928 ns ( 81.45 % )
+        Info: Total interconnect delay = 0.439 ns ( 18.55 % )
+Info: tco from clock RMCK1 to destination pin AES_OUT_7 through register i2sx4_aes:inst8|aes3_pt_t is 15.665 ns
+    Info: + Longest clock path from clock RMCK1 to source register is 11.322 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+        Info: 2: + IC(0.407 ns) + CELL(0.827 ns) = 2.533 ns; Loc. = LC_X24_Y9_N9; Fanout = 11; REG Node = 'i2sx4_aes:inst8|bit_counter[7]'
+        Info: 3: + IC(3.510 ns) + CELL(0.827 ns) = 6.870 ns; Loc. = LC_X25_Y9_N4; Fanout = 1; REG Node = 'i2sx4_aes:inst8|tcb_int'
+        Info: 4: + IC(0.638 ns) + CELL(0.390 ns) = 7.898 ns; Loc. = LC_X24_Y9_N9; Fanout = 1; COMB Node = 'i2sx4_aes:inst8|aes1_pt~649'
+        Info: 5: + IC(0.629 ns) + CELL(0.101 ns) = 8.628 ns; Loc. = LC_X23_Y9_N6; Fanout = 4; COMB Node = 'i2sx4_aes:inst8|aes1_pt~650'
+        Info: 6: + IC(1.405 ns) + CELL(0.258 ns) = 10.291 ns; Loc. = LC_X27_Y10_N2; Fanout = 1; COMB Node = 'i2sx4_aes:inst8|aes3_pt~195'
+        Info: 7: + IC(0.402 ns) + CELL(0.629 ns) = 11.322 ns; Loc. = LC_X27_Y10_N6; Fanout = 2; REG Node = 'i2sx4_aes:inst8|aes3_pt_t'
+        Info: Total cell delay = 4.331 ns ( 38.25 % )
+        Info: Total interconnect delay = 6.991 ns ( 61.75 % )
+    Info: + Micro clock to output delay of source is 0.198 ns
+    Info: + Longest register to pin delay is 4.145 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X27_Y10_N6; Fanout = 2; REG Node = 'i2sx4_aes:inst8|aes3_pt_t'
+        Info: 2: + IC(2.280 ns) + CELL(1.865 ns) = 4.145 ns; Loc. = PIN_113; Fanout = 0; PIN Node = 'AES_OUT_7'
+        Info: Total cell delay = 1.865 ns ( 44.99 % )
+        Info: Total interconnect delay = 2.280 ns ( 55.01 % )
+Info: Longest tpd from source pin SRCDATA1 to destination pin EAD is 10.610 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_15; Fanout = 2; PIN Node = 'SRCDATA1'
+    Info: 2: + IC(7.446 ns) + CELL(1.865 ns) = 10.610 ns; Loc. = PIN_185; Fanout = 0; PIN Node = 'EAD'
+    Info: Total cell delay = 3.164 ns ( 29.82 % )
+    Info: Total interconnect delay = 7.446 ns ( 70.18 % )
+Info: th for register i2sx5_tdm:inst13|inreg4[0] (data pin = DADM, clock pin = RMCK1) is 0.330 ns
+    Info: + Longest clock path from clock RMCK1 to destination register is 7.566 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+        Info: 2: + IC(0.413 ns) + CELL(0.827 ns) = 2.539 ns; Loc. = LC_X11_Y10_N8; Fanout = 202; REG Node = 'router:inst6|I2S_Generator:inst3|SCLK'
+        Info: 3: + IC(4.398 ns) + CELL(0.629 ns) = 7.566 ns; Loc. = LC_X19_Y15_N8; Fanout = 2; REG Node = 'i2sx5_tdm:inst13|inreg4[0]'
+        Info: Total cell delay = 2.755 ns ( 36.41 % )
+        Info: Total interconnect delay = 4.811 ns ( 63.59 % )
+    Info: + Micro hold delay of destination is 0.013 ns
+    Info: - Shortest pin to register delay is 7.249 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.305 ns) = 1.305 ns; Loc. = PIN_184; Fanout = 1; PIN Node = 'DADM'
+        Info: 2: + IC(5.671 ns) + CELL(0.273 ns) = 7.249 ns; Loc. = LC_X19_Y15_N8; Fanout = 2; REG Node = 'i2sx5_tdm:inst13|inreg4[0]'
+        Info: Total cell delay = 1.578 ns ( 21.77 % )
+        Info: Total interconnect delay = 5.671 ns ( 78.23 % )
+Info: Minimum tco from clock RMCK1 to destination pin SCLK1 through register router:inst6|I2S_Generator:inst2|SCLK is 5.737 ns
+    Info: + Shortest clock path from clock RMCK1 to source register is 2.367 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+        Info: 2: + IC(0.439 ns) + CELL(0.629 ns) = 2.367 ns; Loc. = LC_X4_Y15_N8; Fanout = 2; REG Node = 'router:inst6|I2S_Generator:inst2|SCLK'
+        Info: Total cell delay = 1.928 ns ( 81.45 % )
+        Info: Total interconnect delay = 0.439 ns ( 18.55 % )
+    Info: + Micro clock to output delay of source is 0.198 ns
+    Info: + Shortest register to pin delay is 3.172 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X4_Y15_N8; Fanout = 2; REG Node = 'router:inst6|I2S_Generator:inst2|SCLK'
+        Info: 2: + IC(1.293 ns) + CELL(1.879 ns) = 3.172 ns; Loc. = PIN_17; Fanout = 0; PIN Node = 'SCLK1'
+        Info: Total cell delay = 1.879 ns ( 59.24 % )
+        Info: Total interconnect delay = 1.293 ns ( 40.76 % )
+Info: Shortest tpd from source pin RMCK1 to destination pin DSP_clk_out is 4.361 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.299 ns) = 1.299 ns; Loc. = PIN_11; Fanout = 729; CLK Node = 'RMCK1'
+    Info: 2: + IC(1.183 ns) + CELL(1.879 ns) = 4.361 ns; Loc. = PIN_13; Fanout = 0; PIN Node = 'DSP_clk_out'
+    Info: Total cell delay = 3.178 ns ( 72.87 % )
+    Info: Total interconnect delay = 1.183 ns ( 27.13 % )
+Info: Quartus II Timing Analyzer was successful. 0 errors, 3 warnings
+    Info: Processing ended: Mon Dec 13 09:45:39 2004
+    Info: Elapsed time: 00:00:00
+
+

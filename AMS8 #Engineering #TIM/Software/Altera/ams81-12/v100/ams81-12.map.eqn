@@ -1,0 +1,4445 @@
+-- Copyright (C) 1991-2006 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--B1_FSYNCH is I2S_Generator:inst|FSYNCH
+B1_FSYNCH = DFFEAS(C1_bit_counter_r[7], vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_SCLK is I2S_Generator:inst|SCLK
+B1_SCLK = DFFEAS(C1_bit_counter_r[1], vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_aes1_pt_t is i2sx4_aes:inst6|aes1_pt_t
+C1_aes1_pt_t = DFFEAS(C1L19, C1_aes1_pt,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_aes2_pt_t is i2sx4_aes:inst6|aes2_pt_t
+C1_aes2_pt_t = DFFEAS(C1L23, C1_aes2_pt,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_aes3_pt_t is i2sx4_aes:inst6|aes3_pt_t
+C1_aes3_pt_t = DFFEAS(C1L26, C1_aes3_pt,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_aes4_pt_t is i2sx4_aes:inst6|aes4_pt_t
+C1_aes4_pt_t = DFFEAS(C1L29, C1_aes4_pt,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[7] is i2sx4_aes:inst6|bit_counter_r[7]
+C1_bit_counter_r[7] = DFFEAS(C1L68, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[1] is i2sx4_aes:inst6|bit_counter_r[1]
+C1_bit_counter_r[1] = DFFEAS(C1L50, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter[7] is i2sx4_aes:inst6|bit_counter[7]
+C1_bit_counter[7] = DFFEAS(C1_bit_counter_r[7], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter[0] is i2sx4_aes:inst6|bit_counter[0]
+C1_bit_counter[0] = DFFEAS(C1_bit_counter_r[0], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L30 is i2sx4_aes:inst6|aes_template~645
+C1L30 = vco_in & !C1_bit_counter[0];
+
+
+--C1_bit_counter[3] is i2sx4_aes:inst6|bit_counter[3]
+C1_bit_counter[3] = DFFEAS(C1_bit_counter_r[3], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter[1] is i2sx4_aes:inst6|bit_counter[1]
+C1_bit_counter[1] = DFFEAS(C1_bit_counter_r[1], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter[2] is i2sx4_aes:inst6|bit_counter[2]
+C1_bit_counter[2] = DFFEAS(C1_bit_counter_r[2], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L31 is i2sx4_aes:inst6|aes_template~646
+C1L31 = C1L30 & (C1_bit_counter[3] $ C1_bit_counter[1] $ !C1_bit_counter[2]);
+
+
+--C1L70 is i2sx4_aes:inst6|bitx1~17
+C1L70 = vco_in & !C1_bit_counter[1] & !C1_bit_counter[0];
+
+
+--C1_bit_counter[4] is i2sx4_aes:inst6|bit_counter[4]
+C1_bit_counter[4] = DFFEAS(C1_bit_counter_r[4], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter[6] is i2sx4_aes:inst6|bit_counter[6]
+C1_bit_counter[6] = DFFEAS(C1_bit_counter_r[6], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter[5] is i2sx4_aes:inst6|bit_counter[5]
+C1_bit_counter[5] = DFFEAS(C1_bit_counter_r[5], !vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L949 is i2sx4_aes:inst6|preamble~16
+C1L949 = !C1_bit_counter[4] & !C1_bit_counter[6] & !C1_bit_counter[5];
+
+
+--C1L32 is i2sx4_aes:inst6|aes_template~647
+C1L32 = C1L949 & C1_bit_counter[7] & C1L31 # !C1L949 & (C1L70);
+
+
+--C1_tcb_int is i2sx4_aes:inst6|tcb_int
+C1_tcb_int = DFFEAS(C1L954, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L33 is i2sx4_aes:inst6|aes_template~648
+C1L33 = C1_bit_counter[2] $ (C1_bit_counter[3] & (C1_tcb_int) # !C1_bit_counter[3] & !C1_bit_counter[1]);
+
+
+--C1L477 is i2sx4_aes:inst6|load~27
+C1L477 = !C1_bit_counter[7] & !C1_bit_counter[4] & !C1_bit_counter[6] & !C1_bit_counter[5];
+
+
+--C1L34 is i2sx4_aes:inst6|aes_template~649
+C1L34 = C1L32 # C1L33 & C1L477 & C1L30;
+
+
+--M1_q_b[0] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[0]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[0]_PORT_A_data_in = C1_out_reg1[3];
+M1_q_b[0]_PORT_A_data_in_reg = DFFE(M1_q_b[0]_PORT_A_data_in, M1_q_b[0]_clock_0, , , M1_q_b[0]_clock_enable_0);
+M1_q_b[0]_PORT_A_address = N1_safe_q[0];
+M1_q_b[0]_PORT_A_address_reg = DFFE(M1_q_b[0]_PORT_A_address, M1_q_b[0]_clock_0, , , M1_q_b[0]_clock_enable_0);
+M1_q_b[0]_PORT_B_address = N1_safe_q[0];
+M1_q_b[0]_PORT_B_address_reg = DFFE(M1_q_b[0]_PORT_B_address, M1_q_b[0]_clock_0, , , M1_q_b[0]_clock_enable_0);
+M1_q_b[0]_PORT_A_write_enable = VCC;
+M1_q_b[0]_PORT_A_write_enable_reg = DFFE(M1_q_b[0]_PORT_A_write_enable, M1_q_b[0]_clock_0, , , M1_q_b[0]_clock_enable_0);
+M1_q_b[0]_PORT_B_read_enable = VCC;
+M1_q_b[0]_PORT_B_read_enable_reg = DFFE(M1_q_b[0]_PORT_B_read_enable, M1_q_b[0]_clock_0, , , M1_q_b[0]_clock_enable_0);
+M1_q_b[0]_clock_0 = C1L70;
+M1_q_b[0]_clock_enable_0 = C1L478;
+M1_q_b[0]_PORT_B_data_out = MEMORY(M1_q_b[0]_PORT_A_data_in_reg, , M1_q_b[0]_PORT_A_address_reg, M1_q_b[0]_PORT_B_address_reg, M1_q_b[0]_PORT_A_write_enable_reg, M1_q_b[0]_PORT_B_read_enable_reg, , , M1_q_b[0]_clock_0, , M1_q_b[0]_clock_enable_0, , , );
+M1_q_b[0]_PORT_B_data_out_reg = DFFE(M1_q_b[0]_PORT_B_data_out, M1_q_b[0]_clock_0, , , M1_q_b[0]_clock_enable_0);
+M1_q_b[0] = M1_q_b[0]_PORT_B_data_out_reg[0];
+
+
+--C1_aes1_pt is i2sx4_aes:inst6|aes1_pt
+C1_aes1_pt = C1L34 # M1_q_b[0] & C1L20;
+
+
+--M1_q_b[1] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[1]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[1]_PORT_A_data_in = C1_out_reg2[3];
+M1_q_b[1]_PORT_A_data_in_reg = DFFE(M1_q_b[1]_PORT_A_data_in, M1_q_b[1]_clock_0, , , M1_q_b[1]_clock_enable_0);
+M1_q_b[1]_PORT_A_address = N1_safe_q[0];
+M1_q_b[1]_PORT_A_address_reg = DFFE(M1_q_b[1]_PORT_A_address, M1_q_b[1]_clock_0, , , M1_q_b[1]_clock_enable_0);
+M1_q_b[1]_PORT_B_address = N1_safe_q[0];
+M1_q_b[1]_PORT_B_address_reg = DFFE(M1_q_b[1]_PORT_B_address, M1_q_b[1]_clock_0, , , M1_q_b[1]_clock_enable_0);
+M1_q_b[1]_PORT_A_write_enable = VCC;
+M1_q_b[1]_PORT_A_write_enable_reg = DFFE(M1_q_b[1]_PORT_A_write_enable, M1_q_b[1]_clock_0, , , M1_q_b[1]_clock_enable_0);
+M1_q_b[1]_PORT_B_read_enable = VCC;
+M1_q_b[1]_PORT_B_read_enable_reg = DFFE(M1_q_b[1]_PORT_B_read_enable, M1_q_b[1]_clock_0, , , M1_q_b[1]_clock_enable_0);
+M1_q_b[1]_clock_0 = C1L70;
+M1_q_b[1]_clock_enable_0 = C1L478;
+M1_q_b[1]_PORT_B_data_out = MEMORY(M1_q_b[1]_PORT_A_data_in_reg, , M1_q_b[1]_PORT_A_address_reg, M1_q_b[1]_PORT_B_address_reg, M1_q_b[1]_PORT_A_write_enable_reg, M1_q_b[1]_PORT_B_read_enable_reg, , , M1_q_b[1]_clock_0, , M1_q_b[1]_clock_enable_0, , , );
+M1_q_b[1]_PORT_B_data_out_reg = DFFE(M1_q_b[1]_PORT_B_data_out, M1_q_b[1]_clock_0, , , M1_q_b[1]_clock_enable_0);
+M1_q_b[1] = M1_q_b[1]_PORT_B_data_out_reg[0];
+
+
+--C1_aes2_pt is i2sx4_aes:inst6|aes2_pt
+C1_aes2_pt = C1L34 # M1_q_b[1] & C1L20;
+
+
+--M1_q_b[2] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[2]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[2]_PORT_A_data_in = C1_out_reg3[3];
+M1_q_b[2]_PORT_A_data_in_reg = DFFE(M1_q_b[2]_PORT_A_data_in, M1_q_b[2]_clock_0, , , M1_q_b[2]_clock_enable_0);
+M1_q_b[2]_PORT_A_address = N1_safe_q[0];
+M1_q_b[2]_PORT_A_address_reg = DFFE(M1_q_b[2]_PORT_A_address, M1_q_b[2]_clock_0, , , M1_q_b[2]_clock_enable_0);
+M1_q_b[2]_PORT_B_address = N1_safe_q[0];
+M1_q_b[2]_PORT_B_address_reg = DFFE(M1_q_b[2]_PORT_B_address, M1_q_b[2]_clock_0, , , M1_q_b[2]_clock_enable_0);
+M1_q_b[2]_PORT_A_write_enable = VCC;
+M1_q_b[2]_PORT_A_write_enable_reg = DFFE(M1_q_b[2]_PORT_A_write_enable, M1_q_b[2]_clock_0, , , M1_q_b[2]_clock_enable_0);
+M1_q_b[2]_PORT_B_read_enable = VCC;
+M1_q_b[2]_PORT_B_read_enable_reg = DFFE(M1_q_b[2]_PORT_B_read_enable, M1_q_b[2]_clock_0, , , M1_q_b[2]_clock_enable_0);
+M1_q_b[2]_clock_0 = C1L70;
+M1_q_b[2]_clock_enable_0 = C1L478;
+M1_q_b[2]_PORT_B_data_out = MEMORY(M1_q_b[2]_PORT_A_data_in_reg, , M1_q_b[2]_PORT_A_address_reg, M1_q_b[2]_PORT_B_address_reg, M1_q_b[2]_PORT_A_write_enable_reg, M1_q_b[2]_PORT_B_read_enable_reg, , , M1_q_b[2]_clock_0, , M1_q_b[2]_clock_enable_0, , , );
+M1_q_b[2]_PORT_B_data_out_reg = DFFE(M1_q_b[2]_PORT_B_data_out, M1_q_b[2]_clock_0, , , M1_q_b[2]_clock_enable_0);
+M1_q_b[2] = M1_q_b[2]_PORT_B_data_out_reg[0];
+
+
+--C1_aes3_pt is i2sx4_aes:inst6|aes3_pt
+C1_aes3_pt = C1L34 # M1_q_b[2] & C1L20;
+
+
+--M1_q_b[3] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[3]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[3]_PORT_A_data_in = C1_out_reg4[3];
+M1_q_b[3]_PORT_A_data_in_reg = DFFE(M1_q_b[3]_PORT_A_data_in, M1_q_b[3]_clock_0, , , M1_q_b[3]_clock_enable_0);
+M1_q_b[3]_PORT_A_address = N1_safe_q[0];
+M1_q_b[3]_PORT_A_address_reg = DFFE(M1_q_b[3]_PORT_A_address, M1_q_b[3]_clock_0, , , M1_q_b[3]_clock_enable_0);
+M1_q_b[3]_PORT_B_address = N1_safe_q[0];
+M1_q_b[3]_PORT_B_address_reg = DFFE(M1_q_b[3]_PORT_B_address, M1_q_b[3]_clock_0, , , M1_q_b[3]_clock_enable_0);
+M1_q_b[3]_PORT_A_write_enable = VCC;
+M1_q_b[3]_PORT_A_write_enable_reg = DFFE(M1_q_b[3]_PORT_A_write_enable, M1_q_b[3]_clock_0, , , M1_q_b[3]_clock_enable_0);
+M1_q_b[3]_PORT_B_read_enable = VCC;
+M1_q_b[3]_PORT_B_read_enable_reg = DFFE(M1_q_b[3]_PORT_B_read_enable, M1_q_b[3]_clock_0, , , M1_q_b[3]_clock_enable_0);
+M1_q_b[3]_clock_0 = C1L70;
+M1_q_b[3]_clock_enable_0 = C1L478;
+M1_q_b[3]_PORT_B_data_out = MEMORY(M1_q_b[3]_PORT_A_data_in_reg, , M1_q_b[3]_PORT_A_address_reg, M1_q_b[3]_PORT_B_address_reg, M1_q_b[3]_PORT_A_write_enable_reg, M1_q_b[3]_PORT_B_read_enable_reg, , , M1_q_b[3]_clock_0, , M1_q_b[3]_clock_enable_0, , , );
+M1_q_b[3]_PORT_B_data_out_reg = DFFE(M1_q_b[3]_PORT_B_data_out, M1_q_b[3]_clock_0, , , M1_q_b[3]_clock_enable_0);
+M1_q_b[3] = M1_q_b[3]_PORT_B_data_out_reg[0];
+
+
+--C1_aes4_pt is i2sx4_aes:inst6|aes4_pt
+C1_aes4_pt = C1L34 # M1_q_b[3] & C1L20;
+
+
+--C1_bit_counter_r[6] is i2sx4_aes:inst6|bit_counter_r[6]
+C1_bit_counter_r[6] = DFFEAS(C1L65, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[5] is i2sx4_aes:inst6|bit_counter_r[5]
+C1_bit_counter_r[5] = DFFEAS(C1L62, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[4] is i2sx4_aes:inst6|bit_counter_r[4]
+C1_bit_counter_r[4] = DFFEAS(C1L59, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[3] is i2sx4_aes:inst6|bit_counter_r[3]
+C1_bit_counter_r[3] = DFFEAS(C1L56, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[2] is i2sx4_aes:inst6|bit_counter_r[2]
+C1_bit_counter_r[2] = DFFEAS(C1L53, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_bit_counter_r[0] is i2sx4_aes:inst6|bit_counter_r[0]
+C1_bit_counter_r[0] = DFFEAS(C1L47, vco_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L47 is i2sx4_aes:inst6|bit_counter_r[0]~64
+C1L47 = C1_bit_counter_r[0] $ VCC;
+
+--C1L48 is i2sx4_aes:inst6|bit_counter_r[0]~65
+C1L48 = CARRY(C1_bit_counter_r[0]);
+
+
+--C1L50 is i2sx4_aes:inst6|bit_counter_r[1]~66
+C1L50 = C1_bit_counter_r[1] & !C1L48 # !C1_bit_counter_r[1] & (C1L48 # GND);
+
+--C1L51 is i2sx4_aes:inst6|bit_counter_r[1]~67
+C1L51 = CARRY(!C1L48 # !C1_bit_counter_r[1]);
+
+
+--C1L53 is i2sx4_aes:inst6|bit_counter_r[2]~68
+C1L53 = C1_bit_counter_r[2] & (C1L51 $ GND) # !C1_bit_counter_r[2] & !C1L51 & VCC;
+
+--C1L54 is i2sx4_aes:inst6|bit_counter_r[2]~69
+C1L54 = CARRY(C1_bit_counter_r[2] & !C1L51);
+
+
+--C1L56 is i2sx4_aes:inst6|bit_counter_r[3]~70
+C1L56 = C1_bit_counter_r[3] & !C1L54 # !C1_bit_counter_r[3] & (C1L54 # GND);
+
+--C1L57 is i2sx4_aes:inst6|bit_counter_r[3]~71
+C1L57 = CARRY(!C1L54 # !C1_bit_counter_r[3]);
+
+
+--C1L59 is i2sx4_aes:inst6|bit_counter_r[4]~72
+C1L59 = C1_bit_counter_r[4] & (C1L57 $ GND) # !C1_bit_counter_r[4] & !C1L57 & VCC;
+
+--C1L60 is i2sx4_aes:inst6|bit_counter_r[4]~73
+C1L60 = CARRY(C1_bit_counter_r[4] & !C1L57);
+
+
+--C1L62 is i2sx4_aes:inst6|bit_counter_r[5]~74
+C1L62 = C1_bit_counter_r[5] & !C1L60 # !C1_bit_counter_r[5] & (C1L60 # GND);
+
+--C1L63 is i2sx4_aes:inst6|bit_counter_r[5]~75
+C1L63 = CARRY(!C1L60 # !C1_bit_counter_r[5]);
+
+
+--C1L65 is i2sx4_aes:inst6|bit_counter_r[6]~76
+C1L65 = C1_bit_counter_r[6] & (C1L63 $ GND) # !C1_bit_counter_r[6] & !C1L63 & VCC;
+
+--C1L66 is i2sx4_aes:inst6|bit_counter_r[6]~77
+C1L66 = CARRY(C1_bit_counter_r[6] & !C1L63);
+
+
+--C1L68 is i2sx4_aes:inst6|bit_counter_r[7]~78
+C1L68 = C1_bit_counter_r[7] $ C1L66;
+
+
+--C1_block_counter[3] is i2sx4_aes:inst6|block_counter[3]
+C1_block_counter[3] = DFFEAS(C1L7, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_block_counter[7] is i2sx4_aes:inst6|block_counter[7]
+C1_block_counter[7] = DFFEAS(C1L80, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_block_counter[6] is i2sx4_aes:inst6|block_counter[6]
+C1_block_counter[6] = DFFEAS(C1L81, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L286 is i2sx4_aes:inst6|Equal~124
+C1L286 = C1_block_counter[7] & !C1_block_counter[6];
+
+
+--C1_block_counter[5] is i2sx4_aes:inst6|block_counter[5]
+C1_block_counter[5] = DFFEAS(C1L11, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_block_counter[4] is i2sx4_aes:inst6|block_counter[4]
+C1_block_counter[4] = DFFEAS(C1L9, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L287 is i2sx4_aes:inst6|Equal~125
+C1L287 = C1_block_counter[3] & C1L286 & C1_block_counter[5] & C1_block_counter[4];
+
+
+--C1_block_counter[2] is i2sx4_aes:inst6|block_counter[2]
+C1_block_counter[2] = DFFEAS(C1L5, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_block_counter[1] is i2sx4_aes:inst6|block_counter[1]
+C1_block_counter[1] = DFFEAS(C1L3, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_block_counter[0] is i2sx4_aes:inst6|block_counter[0]
+C1_block_counter[0] = DFFEAS(C1L1, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L288 is i2sx4_aes:inst6|Equal~126
+C1L288 = C1L287 & C1_block_counter[2] & C1_block_counter[1] & C1_block_counter[0];
+
+
+--C1L953 is i2sx4_aes:inst6|tcb_int~127
+C1L953 = C1L287 & (C1_block_counter[1] & C1_block_counter[0] & !C1_block_counter[2] # !C1_block_counter[1] & !C1_block_counter[0]);
+
+
+--C1L954 is i2sx4_aes:inst6|tcb_int~128
+C1L954 = C1L288 # C1_tcb_int & C1L953;
+
+
+--C1L35 is i2sx4_aes:inst6|aes_template~650
+C1L35 = !C1_bit_counter[1] & !C1_bit_counter[2];
+
+
+--C1L478 is i2sx4_aes:inst6|load~28
+C1L478 = C1_bit_counter[3] # C1_bit_counter[0] # !C1L477 # !C1L35;
+
+
+--C1_out_reg1[3] is i2sx4_aes:inst6|out_reg1[3]
+C1_out_reg1[3] = DFFEAS(C1L538, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--N1_safe_q[0] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|cntr_gmc:cntr1|safe_q[0]
+N1_safe_q[0] = DFFEAS(N1_counter_comb_bita0, C1L70,  ,  , C1L478,  ,  ,  ,  );
+
+
+--C1_out_reg2[3] is i2sx4_aes:inst6|out_reg2[3]
+C1_out_reg2[3] = DFFEAS(C1L651, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[3] is i2sx4_aes:inst6|out_reg3[3]
+C1_out_reg3[3] = DFFEAS(C1L764, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[3] is i2sx4_aes:inst6|out_reg4[3]
+C1_out_reg4[3] = DFFEAS(C1L877, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L1 is i2sx4_aes:inst6|add~202
+C1L1 = C1_block_counter[0] $ VCC;
+
+--C1L2 is i2sx4_aes:inst6|add~203
+C1L2 = CARRY(C1_block_counter[0]);
+
+
+--C1L3 is i2sx4_aes:inst6|add~204
+C1L3 = C1_block_counter[1] & !C1L2 # !C1_block_counter[1] & (C1L2 # GND);
+
+--C1L4 is i2sx4_aes:inst6|add~205
+C1L4 = CARRY(!C1L2 # !C1_block_counter[1]);
+
+
+--C1L5 is i2sx4_aes:inst6|add~206
+C1L5 = C1_block_counter[2] & (C1L4 $ GND) # !C1_block_counter[2] & !C1L4 & VCC;
+
+--C1L6 is i2sx4_aes:inst6|add~207
+C1L6 = CARRY(C1_block_counter[2] & !C1L4);
+
+
+--C1L7 is i2sx4_aes:inst6|add~208
+C1L7 = C1_block_counter[3] & !C1L6 # !C1_block_counter[3] & (C1L6 # GND);
+
+--C1L8 is i2sx4_aes:inst6|add~209
+C1L8 = CARRY(!C1L6 # !C1_block_counter[3]);
+
+
+--C1L9 is i2sx4_aes:inst6|add~210
+C1L9 = C1_block_counter[4] & (C1L8 $ GND) # !C1_block_counter[4] & !C1L8 & VCC;
+
+--C1L10 is i2sx4_aes:inst6|add~211
+C1L10 = CARRY(C1_block_counter[4] & !C1L8);
+
+
+--C1L11 is i2sx4_aes:inst6|add~212
+C1L11 = C1_block_counter[5] & !C1L10 # !C1_block_counter[5] & (C1L10 # GND);
+
+--C1L12 is i2sx4_aes:inst6|add~213
+C1L12 = CARRY(!C1L10 # !C1_block_counter[5]);
+
+
+--C1L13 is i2sx4_aes:inst6|add~214
+C1L13 = C1_block_counter[6] & (C1L12 $ GND) # !C1_block_counter[6] & !C1L12 & VCC;
+
+--C1L14 is i2sx4_aes:inst6|add~215
+C1L14 = CARRY(C1_block_counter[6] & !C1L12);
+
+
+--C1L15 is i2sx4_aes:inst6|add~216
+C1L15 = C1_block_counter[7] $ C1L14;
+
+
+--C1L80 is i2sx4_aes:inst6|block_counter~110
+C1L80 = C1L15 & !C1L288;
+
+
+--C1L81 is i2sx4_aes:inst6|block_counter~111
+C1L81 = C1L13 & !C1L288;
+
+
+--C1_out_reg1[4] is i2sx4_aes:inst6|out_reg1[4]
+C1_out_reg1[4] = DFFEAS(C1L539, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[39] is i2sx4_aes:inst6|buffer1[39]
+C1_buffer1[39] = DFFEAS(F1_q_b[0], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L538 is i2sx4_aes:inst6|out_reg1~4206
+C1L538 = C1L478 & C1_out_reg1[4] # !C1L478 & (C1_buffer1[39]);
+
+
+--N1_counter_comb_bita0 is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|cntr_gmc:cntr1|counter_comb_bita0
+N1_counter_comb_bita0 = !N1_safe_q[0];
+
+
+--C1_out_reg2[4] is i2sx4_aes:inst6|out_reg2[4]
+C1_out_reg2[4] = DFFEAS(C1L652, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[39] is i2sx4_aes:inst6|buffer2[39]
+C1_buffer2[39] = DFFEAS(F1_q_b[1], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L651 is i2sx4_aes:inst6|out_reg2~3628
+C1L651 = C1L478 & C1_out_reg2[4] # !C1L478 & (C1_buffer2[39]);
+
+
+--C1_out_reg3[4] is i2sx4_aes:inst6|out_reg3[4]
+C1_out_reg3[4] = DFFEAS(C1L765, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[39] is i2sx4_aes:inst6|buffer3[39]
+C1_buffer3[39] = DFFEAS(F1_q_b[2], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L764 is i2sx4_aes:inst6|out_reg3~3628
+C1L764 = C1L478 & C1_out_reg3[4] # !C1L478 & (C1_buffer3[39]);
+
+
+--C1_out_reg4[4] is i2sx4_aes:inst6|out_reg4[4]
+C1_out_reg4[4] = DFFEAS(C1L878, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[39] is i2sx4_aes:inst6|buffer4[39]
+C1_buffer4[39] = DFFEAS(F1_q_b[3], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L877 is i2sx4_aes:inst6|out_reg4~3628
+C1L877 = C1L478 & C1_out_reg4[4] # !C1L478 & (C1_buffer4[39]);
+
+
+--C1_out_reg1[5] is i2sx4_aes:inst6|out_reg1[5]
+C1_out_reg1[5] = DFFEAS(C1L540, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[40] is i2sx4_aes:inst6|buffer1[40]
+C1_buffer1[40] = DFFEAS(C1_in_reg1[40], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L539 is i2sx4_aes:inst6|out_reg1~4207
+C1L539 = C1L478 & C1_out_reg1[5] # !C1L478 & (C1_buffer1[40]);
+
+
+--F1_q_b[0] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|altsyncram_82v:altsyncram2|q_b[0]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+F1_q_b[0]_PORT_A_data_in = C1_in_reg1[30];
+F1_q_b[0]_PORT_A_data_in_reg = DFFE(F1_q_b[0]_PORT_A_data_in, F1_q_b[0]_clock_0, , , );
+F1_q_b[0]_PORT_A_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[0]_PORT_A_address_reg = DFFE(F1_q_b[0]_PORT_A_address, F1_q_b[0]_clock_0, , , );
+F1_q_b[0]_PORT_B_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[0]_PORT_B_address_reg = DFFE(F1_q_b[0]_PORT_B_address, F1_q_b[0]_clock_0, , , );
+F1_q_b[0]_PORT_A_write_enable = VCC;
+F1_q_b[0]_PORT_A_write_enable_reg = DFFE(F1_q_b[0]_PORT_A_write_enable, F1_q_b[0]_clock_0, , , );
+F1_q_b[0]_PORT_B_read_enable = VCC;
+F1_q_b[0]_PORT_B_read_enable_reg = DFFE(F1_q_b[0]_PORT_B_read_enable, F1_q_b[0]_clock_0, , , );
+F1_q_b[0]_clock_0 = B1_SCLK;
+F1_q_b[0]_PORT_B_data_out = MEMORY(F1_q_b[0]_PORT_A_data_in_reg, , F1_q_b[0]_PORT_A_address_reg, F1_q_b[0]_PORT_B_address_reg, F1_q_b[0]_PORT_A_write_enable_reg, F1_q_b[0]_PORT_B_read_enable_reg, , , F1_q_b[0]_clock_0, , , , , );
+F1_q_b[0]_PORT_B_data_out_reg = DFFE(F1_q_b[0]_PORT_B_data_out, F1_q_b[0]_clock_0, , , );
+F1_q_b[0] = F1_q_b[0]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg2[5] is i2sx4_aes:inst6|out_reg2[5]
+C1_out_reg2[5] = DFFEAS(C1L653, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[40] is i2sx4_aes:inst6|buffer2[40]
+C1_buffer2[40] = DFFEAS(C1_in_reg2[40], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L652 is i2sx4_aes:inst6|out_reg2~3629
+C1L652 = C1L478 & C1_out_reg2[5] # !C1L478 & (C1_buffer2[40]);
+
+
+--F1_q_b[1] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|altsyncram_82v:altsyncram2|q_b[1]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+F1_q_b[1]_PORT_A_data_in = C1_in_reg2[30];
+F1_q_b[1]_PORT_A_data_in_reg = DFFE(F1_q_b[1]_PORT_A_data_in, F1_q_b[1]_clock_0, , , );
+F1_q_b[1]_PORT_A_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[1]_PORT_A_address_reg = DFFE(F1_q_b[1]_PORT_A_address, F1_q_b[1]_clock_0, , , );
+F1_q_b[1]_PORT_B_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[1]_PORT_B_address_reg = DFFE(F1_q_b[1]_PORT_B_address, F1_q_b[1]_clock_0, , , );
+F1_q_b[1]_PORT_A_write_enable = VCC;
+F1_q_b[1]_PORT_A_write_enable_reg = DFFE(F1_q_b[1]_PORT_A_write_enable, F1_q_b[1]_clock_0, , , );
+F1_q_b[1]_PORT_B_read_enable = VCC;
+F1_q_b[1]_PORT_B_read_enable_reg = DFFE(F1_q_b[1]_PORT_B_read_enable, F1_q_b[1]_clock_0, , , );
+F1_q_b[1]_clock_0 = B1_SCLK;
+F1_q_b[1]_PORT_B_data_out = MEMORY(F1_q_b[1]_PORT_A_data_in_reg, , F1_q_b[1]_PORT_A_address_reg, F1_q_b[1]_PORT_B_address_reg, F1_q_b[1]_PORT_A_write_enable_reg, F1_q_b[1]_PORT_B_read_enable_reg, , , F1_q_b[1]_clock_0, , , , , );
+F1_q_b[1]_PORT_B_data_out_reg = DFFE(F1_q_b[1]_PORT_B_data_out, F1_q_b[1]_clock_0, , , );
+F1_q_b[1] = F1_q_b[1]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg3[5] is i2sx4_aes:inst6|out_reg3[5]
+C1_out_reg3[5] = DFFEAS(C1L766, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[40] is i2sx4_aes:inst6|buffer3[40]
+C1_buffer3[40] = DFFEAS(C1_in_reg3[40], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L765 is i2sx4_aes:inst6|out_reg3~3629
+C1L765 = C1L478 & C1_out_reg3[5] # !C1L478 & (C1_buffer3[40]);
+
+
+--F1_q_b[2] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|altsyncram_82v:altsyncram2|q_b[2]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+F1_q_b[2]_PORT_A_data_in = C1_in_reg3[30];
+F1_q_b[2]_PORT_A_data_in_reg = DFFE(F1_q_b[2]_PORT_A_data_in, F1_q_b[2]_clock_0, , , );
+F1_q_b[2]_PORT_A_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[2]_PORT_A_address_reg = DFFE(F1_q_b[2]_PORT_A_address, F1_q_b[2]_clock_0, , , );
+F1_q_b[2]_PORT_B_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[2]_PORT_B_address_reg = DFFE(F1_q_b[2]_PORT_B_address, F1_q_b[2]_clock_0, , , );
+F1_q_b[2]_PORT_A_write_enable = VCC;
+F1_q_b[2]_PORT_A_write_enable_reg = DFFE(F1_q_b[2]_PORT_A_write_enable, F1_q_b[2]_clock_0, , , );
+F1_q_b[2]_PORT_B_read_enable = VCC;
+F1_q_b[2]_PORT_B_read_enable_reg = DFFE(F1_q_b[2]_PORT_B_read_enable, F1_q_b[2]_clock_0, , , );
+F1_q_b[2]_clock_0 = B1_SCLK;
+F1_q_b[2]_PORT_B_data_out = MEMORY(F1_q_b[2]_PORT_A_data_in_reg, , F1_q_b[2]_PORT_A_address_reg, F1_q_b[2]_PORT_B_address_reg, F1_q_b[2]_PORT_A_write_enable_reg, F1_q_b[2]_PORT_B_read_enable_reg, , , F1_q_b[2]_clock_0, , , , , );
+F1_q_b[2]_PORT_B_data_out_reg = DFFE(F1_q_b[2]_PORT_B_data_out, F1_q_b[2]_clock_0, , , );
+F1_q_b[2] = F1_q_b[2]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg4[5] is i2sx4_aes:inst6|out_reg4[5]
+C1_out_reg4[5] = DFFEAS(C1L879, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[40] is i2sx4_aes:inst6|buffer4[40]
+C1_buffer4[40] = DFFEAS(C1_in_reg4[40], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L878 is i2sx4_aes:inst6|out_reg4~3629
+C1L878 = C1L478 & C1_out_reg4[5] # !C1L478 & (C1_buffer4[40]);
+
+
+--F1_q_b[3] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|altsyncram_82v:altsyncram2|q_b[3]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 7, Port A Width: 1, Port B Depth: 7, Port B Width: 1
+--Port A Logical Depth: 7, Port A Logical Width: 4, Port B Logical Depth: 7, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+F1_q_b[3]_PORT_A_data_in = C1_in_reg4[30];
+F1_q_b[3]_PORT_A_data_in_reg = DFFE(F1_q_b[3]_PORT_A_data_in, F1_q_b[3]_clock_0, , , );
+F1_q_b[3]_PORT_A_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[3]_PORT_A_address_reg = DFFE(F1_q_b[3]_PORT_A_address, F1_q_b[3]_clock_0, , , );
+F1_q_b[3]_PORT_B_address = BUS(G1_safe_q[0], G1_safe_q[1], G1_safe_q[2]);
+F1_q_b[3]_PORT_B_address_reg = DFFE(F1_q_b[3]_PORT_B_address, F1_q_b[3]_clock_0, , , );
+F1_q_b[3]_PORT_A_write_enable = VCC;
+F1_q_b[3]_PORT_A_write_enable_reg = DFFE(F1_q_b[3]_PORT_A_write_enable, F1_q_b[3]_clock_0, , , );
+F1_q_b[3]_PORT_B_read_enable = VCC;
+F1_q_b[3]_PORT_B_read_enable_reg = DFFE(F1_q_b[3]_PORT_B_read_enable, F1_q_b[3]_clock_0, , , );
+F1_q_b[3]_clock_0 = B1_SCLK;
+F1_q_b[3]_PORT_B_data_out = MEMORY(F1_q_b[3]_PORT_A_data_in_reg, , F1_q_b[3]_PORT_A_address_reg, F1_q_b[3]_PORT_B_address_reg, F1_q_b[3]_PORT_A_write_enable_reg, F1_q_b[3]_PORT_B_read_enable_reg, , , F1_q_b[3]_clock_0, , , , , );
+F1_q_b[3]_PORT_B_data_out_reg = DFFE(F1_q_b[3]_PORT_B_data_out, F1_q_b[3]_clock_0, , , );
+F1_q_b[3] = F1_q_b[3]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg1[6] is i2sx4_aes:inst6|out_reg1[6]
+C1_out_reg1[6] = DFFEAS(C1L541, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[41] is i2sx4_aes:inst6|buffer1[41]
+C1_buffer1[41] = DFFEAS(C1_in_reg1[41], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L540 is i2sx4_aes:inst6|out_reg1~4208
+C1L540 = C1L478 & C1_out_reg1[6] # !C1L478 & (C1_buffer1[41]);
+
+
+--C1_in_reg1[40] is i2sx4_aes:inst6|in_reg1[40]
+C1_in_reg1[40] = DFFEAS(F1_q_b[0], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[30] is i2sx4_aes:inst6|in_reg1[30]
+C1_in_reg1[30] = DFFEAS(C1_in_reg1[29], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--G1_safe_q[0] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|safe_q[0]
+G1_safe_q[0] = DFFEAS(G1_counter_comb_bita0, B1_SCLK,  ,  ,  , ~GND,  ,  , G1_cout_actual);
+
+
+--G1_safe_q[1] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|safe_q[1]
+G1_safe_q[1] = DFFEAS(G1_counter_comb_bita1, B1_SCLK,  ,  ,  , ~GND,  ,  , G1_cout_actual);
+
+
+--G1_safe_q[2] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|safe_q[2]
+G1_safe_q[2] = DFFEAS(G1_counter_comb_bita2, B1_SCLK,  ,  ,  , ~GND,  ,  , G1_cout_actual);
+
+
+--C1_out_reg2[6] is i2sx4_aes:inst6|out_reg2[6]
+C1_out_reg2[6] = DFFEAS(C1L654, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[41] is i2sx4_aes:inst6|buffer2[41]
+C1_buffer2[41] = DFFEAS(C1_in_reg2[41], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L653 is i2sx4_aes:inst6|out_reg2~3630
+C1L653 = C1L478 & C1_out_reg2[6] # !C1L478 & (C1_buffer2[41]);
+
+
+--C1_in_reg2[40] is i2sx4_aes:inst6|in_reg2[40]
+C1_in_reg2[40] = DFFEAS(F1_q_b[1], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[30] is i2sx4_aes:inst6|in_reg2[30]
+C1_in_reg2[30] = DFFEAS(C1_in_reg2[29], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[6] is i2sx4_aes:inst6|out_reg3[6]
+C1_out_reg3[6] = DFFEAS(C1L767, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[41] is i2sx4_aes:inst6|buffer3[41]
+C1_buffer3[41] = DFFEAS(C1_in_reg3[41], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L766 is i2sx4_aes:inst6|out_reg3~3630
+C1L766 = C1L478 & C1_out_reg3[6] # !C1L478 & (C1_buffer3[41]);
+
+
+--C1_in_reg3[40] is i2sx4_aes:inst6|in_reg3[40]
+C1_in_reg3[40] = DFFEAS(F1_q_b[2], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[30] is i2sx4_aes:inst6|in_reg3[30]
+C1_in_reg3[30] = DFFEAS(C1_in_reg3[29], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[6] is i2sx4_aes:inst6|out_reg4[6]
+C1_out_reg4[6] = DFFEAS(C1L880, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[41] is i2sx4_aes:inst6|buffer4[41]
+C1_buffer4[41] = DFFEAS(C1_in_reg4[41], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L879 is i2sx4_aes:inst6|out_reg4~3630
+C1L879 = C1L478 & C1_out_reg4[6] # !C1L478 & (C1_buffer4[41]);
+
+
+--C1_in_reg4[40] is i2sx4_aes:inst6|in_reg4[40]
+C1_in_reg4[40] = DFFEAS(F1_q_b[3], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[30] is i2sx4_aes:inst6|in_reg4[30]
+C1_in_reg4[30] = DFFEAS(C1_in_reg4[29], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[7] is i2sx4_aes:inst6|out_reg1[7]
+C1_out_reg1[7] = DFFEAS(C1L542, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[42] is i2sx4_aes:inst6|buffer1[42]
+C1_buffer1[42] = DFFEAS(C1_in_reg1[42], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L541 is i2sx4_aes:inst6|out_reg1~4209
+C1L541 = C1L478 & C1_out_reg1[7] # !C1L478 & (C1_buffer1[42]);
+
+
+--C1_in_reg1[41] is i2sx4_aes:inst6|in_reg1[41]
+C1_in_reg1[41] = DFFEAS(C1_in_reg1[40], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[29] is i2sx4_aes:inst6|in_reg1[29]
+C1_in_reg1[29] = DFFEAS(C1_in_reg1[28], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--G1_counter_comb_bita0 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita0
+G1_counter_comb_bita0 = G1_safe_q[0] $ VCC;
+
+--G1L2 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita0~COUT
+G1L2 = CARRY(G1_safe_q[0]);
+
+
+--G1_counter_comb_bita1 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita1
+G1_counter_comb_bita1 = G1_safe_q[1] & !G1L2 # !G1_safe_q[1] & (G1L2 # GND);
+
+--G1L4 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita1~COUT
+G1L4 = CARRY(!G1L2 # !G1_safe_q[1]);
+
+
+--G1_counter_comb_bita2 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita2
+G1_counter_comb_bita2 = G1_safe_q[2] & (G1L4 $ GND) # !G1_safe_q[2] & !G1L4 & VCC;
+
+--G1L8 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita2~COUT
+G1L8 = CARRY(G1_safe_q[2] & !G1L4);
+
+
+--G1L6 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|counter_comb_bita2~9
+G1L6 = G1L8;
+
+
+--G1_cout_actual is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_1|shift_taps_gqg:auto_generated|cntr_nmc:cntr1|cout_actual
+G1_cout_actual = G1L6 # G1_safe_q[1] & G1_safe_q[2] & !G1_safe_q[0];
+
+
+--C1_out_reg2[7] is i2sx4_aes:inst6|out_reg2[7]
+C1_out_reg2[7] = DFFEAS(C1L655, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[42] is i2sx4_aes:inst6|buffer2[42]
+C1_buffer2[42] = DFFEAS(C1_in_reg2[42], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L654 is i2sx4_aes:inst6|out_reg2~3631
+C1L654 = C1L478 & C1_out_reg2[7] # !C1L478 & (C1_buffer2[42]);
+
+
+--C1_in_reg2[41] is i2sx4_aes:inst6|in_reg2[41]
+C1_in_reg2[41] = DFFEAS(C1_in_reg2[40], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[29] is i2sx4_aes:inst6|in_reg2[29]
+C1_in_reg2[29] = DFFEAS(C1_in_reg2[28], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[7] is i2sx4_aes:inst6|out_reg3[7]
+C1_out_reg3[7] = DFFEAS(C1L768, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[42] is i2sx4_aes:inst6|buffer3[42]
+C1_buffer3[42] = DFFEAS(C1_in_reg3[42], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L767 is i2sx4_aes:inst6|out_reg3~3631
+C1L767 = C1L478 & C1_out_reg3[7] # !C1L478 & (C1_buffer3[42]);
+
+
+--C1_in_reg3[41] is i2sx4_aes:inst6|in_reg3[41]
+C1_in_reg3[41] = DFFEAS(C1_in_reg3[40], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[29] is i2sx4_aes:inst6|in_reg3[29]
+C1_in_reg3[29] = DFFEAS(C1_in_reg3[28], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[7] is i2sx4_aes:inst6|out_reg4[7]
+C1_out_reg4[7] = DFFEAS(C1L881, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[42] is i2sx4_aes:inst6|buffer4[42]
+C1_buffer4[42] = DFFEAS(C1_in_reg4[42], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L880 is i2sx4_aes:inst6|out_reg4~3631
+C1L880 = C1L478 & C1_out_reg4[7] # !C1L478 & (C1_buffer4[42]);
+
+
+--C1_in_reg4[41] is i2sx4_aes:inst6|in_reg4[41]
+C1_in_reg4[41] = DFFEAS(C1_in_reg4[40], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[29] is i2sx4_aes:inst6|in_reg4[29]
+C1_in_reg4[29] = DFFEAS(C1_in_reg4[28], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[8] is i2sx4_aes:inst6|out_reg1[8]
+C1_out_reg1[8] = DFFEAS(C1L543, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[43] is i2sx4_aes:inst6|buffer1[43]
+C1_buffer1[43] = DFFEAS(C1_in_reg1[43], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L542 is i2sx4_aes:inst6|out_reg1~4210
+C1L542 = C1L478 & C1_out_reg1[8] # !C1L478 & (C1_buffer1[43]);
+
+
+--C1_in_reg1[42] is i2sx4_aes:inst6|in_reg1[42]
+C1_in_reg1[42] = DFFEAS(C1_in_reg1[41], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[28] is i2sx4_aes:inst6|in_reg1[28]
+C1_in_reg1[28] = DFFEAS(C1_in_reg1[27], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[8] is i2sx4_aes:inst6|out_reg2[8]
+C1_out_reg2[8] = DFFEAS(C1L656, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[43] is i2sx4_aes:inst6|buffer2[43]
+C1_buffer2[43] = DFFEAS(C1_in_reg2[43], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L655 is i2sx4_aes:inst6|out_reg2~3632
+C1L655 = C1L478 & C1_out_reg2[8] # !C1L478 & (C1_buffer2[43]);
+
+
+--C1_in_reg2[42] is i2sx4_aes:inst6|in_reg2[42]
+C1_in_reg2[42] = DFFEAS(C1_in_reg2[41], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[28] is i2sx4_aes:inst6|in_reg2[28]
+C1_in_reg2[28] = DFFEAS(C1_in_reg2[27], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[8] is i2sx4_aes:inst6|out_reg3[8]
+C1_out_reg3[8] = DFFEAS(C1L769, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[43] is i2sx4_aes:inst6|buffer3[43]
+C1_buffer3[43] = DFFEAS(C1_in_reg3[43], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L768 is i2sx4_aes:inst6|out_reg3~3632
+C1L768 = C1L478 & C1_out_reg3[8] # !C1L478 & (C1_buffer3[43]);
+
+
+--C1_in_reg3[42] is i2sx4_aes:inst6|in_reg3[42]
+C1_in_reg3[42] = DFFEAS(C1_in_reg3[41], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[28] is i2sx4_aes:inst6|in_reg3[28]
+C1_in_reg3[28] = DFFEAS(C1_in_reg3[27], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[8] is i2sx4_aes:inst6|out_reg4[8]
+C1_out_reg4[8] = DFFEAS(C1L882, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[43] is i2sx4_aes:inst6|buffer4[43]
+C1_buffer4[43] = DFFEAS(C1_in_reg4[43], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L881 is i2sx4_aes:inst6|out_reg4~3632
+C1L881 = C1L478 & C1_out_reg4[8] # !C1L478 & (C1_buffer4[43]);
+
+
+--C1_in_reg4[42] is i2sx4_aes:inst6|in_reg4[42]
+C1_in_reg4[42] = DFFEAS(C1_in_reg4[41], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[28] is i2sx4_aes:inst6|in_reg4[28]
+C1_in_reg4[28] = DFFEAS(C1_in_reg4[27], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[9] is i2sx4_aes:inst6|out_reg1[9]
+C1_out_reg1[9] = DFFEAS(C1L544, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[44] is i2sx4_aes:inst6|buffer1[44]
+C1_buffer1[44] = DFFEAS(C1_in_reg1[44], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L543 is i2sx4_aes:inst6|out_reg1~4211
+C1L543 = C1L478 & C1_out_reg1[9] # !C1L478 & (C1_buffer1[44]);
+
+
+--C1_in_reg1[43] is i2sx4_aes:inst6|in_reg1[43]
+C1_in_reg1[43] = DFFEAS(C1_in_reg1[42], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[27] is i2sx4_aes:inst6|in_reg1[27]
+C1_in_reg1[27] = DFFEAS(C1_in_reg1[26], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[9] is i2sx4_aes:inst6|out_reg2[9]
+C1_out_reg2[9] = DFFEAS(C1L657, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[44] is i2sx4_aes:inst6|buffer2[44]
+C1_buffer2[44] = DFFEAS(C1_in_reg2[44], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L656 is i2sx4_aes:inst6|out_reg2~3633
+C1L656 = C1L478 & C1_out_reg2[9] # !C1L478 & (C1_buffer2[44]);
+
+
+--C1_in_reg2[43] is i2sx4_aes:inst6|in_reg2[43]
+C1_in_reg2[43] = DFFEAS(C1_in_reg2[42], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[27] is i2sx4_aes:inst6|in_reg2[27]
+C1_in_reg2[27] = DFFEAS(C1_in_reg2[26], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[9] is i2sx4_aes:inst6|out_reg3[9]
+C1_out_reg3[9] = DFFEAS(C1L770, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[44] is i2sx4_aes:inst6|buffer3[44]
+C1_buffer3[44] = DFFEAS(C1_in_reg3[44], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L769 is i2sx4_aes:inst6|out_reg3~3633
+C1L769 = C1L478 & C1_out_reg3[9] # !C1L478 & (C1_buffer3[44]);
+
+
+--C1_in_reg3[43] is i2sx4_aes:inst6|in_reg3[43]
+C1_in_reg3[43] = DFFEAS(C1_in_reg3[42], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[27] is i2sx4_aes:inst6|in_reg3[27]
+C1_in_reg3[27] = DFFEAS(C1_in_reg3[26], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[9] is i2sx4_aes:inst6|out_reg4[9]
+C1_out_reg4[9] = DFFEAS(C1L883, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[44] is i2sx4_aes:inst6|buffer4[44]
+C1_buffer4[44] = DFFEAS(C1_in_reg4[44], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L882 is i2sx4_aes:inst6|out_reg4~3633
+C1L882 = C1L478 & C1_out_reg4[9] # !C1L478 & (C1_buffer4[44]);
+
+
+--C1_in_reg4[43] is i2sx4_aes:inst6|in_reg4[43]
+C1_in_reg4[43] = DFFEAS(C1_in_reg4[42], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[27] is i2sx4_aes:inst6|in_reg4[27]
+C1_in_reg4[27] = DFFEAS(C1_in_reg4[26], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[10] is i2sx4_aes:inst6|out_reg1[10]
+C1_out_reg1[10] = DFFEAS(C1L545, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[45] is i2sx4_aes:inst6|buffer1[45]
+C1_buffer1[45] = DFFEAS(C1_in_reg1[45], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L544 is i2sx4_aes:inst6|out_reg1~4212
+C1L544 = C1L478 & C1_out_reg1[10] # !C1L478 & (C1_buffer1[45]);
+
+
+--C1_in_reg1[44] is i2sx4_aes:inst6|in_reg1[44]
+C1_in_reg1[44] = DFFEAS(C1_in_reg1[43], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[26] is i2sx4_aes:inst6|in_reg1[26]
+C1_in_reg1[26] = DFFEAS(C1_in_reg1[25], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[10] is i2sx4_aes:inst6|out_reg2[10]
+C1_out_reg2[10] = DFFEAS(C1L658, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[45] is i2sx4_aes:inst6|buffer2[45]
+C1_buffer2[45] = DFFEAS(C1_in_reg2[45], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L657 is i2sx4_aes:inst6|out_reg2~3634
+C1L657 = C1L478 & C1_out_reg2[10] # !C1L478 & (C1_buffer2[45]);
+
+
+--C1_in_reg2[44] is i2sx4_aes:inst6|in_reg2[44]
+C1_in_reg2[44] = DFFEAS(C1_in_reg2[43], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[26] is i2sx4_aes:inst6|in_reg2[26]
+C1_in_reg2[26] = DFFEAS(C1_in_reg2[25], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[10] is i2sx4_aes:inst6|out_reg3[10]
+C1_out_reg3[10] = DFFEAS(C1L771, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[45] is i2sx4_aes:inst6|buffer3[45]
+C1_buffer3[45] = DFFEAS(C1_in_reg3[45], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L770 is i2sx4_aes:inst6|out_reg3~3634
+C1L770 = C1L478 & C1_out_reg3[10] # !C1L478 & (C1_buffer3[45]);
+
+
+--C1_in_reg3[44] is i2sx4_aes:inst6|in_reg3[44]
+C1_in_reg3[44] = DFFEAS(C1_in_reg3[43], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[26] is i2sx4_aes:inst6|in_reg3[26]
+C1_in_reg3[26] = DFFEAS(C1_in_reg3[25], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[10] is i2sx4_aes:inst6|out_reg4[10]
+C1_out_reg4[10] = DFFEAS(C1L884, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[45] is i2sx4_aes:inst6|buffer4[45]
+C1_buffer4[45] = DFFEAS(C1_in_reg4[45], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L883 is i2sx4_aes:inst6|out_reg4~3634
+C1L883 = C1L478 & C1_out_reg4[10] # !C1L478 & (C1_buffer4[45]);
+
+
+--C1_in_reg4[44] is i2sx4_aes:inst6|in_reg4[44]
+C1_in_reg4[44] = DFFEAS(C1_in_reg4[43], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[26] is i2sx4_aes:inst6|in_reg4[26]
+C1_in_reg4[26] = DFFEAS(C1_in_reg4[25], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[11] is i2sx4_aes:inst6|out_reg1[11]
+C1_out_reg1[11] = DFFEAS(C1L546, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[46] is i2sx4_aes:inst6|buffer1[46]
+C1_buffer1[46] = DFFEAS(C1_in_reg1[46], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L545 is i2sx4_aes:inst6|out_reg1~4213
+C1L545 = C1L478 & C1_out_reg1[11] # !C1L478 & (C1_buffer1[46]);
+
+
+--C1_in_reg1[45] is i2sx4_aes:inst6|in_reg1[45]
+C1_in_reg1[45] = DFFEAS(C1_in_reg1[44], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[25] is i2sx4_aes:inst6|in_reg1[25]
+C1_in_reg1[25] = DFFEAS(C1_in_reg1[24], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[11] is i2sx4_aes:inst6|out_reg2[11]
+C1_out_reg2[11] = DFFEAS(C1L659, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[46] is i2sx4_aes:inst6|buffer2[46]
+C1_buffer2[46] = DFFEAS(C1_in_reg2[46], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L658 is i2sx4_aes:inst6|out_reg2~3635
+C1L658 = C1L478 & C1_out_reg2[11] # !C1L478 & (C1_buffer2[46]);
+
+
+--C1_in_reg2[45] is i2sx4_aes:inst6|in_reg2[45]
+C1_in_reg2[45] = DFFEAS(C1_in_reg2[44], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[25] is i2sx4_aes:inst6|in_reg2[25]
+C1_in_reg2[25] = DFFEAS(C1_in_reg2[24], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[11] is i2sx4_aes:inst6|out_reg3[11]
+C1_out_reg3[11] = DFFEAS(C1L772, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[46] is i2sx4_aes:inst6|buffer3[46]
+C1_buffer3[46] = DFFEAS(C1_in_reg3[46], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L771 is i2sx4_aes:inst6|out_reg3~3635
+C1L771 = C1L478 & C1_out_reg3[11] # !C1L478 & (C1_buffer3[46]);
+
+
+--C1_in_reg3[45] is i2sx4_aes:inst6|in_reg3[45]
+C1_in_reg3[45] = DFFEAS(C1_in_reg3[44], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[25] is i2sx4_aes:inst6|in_reg3[25]
+C1_in_reg3[25] = DFFEAS(C1_in_reg3[24], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[11] is i2sx4_aes:inst6|out_reg4[11]
+C1_out_reg4[11] = DFFEAS(C1L885, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[46] is i2sx4_aes:inst6|buffer4[46]
+C1_buffer4[46] = DFFEAS(C1_in_reg4[46], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L884 is i2sx4_aes:inst6|out_reg4~3635
+C1L884 = C1L478 & C1_out_reg4[11] # !C1L478 & (C1_buffer4[46]);
+
+
+--C1_in_reg4[45] is i2sx4_aes:inst6|in_reg4[45]
+C1_in_reg4[45] = DFFEAS(C1_in_reg4[44], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[25] is i2sx4_aes:inst6|in_reg4[25]
+C1_in_reg4[25] = DFFEAS(C1_in_reg4[24], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[12] is i2sx4_aes:inst6|out_reg1[12]
+C1_out_reg1[12] = DFFEAS(C1L547, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[47] is i2sx4_aes:inst6|buffer1[47]
+C1_buffer1[47] = DFFEAS(C1_in_reg1[47], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L546 is i2sx4_aes:inst6|out_reg1~4214
+C1L546 = C1L478 & C1_out_reg1[12] # !C1L478 & (C1_buffer1[47]);
+
+
+--C1_in_reg1[46] is i2sx4_aes:inst6|in_reg1[46]
+C1_in_reg1[46] = DFFEAS(C1_in_reg1[45], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[24] is i2sx4_aes:inst6|in_reg1[24]
+C1_in_reg1[24] = DFFEAS(C1_in_reg1[23], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[12] is i2sx4_aes:inst6|out_reg2[12]
+C1_out_reg2[12] = DFFEAS(C1L660, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[47] is i2sx4_aes:inst6|buffer2[47]
+C1_buffer2[47] = DFFEAS(C1_in_reg2[47], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L659 is i2sx4_aes:inst6|out_reg2~3636
+C1L659 = C1L478 & C1_out_reg2[12] # !C1L478 & (C1_buffer2[47]);
+
+
+--C1_in_reg2[46] is i2sx4_aes:inst6|in_reg2[46]
+C1_in_reg2[46] = DFFEAS(C1_in_reg2[45], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[24] is i2sx4_aes:inst6|in_reg2[24]
+C1_in_reg2[24] = DFFEAS(C1_in_reg2[23], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[12] is i2sx4_aes:inst6|out_reg3[12]
+C1_out_reg3[12] = DFFEAS(C1L773, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[47] is i2sx4_aes:inst6|buffer3[47]
+C1_buffer3[47] = DFFEAS(C1_in_reg3[47], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L772 is i2sx4_aes:inst6|out_reg3~3636
+C1L772 = C1L478 & C1_out_reg3[12] # !C1L478 & (C1_buffer3[47]);
+
+
+--C1_in_reg3[46] is i2sx4_aes:inst6|in_reg3[46]
+C1_in_reg3[46] = DFFEAS(C1_in_reg3[45], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[24] is i2sx4_aes:inst6|in_reg3[24]
+C1_in_reg3[24] = DFFEAS(C1_in_reg3[23], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[12] is i2sx4_aes:inst6|out_reg4[12]
+C1_out_reg4[12] = DFFEAS(C1L886, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[47] is i2sx4_aes:inst6|buffer4[47]
+C1_buffer4[47] = DFFEAS(C1_in_reg4[47], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L885 is i2sx4_aes:inst6|out_reg4~3636
+C1L885 = C1L478 & C1_out_reg4[12] # !C1L478 & (C1_buffer4[47]);
+
+
+--C1_in_reg4[46] is i2sx4_aes:inst6|in_reg4[46]
+C1_in_reg4[46] = DFFEAS(C1_in_reg4[45], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[24] is i2sx4_aes:inst6|in_reg4[24]
+C1_in_reg4[24] = DFFEAS(C1_in_reg4[23], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[13] is i2sx4_aes:inst6|out_reg1[13]
+C1_out_reg1[13] = DFFEAS(C1L548, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[48] is i2sx4_aes:inst6|buffer1[48]
+C1_buffer1[48] = DFFEAS(C1_in_reg1[48], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L547 is i2sx4_aes:inst6|out_reg1~4215
+C1L547 = C1L478 & C1_out_reg1[13] # !C1L478 & (C1_buffer1[48]);
+
+
+--C1_in_reg1[47] is i2sx4_aes:inst6|in_reg1[47]
+C1_in_reg1[47] = DFFEAS(C1_in_reg1[46], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[23] is i2sx4_aes:inst6|in_reg1[23]
+C1_in_reg1[23] = DFFEAS(C1_in_reg1[22], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[13] is i2sx4_aes:inst6|out_reg2[13]
+C1_out_reg2[13] = DFFEAS(C1L661, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[48] is i2sx4_aes:inst6|buffer2[48]
+C1_buffer2[48] = DFFEAS(C1_in_reg2[48], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L660 is i2sx4_aes:inst6|out_reg2~3637
+C1L660 = C1L478 & C1_out_reg2[13] # !C1L478 & (C1_buffer2[48]);
+
+
+--C1_in_reg2[47] is i2sx4_aes:inst6|in_reg2[47]
+C1_in_reg2[47] = DFFEAS(C1_in_reg2[46], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[23] is i2sx4_aes:inst6|in_reg2[23]
+C1_in_reg2[23] = DFFEAS(C1_in_reg2[22], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[13] is i2sx4_aes:inst6|out_reg3[13]
+C1_out_reg3[13] = DFFEAS(C1L774, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[48] is i2sx4_aes:inst6|buffer3[48]
+C1_buffer3[48] = DFFEAS(C1_in_reg3[48], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L773 is i2sx4_aes:inst6|out_reg3~3637
+C1L773 = C1L478 & C1_out_reg3[13] # !C1L478 & (C1_buffer3[48]);
+
+
+--C1_in_reg3[47] is i2sx4_aes:inst6|in_reg3[47]
+C1_in_reg3[47] = DFFEAS(C1_in_reg3[46], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[23] is i2sx4_aes:inst6|in_reg3[23]
+C1_in_reg3[23] = DFFEAS(C1_in_reg3[22], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[13] is i2sx4_aes:inst6|out_reg4[13]
+C1_out_reg4[13] = DFFEAS(C1L887, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[48] is i2sx4_aes:inst6|buffer4[48]
+C1_buffer4[48] = DFFEAS(C1_in_reg4[48], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L886 is i2sx4_aes:inst6|out_reg4~3637
+C1L886 = C1L478 & C1_out_reg4[13] # !C1L478 & (C1_buffer4[48]);
+
+
+--C1_in_reg4[47] is i2sx4_aes:inst6|in_reg4[47]
+C1_in_reg4[47] = DFFEAS(C1_in_reg4[46], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[23] is i2sx4_aes:inst6|in_reg4[23]
+C1_in_reg4[23] = DFFEAS(C1_in_reg4[22], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[14] is i2sx4_aes:inst6|out_reg1[14]
+C1_out_reg1[14] = DFFEAS(C1L549, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[49] is i2sx4_aes:inst6|buffer1[49]
+C1_buffer1[49] = DFFEAS(C1_in_reg1[49], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L548 is i2sx4_aes:inst6|out_reg1~4216
+C1L548 = C1L478 & C1_out_reg1[14] # !C1L478 & (C1_buffer1[49]);
+
+
+--C1_in_reg1[48] is i2sx4_aes:inst6|in_reg1[48]
+C1_in_reg1[48] = DFFEAS(C1_in_reg1[47], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[22] is i2sx4_aes:inst6|in_reg1[22]
+C1_in_reg1[22] = DFFEAS(C1_in_reg1[21], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[14] is i2sx4_aes:inst6|out_reg2[14]
+C1_out_reg2[14] = DFFEAS(C1L662, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[49] is i2sx4_aes:inst6|buffer2[49]
+C1_buffer2[49] = DFFEAS(C1_in_reg2[49], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L661 is i2sx4_aes:inst6|out_reg2~3638
+C1L661 = C1L478 & C1_out_reg2[14] # !C1L478 & (C1_buffer2[49]);
+
+
+--C1_in_reg2[48] is i2sx4_aes:inst6|in_reg2[48]
+C1_in_reg2[48] = DFFEAS(C1_in_reg2[47], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[22] is i2sx4_aes:inst6|in_reg2[22]
+C1_in_reg2[22] = DFFEAS(C1_in_reg2[21], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[14] is i2sx4_aes:inst6|out_reg3[14]
+C1_out_reg3[14] = DFFEAS(C1L775, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[49] is i2sx4_aes:inst6|buffer3[49]
+C1_buffer3[49] = DFFEAS(C1_in_reg3[49], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L774 is i2sx4_aes:inst6|out_reg3~3638
+C1L774 = C1L478 & C1_out_reg3[14] # !C1L478 & (C1_buffer3[49]);
+
+
+--C1_in_reg3[48] is i2sx4_aes:inst6|in_reg3[48]
+C1_in_reg3[48] = DFFEAS(C1_in_reg3[47], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[22] is i2sx4_aes:inst6|in_reg3[22]
+C1_in_reg3[22] = DFFEAS(C1_in_reg3[21], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[14] is i2sx4_aes:inst6|out_reg4[14]
+C1_out_reg4[14] = DFFEAS(C1L888, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[49] is i2sx4_aes:inst6|buffer4[49]
+C1_buffer4[49] = DFFEAS(C1_in_reg4[49], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L887 is i2sx4_aes:inst6|out_reg4~3638
+C1L887 = C1L478 & C1_out_reg4[14] # !C1L478 & (C1_buffer4[49]);
+
+
+--C1_in_reg4[48] is i2sx4_aes:inst6|in_reg4[48]
+C1_in_reg4[48] = DFFEAS(C1_in_reg4[47], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[22] is i2sx4_aes:inst6|in_reg4[22]
+C1_in_reg4[22] = DFFEAS(C1_in_reg4[21], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[15] is i2sx4_aes:inst6|out_reg1[15]
+C1_out_reg1[15] = DFFEAS(C1L550, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[50] is i2sx4_aes:inst6|buffer1[50]
+C1_buffer1[50] = DFFEAS(C1_in_reg1[50], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L549 is i2sx4_aes:inst6|out_reg1~4217
+C1L549 = C1L478 & C1_out_reg1[15] # !C1L478 & (C1_buffer1[50]);
+
+
+--C1_in_reg1[49] is i2sx4_aes:inst6|in_reg1[49]
+C1_in_reg1[49] = DFFEAS(C1_in_reg1[48], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[21] is i2sx4_aes:inst6|in_reg1[21]
+C1_in_reg1[21] = DFFEAS(C1_in_reg1[20], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[15] is i2sx4_aes:inst6|out_reg2[15]
+C1_out_reg2[15] = DFFEAS(C1L663, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[50] is i2sx4_aes:inst6|buffer2[50]
+C1_buffer2[50] = DFFEAS(C1_in_reg2[50], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L662 is i2sx4_aes:inst6|out_reg2~3639
+C1L662 = C1L478 & C1_out_reg2[15] # !C1L478 & (C1_buffer2[50]);
+
+
+--C1_in_reg2[49] is i2sx4_aes:inst6|in_reg2[49]
+C1_in_reg2[49] = DFFEAS(C1_in_reg2[48], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[21] is i2sx4_aes:inst6|in_reg2[21]
+C1_in_reg2[21] = DFFEAS(C1_in_reg2[20], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[15] is i2sx4_aes:inst6|out_reg3[15]
+C1_out_reg3[15] = DFFEAS(C1L776, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[50] is i2sx4_aes:inst6|buffer3[50]
+C1_buffer3[50] = DFFEAS(C1_in_reg3[50], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L775 is i2sx4_aes:inst6|out_reg3~3639
+C1L775 = C1L478 & C1_out_reg3[15] # !C1L478 & (C1_buffer3[50]);
+
+
+--C1_in_reg3[49] is i2sx4_aes:inst6|in_reg3[49]
+C1_in_reg3[49] = DFFEAS(C1_in_reg3[48], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[21] is i2sx4_aes:inst6|in_reg3[21]
+C1_in_reg3[21] = DFFEAS(C1_in_reg3[20], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[15] is i2sx4_aes:inst6|out_reg4[15]
+C1_out_reg4[15] = DFFEAS(C1L889, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[50] is i2sx4_aes:inst6|buffer4[50]
+C1_buffer4[50] = DFFEAS(C1_in_reg4[50], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L888 is i2sx4_aes:inst6|out_reg4~3639
+C1L888 = C1L478 & C1_out_reg4[15] # !C1L478 & (C1_buffer4[50]);
+
+
+--C1_in_reg4[49] is i2sx4_aes:inst6|in_reg4[49]
+C1_in_reg4[49] = DFFEAS(C1_in_reg4[48], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[21] is i2sx4_aes:inst6|in_reg4[21]
+C1_in_reg4[21] = DFFEAS(C1_in_reg4[20], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[16] is i2sx4_aes:inst6|out_reg1[16]
+C1_out_reg1[16] = DFFEAS(C1L551, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[51] is i2sx4_aes:inst6|buffer1[51]
+C1_buffer1[51] = DFFEAS(C1_in_reg1[51], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L550 is i2sx4_aes:inst6|out_reg1~4218
+C1L550 = C1L478 & C1_out_reg1[16] # !C1L478 & (C1_buffer1[51]);
+
+
+--C1_in_reg1[50] is i2sx4_aes:inst6|in_reg1[50]
+C1_in_reg1[50] = DFFEAS(C1_in_reg1[49], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[20] is i2sx4_aes:inst6|in_reg1[20]
+C1_in_reg1[20] = DFFEAS(C1_in_reg1[19], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[16] is i2sx4_aes:inst6|out_reg2[16]
+C1_out_reg2[16] = DFFEAS(C1L664, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[51] is i2sx4_aes:inst6|buffer2[51]
+C1_buffer2[51] = DFFEAS(C1_in_reg2[51], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L663 is i2sx4_aes:inst6|out_reg2~3640
+C1L663 = C1L478 & C1_out_reg2[16] # !C1L478 & (C1_buffer2[51]);
+
+
+--C1_in_reg2[50] is i2sx4_aes:inst6|in_reg2[50]
+C1_in_reg2[50] = DFFEAS(C1_in_reg2[49], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[20] is i2sx4_aes:inst6|in_reg2[20]
+C1_in_reg2[20] = DFFEAS(C1_in_reg2[19], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[16] is i2sx4_aes:inst6|out_reg3[16]
+C1_out_reg3[16] = DFFEAS(C1L777, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[51] is i2sx4_aes:inst6|buffer3[51]
+C1_buffer3[51] = DFFEAS(C1_in_reg3[51], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L776 is i2sx4_aes:inst6|out_reg3~3640
+C1L776 = C1L478 & C1_out_reg3[16] # !C1L478 & (C1_buffer3[51]);
+
+
+--C1_in_reg3[50] is i2sx4_aes:inst6|in_reg3[50]
+C1_in_reg3[50] = DFFEAS(C1_in_reg3[49], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[20] is i2sx4_aes:inst6|in_reg3[20]
+C1_in_reg3[20] = DFFEAS(C1_in_reg3[19], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[16] is i2sx4_aes:inst6|out_reg4[16]
+C1_out_reg4[16] = DFFEAS(C1L890, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[51] is i2sx4_aes:inst6|buffer4[51]
+C1_buffer4[51] = DFFEAS(C1_in_reg4[51], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L889 is i2sx4_aes:inst6|out_reg4~3640
+C1L889 = C1L478 & C1_out_reg4[16] # !C1L478 & (C1_buffer4[51]);
+
+
+--C1_in_reg4[50] is i2sx4_aes:inst6|in_reg4[50]
+C1_in_reg4[50] = DFFEAS(C1_in_reg4[49], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[20] is i2sx4_aes:inst6|in_reg4[20]
+C1_in_reg4[20] = DFFEAS(C1_in_reg4[19], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[17] is i2sx4_aes:inst6|out_reg1[17]
+C1_out_reg1[17] = DFFEAS(C1L552, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[52] is i2sx4_aes:inst6|buffer1[52]
+C1_buffer1[52] = DFFEAS(C1_in_reg1[52], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L551 is i2sx4_aes:inst6|out_reg1~4219
+C1L551 = C1L478 & C1_out_reg1[17] # !C1L478 & (C1_buffer1[52]);
+
+
+--C1_in_reg1[51] is i2sx4_aes:inst6|in_reg1[51]
+C1_in_reg1[51] = DFFEAS(C1_in_reg1[50], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[19] is i2sx4_aes:inst6|in_reg1[19]
+C1_in_reg1[19] = DFFEAS(C1_in_reg1[18], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[17] is i2sx4_aes:inst6|out_reg2[17]
+C1_out_reg2[17] = DFFEAS(C1L665, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[52] is i2sx4_aes:inst6|buffer2[52]
+C1_buffer2[52] = DFFEAS(C1_in_reg2[52], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L664 is i2sx4_aes:inst6|out_reg2~3641
+C1L664 = C1L478 & C1_out_reg2[17] # !C1L478 & (C1_buffer2[52]);
+
+
+--C1_in_reg2[51] is i2sx4_aes:inst6|in_reg2[51]
+C1_in_reg2[51] = DFFEAS(C1_in_reg2[50], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[19] is i2sx4_aes:inst6|in_reg2[19]
+C1_in_reg2[19] = DFFEAS(C1_in_reg2[18], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[17] is i2sx4_aes:inst6|out_reg3[17]
+C1_out_reg3[17] = DFFEAS(C1L778, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[52] is i2sx4_aes:inst6|buffer3[52]
+C1_buffer3[52] = DFFEAS(C1_in_reg3[52], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L777 is i2sx4_aes:inst6|out_reg3~3641
+C1L777 = C1L478 & C1_out_reg3[17] # !C1L478 & (C1_buffer3[52]);
+
+
+--C1_in_reg3[51] is i2sx4_aes:inst6|in_reg3[51]
+C1_in_reg3[51] = DFFEAS(C1_in_reg3[50], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[19] is i2sx4_aes:inst6|in_reg3[19]
+C1_in_reg3[19] = DFFEAS(C1_in_reg3[18], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[17] is i2sx4_aes:inst6|out_reg4[17]
+C1_out_reg4[17] = DFFEAS(C1L891, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[52] is i2sx4_aes:inst6|buffer4[52]
+C1_buffer4[52] = DFFEAS(C1_in_reg4[52], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L890 is i2sx4_aes:inst6|out_reg4~3641
+C1L890 = C1L478 & C1_out_reg4[17] # !C1L478 & (C1_buffer4[52]);
+
+
+--C1_in_reg4[51] is i2sx4_aes:inst6|in_reg4[51]
+C1_in_reg4[51] = DFFEAS(C1_in_reg4[50], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[19] is i2sx4_aes:inst6|in_reg4[19]
+C1_in_reg4[19] = DFFEAS(C1_in_reg4[18], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[18] is i2sx4_aes:inst6|out_reg1[18]
+C1_out_reg1[18] = DFFEAS(C1L553, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[53] is i2sx4_aes:inst6|buffer1[53]
+C1_buffer1[53] = DFFEAS(C1_in_reg1[53], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L552 is i2sx4_aes:inst6|out_reg1~4220
+C1L552 = C1L478 & C1_out_reg1[18] # !C1L478 & (C1_buffer1[53]);
+
+
+--C1_in_reg1[52] is i2sx4_aes:inst6|in_reg1[52]
+C1_in_reg1[52] = DFFEAS(C1_in_reg1[51], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[18] is i2sx4_aes:inst6|in_reg1[18]
+C1_in_reg1[18] = DFFEAS(C1_in_reg1[17], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[18] is i2sx4_aes:inst6|out_reg2[18]
+C1_out_reg2[18] = DFFEAS(C1L666, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[53] is i2sx4_aes:inst6|buffer2[53]
+C1_buffer2[53] = DFFEAS(C1_in_reg2[53], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L665 is i2sx4_aes:inst6|out_reg2~3642
+C1L665 = C1L478 & C1_out_reg2[18] # !C1L478 & (C1_buffer2[53]);
+
+
+--C1_in_reg2[52] is i2sx4_aes:inst6|in_reg2[52]
+C1_in_reg2[52] = DFFEAS(C1_in_reg2[51], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[18] is i2sx4_aes:inst6|in_reg2[18]
+C1_in_reg2[18] = DFFEAS(C1_in_reg2[17], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[18] is i2sx4_aes:inst6|out_reg3[18]
+C1_out_reg3[18] = DFFEAS(C1L779, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[53] is i2sx4_aes:inst6|buffer3[53]
+C1_buffer3[53] = DFFEAS(C1_in_reg3[53], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L778 is i2sx4_aes:inst6|out_reg3~3642
+C1L778 = C1L478 & C1_out_reg3[18] # !C1L478 & (C1_buffer3[53]);
+
+
+--C1_in_reg3[52] is i2sx4_aes:inst6|in_reg3[52]
+C1_in_reg3[52] = DFFEAS(C1_in_reg3[51], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[18] is i2sx4_aes:inst6|in_reg3[18]
+C1_in_reg3[18] = DFFEAS(C1_in_reg3[17], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[18] is i2sx4_aes:inst6|out_reg4[18]
+C1_out_reg4[18] = DFFEAS(C1L892, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[53] is i2sx4_aes:inst6|buffer4[53]
+C1_buffer4[53] = DFFEAS(C1_in_reg4[53], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L891 is i2sx4_aes:inst6|out_reg4~3642
+C1L891 = C1L478 & C1_out_reg4[18] # !C1L478 & (C1_buffer4[53]);
+
+
+--C1_in_reg4[52] is i2sx4_aes:inst6|in_reg4[52]
+C1_in_reg4[52] = DFFEAS(C1_in_reg4[51], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[18] is i2sx4_aes:inst6|in_reg4[18]
+C1_in_reg4[18] = DFFEAS(C1_in_reg4[17], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[19] is i2sx4_aes:inst6|out_reg1[19]
+C1_out_reg1[19] = DFFEAS(C1L554, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[54] is i2sx4_aes:inst6|buffer1[54]
+C1_buffer1[54] = DFFEAS(C1_in_reg1[54], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L553 is i2sx4_aes:inst6|out_reg1~4221
+C1L553 = C1L478 & C1_out_reg1[19] # !C1L478 & (C1_buffer1[54]);
+
+
+--C1_in_reg1[53] is i2sx4_aes:inst6|in_reg1[53]
+C1_in_reg1[53] = DFFEAS(C1_in_reg1[52], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[17] is i2sx4_aes:inst6|in_reg1[17]
+C1_in_reg1[17] = DFFEAS(C1_in_reg1[16], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[19] is i2sx4_aes:inst6|out_reg2[19]
+C1_out_reg2[19] = DFFEAS(C1L667, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[54] is i2sx4_aes:inst6|buffer2[54]
+C1_buffer2[54] = DFFEAS(C1_in_reg2[54], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L666 is i2sx4_aes:inst6|out_reg2~3643
+C1L666 = C1L478 & C1_out_reg2[19] # !C1L478 & (C1_buffer2[54]);
+
+
+--C1_in_reg2[53] is i2sx4_aes:inst6|in_reg2[53]
+C1_in_reg2[53] = DFFEAS(C1_in_reg2[52], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[17] is i2sx4_aes:inst6|in_reg2[17]
+C1_in_reg2[17] = DFFEAS(C1_in_reg2[16], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[19] is i2sx4_aes:inst6|out_reg3[19]
+C1_out_reg3[19] = DFFEAS(C1L780, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[54] is i2sx4_aes:inst6|buffer3[54]
+C1_buffer3[54] = DFFEAS(C1_in_reg3[54], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L779 is i2sx4_aes:inst6|out_reg3~3643
+C1L779 = C1L478 & C1_out_reg3[19] # !C1L478 & (C1_buffer3[54]);
+
+
+--C1_in_reg3[53] is i2sx4_aes:inst6|in_reg3[53]
+C1_in_reg3[53] = DFFEAS(C1_in_reg3[52], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[17] is i2sx4_aes:inst6|in_reg3[17]
+C1_in_reg3[17] = DFFEAS(C1_in_reg3[16], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[19] is i2sx4_aes:inst6|out_reg4[19]
+C1_out_reg4[19] = DFFEAS(C1L893, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[54] is i2sx4_aes:inst6|buffer4[54]
+C1_buffer4[54] = DFFEAS(C1_in_reg4[54], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L892 is i2sx4_aes:inst6|out_reg4~3643
+C1L892 = C1L478 & C1_out_reg4[19] # !C1L478 & (C1_buffer4[54]);
+
+
+--C1_in_reg4[53] is i2sx4_aes:inst6|in_reg4[53]
+C1_in_reg4[53] = DFFEAS(C1_in_reg4[52], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[17] is i2sx4_aes:inst6|in_reg4[17]
+C1_in_reg4[17] = DFFEAS(C1_in_reg4[16], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[20] is i2sx4_aes:inst6|out_reg1[20]
+C1_out_reg1[20] = DFFEAS(C1L555, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[55] is i2sx4_aes:inst6|buffer1[55]
+C1_buffer1[55] = DFFEAS(C1_in_reg1[55], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L554 is i2sx4_aes:inst6|out_reg1~4222
+C1L554 = C1L478 & C1_out_reg1[20] # !C1L478 & (C1_buffer1[55]);
+
+
+--C1_in_reg1[54] is i2sx4_aes:inst6|in_reg1[54]
+C1_in_reg1[54] = DFFEAS(C1_in_reg1[53], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[16] is i2sx4_aes:inst6|in_reg1[16]
+C1_in_reg1[16] = DFFEAS(C1_in_reg1[15], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[20] is i2sx4_aes:inst6|out_reg2[20]
+C1_out_reg2[20] = DFFEAS(C1L668, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[55] is i2sx4_aes:inst6|buffer2[55]
+C1_buffer2[55] = DFFEAS(C1_in_reg2[55], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L667 is i2sx4_aes:inst6|out_reg2~3644
+C1L667 = C1L478 & C1_out_reg2[20] # !C1L478 & (C1_buffer2[55]);
+
+
+--C1_in_reg2[54] is i2sx4_aes:inst6|in_reg2[54]
+C1_in_reg2[54] = DFFEAS(C1_in_reg2[53], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[16] is i2sx4_aes:inst6|in_reg2[16]
+C1_in_reg2[16] = DFFEAS(C1_in_reg2[15], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[20] is i2sx4_aes:inst6|out_reg3[20]
+C1_out_reg3[20] = DFFEAS(C1L781, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[55] is i2sx4_aes:inst6|buffer3[55]
+C1_buffer3[55] = DFFEAS(C1_in_reg3[55], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L780 is i2sx4_aes:inst6|out_reg3~3644
+C1L780 = C1L478 & C1_out_reg3[20] # !C1L478 & (C1_buffer3[55]);
+
+
+--C1_in_reg3[54] is i2sx4_aes:inst6|in_reg3[54]
+C1_in_reg3[54] = DFFEAS(C1_in_reg3[53], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[16] is i2sx4_aes:inst6|in_reg3[16]
+C1_in_reg3[16] = DFFEAS(C1_in_reg3[15], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[20] is i2sx4_aes:inst6|out_reg4[20]
+C1_out_reg4[20] = DFFEAS(C1L894, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[55] is i2sx4_aes:inst6|buffer4[55]
+C1_buffer4[55] = DFFEAS(C1_in_reg4[55], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L893 is i2sx4_aes:inst6|out_reg4~3644
+C1L893 = C1L478 & C1_out_reg4[20] # !C1L478 & (C1_buffer4[55]);
+
+
+--C1_in_reg4[54] is i2sx4_aes:inst6|in_reg4[54]
+C1_in_reg4[54] = DFFEAS(C1_in_reg4[53], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[16] is i2sx4_aes:inst6|in_reg4[16]
+C1_in_reg4[16] = DFFEAS(C1_in_reg4[15], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[21] is i2sx4_aes:inst6|out_reg1[21]
+C1_out_reg1[21] = DFFEAS(C1L556, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[56] is i2sx4_aes:inst6|buffer1[56]
+C1_buffer1[56] = DFFEAS(C1_in_reg1[56], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L555 is i2sx4_aes:inst6|out_reg1~4223
+C1L555 = C1L478 & C1_out_reg1[21] # !C1L478 & (C1_buffer1[56]);
+
+
+--C1_in_reg1[55] is i2sx4_aes:inst6|in_reg1[55]
+C1_in_reg1[55] = DFFEAS(C1_in_reg1[54], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[15] is i2sx4_aes:inst6|in_reg1[15]
+C1_in_reg1[15] = DFFEAS(C1_in_reg1[14], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[21] is i2sx4_aes:inst6|out_reg2[21]
+C1_out_reg2[21] = DFFEAS(C1L669, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[56] is i2sx4_aes:inst6|buffer2[56]
+C1_buffer2[56] = DFFEAS(C1_in_reg2[56], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L668 is i2sx4_aes:inst6|out_reg2~3645
+C1L668 = C1L478 & C1_out_reg2[21] # !C1L478 & (C1_buffer2[56]);
+
+
+--C1_in_reg2[55] is i2sx4_aes:inst6|in_reg2[55]
+C1_in_reg2[55] = DFFEAS(C1_in_reg2[54], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[15] is i2sx4_aes:inst6|in_reg2[15]
+C1_in_reg2[15] = DFFEAS(C1_in_reg2[14], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[21] is i2sx4_aes:inst6|out_reg3[21]
+C1_out_reg3[21] = DFFEAS(C1L782, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[56] is i2sx4_aes:inst6|buffer3[56]
+C1_buffer3[56] = DFFEAS(C1_in_reg3[56], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L781 is i2sx4_aes:inst6|out_reg3~3645
+C1L781 = C1L478 & C1_out_reg3[21] # !C1L478 & (C1_buffer3[56]);
+
+
+--C1_in_reg3[55] is i2sx4_aes:inst6|in_reg3[55]
+C1_in_reg3[55] = DFFEAS(C1_in_reg3[54], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[15] is i2sx4_aes:inst6|in_reg3[15]
+C1_in_reg3[15] = DFFEAS(C1_in_reg3[14], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[21] is i2sx4_aes:inst6|out_reg4[21]
+C1_out_reg4[21] = DFFEAS(C1L895, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[56] is i2sx4_aes:inst6|buffer4[56]
+C1_buffer4[56] = DFFEAS(C1_in_reg4[56], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L894 is i2sx4_aes:inst6|out_reg4~3645
+C1L894 = C1L478 & C1_out_reg4[21] # !C1L478 & (C1_buffer4[56]);
+
+
+--C1_in_reg4[55] is i2sx4_aes:inst6|in_reg4[55]
+C1_in_reg4[55] = DFFEAS(C1_in_reg4[54], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[15] is i2sx4_aes:inst6|in_reg4[15]
+C1_in_reg4[15] = DFFEAS(C1_in_reg4[14], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[22] is i2sx4_aes:inst6|out_reg1[22]
+C1_out_reg1[22] = DFFEAS(C1L557, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[57] is i2sx4_aes:inst6|buffer1[57]
+C1_buffer1[57] = DFFEAS(C1_in_reg1[57], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L556 is i2sx4_aes:inst6|out_reg1~4224
+C1L556 = C1L478 & C1_out_reg1[22] # !C1L478 & (C1_buffer1[57]);
+
+
+--C1_in_reg1[56] is i2sx4_aes:inst6|in_reg1[56]
+C1_in_reg1[56] = DFFEAS(C1_in_reg1[55], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[14] is i2sx4_aes:inst6|in_reg1[14]
+C1_in_reg1[14] = DFFEAS(C1_in_reg1[13], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[22] is i2sx4_aes:inst6|out_reg2[22]
+C1_out_reg2[22] = DFFEAS(C1L670, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[57] is i2sx4_aes:inst6|buffer2[57]
+C1_buffer2[57] = DFFEAS(C1_in_reg2[57], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L669 is i2sx4_aes:inst6|out_reg2~3646
+C1L669 = C1L478 & C1_out_reg2[22] # !C1L478 & (C1_buffer2[57]);
+
+
+--C1_in_reg2[56] is i2sx4_aes:inst6|in_reg2[56]
+C1_in_reg2[56] = DFFEAS(C1_in_reg2[55], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[14] is i2sx4_aes:inst6|in_reg2[14]
+C1_in_reg2[14] = DFFEAS(C1_in_reg2[13], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[22] is i2sx4_aes:inst6|out_reg3[22]
+C1_out_reg3[22] = DFFEAS(C1L783, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[57] is i2sx4_aes:inst6|buffer3[57]
+C1_buffer3[57] = DFFEAS(C1_in_reg3[57], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L782 is i2sx4_aes:inst6|out_reg3~3646
+C1L782 = C1L478 & C1_out_reg3[22] # !C1L478 & (C1_buffer3[57]);
+
+
+--C1_in_reg3[56] is i2sx4_aes:inst6|in_reg3[56]
+C1_in_reg3[56] = DFFEAS(C1_in_reg3[55], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[14] is i2sx4_aes:inst6|in_reg3[14]
+C1_in_reg3[14] = DFFEAS(C1_in_reg3[13], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[22] is i2sx4_aes:inst6|out_reg4[22]
+C1_out_reg4[22] = DFFEAS(C1L896, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[57] is i2sx4_aes:inst6|buffer4[57]
+C1_buffer4[57] = DFFEAS(C1_in_reg4[57], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L895 is i2sx4_aes:inst6|out_reg4~3646
+C1L895 = C1L478 & C1_out_reg4[22] # !C1L478 & (C1_buffer4[57]);
+
+
+--C1_in_reg4[56] is i2sx4_aes:inst6|in_reg4[56]
+C1_in_reg4[56] = DFFEAS(C1_in_reg4[55], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[14] is i2sx4_aes:inst6|in_reg4[14]
+C1_in_reg4[14] = DFFEAS(C1_in_reg4[13], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[23] is i2sx4_aes:inst6|out_reg1[23]
+C1_out_reg1[23] = DFFEAS(C1L558, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[58] is i2sx4_aes:inst6|buffer1[58]
+C1_buffer1[58] = DFFEAS(C1_in_reg1[58], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L557 is i2sx4_aes:inst6|out_reg1~4225
+C1L557 = C1L478 & C1_out_reg1[23] # !C1L478 & (C1_buffer1[58]);
+
+
+--C1_in_reg1[57] is i2sx4_aes:inst6|in_reg1[57]
+C1_in_reg1[57] = DFFEAS(C1_in_reg1[56], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[13] is i2sx4_aes:inst6|in_reg1[13]
+C1_in_reg1[13] = DFFEAS(C1_in_reg1[12], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[23] is i2sx4_aes:inst6|out_reg2[23]
+C1_out_reg2[23] = DFFEAS(C1L671, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[58] is i2sx4_aes:inst6|buffer2[58]
+C1_buffer2[58] = DFFEAS(C1_in_reg2[58], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L670 is i2sx4_aes:inst6|out_reg2~3647
+C1L670 = C1L478 & C1_out_reg2[23] # !C1L478 & (C1_buffer2[58]);
+
+
+--C1_in_reg2[57] is i2sx4_aes:inst6|in_reg2[57]
+C1_in_reg2[57] = DFFEAS(C1_in_reg2[56], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[13] is i2sx4_aes:inst6|in_reg2[13]
+C1_in_reg2[13] = DFFEAS(C1_in_reg2[12], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[23] is i2sx4_aes:inst6|out_reg3[23]
+C1_out_reg3[23] = DFFEAS(C1L784, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[58] is i2sx4_aes:inst6|buffer3[58]
+C1_buffer3[58] = DFFEAS(C1_in_reg3[58], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L783 is i2sx4_aes:inst6|out_reg3~3647
+C1L783 = C1L478 & C1_out_reg3[23] # !C1L478 & (C1_buffer3[58]);
+
+
+--C1_in_reg3[57] is i2sx4_aes:inst6|in_reg3[57]
+C1_in_reg3[57] = DFFEAS(C1_in_reg3[56], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[13] is i2sx4_aes:inst6|in_reg3[13]
+C1_in_reg3[13] = DFFEAS(C1_in_reg3[12], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[23] is i2sx4_aes:inst6|out_reg4[23]
+C1_out_reg4[23] = DFFEAS(C1L897, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[58] is i2sx4_aes:inst6|buffer4[58]
+C1_buffer4[58] = DFFEAS(C1_in_reg4[58], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L896 is i2sx4_aes:inst6|out_reg4~3647
+C1L896 = C1L478 & C1_out_reg4[23] # !C1L478 & (C1_buffer4[58]);
+
+
+--C1_in_reg4[57] is i2sx4_aes:inst6|in_reg4[57]
+C1_in_reg4[57] = DFFEAS(C1_in_reg4[56], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[13] is i2sx4_aes:inst6|in_reg4[13]
+C1_in_reg4[13] = DFFEAS(C1_in_reg4[12], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[24] is i2sx4_aes:inst6|out_reg1[24]
+C1_out_reg1[24] = DFFEAS(C1L559, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[59] is i2sx4_aes:inst6|buffer1[59]
+C1_buffer1[59] = DFFEAS(C1_in_reg1[59], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L558 is i2sx4_aes:inst6|out_reg1~4226
+C1L558 = C1L478 & C1_out_reg1[24] # !C1L478 & (C1_buffer1[59]);
+
+
+--C1_in_reg1[58] is i2sx4_aes:inst6|in_reg1[58]
+C1_in_reg1[58] = DFFEAS(C1_in_reg1[57], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[12] is i2sx4_aes:inst6|in_reg1[12]
+C1_in_reg1[12] = DFFEAS(C1_in_reg1[11], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[24] is i2sx4_aes:inst6|out_reg2[24]
+C1_out_reg2[24] = DFFEAS(C1L672, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[59] is i2sx4_aes:inst6|buffer2[59]
+C1_buffer2[59] = DFFEAS(C1_in_reg2[59], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L671 is i2sx4_aes:inst6|out_reg2~3648
+C1L671 = C1L478 & C1_out_reg2[24] # !C1L478 & (C1_buffer2[59]);
+
+
+--C1_in_reg2[58] is i2sx4_aes:inst6|in_reg2[58]
+C1_in_reg2[58] = DFFEAS(C1_in_reg2[57], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[12] is i2sx4_aes:inst6|in_reg2[12]
+C1_in_reg2[12] = DFFEAS(C1_in_reg2[11], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[24] is i2sx4_aes:inst6|out_reg3[24]
+C1_out_reg3[24] = DFFEAS(C1L785, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[59] is i2sx4_aes:inst6|buffer3[59]
+C1_buffer3[59] = DFFEAS(C1_in_reg3[59], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L784 is i2sx4_aes:inst6|out_reg3~3648
+C1L784 = C1L478 & C1_out_reg3[24] # !C1L478 & (C1_buffer3[59]);
+
+
+--C1_in_reg3[58] is i2sx4_aes:inst6|in_reg3[58]
+C1_in_reg3[58] = DFFEAS(C1_in_reg3[57], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[12] is i2sx4_aes:inst6|in_reg3[12]
+C1_in_reg3[12] = DFFEAS(C1_in_reg3[11], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[24] is i2sx4_aes:inst6|out_reg4[24]
+C1_out_reg4[24] = DFFEAS(C1L898, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[59] is i2sx4_aes:inst6|buffer4[59]
+C1_buffer4[59] = DFFEAS(C1_in_reg4[59], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L897 is i2sx4_aes:inst6|out_reg4~3648
+C1L897 = C1L478 & C1_out_reg4[24] # !C1L478 & (C1_buffer4[59]);
+
+
+--C1_in_reg4[58] is i2sx4_aes:inst6|in_reg4[58]
+C1_in_reg4[58] = DFFEAS(C1_in_reg4[57], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[12] is i2sx4_aes:inst6|in_reg4[12]
+C1_in_reg4[12] = DFFEAS(C1_in_reg4[11], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[25] is i2sx4_aes:inst6|out_reg1[25]
+C1_out_reg1[25] = DFFEAS(C1L560, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[60] is i2sx4_aes:inst6|buffer1[60]
+C1_buffer1[60] = DFFEAS(C1_in_reg1[60], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L559 is i2sx4_aes:inst6|out_reg1~4227
+C1L559 = C1L478 & C1_out_reg1[25] # !C1L478 & (C1_buffer1[60]);
+
+
+--C1_in_reg1[59] is i2sx4_aes:inst6|in_reg1[59]
+C1_in_reg1[59] = DFFEAS(C1_in_reg1[58], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[11] is i2sx4_aes:inst6|in_reg1[11]
+C1_in_reg1[11] = DFFEAS(C1_in_reg1[10], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[25] is i2sx4_aes:inst6|out_reg2[25]
+C1_out_reg2[25] = DFFEAS(C1L673, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[60] is i2sx4_aes:inst6|buffer2[60]
+C1_buffer2[60] = DFFEAS(C1_in_reg2[60], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L672 is i2sx4_aes:inst6|out_reg2~3649
+C1L672 = C1L478 & C1_out_reg2[25] # !C1L478 & (C1_buffer2[60]);
+
+
+--C1_in_reg2[59] is i2sx4_aes:inst6|in_reg2[59]
+C1_in_reg2[59] = DFFEAS(C1_in_reg2[58], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[11] is i2sx4_aes:inst6|in_reg2[11]
+C1_in_reg2[11] = DFFEAS(C1_in_reg2[10], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[25] is i2sx4_aes:inst6|out_reg3[25]
+C1_out_reg3[25] = DFFEAS(C1L786, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[60] is i2sx4_aes:inst6|buffer3[60]
+C1_buffer3[60] = DFFEAS(C1_in_reg3[60], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L785 is i2sx4_aes:inst6|out_reg3~3649
+C1L785 = C1L478 & C1_out_reg3[25] # !C1L478 & (C1_buffer3[60]);
+
+
+--C1_in_reg3[59] is i2sx4_aes:inst6|in_reg3[59]
+C1_in_reg3[59] = DFFEAS(C1_in_reg3[58], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[11] is i2sx4_aes:inst6|in_reg3[11]
+C1_in_reg3[11] = DFFEAS(C1_in_reg3[10], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[25] is i2sx4_aes:inst6|out_reg4[25]
+C1_out_reg4[25] = DFFEAS(C1L899, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[60] is i2sx4_aes:inst6|buffer4[60]
+C1_buffer4[60] = DFFEAS(C1_in_reg4[60], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L898 is i2sx4_aes:inst6|out_reg4~3649
+C1L898 = C1L478 & C1_out_reg4[25] # !C1L478 & (C1_buffer4[60]);
+
+
+--C1_in_reg4[59] is i2sx4_aes:inst6|in_reg4[59]
+C1_in_reg4[59] = DFFEAS(C1_in_reg4[58], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[11] is i2sx4_aes:inst6|in_reg4[11]
+C1_in_reg4[11] = DFFEAS(C1_in_reg4[10], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[26] is i2sx4_aes:inst6|out_reg1[26]
+C1_out_reg1[26] = DFFEAS(C1L561, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[61] is i2sx4_aes:inst6|buffer1[61]
+C1_buffer1[61] = DFFEAS(C1_in_reg1[61], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L560 is i2sx4_aes:inst6|out_reg1~4228
+C1L560 = C1L478 & C1_out_reg1[26] # !C1L478 & (C1_buffer1[61]);
+
+
+--C1_in_reg1[60] is i2sx4_aes:inst6|in_reg1[60]
+C1_in_reg1[60] = DFFEAS(C1_in_reg1[59], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[10] is i2sx4_aes:inst6|in_reg1[10]
+C1_in_reg1[10] = DFFEAS(C1_in_reg1[9], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[26] is i2sx4_aes:inst6|out_reg2[26]
+C1_out_reg2[26] = DFFEAS(C1L674, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[61] is i2sx4_aes:inst6|buffer2[61]
+C1_buffer2[61] = DFFEAS(C1_in_reg2[61], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L673 is i2sx4_aes:inst6|out_reg2~3650
+C1L673 = C1L478 & C1_out_reg2[26] # !C1L478 & (C1_buffer2[61]);
+
+
+--C1_in_reg2[60] is i2sx4_aes:inst6|in_reg2[60]
+C1_in_reg2[60] = DFFEAS(C1_in_reg2[59], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[10] is i2sx4_aes:inst6|in_reg2[10]
+C1_in_reg2[10] = DFFEAS(C1_in_reg2[9], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[26] is i2sx4_aes:inst6|out_reg3[26]
+C1_out_reg3[26] = DFFEAS(C1L787, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[61] is i2sx4_aes:inst6|buffer3[61]
+C1_buffer3[61] = DFFEAS(C1_in_reg3[61], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L786 is i2sx4_aes:inst6|out_reg3~3650
+C1L786 = C1L478 & C1_out_reg3[26] # !C1L478 & (C1_buffer3[61]);
+
+
+--C1_in_reg3[60] is i2sx4_aes:inst6|in_reg3[60]
+C1_in_reg3[60] = DFFEAS(C1_in_reg3[59], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[10] is i2sx4_aes:inst6|in_reg3[10]
+C1_in_reg3[10] = DFFEAS(C1_in_reg3[9], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[26] is i2sx4_aes:inst6|out_reg4[26]
+C1_out_reg4[26] = DFFEAS(C1L900, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[61] is i2sx4_aes:inst6|buffer4[61]
+C1_buffer4[61] = DFFEAS(C1_in_reg4[61], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L899 is i2sx4_aes:inst6|out_reg4~3650
+C1L899 = C1L478 & C1_out_reg4[26] # !C1L478 & (C1_buffer4[61]);
+
+
+--C1_in_reg4[60] is i2sx4_aes:inst6|in_reg4[60]
+C1_in_reg4[60] = DFFEAS(C1_in_reg4[59], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[10] is i2sx4_aes:inst6|in_reg4[10]
+C1_in_reg4[10] = DFFEAS(C1_in_reg4[9], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[27] is i2sx4_aes:inst6|out_reg1[27]
+C1_out_reg1[27] = DFFEAS(C1L562, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[62] is i2sx4_aes:inst6|buffer1[62]
+C1_buffer1[62] = DFFEAS(C1_in_reg1[62], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L561 is i2sx4_aes:inst6|out_reg1~4229
+C1L561 = C1L478 & C1_out_reg1[27] # !C1L478 & (C1_buffer1[62]);
+
+
+--C1_in_reg1[61] is i2sx4_aes:inst6|in_reg1[61]
+C1_in_reg1[61] = DFFEAS(C1_in_reg1[60], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[9] is i2sx4_aes:inst6|in_reg1[9]
+C1_in_reg1[9] = DFFEAS(C1_in_reg1[8], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[27] is i2sx4_aes:inst6|out_reg2[27]
+C1_out_reg2[27] = DFFEAS(C1L675, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[62] is i2sx4_aes:inst6|buffer2[62]
+C1_buffer2[62] = DFFEAS(C1_in_reg2[62], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L674 is i2sx4_aes:inst6|out_reg2~3651
+C1L674 = C1L478 & C1_out_reg2[27] # !C1L478 & (C1_buffer2[62]);
+
+
+--C1_in_reg2[61] is i2sx4_aes:inst6|in_reg2[61]
+C1_in_reg2[61] = DFFEAS(C1_in_reg2[60], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[9] is i2sx4_aes:inst6|in_reg2[9]
+C1_in_reg2[9] = DFFEAS(C1_in_reg2[8], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[27] is i2sx4_aes:inst6|out_reg3[27]
+C1_out_reg3[27] = DFFEAS(C1L788, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[62] is i2sx4_aes:inst6|buffer3[62]
+C1_buffer3[62] = DFFEAS(C1_in_reg3[62], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L787 is i2sx4_aes:inst6|out_reg3~3651
+C1L787 = C1L478 & C1_out_reg3[27] # !C1L478 & (C1_buffer3[62]);
+
+
+--C1_in_reg3[61] is i2sx4_aes:inst6|in_reg3[61]
+C1_in_reg3[61] = DFFEAS(C1_in_reg3[60], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[9] is i2sx4_aes:inst6|in_reg3[9]
+C1_in_reg3[9] = DFFEAS(C1_in_reg3[8], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[27] is i2sx4_aes:inst6|out_reg4[27]
+C1_out_reg4[27] = DFFEAS(C1L901, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[62] is i2sx4_aes:inst6|buffer4[62]
+C1_buffer4[62] = DFFEAS(C1_in_reg4[62], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L900 is i2sx4_aes:inst6|out_reg4~3651
+C1L900 = C1L478 & C1_out_reg4[27] # !C1L478 & (C1_buffer4[62]);
+
+
+--C1_in_reg4[61] is i2sx4_aes:inst6|in_reg4[61]
+C1_in_reg4[61] = DFFEAS(C1_in_reg4[60], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[9] is i2sx4_aes:inst6|in_reg4[9]
+C1_in_reg4[9] = DFFEAS(C1_in_reg4[8], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[28] is i2sx4_aes:inst6|out_reg1[28]
+C1_out_reg1[28] = DFFEAS(C1L563, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L562 is i2sx4_aes:inst6|out_reg1~4230
+C1L562 = C1L478 & C1_out_reg1[28];
+
+
+--C1_in_reg1[62] is i2sx4_aes:inst6|in_reg1[62]
+C1_in_reg1[62] = DFFEAS(C1_in_reg1[61], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg1[8] is i2sx4_aes:inst6|in_reg1[8]
+C1_in_reg1[8] = DFFEAS(J1_q_b[0], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[28] is i2sx4_aes:inst6|out_reg2[28]
+C1_out_reg2[28] = DFFEAS(C1L676, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L675 is i2sx4_aes:inst6|out_reg2~3652
+C1L675 = C1L478 & C1_out_reg2[28];
+
+
+--C1_in_reg2[62] is i2sx4_aes:inst6|in_reg2[62]
+C1_in_reg2[62] = DFFEAS(C1_in_reg2[61], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg2[8] is i2sx4_aes:inst6|in_reg2[8]
+C1_in_reg2[8] = DFFEAS(J1_q_b[1], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[28] is i2sx4_aes:inst6|out_reg3[28]
+C1_out_reg3[28] = DFFEAS(C1L789, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L788 is i2sx4_aes:inst6|out_reg3~3652
+C1L788 = C1L478 & C1_out_reg3[28];
+
+
+--C1_in_reg3[62] is i2sx4_aes:inst6|in_reg3[62]
+C1_in_reg3[62] = DFFEAS(C1_in_reg3[61], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg3[8] is i2sx4_aes:inst6|in_reg3[8]
+C1_in_reg3[8] = DFFEAS(J1_q_b[2], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[28] is i2sx4_aes:inst6|out_reg4[28]
+C1_out_reg4[28] = DFFEAS(C1L902, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L901 is i2sx4_aes:inst6|out_reg4~3652
+C1L901 = C1L478 & C1_out_reg4[28];
+
+
+--C1_in_reg4[62] is i2sx4_aes:inst6|in_reg4[62]
+C1_in_reg4[62] = DFFEAS(C1_in_reg4[61], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_in_reg4[8] is i2sx4_aes:inst6|in_reg4[8]
+C1_in_reg4[8] = DFFEAS(J1_q_b[3], B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[29] is i2sx4_aes:inst6|out_reg1[29]
+C1_out_reg1[29] = DFFEAS(C1L564, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L563 is i2sx4_aes:inst6|out_reg1~4231
+C1L563 = C1L478 & C1_out_reg1[29];
+
+
+--J1_q_b[0] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|altsyncram_62v:altsyncram2|q_b[0]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+J1_q_b[0]_PORT_A_data_in = data1;
+J1_q_b[0]_PORT_A_data_in_reg = DFFE(J1_q_b[0]_PORT_A_data_in, J1_q_b[0]_clock_0, , , );
+J1_q_b[0]_PORT_A_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[0]_PORT_A_address_reg = DFFE(J1_q_b[0]_PORT_A_address, J1_q_b[0]_clock_0, , , );
+J1_q_b[0]_PORT_B_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[0]_PORT_B_address_reg = DFFE(J1_q_b[0]_PORT_B_address, J1_q_b[0]_clock_0, , , );
+J1_q_b[0]_PORT_A_write_enable = VCC;
+J1_q_b[0]_PORT_A_write_enable_reg = DFFE(J1_q_b[0]_PORT_A_write_enable, J1_q_b[0]_clock_0, , , );
+J1_q_b[0]_PORT_B_read_enable = VCC;
+J1_q_b[0]_PORT_B_read_enable_reg = DFFE(J1_q_b[0]_PORT_B_read_enable, J1_q_b[0]_clock_0, , , );
+J1_q_b[0]_clock_0 = B1_SCLK;
+J1_q_b[0]_PORT_B_data_out = MEMORY(J1_q_b[0]_PORT_A_data_in_reg, , J1_q_b[0]_PORT_A_address_reg, J1_q_b[0]_PORT_B_address_reg, J1_q_b[0]_PORT_A_write_enable_reg, J1_q_b[0]_PORT_B_read_enable_reg, , , J1_q_b[0]_clock_0, , , , , );
+J1_q_b[0]_PORT_B_data_out_reg = DFFE(J1_q_b[0]_PORT_B_data_out, J1_q_b[0]_clock_0, , , );
+J1_q_b[0] = J1_q_b[0]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg2[29] is i2sx4_aes:inst6|out_reg2[29]
+C1_out_reg2[29] = DFFEAS(C1L677, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L676 is i2sx4_aes:inst6|out_reg2~3653
+C1L676 = C1L478 & C1_out_reg2[29];
+
+
+--J1_q_b[1] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|altsyncram_62v:altsyncram2|q_b[1]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+J1_q_b[1]_PORT_A_data_in = data2;
+J1_q_b[1]_PORT_A_data_in_reg = DFFE(J1_q_b[1]_PORT_A_data_in, J1_q_b[1]_clock_0, , , );
+J1_q_b[1]_PORT_A_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[1]_PORT_A_address_reg = DFFE(J1_q_b[1]_PORT_A_address, J1_q_b[1]_clock_0, , , );
+J1_q_b[1]_PORT_B_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[1]_PORT_B_address_reg = DFFE(J1_q_b[1]_PORT_B_address, J1_q_b[1]_clock_0, , , );
+J1_q_b[1]_PORT_A_write_enable = VCC;
+J1_q_b[1]_PORT_A_write_enable_reg = DFFE(J1_q_b[1]_PORT_A_write_enable, J1_q_b[1]_clock_0, , , );
+J1_q_b[1]_PORT_B_read_enable = VCC;
+J1_q_b[1]_PORT_B_read_enable_reg = DFFE(J1_q_b[1]_PORT_B_read_enable, J1_q_b[1]_clock_0, , , );
+J1_q_b[1]_clock_0 = B1_SCLK;
+J1_q_b[1]_PORT_B_data_out = MEMORY(J1_q_b[1]_PORT_A_data_in_reg, , J1_q_b[1]_PORT_A_address_reg, J1_q_b[1]_PORT_B_address_reg, J1_q_b[1]_PORT_A_write_enable_reg, J1_q_b[1]_PORT_B_read_enable_reg, , , J1_q_b[1]_clock_0, , , , , );
+J1_q_b[1]_PORT_B_data_out_reg = DFFE(J1_q_b[1]_PORT_B_data_out, J1_q_b[1]_clock_0, , , );
+J1_q_b[1] = J1_q_b[1]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg3[29] is i2sx4_aes:inst6|out_reg3[29]
+C1_out_reg3[29] = DFFEAS(C1L790, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L789 is i2sx4_aes:inst6|out_reg3~3653
+C1L789 = C1L478 & C1_out_reg3[29];
+
+
+--J1_q_b[2] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|altsyncram_62v:altsyncram2|q_b[2]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+J1_q_b[2]_PORT_A_data_in = data3;
+J1_q_b[2]_PORT_A_data_in_reg = DFFE(J1_q_b[2]_PORT_A_data_in, J1_q_b[2]_clock_0, , , );
+J1_q_b[2]_PORT_A_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[2]_PORT_A_address_reg = DFFE(J1_q_b[2]_PORT_A_address, J1_q_b[2]_clock_0, , , );
+J1_q_b[2]_PORT_B_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[2]_PORT_B_address_reg = DFFE(J1_q_b[2]_PORT_B_address, J1_q_b[2]_clock_0, , , );
+J1_q_b[2]_PORT_A_write_enable = VCC;
+J1_q_b[2]_PORT_A_write_enable_reg = DFFE(J1_q_b[2]_PORT_A_write_enable, J1_q_b[2]_clock_0, , , );
+J1_q_b[2]_PORT_B_read_enable = VCC;
+J1_q_b[2]_PORT_B_read_enable_reg = DFFE(J1_q_b[2]_PORT_B_read_enable, J1_q_b[2]_clock_0, , , );
+J1_q_b[2]_clock_0 = B1_SCLK;
+J1_q_b[2]_PORT_B_data_out = MEMORY(J1_q_b[2]_PORT_A_data_in_reg, , J1_q_b[2]_PORT_A_address_reg, J1_q_b[2]_PORT_B_address_reg, J1_q_b[2]_PORT_A_write_enable_reg, J1_q_b[2]_PORT_B_read_enable_reg, , , J1_q_b[2]_clock_0, , , , , );
+J1_q_b[2]_PORT_B_data_out_reg = DFFE(J1_q_b[2]_PORT_B_data_out, J1_q_b[2]_clock_0, , , );
+J1_q_b[2] = J1_q_b[2]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg4[29] is i2sx4_aes:inst6|out_reg4[29]
+C1_out_reg4[29] = DFFEAS(C1L903, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L902 is i2sx4_aes:inst6|out_reg4~3653
+C1L902 = C1L478 & C1_out_reg4[29];
+
+
+--J1_q_b[3] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|altsyncram_62v:altsyncram2|q_b[3]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 6, Port A Width: 1, Port B Depth: 6, Port B Width: 1
+--Port A Logical Depth: 6, Port A Logical Width: 4, Port B Logical Depth: 6, Port B Logical Width: 4
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+J1_q_b[3]_PORT_A_data_in = data4;
+J1_q_b[3]_PORT_A_data_in_reg = DFFE(J1_q_b[3]_PORT_A_data_in, J1_q_b[3]_clock_0, , , );
+J1_q_b[3]_PORT_A_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[3]_PORT_A_address_reg = DFFE(J1_q_b[3]_PORT_A_address, J1_q_b[3]_clock_0, , , );
+J1_q_b[3]_PORT_B_address = BUS(K1_safe_q[0], K1_safe_q[1], K1_safe_q[2]);
+J1_q_b[3]_PORT_B_address_reg = DFFE(J1_q_b[3]_PORT_B_address, J1_q_b[3]_clock_0, , , );
+J1_q_b[3]_PORT_A_write_enable = VCC;
+J1_q_b[3]_PORT_A_write_enable_reg = DFFE(J1_q_b[3]_PORT_A_write_enable, J1_q_b[3]_clock_0, , , );
+J1_q_b[3]_PORT_B_read_enable = VCC;
+J1_q_b[3]_PORT_B_read_enable_reg = DFFE(J1_q_b[3]_PORT_B_read_enable, J1_q_b[3]_clock_0, , , );
+J1_q_b[3]_clock_0 = B1_SCLK;
+J1_q_b[3]_PORT_B_data_out = MEMORY(J1_q_b[3]_PORT_A_data_in_reg, , J1_q_b[3]_PORT_A_address_reg, J1_q_b[3]_PORT_B_address_reg, J1_q_b[3]_PORT_A_write_enable_reg, J1_q_b[3]_PORT_B_read_enable_reg, , , J1_q_b[3]_clock_0, , , , , );
+J1_q_b[3]_PORT_B_data_out_reg = DFFE(J1_q_b[3]_PORT_B_data_out, J1_q_b[3]_clock_0, , , );
+J1_q_b[3] = J1_q_b[3]_PORT_B_data_out_reg[0];
+
+
+--C1_out_reg1[30] is i2sx4_aes:inst6|out_reg1[30]
+C1_out_reg1[30] = DFFEAS(C1L536, C1L70,  ,  ,  , M1_q_b[4],  ,  , C1L478);
+
+
+--C1_tcb_int2 is i2sx4_aes:inst6|tcb_int2
+C1_tcb_int2 = DFFEAS(C1L952, !C1_bit_counter[7],  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L564 is i2sx4_aes:inst6|out_reg1~4232
+C1L564 = C1L478 & C1_out_reg1[30] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--K1_safe_q[0] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|safe_q[0]
+K1_safe_q[0] = DFFEAS(K1_counter_comb_bita0, B1_SCLK,  ,  ,  , ~GND,  ,  , K1_cout_actual);
+
+
+--K1_safe_q[1] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|safe_q[1]
+K1_safe_q[1] = DFFEAS(K1_counter_comb_bita1, B1_SCLK,  ,  ,  , ~GND,  ,  , K1_cout_actual);
+
+
+--K1_safe_q[2] is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|safe_q[2]
+K1_safe_q[2] = DFFEAS(K1_counter_comb_bita2, B1_SCLK,  ,  ,  , ~GND,  ,  , K1_cout_actual);
+
+
+--C1_out_reg2[30] is i2sx4_aes:inst6|out_reg2[30]
+C1_out_reg2[30] = DFFEAS(C1L649, C1L70,  ,  ,  , M1_q_b[5],  ,  , C1L478);
+
+
+--C1L677 is i2sx4_aes:inst6|out_reg2~3654
+C1L677 = C1L478 & C1_out_reg2[30] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_out_reg3[30] is i2sx4_aes:inst6|out_reg3[30]
+C1_out_reg3[30] = DFFEAS(C1L762, C1L70,  ,  ,  , M1_q_b[6],  ,  , C1L478);
+
+
+--C1L790 is i2sx4_aes:inst6|out_reg3~3654
+C1L790 = C1L478 & C1_out_reg3[30] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_out_reg4[30] is i2sx4_aes:inst6|out_reg4[30]
+C1_out_reg4[30] = DFFEAS(C1L875, C1L70,  ,  ,  , M1_q_b[7],  ,  , C1L478);
+
+
+--C1L903 is i2sx4_aes:inst6|out_reg4~3654
+C1L903 = C1L478 & C1_out_reg4[30] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_buffer1[1] is i2sx4_aes:inst6|buffer1[1]
+C1_buffer1[1] = DFFEAS(C1_parity2, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L536 is i2sx4_aes:inst6|out_reg1~0
+C1L536 = C1_buffer1[1] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--M1_q_b[4] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[4]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[4]_PORT_A_data_in = C1_out_reg1[35];
+M1_q_b[4]_PORT_A_data_in_reg = DFFE(M1_q_b[4]_PORT_A_data_in, M1_q_b[4]_clock_0, , , M1_q_b[4]_clock_enable_0);
+M1_q_b[4]_PORT_A_address = N1_safe_q[0];
+M1_q_b[4]_PORT_A_address_reg = DFFE(M1_q_b[4]_PORT_A_address, M1_q_b[4]_clock_0, , , M1_q_b[4]_clock_enable_0);
+M1_q_b[4]_PORT_B_address = N1_safe_q[0];
+M1_q_b[4]_PORT_B_address_reg = DFFE(M1_q_b[4]_PORT_B_address, M1_q_b[4]_clock_0, , , M1_q_b[4]_clock_enable_0);
+M1_q_b[4]_PORT_A_write_enable = VCC;
+M1_q_b[4]_PORT_A_write_enable_reg = DFFE(M1_q_b[4]_PORT_A_write_enable, M1_q_b[4]_clock_0, , , M1_q_b[4]_clock_enable_0);
+M1_q_b[4]_PORT_B_read_enable = VCC;
+M1_q_b[4]_PORT_B_read_enable_reg = DFFE(M1_q_b[4]_PORT_B_read_enable, M1_q_b[4]_clock_0, , , M1_q_b[4]_clock_enable_0);
+M1_q_b[4]_clock_0 = C1L70;
+M1_q_b[4]_clock_enable_0 = C1L478;
+M1_q_b[4]_PORT_B_data_out = MEMORY(M1_q_b[4]_PORT_A_data_in_reg, , M1_q_b[4]_PORT_A_address_reg, M1_q_b[4]_PORT_B_address_reg, M1_q_b[4]_PORT_A_write_enable_reg, M1_q_b[4]_PORT_B_read_enable_reg, , , M1_q_b[4]_clock_0, , M1_q_b[4]_clock_enable_0, , , );
+M1_q_b[4]_PORT_B_data_out_reg = DFFE(M1_q_b[4]_PORT_B_data_out, M1_q_b[4]_clock_0, , , M1_q_b[4]_clock_enable_0);
+M1_q_b[4] = M1_q_b[4]_PORT_B_data_out_reg[0];
+
+
+--C1L952 is i2sx4_aes:inst6|tcb_int2~58
+C1L952 = C1L288 & C1_tcb_int2 # !C1L288 & (C1L953);
+
+
+--K1_counter_comb_bita0 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita0
+K1_counter_comb_bita0 = K1_safe_q[0] $ VCC;
+
+--K1L2 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita0~COUT
+K1L2 = CARRY(K1_safe_q[0]);
+
+
+--K1_counter_comb_bita1 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita1
+K1_counter_comb_bita1 = K1_safe_q[1] & !K1L2 # !K1_safe_q[1] & (K1L2 # GND);
+
+--K1L4 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita1~COUT
+K1L4 = CARRY(!K1L2 # !K1_safe_q[1]);
+
+
+--K1_counter_comb_bita2 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2
+K1_counter_comb_bita2 = K1_safe_q[2] & (K1L4 $ GND) # !K1_safe_q[2] & !K1L4 & VCC;
+
+--K1L8 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2~COUT
+K1L8 = CARRY(K1_safe_q[2] & !K1L4);
+
+
+--K1L6 is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|counter_comb_bita2~9
+K1L6 = K1L8;
+
+
+--K1_cout_actual is i2sx4_aes:inst6|altshift_taps:in_reg1_rtl_2|shift_taps_fqg:auto_generated|cntr_mmc:cntr1|cout_actual
+K1_cout_actual = K1L6 # K1_safe_q[0] & K1_safe_q[2] & !K1_safe_q[1];
+
+
+--C1_buffer2[1] is i2sx4_aes:inst6|buffer2[1]
+C1_buffer2[1] = DFFEAS(C1_parity4, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L649 is i2sx4_aes:inst6|out_reg2~0
+C1L649 = C1_buffer2[1] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--M1_q_b[5] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[5]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[5]_PORT_A_data_in = C1_out_reg2[35];
+M1_q_b[5]_PORT_A_data_in_reg = DFFE(M1_q_b[5]_PORT_A_data_in, M1_q_b[5]_clock_0, , , M1_q_b[5]_clock_enable_0);
+M1_q_b[5]_PORT_A_address = N1_safe_q[0];
+M1_q_b[5]_PORT_A_address_reg = DFFE(M1_q_b[5]_PORT_A_address, M1_q_b[5]_clock_0, , , M1_q_b[5]_clock_enable_0);
+M1_q_b[5]_PORT_B_address = N1_safe_q[0];
+M1_q_b[5]_PORT_B_address_reg = DFFE(M1_q_b[5]_PORT_B_address, M1_q_b[5]_clock_0, , , M1_q_b[5]_clock_enable_0);
+M1_q_b[5]_PORT_A_write_enable = VCC;
+M1_q_b[5]_PORT_A_write_enable_reg = DFFE(M1_q_b[5]_PORT_A_write_enable, M1_q_b[5]_clock_0, , , M1_q_b[5]_clock_enable_0);
+M1_q_b[5]_PORT_B_read_enable = VCC;
+M1_q_b[5]_PORT_B_read_enable_reg = DFFE(M1_q_b[5]_PORT_B_read_enable, M1_q_b[5]_clock_0, , , M1_q_b[5]_clock_enable_0);
+M1_q_b[5]_clock_0 = C1L70;
+M1_q_b[5]_clock_enable_0 = C1L478;
+M1_q_b[5]_PORT_B_data_out = MEMORY(M1_q_b[5]_PORT_A_data_in_reg, , M1_q_b[5]_PORT_A_address_reg, M1_q_b[5]_PORT_B_address_reg, M1_q_b[5]_PORT_A_write_enable_reg, M1_q_b[5]_PORT_B_read_enable_reg, , , M1_q_b[5]_clock_0, , M1_q_b[5]_clock_enable_0, , , );
+M1_q_b[5]_PORT_B_data_out_reg = DFFE(M1_q_b[5]_PORT_B_data_out, M1_q_b[5]_clock_0, , , M1_q_b[5]_clock_enable_0);
+M1_q_b[5] = M1_q_b[5]_PORT_B_data_out_reg[0];
+
+
+--C1_buffer3[1] is i2sx4_aes:inst6|buffer3[1]
+C1_buffer3[1] = DFFEAS(C1_parity6, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L762 is i2sx4_aes:inst6|out_reg3~0
+C1L762 = C1_buffer3[1] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--M1_q_b[6] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[6]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[6]_PORT_A_data_in = C1_out_reg3[35];
+M1_q_b[6]_PORT_A_data_in_reg = DFFE(M1_q_b[6]_PORT_A_data_in, M1_q_b[6]_clock_0, , , M1_q_b[6]_clock_enable_0);
+M1_q_b[6]_PORT_A_address = N1_safe_q[0];
+M1_q_b[6]_PORT_A_address_reg = DFFE(M1_q_b[6]_PORT_A_address, M1_q_b[6]_clock_0, , , M1_q_b[6]_clock_enable_0);
+M1_q_b[6]_PORT_B_address = N1_safe_q[0];
+M1_q_b[6]_PORT_B_address_reg = DFFE(M1_q_b[6]_PORT_B_address, M1_q_b[6]_clock_0, , , M1_q_b[6]_clock_enable_0);
+M1_q_b[6]_PORT_A_write_enable = VCC;
+M1_q_b[6]_PORT_A_write_enable_reg = DFFE(M1_q_b[6]_PORT_A_write_enable, M1_q_b[6]_clock_0, , , M1_q_b[6]_clock_enable_0);
+M1_q_b[6]_PORT_B_read_enable = VCC;
+M1_q_b[6]_PORT_B_read_enable_reg = DFFE(M1_q_b[6]_PORT_B_read_enable, M1_q_b[6]_clock_0, , , M1_q_b[6]_clock_enable_0);
+M1_q_b[6]_clock_0 = C1L70;
+M1_q_b[6]_clock_enable_0 = C1L478;
+M1_q_b[6]_PORT_B_data_out = MEMORY(M1_q_b[6]_PORT_A_data_in_reg, , M1_q_b[6]_PORT_A_address_reg, M1_q_b[6]_PORT_B_address_reg, M1_q_b[6]_PORT_A_write_enable_reg, M1_q_b[6]_PORT_B_read_enable_reg, , , M1_q_b[6]_clock_0, , M1_q_b[6]_clock_enable_0, , , );
+M1_q_b[6]_PORT_B_data_out_reg = DFFE(M1_q_b[6]_PORT_B_data_out, M1_q_b[6]_clock_0, , , M1_q_b[6]_clock_enable_0);
+M1_q_b[6] = M1_q_b[6]_PORT_B_data_out_reg[0];
+
+
+--C1_buffer4[1] is i2sx4_aes:inst6|buffer4[1]
+C1_buffer4[1] = DFFEAS(C1_parity8, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L875 is i2sx4_aes:inst6|out_reg4~0
+C1L875 = C1_buffer4[1] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--M1_q_b[7] is i2sx4_aes:inst6|altshift_taps:out_reg1_rtl_0|shift_taps_sbh:auto_generated|altsyncram_22v:altsyncram2|q_b[7]
+--RAM Block Operation Mode: Simple Dual-Port
+--Port A Depth: 2, Port A Width: 1, Port B Depth: 2, Port B Width: 1
+--Port A Logical Depth: 2, Port A Logical Width: 8, Port B Logical Depth: 2, Port B Logical Width: 8
+--Port A Input: Registered, Port B Input: Registered, Port B Output: Registered
+M1_q_b[7]_PORT_A_data_in = C1_out_reg4[35];
+M1_q_b[7]_PORT_A_data_in_reg = DFFE(M1_q_b[7]_PORT_A_data_in, M1_q_b[7]_clock_0, , , M1_q_b[7]_clock_enable_0);
+M1_q_b[7]_PORT_A_address = N1_safe_q[0];
+M1_q_b[7]_PORT_A_address_reg = DFFE(M1_q_b[7]_PORT_A_address, M1_q_b[7]_clock_0, , , M1_q_b[7]_clock_enable_0);
+M1_q_b[7]_PORT_B_address = N1_safe_q[0];
+M1_q_b[7]_PORT_B_address_reg = DFFE(M1_q_b[7]_PORT_B_address, M1_q_b[7]_clock_0, , , M1_q_b[7]_clock_enable_0);
+M1_q_b[7]_PORT_A_write_enable = VCC;
+M1_q_b[7]_PORT_A_write_enable_reg = DFFE(M1_q_b[7]_PORT_A_write_enable, M1_q_b[7]_clock_0, , , M1_q_b[7]_clock_enable_0);
+M1_q_b[7]_PORT_B_read_enable = VCC;
+M1_q_b[7]_PORT_B_read_enable_reg = DFFE(M1_q_b[7]_PORT_B_read_enable, M1_q_b[7]_clock_0, , , M1_q_b[7]_clock_enable_0);
+M1_q_b[7]_clock_0 = C1L70;
+M1_q_b[7]_clock_enable_0 = C1L478;
+M1_q_b[7]_PORT_B_data_out = MEMORY(M1_q_b[7]_PORT_A_data_in_reg, , M1_q_b[7]_PORT_A_address_reg, M1_q_b[7]_PORT_B_address_reg, M1_q_b[7]_PORT_A_write_enable_reg, M1_q_b[7]_PORT_B_read_enable_reg, , , M1_q_b[7]_clock_0, , M1_q_b[7]_clock_enable_0, , , );
+M1_q_b[7]_PORT_B_data_out_reg = DFFE(M1_q_b[7]_PORT_B_data_out, M1_q_b[7]_clock_0, , , M1_q_b[7]_clock_enable_0);
+M1_q_b[7] = M1_q_b[7]_PORT_B_data_out_reg[0];
+
+
+--C1_parity2 is i2sx4_aes:inst6|parity2
+C1_parity2 = DFFEAS(C1L934, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[35] is i2sx4_aes:inst6|out_reg1[35]
+C1_out_reg1[35] = DFFEAS(C1L565, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity4 is i2sx4_aes:inst6|parity4
+C1_parity4 = DFFEAS(C1L938, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg2[35] is i2sx4_aes:inst6|out_reg2[35]
+C1_out_reg2[35] = DFFEAS(C1L678, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity6 is i2sx4_aes:inst6|parity6
+C1_parity6 = DFFEAS(C1L942, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg3[35] is i2sx4_aes:inst6|out_reg3[35]
+C1_out_reg3[35] = DFFEAS(C1L791, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity8 is i2sx4_aes:inst6|parity8
+C1_parity8 = DFFEAS(C1L946, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg4[35] is i2sx4_aes:inst6|out_reg4[35]
+C1_out_reg4[35] = DFFEAS(C1L904, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity_reset is i2sx4_aes:inst6|parity_reset
+C1_parity_reset = DFFEAS(VCC, !B1_FSYNCH, !C1_parity_reset_reset,  ,  ,  ,  ,  ,  );
+
+
+--C1L934 is i2sx4_aes:inst6|parity2~89
+C1L934 = !C1_parity_reset & (C1_parity2 $ (!B1_FSYNCH & data1));
+
+
+--C1_out_reg1[36] is i2sx4_aes:inst6|out_reg1[36]
+C1_out_reg1[36] = DFFEAS(C1L566, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[7] is i2sx4_aes:inst6|buffer1[7]
+C1_buffer1[7] = DFFEAS(J1_q_b[0], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L565 is i2sx4_aes:inst6|out_reg1~4233
+C1L565 = C1L478 & C1_out_reg1[36] # !C1L478 & (C1_buffer1[7]);
+
+
+--C1L938 is i2sx4_aes:inst6|parity4~87
+C1L938 = !C1_parity_reset & (C1_parity4 $ (!B1_FSYNCH & data2));
+
+
+--C1_out_reg2[36] is i2sx4_aes:inst6|out_reg2[36]
+C1_out_reg2[36] = DFFEAS(C1L679, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[7] is i2sx4_aes:inst6|buffer2[7]
+C1_buffer2[7] = DFFEAS(J1_q_b[1], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L678 is i2sx4_aes:inst6|out_reg2~3655
+C1L678 = C1L478 & C1_out_reg2[36] # !C1L478 & (C1_buffer2[7]);
+
+
+--C1L942 is i2sx4_aes:inst6|parity6~87
+C1L942 = !C1_parity_reset & (C1_parity6 $ (!B1_FSYNCH & data3));
+
+
+--C1_out_reg3[36] is i2sx4_aes:inst6|out_reg3[36]
+C1_out_reg3[36] = DFFEAS(C1L792, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[7] is i2sx4_aes:inst6|buffer3[7]
+C1_buffer3[7] = DFFEAS(J1_q_b[2], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L791 is i2sx4_aes:inst6|out_reg3~3655
+C1L791 = C1L478 & C1_out_reg3[36] # !C1L478 & (C1_buffer3[7]);
+
+
+--C1L946 is i2sx4_aes:inst6|parity8~87
+C1L946 = !C1_parity_reset & (C1_parity8 $ (!B1_FSYNCH & data4));
+
+
+--C1_out_reg4[36] is i2sx4_aes:inst6|out_reg4[36]
+C1_out_reg4[36] = DFFEAS(C1L905, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[7] is i2sx4_aes:inst6|buffer4[7]
+C1_buffer4[7] = DFFEAS(J1_q_b[3], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L904 is i2sx4_aes:inst6|out_reg4~3655
+C1L904 = C1L478 & C1_out_reg4[36] # !C1L478 & (C1_buffer4[7]);
+
+
+--C1_parity_reset_reset is i2sx4_aes:inst6|parity_reset_reset
+C1_parity_reset_reset = DFFEAS(C1_parity_reset, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_out_reg1[37] is i2sx4_aes:inst6|out_reg1[37]
+C1_out_reg1[37] = DFFEAS(C1L567, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[8] is i2sx4_aes:inst6|buffer1[8]
+C1_buffer1[8] = DFFEAS(C1_in_reg1[8], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L566 is i2sx4_aes:inst6|out_reg1~4234
+C1L566 = C1L478 & C1_out_reg1[37] # !C1L478 & (C1_buffer1[8]);
+
+
+--C1_out_reg2[37] is i2sx4_aes:inst6|out_reg2[37]
+C1_out_reg2[37] = DFFEAS(C1L680, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[8] is i2sx4_aes:inst6|buffer2[8]
+C1_buffer2[8] = DFFEAS(C1_in_reg2[8], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L679 is i2sx4_aes:inst6|out_reg2~3656
+C1L679 = C1L478 & C1_out_reg2[37] # !C1L478 & (C1_buffer2[8]);
+
+
+--C1_out_reg3[37] is i2sx4_aes:inst6|out_reg3[37]
+C1_out_reg3[37] = DFFEAS(C1L793, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[8] is i2sx4_aes:inst6|buffer3[8]
+C1_buffer3[8] = DFFEAS(C1_in_reg3[8], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L792 is i2sx4_aes:inst6|out_reg3~3656
+C1L792 = C1L478 & C1_out_reg3[37] # !C1L478 & (C1_buffer3[8]);
+
+
+--C1_out_reg4[37] is i2sx4_aes:inst6|out_reg4[37]
+C1_out_reg4[37] = DFFEAS(C1L906, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[8] is i2sx4_aes:inst6|buffer4[8]
+C1_buffer4[8] = DFFEAS(C1_in_reg4[8], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L905 is i2sx4_aes:inst6|out_reg4~3656
+C1L905 = C1L478 & C1_out_reg4[37] # !C1L478 & (C1_buffer4[8]);
+
+
+--C1_out_reg1[38] is i2sx4_aes:inst6|out_reg1[38]
+C1_out_reg1[38] = DFFEAS(C1L568, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[9] is i2sx4_aes:inst6|buffer1[9]
+C1_buffer1[9] = DFFEAS(C1_in_reg1[9], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L567 is i2sx4_aes:inst6|out_reg1~4235
+C1L567 = C1L478 & C1_out_reg1[38] # !C1L478 & (C1_buffer1[9]);
+
+
+--C1_out_reg2[38] is i2sx4_aes:inst6|out_reg2[38]
+C1_out_reg2[38] = DFFEAS(C1L681, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[9] is i2sx4_aes:inst6|buffer2[9]
+C1_buffer2[9] = DFFEAS(C1_in_reg2[9], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L680 is i2sx4_aes:inst6|out_reg2~3657
+C1L680 = C1L478 & C1_out_reg2[38] # !C1L478 & (C1_buffer2[9]);
+
+
+--C1_out_reg3[38] is i2sx4_aes:inst6|out_reg3[38]
+C1_out_reg3[38] = DFFEAS(C1L794, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[9] is i2sx4_aes:inst6|buffer3[9]
+C1_buffer3[9] = DFFEAS(C1_in_reg3[9], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L793 is i2sx4_aes:inst6|out_reg3~3657
+C1L793 = C1L478 & C1_out_reg3[38] # !C1L478 & (C1_buffer3[9]);
+
+
+--C1_out_reg4[38] is i2sx4_aes:inst6|out_reg4[38]
+C1_out_reg4[38] = DFFEAS(C1L907, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[9] is i2sx4_aes:inst6|buffer4[9]
+C1_buffer4[9] = DFFEAS(C1_in_reg4[9], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L906 is i2sx4_aes:inst6|out_reg4~3657
+C1L906 = C1L478 & C1_out_reg4[38] # !C1L478 & (C1_buffer4[9]);
+
+
+--C1_out_reg1[39] is i2sx4_aes:inst6|out_reg1[39]
+C1_out_reg1[39] = DFFEAS(C1L569, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[10] is i2sx4_aes:inst6|buffer1[10]
+C1_buffer1[10] = DFFEAS(C1_in_reg1[10], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L568 is i2sx4_aes:inst6|out_reg1~4236
+C1L568 = C1L478 & C1_out_reg1[39] # !C1L478 & (C1_buffer1[10]);
+
+
+--C1_out_reg2[39] is i2sx4_aes:inst6|out_reg2[39]
+C1_out_reg2[39] = DFFEAS(C1L682, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[10] is i2sx4_aes:inst6|buffer2[10]
+C1_buffer2[10] = DFFEAS(C1_in_reg2[10], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L681 is i2sx4_aes:inst6|out_reg2~3658
+C1L681 = C1L478 & C1_out_reg2[39] # !C1L478 & (C1_buffer2[10]);
+
+
+--C1_out_reg3[39] is i2sx4_aes:inst6|out_reg3[39]
+C1_out_reg3[39] = DFFEAS(C1L795, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[10] is i2sx4_aes:inst6|buffer3[10]
+C1_buffer3[10] = DFFEAS(C1_in_reg3[10], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L794 is i2sx4_aes:inst6|out_reg3~3658
+C1L794 = C1L478 & C1_out_reg3[39] # !C1L478 & (C1_buffer3[10]);
+
+
+--C1_out_reg4[39] is i2sx4_aes:inst6|out_reg4[39]
+C1_out_reg4[39] = DFFEAS(C1L908, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[10] is i2sx4_aes:inst6|buffer4[10]
+C1_buffer4[10] = DFFEAS(C1_in_reg4[10], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L907 is i2sx4_aes:inst6|out_reg4~3658
+C1L907 = C1L478 & C1_out_reg4[39] # !C1L478 & (C1_buffer4[10]);
+
+
+--C1_out_reg1[40] is i2sx4_aes:inst6|out_reg1[40]
+C1_out_reg1[40] = DFFEAS(C1L570, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[11] is i2sx4_aes:inst6|buffer1[11]
+C1_buffer1[11] = DFFEAS(C1_in_reg1[11], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L569 is i2sx4_aes:inst6|out_reg1~4237
+C1L569 = C1L478 & C1_out_reg1[40] # !C1L478 & (C1_buffer1[11]);
+
+
+--C1_out_reg2[40] is i2sx4_aes:inst6|out_reg2[40]
+C1_out_reg2[40] = DFFEAS(C1L683, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[11] is i2sx4_aes:inst6|buffer2[11]
+C1_buffer2[11] = DFFEAS(C1_in_reg2[11], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L682 is i2sx4_aes:inst6|out_reg2~3659
+C1L682 = C1L478 & C1_out_reg2[40] # !C1L478 & (C1_buffer2[11]);
+
+
+--C1_out_reg3[40] is i2sx4_aes:inst6|out_reg3[40]
+C1_out_reg3[40] = DFFEAS(C1L796, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[11] is i2sx4_aes:inst6|buffer3[11]
+C1_buffer3[11] = DFFEAS(C1_in_reg3[11], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L795 is i2sx4_aes:inst6|out_reg3~3659
+C1L795 = C1L478 & C1_out_reg3[40] # !C1L478 & (C1_buffer3[11]);
+
+
+--C1_out_reg4[40] is i2sx4_aes:inst6|out_reg4[40]
+C1_out_reg4[40] = DFFEAS(C1L909, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[11] is i2sx4_aes:inst6|buffer4[11]
+C1_buffer4[11] = DFFEAS(C1_in_reg4[11], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L908 is i2sx4_aes:inst6|out_reg4~3659
+C1L908 = C1L478 & C1_out_reg4[40] # !C1L478 & (C1_buffer4[11]);
+
+
+--C1_out_reg1[41] is i2sx4_aes:inst6|out_reg1[41]
+C1_out_reg1[41] = DFFEAS(C1L571, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[12] is i2sx4_aes:inst6|buffer1[12]
+C1_buffer1[12] = DFFEAS(C1_in_reg1[12], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L570 is i2sx4_aes:inst6|out_reg1~4238
+C1L570 = C1L478 & C1_out_reg1[41] # !C1L478 & (C1_buffer1[12]);
+
+
+--C1_out_reg2[41] is i2sx4_aes:inst6|out_reg2[41]
+C1_out_reg2[41] = DFFEAS(C1L684, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[12] is i2sx4_aes:inst6|buffer2[12]
+C1_buffer2[12] = DFFEAS(C1_in_reg2[12], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L683 is i2sx4_aes:inst6|out_reg2~3660
+C1L683 = C1L478 & C1_out_reg2[41] # !C1L478 & (C1_buffer2[12]);
+
+
+--C1_out_reg3[41] is i2sx4_aes:inst6|out_reg3[41]
+C1_out_reg3[41] = DFFEAS(C1L797, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[12] is i2sx4_aes:inst6|buffer3[12]
+C1_buffer3[12] = DFFEAS(C1_in_reg3[12], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L796 is i2sx4_aes:inst6|out_reg3~3660
+C1L796 = C1L478 & C1_out_reg3[41] # !C1L478 & (C1_buffer3[12]);
+
+
+--C1_out_reg4[41] is i2sx4_aes:inst6|out_reg4[41]
+C1_out_reg4[41] = DFFEAS(C1L910, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[12] is i2sx4_aes:inst6|buffer4[12]
+C1_buffer4[12] = DFFEAS(C1_in_reg4[12], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L909 is i2sx4_aes:inst6|out_reg4~3660
+C1L909 = C1L478 & C1_out_reg4[41] # !C1L478 & (C1_buffer4[12]);
+
+
+--C1_out_reg1[42] is i2sx4_aes:inst6|out_reg1[42]
+C1_out_reg1[42] = DFFEAS(C1L572, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[13] is i2sx4_aes:inst6|buffer1[13]
+C1_buffer1[13] = DFFEAS(C1_in_reg1[13], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L571 is i2sx4_aes:inst6|out_reg1~4239
+C1L571 = C1L478 & C1_out_reg1[42] # !C1L478 & (C1_buffer1[13]);
+
+
+--C1_out_reg2[42] is i2sx4_aes:inst6|out_reg2[42]
+C1_out_reg2[42] = DFFEAS(C1L685, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[13] is i2sx4_aes:inst6|buffer2[13]
+C1_buffer2[13] = DFFEAS(C1_in_reg2[13], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L684 is i2sx4_aes:inst6|out_reg2~3661
+C1L684 = C1L478 & C1_out_reg2[42] # !C1L478 & (C1_buffer2[13]);
+
+
+--C1_out_reg3[42] is i2sx4_aes:inst6|out_reg3[42]
+C1_out_reg3[42] = DFFEAS(C1L798, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[13] is i2sx4_aes:inst6|buffer3[13]
+C1_buffer3[13] = DFFEAS(C1_in_reg3[13], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L797 is i2sx4_aes:inst6|out_reg3~3661
+C1L797 = C1L478 & C1_out_reg3[42] # !C1L478 & (C1_buffer3[13]);
+
+
+--C1_out_reg4[42] is i2sx4_aes:inst6|out_reg4[42]
+C1_out_reg4[42] = DFFEAS(C1L911, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[13] is i2sx4_aes:inst6|buffer4[13]
+C1_buffer4[13] = DFFEAS(C1_in_reg4[13], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L910 is i2sx4_aes:inst6|out_reg4~3661
+C1L910 = C1L478 & C1_out_reg4[42] # !C1L478 & (C1_buffer4[13]);
+
+
+--C1_out_reg1[43] is i2sx4_aes:inst6|out_reg1[43]
+C1_out_reg1[43] = DFFEAS(C1L573, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[14] is i2sx4_aes:inst6|buffer1[14]
+C1_buffer1[14] = DFFEAS(C1_in_reg1[14], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L572 is i2sx4_aes:inst6|out_reg1~4240
+C1L572 = C1L478 & C1_out_reg1[43] # !C1L478 & (C1_buffer1[14]);
+
+
+--C1_out_reg2[43] is i2sx4_aes:inst6|out_reg2[43]
+C1_out_reg2[43] = DFFEAS(C1L686, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[14] is i2sx4_aes:inst6|buffer2[14]
+C1_buffer2[14] = DFFEAS(C1_in_reg2[14], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L685 is i2sx4_aes:inst6|out_reg2~3662
+C1L685 = C1L478 & C1_out_reg2[43] # !C1L478 & (C1_buffer2[14]);
+
+
+--C1_out_reg3[43] is i2sx4_aes:inst6|out_reg3[43]
+C1_out_reg3[43] = DFFEAS(C1L799, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[14] is i2sx4_aes:inst6|buffer3[14]
+C1_buffer3[14] = DFFEAS(C1_in_reg3[14], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L798 is i2sx4_aes:inst6|out_reg3~3662
+C1L798 = C1L478 & C1_out_reg3[43] # !C1L478 & (C1_buffer3[14]);
+
+
+--C1_out_reg4[43] is i2sx4_aes:inst6|out_reg4[43]
+C1_out_reg4[43] = DFFEAS(C1L912, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[14] is i2sx4_aes:inst6|buffer4[14]
+C1_buffer4[14] = DFFEAS(C1_in_reg4[14], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L911 is i2sx4_aes:inst6|out_reg4~3662
+C1L911 = C1L478 & C1_out_reg4[43] # !C1L478 & (C1_buffer4[14]);
+
+
+--C1_out_reg1[44] is i2sx4_aes:inst6|out_reg1[44]
+C1_out_reg1[44] = DFFEAS(C1L574, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[15] is i2sx4_aes:inst6|buffer1[15]
+C1_buffer1[15] = DFFEAS(C1_in_reg1[15], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L573 is i2sx4_aes:inst6|out_reg1~4241
+C1L573 = C1L478 & C1_out_reg1[44] # !C1L478 & (C1_buffer1[15]);
+
+
+--C1_out_reg2[44] is i2sx4_aes:inst6|out_reg2[44]
+C1_out_reg2[44] = DFFEAS(C1L687, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[15] is i2sx4_aes:inst6|buffer2[15]
+C1_buffer2[15] = DFFEAS(C1_in_reg2[15], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L686 is i2sx4_aes:inst6|out_reg2~3663
+C1L686 = C1L478 & C1_out_reg2[44] # !C1L478 & (C1_buffer2[15]);
+
+
+--C1_out_reg3[44] is i2sx4_aes:inst6|out_reg3[44]
+C1_out_reg3[44] = DFFEAS(C1L800, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[15] is i2sx4_aes:inst6|buffer3[15]
+C1_buffer3[15] = DFFEAS(C1_in_reg3[15], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L799 is i2sx4_aes:inst6|out_reg3~3663
+C1L799 = C1L478 & C1_out_reg3[44] # !C1L478 & (C1_buffer3[15]);
+
+
+--C1_out_reg4[44] is i2sx4_aes:inst6|out_reg4[44]
+C1_out_reg4[44] = DFFEAS(C1L913, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[15] is i2sx4_aes:inst6|buffer4[15]
+C1_buffer4[15] = DFFEAS(C1_in_reg4[15], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L912 is i2sx4_aes:inst6|out_reg4~3663
+C1L912 = C1L478 & C1_out_reg4[44] # !C1L478 & (C1_buffer4[15]);
+
+
+--C1_out_reg1[45] is i2sx4_aes:inst6|out_reg1[45]
+C1_out_reg1[45] = DFFEAS(C1L575, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[16] is i2sx4_aes:inst6|buffer1[16]
+C1_buffer1[16] = DFFEAS(C1_in_reg1[16], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L574 is i2sx4_aes:inst6|out_reg1~4242
+C1L574 = C1L478 & C1_out_reg1[45] # !C1L478 & (C1_buffer1[16]);
+
+
+--C1_out_reg2[45] is i2sx4_aes:inst6|out_reg2[45]
+C1_out_reg2[45] = DFFEAS(C1L688, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[16] is i2sx4_aes:inst6|buffer2[16]
+C1_buffer2[16] = DFFEAS(C1_in_reg2[16], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L687 is i2sx4_aes:inst6|out_reg2~3664
+C1L687 = C1L478 & C1_out_reg2[45] # !C1L478 & (C1_buffer2[16]);
+
+
+--C1_out_reg3[45] is i2sx4_aes:inst6|out_reg3[45]
+C1_out_reg3[45] = DFFEAS(C1L801, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[16] is i2sx4_aes:inst6|buffer3[16]
+C1_buffer3[16] = DFFEAS(C1_in_reg3[16], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L800 is i2sx4_aes:inst6|out_reg3~3664
+C1L800 = C1L478 & C1_out_reg3[45] # !C1L478 & (C1_buffer3[16]);
+
+
+--C1_out_reg4[45] is i2sx4_aes:inst6|out_reg4[45]
+C1_out_reg4[45] = DFFEAS(C1L914, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[16] is i2sx4_aes:inst6|buffer4[16]
+C1_buffer4[16] = DFFEAS(C1_in_reg4[16], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L913 is i2sx4_aes:inst6|out_reg4~3664
+C1L913 = C1L478 & C1_out_reg4[45] # !C1L478 & (C1_buffer4[16]);
+
+
+--C1_out_reg1[46] is i2sx4_aes:inst6|out_reg1[46]
+C1_out_reg1[46] = DFFEAS(C1L576, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[17] is i2sx4_aes:inst6|buffer1[17]
+C1_buffer1[17] = DFFEAS(C1_in_reg1[17], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L575 is i2sx4_aes:inst6|out_reg1~4243
+C1L575 = C1L478 & C1_out_reg1[46] # !C1L478 & (C1_buffer1[17]);
+
+
+--C1_out_reg2[46] is i2sx4_aes:inst6|out_reg2[46]
+C1_out_reg2[46] = DFFEAS(C1L689, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[17] is i2sx4_aes:inst6|buffer2[17]
+C1_buffer2[17] = DFFEAS(C1_in_reg2[17], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L688 is i2sx4_aes:inst6|out_reg2~3665
+C1L688 = C1L478 & C1_out_reg2[46] # !C1L478 & (C1_buffer2[17]);
+
+
+--C1_out_reg3[46] is i2sx4_aes:inst6|out_reg3[46]
+C1_out_reg3[46] = DFFEAS(C1L802, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[17] is i2sx4_aes:inst6|buffer3[17]
+C1_buffer3[17] = DFFEAS(C1_in_reg3[17], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L801 is i2sx4_aes:inst6|out_reg3~3665
+C1L801 = C1L478 & C1_out_reg3[46] # !C1L478 & (C1_buffer3[17]);
+
+
+--C1_out_reg4[46] is i2sx4_aes:inst6|out_reg4[46]
+C1_out_reg4[46] = DFFEAS(C1L915, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[17] is i2sx4_aes:inst6|buffer4[17]
+C1_buffer4[17] = DFFEAS(C1_in_reg4[17], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L914 is i2sx4_aes:inst6|out_reg4~3665
+C1L914 = C1L478 & C1_out_reg4[46] # !C1L478 & (C1_buffer4[17]);
+
+
+--C1_out_reg1[47] is i2sx4_aes:inst6|out_reg1[47]
+C1_out_reg1[47] = DFFEAS(C1L577, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[18] is i2sx4_aes:inst6|buffer1[18]
+C1_buffer1[18] = DFFEAS(C1_in_reg1[18], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L576 is i2sx4_aes:inst6|out_reg1~4244
+C1L576 = C1L478 & C1_out_reg1[47] # !C1L478 & (C1_buffer1[18]);
+
+
+--C1_out_reg2[47] is i2sx4_aes:inst6|out_reg2[47]
+C1_out_reg2[47] = DFFEAS(C1L690, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[18] is i2sx4_aes:inst6|buffer2[18]
+C1_buffer2[18] = DFFEAS(C1_in_reg2[18], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L689 is i2sx4_aes:inst6|out_reg2~3666
+C1L689 = C1L478 & C1_out_reg2[47] # !C1L478 & (C1_buffer2[18]);
+
+
+--C1_out_reg3[47] is i2sx4_aes:inst6|out_reg3[47]
+C1_out_reg3[47] = DFFEAS(C1L803, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[18] is i2sx4_aes:inst6|buffer3[18]
+C1_buffer3[18] = DFFEAS(C1_in_reg3[18], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L802 is i2sx4_aes:inst6|out_reg3~3666
+C1L802 = C1L478 & C1_out_reg3[47] # !C1L478 & (C1_buffer3[18]);
+
+
+--C1_out_reg4[47] is i2sx4_aes:inst6|out_reg4[47]
+C1_out_reg4[47] = DFFEAS(C1L916, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[18] is i2sx4_aes:inst6|buffer4[18]
+C1_buffer4[18] = DFFEAS(C1_in_reg4[18], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L915 is i2sx4_aes:inst6|out_reg4~3666
+C1L915 = C1L478 & C1_out_reg4[47] # !C1L478 & (C1_buffer4[18]);
+
+
+--C1_out_reg1[48] is i2sx4_aes:inst6|out_reg1[48]
+C1_out_reg1[48] = DFFEAS(C1L578, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[19] is i2sx4_aes:inst6|buffer1[19]
+C1_buffer1[19] = DFFEAS(C1_in_reg1[19], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L577 is i2sx4_aes:inst6|out_reg1~4245
+C1L577 = C1L478 & C1_out_reg1[48] # !C1L478 & (C1_buffer1[19]);
+
+
+--C1_out_reg2[48] is i2sx4_aes:inst6|out_reg2[48]
+C1_out_reg2[48] = DFFEAS(C1L691, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[19] is i2sx4_aes:inst6|buffer2[19]
+C1_buffer2[19] = DFFEAS(C1_in_reg2[19], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L690 is i2sx4_aes:inst6|out_reg2~3667
+C1L690 = C1L478 & C1_out_reg2[48] # !C1L478 & (C1_buffer2[19]);
+
+
+--C1_out_reg3[48] is i2sx4_aes:inst6|out_reg3[48]
+C1_out_reg3[48] = DFFEAS(C1L804, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[19] is i2sx4_aes:inst6|buffer3[19]
+C1_buffer3[19] = DFFEAS(C1_in_reg3[19], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L803 is i2sx4_aes:inst6|out_reg3~3667
+C1L803 = C1L478 & C1_out_reg3[48] # !C1L478 & (C1_buffer3[19]);
+
+
+--C1_out_reg4[48] is i2sx4_aes:inst6|out_reg4[48]
+C1_out_reg4[48] = DFFEAS(C1L917, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[19] is i2sx4_aes:inst6|buffer4[19]
+C1_buffer4[19] = DFFEAS(C1_in_reg4[19], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L916 is i2sx4_aes:inst6|out_reg4~3667
+C1L916 = C1L478 & C1_out_reg4[48] # !C1L478 & (C1_buffer4[19]);
+
+
+--C1_out_reg1[49] is i2sx4_aes:inst6|out_reg1[49]
+C1_out_reg1[49] = DFFEAS(C1L579, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[20] is i2sx4_aes:inst6|buffer1[20]
+C1_buffer1[20] = DFFEAS(C1_in_reg1[20], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L578 is i2sx4_aes:inst6|out_reg1~4246
+C1L578 = C1L478 & C1_out_reg1[49] # !C1L478 & (C1_buffer1[20]);
+
+
+--C1_out_reg2[49] is i2sx4_aes:inst6|out_reg2[49]
+C1_out_reg2[49] = DFFEAS(C1L692, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[20] is i2sx4_aes:inst6|buffer2[20]
+C1_buffer2[20] = DFFEAS(C1_in_reg2[20], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L691 is i2sx4_aes:inst6|out_reg2~3668
+C1L691 = C1L478 & C1_out_reg2[49] # !C1L478 & (C1_buffer2[20]);
+
+
+--C1_out_reg3[49] is i2sx4_aes:inst6|out_reg3[49]
+C1_out_reg3[49] = DFFEAS(C1L805, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[20] is i2sx4_aes:inst6|buffer3[20]
+C1_buffer3[20] = DFFEAS(C1_in_reg3[20], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L804 is i2sx4_aes:inst6|out_reg3~3668
+C1L804 = C1L478 & C1_out_reg3[49] # !C1L478 & (C1_buffer3[20]);
+
+
+--C1_out_reg4[49] is i2sx4_aes:inst6|out_reg4[49]
+C1_out_reg4[49] = DFFEAS(C1L918, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[20] is i2sx4_aes:inst6|buffer4[20]
+C1_buffer4[20] = DFFEAS(C1_in_reg4[20], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L917 is i2sx4_aes:inst6|out_reg4~3668
+C1L917 = C1L478 & C1_out_reg4[49] # !C1L478 & (C1_buffer4[20]);
+
+
+--C1_out_reg1[50] is i2sx4_aes:inst6|out_reg1[50]
+C1_out_reg1[50] = DFFEAS(C1L580, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[21] is i2sx4_aes:inst6|buffer1[21]
+C1_buffer1[21] = DFFEAS(C1_in_reg1[21], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L579 is i2sx4_aes:inst6|out_reg1~4247
+C1L579 = C1L478 & C1_out_reg1[50] # !C1L478 & (C1_buffer1[21]);
+
+
+--C1_out_reg2[50] is i2sx4_aes:inst6|out_reg2[50]
+C1_out_reg2[50] = DFFEAS(C1L693, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[21] is i2sx4_aes:inst6|buffer2[21]
+C1_buffer2[21] = DFFEAS(C1_in_reg2[21], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L692 is i2sx4_aes:inst6|out_reg2~3669
+C1L692 = C1L478 & C1_out_reg2[50] # !C1L478 & (C1_buffer2[21]);
+
+
+--C1_out_reg3[50] is i2sx4_aes:inst6|out_reg3[50]
+C1_out_reg3[50] = DFFEAS(C1L806, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[21] is i2sx4_aes:inst6|buffer3[21]
+C1_buffer3[21] = DFFEAS(C1_in_reg3[21], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L805 is i2sx4_aes:inst6|out_reg3~3669
+C1L805 = C1L478 & C1_out_reg3[50] # !C1L478 & (C1_buffer3[21]);
+
+
+--C1_out_reg4[50] is i2sx4_aes:inst6|out_reg4[50]
+C1_out_reg4[50] = DFFEAS(C1L919, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[21] is i2sx4_aes:inst6|buffer4[21]
+C1_buffer4[21] = DFFEAS(C1_in_reg4[21], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L918 is i2sx4_aes:inst6|out_reg4~3669
+C1L918 = C1L478 & C1_out_reg4[50] # !C1L478 & (C1_buffer4[21]);
+
+
+--C1_out_reg1[51] is i2sx4_aes:inst6|out_reg1[51]
+C1_out_reg1[51] = DFFEAS(C1L581, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[22] is i2sx4_aes:inst6|buffer1[22]
+C1_buffer1[22] = DFFEAS(C1_in_reg1[22], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L580 is i2sx4_aes:inst6|out_reg1~4248
+C1L580 = C1L478 & C1_out_reg1[51] # !C1L478 & (C1_buffer1[22]);
+
+
+--C1_out_reg2[51] is i2sx4_aes:inst6|out_reg2[51]
+C1_out_reg2[51] = DFFEAS(C1L694, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[22] is i2sx4_aes:inst6|buffer2[22]
+C1_buffer2[22] = DFFEAS(C1_in_reg2[22], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L693 is i2sx4_aes:inst6|out_reg2~3670
+C1L693 = C1L478 & C1_out_reg2[51] # !C1L478 & (C1_buffer2[22]);
+
+
+--C1_out_reg3[51] is i2sx4_aes:inst6|out_reg3[51]
+C1_out_reg3[51] = DFFEAS(C1L807, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[22] is i2sx4_aes:inst6|buffer3[22]
+C1_buffer3[22] = DFFEAS(C1_in_reg3[22], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L806 is i2sx4_aes:inst6|out_reg3~3670
+C1L806 = C1L478 & C1_out_reg3[51] # !C1L478 & (C1_buffer3[22]);
+
+
+--C1_out_reg4[51] is i2sx4_aes:inst6|out_reg4[51]
+C1_out_reg4[51] = DFFEAS(C1L920, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[22] is i2sx4_aes:inst6|buffer4[22]
+C1_buffer4[22] = DFFEAS(C1_in_reg4[22], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L919 is i2sx4_aes:inst6|out_reg4~3670
+C1L919 = C1L478 & C1_out_reg4[51] # !C1L478 & (C1_buffer4[22]);
+
+
+--C1_out_reg1[52] is i2sx4_aes:inst6|out_reg1[52]
+C1_out_reg1[52] = DFFEAS(C1L582, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[23] is i2sx4_aes:inst6|buffer1[23]
+C1_buffer1[23] = DFFEAS(C1_in_reg1[23], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L581 is i2sx4_aes:inst6|out_reg1~4249
+C1L581 = C1L478 & C1_out_reg1[52] # !C1L478 & (C1_buffer1[23]);
+
+
+--C1_out_reg2[52] is i2sx4_aes:inst6|out_reg2[52]
+C1_out_reg2[52] = DFFEAS(C1L695, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[23] is i2sx4_aes:inst6|buffer2[23]
+C1_buffer2[23] = DFFEAS(C1_in_reg2[23], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L694 is i2sx4_aes:inst6|out_reg2~3671
+C1L694 = C1L478 & C1_out_reg2[52] # !C1L478 & (C1_buffer2[23]);
+
+
+--C1_out_reg3[52] is i2sx4_aes:inst6|out_reg3[52]
+C1_out_reg3[52] = DFFEAS(C1L808, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[23] is i2sx4_aes:inst6|buffer3[23]
+C1_buffer3[23] = DFFEAS(C1_in_reg3[23], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L807 is i2sx4_aes:inst6|out_reg3~3671
+C1L807 = C1L478 & C1_out_reg3[52] # !C1L478 & (C1_buffer3[23]);
+
+
+--C1_out_reg4[52] is i2sx4_aes:inst6|out_reg4[52]
+C1_out_reg4[52] = DFFEAS(C1L921, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[23] is i2sx4_aes:inst6|buffer4[23]
+C1_buffer4[23] = DFFEAS(C1_in_reg4[23], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L920 is i2sx4_aes:inst6|out_reg4~3671
+C1L920 = C1L478 & C1_out_reg4[52] # !C1L478 & (C1_buffer4[23]);
+
+
+--C1_out_reg1[53] is i2sx4_aes:inst6|out_reg1[53]
+C1_out_reg1[53] = DFFEAS(C1L583, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[24] is i2sx4_aes:inst6|buffer1[24]
+C1_buffer1[24] = DFFEAS(C1_in_reg1[24], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L582 is i2sx4_aes:inst6|out_reg1~4250
+C1L582 = C1L478 & C1_out_reg1[53] # !C1L478 & (C1_buffer1[24]);
+
+
+--C1_out_reg2[53] is i2sx4_aes:inst6|out_reg2[53]
+C1_out_reg2[53] = DFFEAS(C1L696, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[24] is i2sx4_aes:inst6|buffer2[24]
+C1_buffer2[24] = DFFEAS(C1_in_reg2[24], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L695 is i2sx4_aes:inst6|out_reg2~3672
+C1L695 = C1L478 & C1_out_reg2[53] # !C1L478 & (C1_buffer2[24]);
+
+
+--C1_out_reg3[53] is i2sx4_aes:inst6|out_reg3[53]
+C1_out_reg3[53] = DFFEAS(C1L809, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[24] is i2sx4_aes:inst6|buffer3[24]
+C1_buffer3[24] = DFFEAS(C1_in_reg3[24], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L808 is i2sx4_aes:inst6|out_reg3~3672
+C1L808 = C1L478 & C1_out_reg3[53] # !C1L478 & (C1_buffer3[24]);
+
+
+--C1_out_reg4[53] is i2sx4_aes:inst6|out_reg4[53]
+C1_out_reg4[53] = DFFEAS(C1L922, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[24] is i2sx4_aes:inst6|buffer4[24]
+C1_buffer4[24] = DFFEAS(C1_in_reg4[24], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L921 is i2sx4_aes:inst6|out_reg4~3672
+C1L921 = C1L478 & C1_out_reg4[53] # !C1L478 & (C1_buffer4[24]);
+
+
+--C1_out_reg1[54] is i2sx4_aes:inst6|out_reg1[54]
+C1_out_reg1[54] = DFFEAS(C1L584, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[25] is i2sx4_aes:inst6|buffer1[25]
+C1_buffer1[25] = DFFEAS(C1_in_reg1[25], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L583 is i2sx4_aes:inst6|out_reg1~4251
+C1L583 = C1L478 & C1_out_reg1[54] # !C1L478 & (C1_buffer1[25]);
+
+
+--C1_out_reg2[54] is i2sx4_aes:inst6|out_reg2[54]
+C1_out_reg2[54] = DFFEAS(C1L697, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[25] is i2sx4_aes:inst6|buffer2[25]
+C1_buffer2[25] = DFFEAS(C1_in_reg2[25], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L696 is i2sx4_aes:inst6|out_reg2~3673
+C1L696 = C1L478 & C1_out_reg2[54] # !C1L478 & (C1_buffer2[25]);
+
+
+--C1_out_reg3[54] is i2sx4_aes:inst6|out_reg3[54]
+C1_out_reg3[54] = DFFEAS(C1L810, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[25] is i2sx4_aes:inst6|buffer3[25]
+C1_buffer3[25] = DFFEAS(C1_in_reg3[25], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L809 is i2sx4_aes:inst6|out_reg3~3673
+C1L809 = C1L478 & C1_out_reg3[54] # !C1L478 & (C1_buffer3[25]);
+
+
+--C1_out_reg4[54] is i2sx4_aes:inst6|out_reg4[54]
+C1_out_reg4[54] = DFFEAS(C1L923, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[25] is i2sx4_aes:inst6|buffer4[25]
+C1_buffer4[25] = DFFEAS(C1_in_reg4[25], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L922 is i2sx4_aes:inst6|out_reg4~3673
+C1L922 = C1L478 & C1_out_reg4[54] # !C1L478 & (C1_buffer4[25]);
+
+
+--C1_out_reg1[55] is i2sx4_aes:inst6|out_reg1[55]
+C1_out_reg1[55] = DFFEAS(C1L585, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[26] is i2sx4_aes:inst6|buffer1[26]
+C1_buffer1[26] = DFFEAS(C1_in_reg1[26], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L584 is i2sx4_aes:inst6|out_reg1~4252
+C1L584 = C1L478 & C1_out_reg1[55] # !C1L478 & (C1_buffer1[26]);
+
+
+--C1_out_reg2[55] is i2sx4_aes:inst6|out_reg2[55]
+C1_out_reg2[55] = DFFEAS(C1L698, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[26] is i2sx4_aes:inst6|buffer2[26]
+C1_buffer2[26] = DFFEAS(C1_in_reg2[26], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L697 is i2sx4_aes:inst6|out_reg2~3674
+C1L697 = C1L478 & C1_out_reg2[55] # !C1L478 & (C1_buffer2[26]);
+
+
+--C1_out_reg3[55] is i2sx4_aes:inst6|out_reg3[55]
+C1_out_reg3[55] = DFFEAS(C1L811, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[26] is i2sx4_aes:inst6|buffer3[26]
+C1_buffer3[26] = DFFEAS(C1_in_reg3[26], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L810 is i2sx4_aes:inst6|out_reg3~3674
+C1L810 = C1L478 & C1_out_reg3[55] # !C1L478 & (C1_buffer3[26]);
+
+
+--C1_out_reg4[55] is i2sx4_aes:inst6|out_reg4[55]
+C1_out_reg4[55] = DFFEAS(C1L924, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[26] is i2sx4_aes:inst6|buffer4[26]
+C1_buffer4[26] = DFFEAS(C1_in_reg4[26], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L923 is i2sx4_aes:inst6|out_reg4~3674
+C1L923 = C1L478 & C1_out_reg4[55] # !C1L478 & (C1_buffer4[26]);
+
+
+--C1_out_reg1[56] is i2sx4_aes:inst6|out_reg1[56]
+C1_out_reg1[56] = DFFEAS(C1L586, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[27] is i2sx4_aes:inst6|buffer1[27]
+C1_buffer1[27] = DFFEAS(C1_in_reg1[27], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L585 is i2sx4_aes:inst6|out_reg1~4253
+C1L585 = C1L478 & C1_out_reg1[56] # !C1L478 & (C1_buffer1[27]);
+
+
+--C1_out_reg2[56] is i2sx4_aes:inst6|out_reg2[56]
+C1_out_reg2[56] = DFFEAS(C1L699, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[27] is i2sx4_aes:inst6|buffer2[27]
+C1_buffer2[27] = DFFEAS(C1_in_reg2[27], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L698 is i2sx4_aes:inst6|out_reg2~3675
+C1L698 = C1L478 & C1_out_reg2[56] # !C1L478 & (C1_buffer2[27]);
+
+
+--C1_out_reg3[56] is i2sx4_aes:inst6|out_reg3[56]
+C1_out_reg3[56] = DFFEAS(C1L812, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[27] is i2sx4_aes:inst6|buffer3[27]
+C1_buffer3[27] = DFFEAS(C1_in_reg3[27], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L811 is i2sx4_aes:inst6|out_reg3~3675
+C1L811 = C1L478 & C1_out_reg3[56] # !C1L478 & (C1_buffer3[27]);
+
+
+--C1_out_reg4[56] is i2sx4_aes:inst6|out_reg4[56]
+C1_out_reg4[56] = DFFEAS(C1L925, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[27] is i2sx4_aes:inst6|buffer4[27]
+C1_buffer4[27] = DFFEAS(C1_in_reg4[27], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L924 is i2sx4_aes:inst6|out_reg4~3675
+C1L924 = C1L478 & C1_out_reg4[56] # !C1L478 & (C1_buffer4[27]);
+
+
+--C1_out_reg1[57] is i2sx4_aes:inst6|out_reg1[57]
+C1_out_reg1[57] = DFFEAS(C1L587, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[28] is i2sx4_aes:inst6|buffer1[28]
+C1_buffer1[28] = DFFEAS(C1_in_reg1[28], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L586 is i2sx4_aes:inst6|out_reg1~4254
+C1L586 = C1L478 & C1_out_reg1[57] # !C1L478 & (C1_buffer1[28]);
+
+
+--C1_out_reg2[57] is i2sx4_aes:inst6|out_reg2[57]
+C1_out_reg2[57] = DFFEAS(C1L700, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[28] is i2sx4_aes:inst6|buffer2[28]
+C1_buffer2[28] = DFFEAS(C1_in_reg2[28], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L699 is i2sx4_aes:inst6|out_reg2~3676
+C1L699 = C1L478 & C1_out_reg2[57] # !C1L478 & (C1_buffer2[28]);
+
+
+--C1_out_reg3[57] is i2sx4_aes:inst6|out_reg3[57]
+C1_out_reg3[57] = DFFEAS(C1L813, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[28] is i2sx4_aes:inst6|buffer3[28]
+C1_buffer3[28] = DFFEAS(C1_in_reg3[28], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L812 is i2sx4_aes:inst6|out_reg3~3676
+C1L812 = C1L478 & C1_out_reg3[57] # !C1L478 & (C1_buffer3[28]);
+
+
+--C1_out_reg4[57] is i2sx4_aes:inst6|out_reg4[57]
+C1_out_reg4[57] = DFFEAS(C1L926, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[28] is i2sx4_aes:inst6|buffer4[28]
+C1_buffer4[28] = DFFEAS(C1_in_reg4[28], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L925 is i2sx4_aes:inst6|out_reg4~3676
+C1L925 = C1L478 & C1_out_reg4[57] # !C1L478 & (C1_buffer4[28]);
+
+
+--C1_out_reg1[58] is i2sx4_aes:inst6|out_reg1[58]
+C1_out_reg1[58] = DFFEAS(C1L588, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[29] is i2sx4_aes:inst6|buffer1[29]
+C1_buffer1[29] = DFFEAS(C1_in_reg1[29], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L587 is i2sx4_aes:inst6|out_reg1~4255
+C1L587 = C1L478 & C1_out_reg1[58] # !C1L478 & (C1_buffer1[29]);
+
+
+--C1_out_reg2[58] is i2sx4_aes:inst6|out_reg2[58]
+C1_out_reg2[58] = DFFEAS(C1L701, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[29] is i2sx4_aes:inst6|buffer2[29]
+C1_buffer2[29] = DFFEAS(C1_in_reg2[29], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L700 is i2sx4_aes:inst6|out_reg2~3677
+C1L700 = C1L478 & C1_out_reg2[58] # !C1L478 & (C1_buffer2[29]);
+
+
+--C1_out_reg3[58] is i2sx4_aes:inst6|out_reg3[58]
+C1_out_reg3[58] = DFFEAS(C1L814, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[29] is i2sx4_aes:inst6|buffer3[29]
+C1_buffer3[29] = DFFEAS(C1_in_reg3[29], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L813 is i2sx4_aes:inst6|out_reg3~3677
+C1L813 = C1L478 & C1_out_reg3[58] # !C1L478 & (C1_buffer3[29]);
+
+
+--C1_out_reg4[58] is i2sx4_aes:inst6|out_reg4[58]
+C1_out_reg4[58] = DFFEAS(C1L927, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[29] is i2sx4_aes:inst6|buffer4[29]
+C1_buffer4[29] = DFFEAS(C1_in_reg4[29], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L926 is i2sx4_aes:inst6|out_reg4~3677
+C1L926 = C1L478 & C1_out_reg4[58] # !C1L478 & (C1_buffer4[29]);
+
+
+--C1_out_reg1[59] is i2sx4_aes:inst6|out_reg1[59]
+C1_out_reg1[59] = DFFEAS(C1L589, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer1[30] is i2sx4_aes:inst6|buffer1[30]
+C1_buffer1[30] = DFFEAS(C1_in_reg1[30], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L588 is i2sx4_aes:inst6|out_reg1~4256
+C1L588 = C1L478 & C1_out_reg1[59] # !C1L478 & (C1_buffer1[30]);
+
+
+--C1_out_reg2[59] is i2sx4_aes:inst6|out_reg2[59]
+C1_out_reg2[59] = DFFEAS(C1L702, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer2[30] is i2sx4_aes:inst6|buffer2[30]
+C1_buffer2[30] = DFFEAS(C1_in_reg2[30], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L701 is i2sx4_aes:inst6|out_reg2~3678
+C1L701 = C1L478 & C1_out_reg2[59] # !C1L478 & (C1_buffer2[30]);
+
+
+--C1_out_reg3[59] is i2sx4_aes:inst6|out_reg3[59]
+C1_out_reg3[59] = DFFEAS(C1L815, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer3[30] is i2sx4_aes:inst6|buffer3[30]
+C1_buffer3[30] = DFFEAS(C1_in_reg3[30], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L814 is i2sx4_aes:inst6|out_reg3~3678
+C1L814 = C1L478 & C1_out_reg3[59] # !C1L478 & (C1_buffer3[30]);
+
+
+--C1_out_reg4[59] is i2sx4_aes:inst6|out_reg4[59]
+C1_out_reg4[59] = DFFEAS(C1L928, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_buffer4[30] is i2sx4_aes:inst6|buffer4[30]
+C1_buffer4[30] = DFFEAS(C1_in_reg4[30], !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L927 is i2sx4_aes:inst6|out_reg4~3678
+C1L927 = C1L478 & C1_out_reg4[59] # !C1L478 & (C1_buffer4[30]);
+
+
+--C1_out_reg1[60] is i2sx4_aes:inst6|out_reg1[60]
+C1_out_reg1[60] = DFFEAS(C1L590, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L589 is i2sx4_aes:inst6|out_reg1~4257
+C1L589 = C1L478 & C1_out_reg1[60];
+
+
+--C1_out_reg2[60] is i2sx4_aes:inst6|out_reg2[60]
+C1_out_reg2[60] = DFFEAS(C1L703, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L702 is i2sx4_aes:inst6|out_reg2~3679
+C1L702 = C1L478 & C1_out_reg2[60];
+
+
+--C1_out_reg3[60] is i2sx4_aes:inst6|out_reg3[60]
+C1_out_reg3[60] = DFFEAS(C1L816, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L815 is i2sx4_aes:inst6|out_reg3~3679
+C1L815 = C1L478 & C1_out_reg3[60];
+
+
+--C1_out_reg4[60] is i2sx4_aes:inst6|out_reg4[60]
+C1_out_reg4[60] = DFFEAS(C1L929, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L928 is i2sx4_aes:inst6|out_reg4~3679
+C1L928 = C1L478 & C1_out_reg4[60];
+
+
+--C1_out_reg1[61] is i2sx4_aes:inst6|out_reg1[61]
+C1_out_reg1[61] = DFFEAS(C1L591, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L590 is i2sx4_aes:inst6|out_reg1~4258
+C1L590 = C1L478 & C1_out_reg1[61];
+
+
+--C1_out_reg2[61] is i2sx4_aes:inst6|out_reg2[61]
+C1_out_reg2[61] = DFFEAS(C1L704, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L703 is i2sx4_aes:inst6|out_reg2~3680
+C1L703 = C1L478 & C1_out_reg2[61];
+
+
+--C1_out_reg3[61] is i2sx4_aes:inst6|out_reg3[61]
+C1_out_reg3[61] = DFFEAS(C1L817, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L816 is i2sx4_aes:inst6|out_reg3~3680
+C1L816 = C1L478 & C1_out_reg3[61];
+
+
+--C1_out_reg4[61] is i2sx4_aes:inst6|out_reg4[61]
+C1_out_reg4[61] = DFFEAS(C1L930, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L929 is i2sx4_aes:inst6|out_reg4~3680
+C1L929 = C1L478 & C1_out_reg4[61];
+
+
+--C1_out_reg1[62] is i2sx4_aes:inst6|out_reg1[62]
+C1_out_reg1[62] = DFFEAS(C1L537, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L591 is i2sx4_aes:inst6|out_reg1~4259
+C1L591 = C1L478 & C1_out_reg1[62] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_out_reg2[62] is i2sx4_aes:inst6|out_reg2[62]
+C1_out_reg2[62] = DFFEAS(C1L650, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L704 is i2sx4_aes:inst6|out_reg2~3681
+C1L704 = C1L478 & C1_out_reg2[62] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_out_reg3[62] is i2sx4_aes:inst6|out_reg3[62]
+C1_out_reg3[62] = DFFEAS(C1L763, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L817 is i2sx4_aes:inst6|out_reg3~3681
+C1L817 = C1L478 & C1_out_reg3[62] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_out_reg4[62] is i2sx4_aes:inst6|out_reg4[62]
+C1_out_reg4[62] = DFFEAS(C1L876, C1L70,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L930 is i2sx4_aes:inst6|out_reg4~3681
+C1L930 = C1L478 & C1_out_reg4[62] # !C1L478 & (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_buffer1[0] is i2sx4_aes:inst6|buffer1[0]
+C1_buffer1[0] = DFFEAS(C1_parity1, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L537 is i2sx4_aes:inst6|out_reg1~3
+C1L537 = C1_buffer1[0] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_buffer2[0] is i2sx4_aes:inst6|buffer2[0]
+C1_buffer2[0] = DFFEAS(C1_parity3, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L650 is i2sx4_aes:inst6|out_reg2~1
+C1L650 = C1_buffer2[0] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_buffer3[0] is i2sx4_aes:inst6|buffer3[0]
+C1_buffer3[0] = DFFEAS(C1_parity5, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L763 is i2sx4_aes:inst6|out_reg3~1
+C1L763 = C1_buffer3[0] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_buffer4[0] is i2sx4_aes:inst6|buffer4[0]
+C1_buffer4[0] = DFFEAS(C1_parity7, !B1_FSYNCH,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L876 is i2sx4_aes:inst6|out_reg4~1
+C1L876 = C1_buffer4[0] $ (C1_tcb_int # C1_tcb_int2);
+
+
+--C1_parity1 is i2sx4_aes:inst6|parity1
+C1_parity1 = DFFEAS(C1L932, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity3 is i2sx4_aes:inst6|parity3
+C1_parity3 = DFFEAS(C1L936, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity5 is i2sx4_aes:inst6|parity5
+C1_parity5 = DFFEAS(C1L940, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1_parity7 is i2sx4_aes:inst6|parity7
+C1_parity7 = DFFEAS(C1L944, B1_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--C1L932 is i2sx4_aes:inst6|parity1~86
+C1L932 = !C1_parity_reset & (C1_parity1 $ (B1_FSYNCH & data1));
+
+
+--C1L936 is i2sx4_aes:inst6|parity3~86
+C1L936 = !C1_parity_reset & (C1_parity3 $ (B1_FSYNCH & data2));
+
+
+--C1L940 is i2sx4_aes:inst6|parity5~86
+C1L940 = !C1_parity_reset & (C1_parity5 $ (B1_FSYNCH & data3));
+
+
+--C1L944 is i2sx4_aes:inst6|parity7~86
+C1L944 = !C1_parity_reset & (C1_parity7 $ (B1_FSYNCH & data4));
+
+
+--C1L20 is i2sx4_aes:inst6|aes1_pt~106
+C1L20 = vco_in & !C1_bit_counter[0] & C1_bit_counter[1] & !C1L949;
+
+
+--C1L19 is i2sx4_aes:inst6|aes1_pt_t~2
+C1L19 = !C1_aes1_pt_t;
+
+
+--C1L23 is i2sx4_aes:inst6|aes2_pt_t~2
+C1L23 = !C1_aes2_pt_t;
+
+
+--C1L26 is i2sx4_aes:inst6|aes3_pt_t~2
+C1L26 = !C1_aes3_pt_t;
+
+
+--C1L29 is i2sx4_aes:inst6|aes4_pt_t~2
+C1L29 = !C1_aes4_pt_t;
+
+
+--~GND is ~GND
+~GND = GND;
+
+
+--vco_in is vco_in
+--operation mode is input
+
+vco_in = INPUT();
+
+
+--data1 is data1
+--operation mode is input
+
+data1 = INPUT();
+
+
+--data2 is data2
+--operation mode is input
+
+data2 = INPUT();
+
+
+--data3 is data3
+--operation mode is input
+
+data3 = INPUT();
+
+
+--data4 is data4
+--operation mode is input
+
+data4 = INPUT();
+
+
+--up is up
+--operation mode is output
+
+up = OUTPUT(VCC);
+
+
+--dn is dn
+--operation mode is output
+
+dn = OUTPUT(VCC);
+
+
+--tp1 is tp1
+--operation mode is output
+
+tp1 = OUTPUT(vco_in);
+
+
+--tp2 is tp2
+--operation mode is output
+
+tp2 = OUTPUT(B1_FSYNCH);
+
+
+--tp3 is tp3
+--operation mode is output
+
+tp3 = OUTPUT(B1_SCLK);
+
+
+--tp4 is tp4
+--operation mode is output
+
+tp4 = OUTPUT(data1);
+
+
+--tp5 is tp5
+--operation mode is output
+
+tp5 = OUTPUT(data2);
+
+
+--tp6 is tp6
+--operation mode is output
+
+tp6 = OUTPUT(data3);
+
+
+--tp7 is tp7
+--operation mode is output
+
+tp7 = OUTPUT(data4);
+
+
+--p4_1 is p4_1
+--operation mode is output
+
+p4_1 = OUTPUT(C1_aes1_pt_t);
+
+
+--p4_2 is p4_2
+--operation mode is output
+
+p4_2 = OUTPUT(C1_aes2_pt_t);
+
+
+--p4_3 is p4_3
+--operation mode is output
+
+p4_3 = OUTPUT(C1_aes3_pt_t);
+
+
+--p4_4 is p4_4
+--operation mode is output
+
+p4_4 = OUTPUT(C1_aes4_pt_t);
+
+
+--p3_1 is p3_1
+--operation mode is output
+
+p3_1 = OUTPUT(C1_aes1_pt_t);
+
+
+--p3_2 is p3_2
+--operation mode is output
+
+p3_2 = OUTPUT(C1_aes2_pt_t);
+
+
+--p3_3 is p3_3
+--operation mode is output
+
+p3_3 = OUTPUT(C1_aes3_pt_t);
+
+
+--p3_4 is p3_4
+--operation mode is output
+
+p3_4 = OUTPUT(C1_aes4_pt_t);
+
+
+--res1 is res1
+--operation mode is output
+
+res1 = OUTPUT(VCC);
+
+
+--mclk1 is mclk1
+--operation mode is output
+
+mclk1 = OUTPUT(vco_in);
+
+
+--sclk1 is sclk1
+--operation mode is output
+
+sclk1 = OUTPUT(B1_SCLK);
+
+
+--lrclk1 is lrclk1
+--operation mode is output
+
+lrclk1 = OUTPUT(B1_FSYNCH);
+
+
+--res2 is res2
+--operation mode is output
+
+res2 = OUTPUT(VCC);
+
+
+--mclk2 is mclk2
+--operation mode is output
+
+mclk2 = OUTPUT(vco_in);
+
+
+--sclk2 is sclk2
+--operation mode is output
+
+sclk2 = OUTPUT(B1_SCLK);
+
+
+--lrclk2 is lrclk2
+--operation mode is output
+
+lrclk2 = OUTPUT(B1_FSYNCH);
+
+
+--res3 is res3
+--operation mode is output
+
+res3 = OUTPUT(VCC);
+
+
+--mclk3 is mclk3
+--operation mode is output
+
+mclk3 = OUTPUT(vco_in);
+
+
+--sclk3 is sclk3
+--operation mode is output
+
+sclk3 = OUTPUT(B1_SCLK);
+
+
+--lrclk3 is lrclk3
+--operation mode is output
+
+lrclk3 = OUTPUT(B1_FSYNCH);
+
+
+--res4 is res4
+--operation mode is output
+
+res4 = OUTPUT(VCC);
+
+
+--mclk4 is mclk4
+--operation mode is output
+
+mclk4 = OUTPUT(vco_in);
+
+
+--sclk4 is sclk4
+--operation mode is output
+
+sclk4 = OUTPUT(B1_SCLK);
+
+
+--lrclk4 is lrclk4
+--operation mode is output
+
+lrclk4 = OUTPUT(B1_FSYNCH);
+
+
+--balanced1 is balanced1
+--operation mode is output
+
+balanced1 = OUTPUT(C1_aes1_pt_t);
+
+
+--balanced2 is balanced2
+--operation mode is output
+
+balanced2 = OUTPUT(C1_aes2_pt_t);
+
+
+--balanced3 is balanced3
+--operation mode is output
+
+balanced3 = OUTPUT(C1_aes3_pt_t);
+
+
+--balanced4 is balanced4
+--operation mode is output
+
+balanced4 = OUTPUT(C1_aes4_pt_t);
+
+

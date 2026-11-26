@@ -1,0 +1,320 @@
+Analysis & Synthesis report for sim
+Thu Dec 16 06:37:49 2004
+Version 4.1 Build 208 09/10/2004 Service Pack 2 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Multiplexer Restructuring Statistics (No Restructuring Performed)
+  5. WYSIWYG Cells
+  6. General Register Statistics
+  7. Hierarchy
+  8. Analysis & Synthesis Resource Utilization by Entity
+  9. Analysis & Synthesis Equations
+ 10. Analysis & Synthesis Source Files Read
+ 11. Analysis & Synthesis Resource Usage Summary
+ 12. Analysis & Synthesis RAM Summary
+ 13. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2004 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++----------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                               ;
++-----------------------------+----------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Thu Dec 16 06:37:49 2004        ;
+; Quartus II Version          ; 4.1 Build 208 09/10/2004 SP 2 SJ Web Edition ;
+; Revision Name               ; sim                                          ;
+; Top-level Entity Name       ; sim                                          ;
+; Family                      ; Cyclone                                      ;
+; Total logic elements        ; 660                                          ;
+; Total pins                  ; 11                                           ;
+; Total memory bits           ; 52                                           ;
+; Total PLLs                  ; 0                                            ;
++-----------------------------+----------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                     ;
++--------------------------------------------------------------------+--------------+---------------+
+; Option                                                             ; Setting      ; Default Value ;
++--------------------------------------------------------------------+--------------+---------------+
+; Device                                                             ; EP1C6Q240C7  ;               ;
+; Family name                                                        ; Cyclone      ; Stratix       ;
+; Restructure Multiplexers                                           ; Auto         ; Auto          ;
+; Create Debugging Nodes for IP Cores                                ; off          ; off           ;
+; Disk space/compilation speed tradeoff                              ; Normal       ; Normal        ;
+; Preserve fewer node names                                          ; On           ; On            ;
+; Disable OpenCore Plus hardware evaluation                          ; Off          ; Off           ;
+; Verilog Version                                                    ; Verilog_2001 ; Verilog_2001  ;
+; VHDL Version                                                       ; VHDL93       ; VHDL93        ;
+; Top-level entity name                                              ; sim          ; sim           ;
+; State Machine Processing                                           ; Auto         ; Auto          ;
+; NOT Gate Push-Back                                                 ; On           ; On            ;
+; Power-Up Don't Care                                                ; On           ; On            ;
+; Remove Redundant Logic Cells                                       ; Off          ; Off           ;
+; Remove Duplicate Registers                                         ; On           ; On            ;
+; Ignore CARRY Buffers                                               ; Off          ; Off           ;
+; Ignore CASCADE Buffers                                             ; Off          ; Off           ;
+; Ignore GLOBAL Buffers                                              ; Off          ; Off           ;
+; Ignore ROW GLOBAL Buffers                                          ; Off          ; Off           ;
+; Ignore LCELL Buffers                                               ; Off          ; Off           ;
+; Ignore SOFT Buffers                                                ; On           ; On            ;
+; Limit AHDL Integers to 32 Bits                                     ; Off          ; Off           ;
+; Optimization Technique -- Cyclone                                  ; Balanced     ; Balanced      ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70           ; 70            ;
+; Auto Carry Chains                                                  ; On           ; On            ;
+; Auto Open-Drain Pins                                               ; On           ; On            ;
+; Remove Duplicate Logic                                             ; On           ; On            ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off          ; Off           ;
+; Perform gate-level register retiming                               ; Off          ; Off           ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On           ; On            ;
+; Auto ROM Replacement                                               ; On           ; On            ;
+; Auto RAM Replacement                                               ; On           ; On            ;
+; Auto Shift Register Replacement                                    ; On           ; On            ;
+; Auto Clock Enable Replacement                                      ; On           ; On            ;
+; Allows Synchronous Control Signal Usage in Normal Mode Logic Cells ; On           ; On            ;
+; Auto Resource Sharing                                              ; Off          ; Off           ;
+; Allow Any RAM Size For Recognition                                 ; Off          ; Off           ;
+; Allow Any ROM Size For Recognition                                 ; Off          ; Off           ;
+; Allow Any Shift Register Size For Recognition                      ; Off          ; Off           ;
++--------------------------------------------------------------------+--------------+---------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (No Restructuring Performed)                                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------+
+; 2:1                ; 3 bits    ; 3 LEs         ; 3 LEs                ; 0 LEs                  ; Yes        ; |sim|i2sx4_aes:inst|out_reg1[29] ;
+; 2:1                ; 4 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |sim|i2sx4_aes:inst|out_reg4[58] ;
+; 2:1                ; 188 bits  ; 188 LEs       ; 188 LEs              ; 0 LEs                  ; Yes        ; |sim|i2sx4_aes:inst|out_reg2[40] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------+
+
+
++----------------------------------------------------------------+
+; WYSIWYG Cells                                                  ;
++--------------------------------------------------------+-------+
+; Statistic                                              ; Value ;
++--------------------------------------------------------+-------+
+; Number of WYSIWYG cells                                ; 16    ;
+; Number of synthesis-generated cells                    ; 644   ;
+; Number of WYSIWYG LUTs                                 ; 16    ;
+; Number of synthesis-generated LUTs                     ; 211   ;
+; Number of WYSIWYG registers                            ; 14    ;
+; Number of synthesis-generated registers                ; 628   ;
+; Number of cells with combinational logic only          ; 18    ;
+; Number of cells with registers only                    ; 433   ;
+; Number of cells with combinational logic and registers ; 209   ;
++--------------------------------------------------------+-------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 6     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 45    ;
+; Number of registers using Output Enable      ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------+
+; Hierarchy ;
++-----------+
+sim
+ |-- i2sx4_aes:inst
+      |-- lpm_counter:bit_counter_r_rtl_0
+           |-- alt_counter_stratix:wysi_counter
+      |-- altshift_taps:in_reg1_rtl_1
+           |-- shift_taps_tig:auto_generated
+                |-- altsyncram_kqu:altsyncram2
+                |-- cntr_4fc:cntr1
+      |-- altshift_taps:in_reg1_rtl_2
+           |-- shift_taps_uig:auto_generated
+                |-- altsyncram_mqu:altsyncram2
+                |-- cntr_5fc:cntr1
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                             ;
++---------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+----------------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node                  ; Logic Cells ; LC Registers ; Memory Bits ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name                                                                                      ;
++---------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+----------------------------------------------------------------------------------------------------------+
+; |sim                                        ; 660 (1)     ; 642          ; 52          ; 11   ; 0            ; 18 (1)       ; 433 (0)           ; 209 (0)          ; 16 (0)          ; |sim                                                                                                     ;
+;    |i2sx4_aes:inst|                         ; 659 (641)   ; 642          ; 52          ; 0    ; 0            ; 17 (13)      ; 433 (433)         ; 209 (195)        ; 16 (0)          ; |sim|i2sx4_aes:inst                                                                                      ;
+;       |altshift_taps:in_reg1_rtl_1|         ; 5 (0)       ; 3            ; 24          ; 0    ; 0            ; 2 (0)        ; 0 (0)             ; 3 (0)            ; 4 (0)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1                                                          ;
+;          |shift_taps_tig:auto_generated|    ; 5 (0)       ; 3            ; 24          ; 0    ; 0            ; 2 (0)        ; 0 (0)             ; 3 (0)            ; 4 (0)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated                            ;
+;             |altsyncram_kqu:altsyncram2|    ; 0 (0)       ; 0            ; 24          ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|altsyncram_kqu:altsyncram2 ;
+;             |cntr_4fc:cntr1|                ; 5 (5)       ; 3            ; 0           ; 0    ; 0            ; 2 (2)        ; 0 (0)             ; 3 (3)            ; 4 (4)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|cntr_4fc:cntr1             ;
+;       |altshift_taps:in_reg1_rtl_2|         ; 5 (0)       ; 3            ; 28          ; 0    ; 0            ; 2 (0)        ; 0 (0)             ; 3 (0)            ; 4 (0)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2                                                          ;
+;          |shift_taps_uig:auto_generated|    ; 5 (0)       ; 3            ; 28          ; 0    ; 0            ; 2 (0)        ; 0 (0)             ; 3 (0)            ; 4 (0)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated                            ;
+;             |altsyncram_mqu:altsyncram2|    ; 0 (0)       ; 0            ; 28          ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|altsyncram_mqu:altsyncram2 ;
+;             |cntr_5fc:cntr1|                ; 5 (5)       ; 3            ; 0           ; 0    ; 0            ; 2 (2)        ; 0 (0)             ; 3 (3)            ; 4 (4)           ; |sim|i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|cntr_5fc:cntr1             ;
+;       |lpm_counter:bit_counter_r_rtl_0|     ; 8 (0)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (0)            ; 8 (0)           ; |sim|i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0                                                      ;
+;          |alt_counter_stratix:wysi_counter| ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |sim|i2sx4_aes:inst|lpm_counter:bit_counter_r_rtl_0|alt_counter_stratix:wysi_counter                     ;
++---------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+----------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in c:/ward-beck systems/products/ams8/software/altera/ams81a/sim.map.eqn.
+
+
++---------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                            ;
++---------------------------------------------------------------------------------+-----------------+
+; File Name                                                                       ; Used in Netlist ;
++---------------------------------------------------------------------------------+-----------------+
+; ../sim.bdf                                                                      ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/i2sx4_aes.vhd         ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_counter.tdf                  ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_constant.inc                 ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/alt_counter_stratix.tdf          ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/stratix_lcell.inc                ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/altshift_taps.tdf                ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/altdpram.inc                     ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/db/shift_taps_tig.tdf ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/db/altsyncram_kqu.tdf ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/db/cntr_4fc.tdf       ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/db/shift_taps_uig.tdf ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/db/altsyncram_mqu.tdf ; yes             ;
+; c:/ward-beck systems/products/ams8/software/altera/ams81a/db/cntr_5fc.tdf       ; yes             ;
++---------------------------------------------------------------------------------+-----------------+
+
+
++----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary              ;
++-----------------------------------+----------------------+
+; Resource                          ; Usage                ;
++-----------------------------------+----------------------+
+; Logic cells                       ; 660                  ;
+; Total combinational functions     ; 227                  ;
+; Total 4-input functions           ; 13                   ;
+; Total 3-input functions           ; 197                  ;
+; Total 2-input functions           ; 0                    ;
+; Total 1-input functions           ; 16                   ;
+; Total 0-input functions           ; 1                    ;
+; Combinational cells for routing   ; 0                    ;
+; Total registers                   ; 642                  ;
+; Total logic cells in carry chains ; 16                   ;
+; I/O pins                          ; 11                   ;
+; Total memory bits                 ; 52                   ;
+; Maximum fan-out node              ; i2sx4_aes:inst|bitx1 ;
+; Maximum fan-out                   ; 240                  ;
+; Total fan-out                     ; 1848                 ;
+; Average fan-out                   ; 2.72                 ;
++-----------------------------------+----------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                   ;
++----------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                                           ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++----------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; i2sx4_aes:inst|altshift_taps:in_reg1_rtl_1|shift_taps_tig:auto_generated|altsyncram_kqu:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 6            ; 4            ; 6            ; 4            ; 24   ; None ;
+; i2sx4_aes:inst|altshift_taps:in_reg1_rtl_2|shift_taps_uig:auto_generated|altsyncram_mqu:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 7            ; 4            ; 7            ; 4            ; 28   ; None ;
++----------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 4.1 Build 208 09/10/2004 Service Pack 2 SJ Web Edition
+    Info: Processing started: Thu Dec 16 06:37:44 2004
+Info: Command: quartus_map --import_settings_files=on --export_settings_files=off sim -c sim
+Info: Found 1 design units, including 1 entities, in source file ../sim.bdf
+    Info: Found entity 1: sim
+Info: Using design file i2sx4_aes.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: i2sx4_aes-a
+    Info: Found entity 1: i2sx4_aes
+Warning: Tied undriven net out_reg1[63] at i2sx4_aes.vhd(39) to GND or VCC
+Warning: Tied undriven net out_reg2[63] at i2sx4_aes.vhd(40) to GND or VCC
+Warning: Tied undriven net out_reg3[63] at i2sx4_aes.vhd(41) to GND or VCC
+Warning: Tied undriven net out_reg4[63] at i2sx4_aes.vhd(42) to GND or VCC
+Warning: Reduced register i2sx4_aes:inst|tcb_int with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg1[62] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg1[61] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg2[62] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg2[61] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg2[60] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg2[59] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg3[62] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg3[61] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg3[60] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg3[59] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg4[62] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg4[61] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg4[60] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg4[59] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg1[60] with stuck data_in port to stuck value GND
+Warning: Reduced register i2sx4_aes:inst|out_reg1[59] with stuck data_in port to stuck value GND
+Info: Inferred 3 megafunctions from design logic
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=8) from the following logic: i2sx4_aes:inst|bit_counter_r[0]~0
+    Info: Inferred altshift_taps megafunction (NUMBER_OF_TAPS=1, TAP_DISTANCE=8, WIDTH=4) from the following design logic: i2sx4_aes:inst|in_reg1[0]~0
+    Info: Inferred altshift_taps megafunction (NUMBER_OF_TAPS=1, TAP_DISTANCE=9, WIDTH=4) from the following design logic: i2sx4_aes:inst|in_reg1[31]~1
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus41sp2/libraries/megafunctions/lpm_counter.tdf
+    Info: Found entity 1: lpm_counter
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus41sp2/libraries/megafunctions/alt_counter_stratix.tdf
+    Info: Found entity 1: alt_counter_stratix
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus41sp2/libraries/megafunctions/altshift_taps.tdf
+    Info: Found entity 1: altshift_taps
+Info: Found 1 design units, including 1 entities, in source file db/shift_taps_tig.tdf
+    Info: Found entity 1: shift_taps_tig
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_kqu.tdf
+    Info: Found entity 1: altsyncram_kqu
+Info: Found 1 design units, including 1 entities, in source file db/cntr_4fc.tdf
+    Info: Found entity 1: cntr_4fc
+Info: Found 1 design units, including 1 entities, in source file db/shift_taps_uig.tdf
+    Info: Found entity 1: shift_taps_uig
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_mqu.tdf
+    Info: Found entity 1: altsyncram_mqu
+Info: Found 1 design units, including 1 entities, in source file db/cntr_5fc.tdf
+    Info: Found entity 1: cntr_5fc
+Warning: Feature Netlist Optimizations is not available with your current license
+Info: Implemented 679 device resources after synthesis - the final resource count might be different
+    Info: Implemented 7 input pins
+    Info: Implemented 4 output pins
+    Info: Implemented 660 logic cells
+    Info: Implemented 8 RAM segments
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 22 warnings
+    Info: Processing ended: Thu Dec 16 06:37:49 2004
+    Info: Elapsed time: 00:00:05
+
+

@@ -1,0 +1,40 @@
+/************************************************************************
+ *
+ * cerrno
+ *
+ * (c) Copyright 2001-2004 Analog Devices, Inc.  All rights reserved.
+ * (c) Copyright 1992-2001 by P.J. Plauger.  ALL RIGHTS RESERVED.
+ * $Revision: 1.10 $
+ ************************************************************************/
+
+#pragma once
+#ifndef __NO_BUILTIN
+#pragma system_header /* cerrno */
+#endif
+
+#ifndef _CERRNO_
+#define _CERRNO_
+#include <yvals.h>
+
+#ifdef _STD_USING
+ #undef _STD_USING
+  #include <errno.h>
+ #define _STD_USING
+#else /* _STD_USING */
+ #include <errno.h>
+
+ #ifdef _GLOBAL_USING
+_STD_BEGIN
+  #ifndef errno
+//using std::errno;
+  #endif
+_STD_END
+ #endif /* _GLOBAL_USING */
+#endif /* _CERRNO_ */
+#endif /* _STD_USING */
+
+/*
+ * Copyright (c) 1992-2001 by P.J. Plauger.  ALL RIGHTS RESERVED.
+ * Consult your license regarding permissions and restrictions.
+ * V3.10:1134 
+ */

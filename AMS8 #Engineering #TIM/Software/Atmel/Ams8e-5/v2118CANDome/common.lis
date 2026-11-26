@@ -1,0 +1,3284 @@
+                        .module common.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0000           _encoder_state1::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0001                   .dbsym e encoder_state1 _encoder_state1 c
+ 0001           _encoder_state2::
+ 0001                   .blkb 1
+                        .area idata
+ 0001 00                .byte 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0002                   .dbsym e encoder_state2 _encoder_state2 c
+ 0002           _encoder_state2_large::
+ 0002                   .blkb 1
+                        .area idata
+ 0002 00                .byte 0
+                        .area data(ram, con, rel)
+ 0003                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0003                   .dbsym e encoder_state2_large _encoder_state2_large c
+ 0003           _encoder_state2_fine::
+ 0003                   .blkb 1
+                        .area idata
+ 0003 00                .byte 0
+                        .area data(ram, con, rel)
+ 0004                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0004                   .dbsym e encoder_state2_fine _encoder_state2_fine c
+ 0004           _counter::
+ 0004                   .blkb 1
+                        .area idata
+ 0004 FE                .byte 254
+                        .area data(ram, con, rel)
+ 0005                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0005                   .dbsym e counter _counter c
+ 0005           _LARGE_change::
+ 0005                   .blkb 1
+                        .area idata
+ 0005 00                .byte 0
+                        .area data(ram, con, rel)
+ 0006                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0006                   .dbsym e LARGE_change _LARGE_change c
+ 0006           _FINE_change::
+ 0006                   .blkb 1
+                        .area idata
+ 0006 01                .byte 1
+                        .area data(ram, con, rel)
+ 0007                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0007                   .dbsym e FINE_change _FINE_change c
+ 0007           _FINE_counter::
+ 0007                   .blkb 1
+                        .area idata
+ 0007 00                .byte 0
+                        .area data(ram, con, rel)
+ 0008                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0008                   .dbsym e FINE_counter _FINE_counter c
+ 0008           _volume_setup_level::
+ 0008                   .blkb 1
+                        .area idata
+ 0008 1E                .byte 30
+                        .area data(ram, con, rel)
+ 0009                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0009                   .dbsym e volume_setup_level _volume_setup_level c
+ 0009           _volume_setup_hundreds::
+ 0009                   .blkb 1
+                        .area idata
+ 0009 00                .byte 0
+                        .area data(ram, con, rel)
+ 000A                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 000A                   .dbsym e volume_setup_hundreds _volume_setup_hundreds c
+ 000A           _volume_setup_tens::
+ 000A                   .blkb 1
+                        .area idata
+ 000A 03                .byte 3
+                        .area data(ram, con, rel)
+ 000B                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 000B                   .dbsym e volume_setup_tens _volume_setup_tens c
+ 000B           _volume_setup_ones::
+ 000B                   .blkb 1
+                        .area idata
+ 000B 00                .byte 0
+                        .area data(ram, con, rel)
+ 000C                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 000C                   .dbsym e volume_setup_ones _volume_setup_ones c
+ 000C           _volume_setup::
+ 000C                   .blkb 2
+                        .area idata
+ 000C 566F              .byte 'V,'o
+                        .area data(ram, con, rel)
+ 000E                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 000E                   .blkb 2
+                        .area idata
+ 000E 6C20              .byte 'l,32
+                        .area data(ram, con, rel)
+ 0010                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0010                   .blkb 2
+                        .area idata
+ 0010 202D              .byte 32,45
+                        .area data(ram, con, rel)
+ 0012                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0012                   .blkb 2
+                        .area idata
+ 0012 3330              .byte 51,48
+                        .area data(ram, con, rel)
+ 0014                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0014                   .blkb 1
+                        .area idata
+ 0014 00                .byte 0
+                        .area data(ram, con, rel)
+ 0015                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0015                   .dbsym e volume_setup _volume_setup A[9:9]c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0000                   .dbfunc e wait_ms _wait_ms fV
+ 0000           ;              i -> R20,R21
+ 0000           ;           time -> R16,R17
+                        .even
+ 0000           _wait_ms::
+ 0000 4A93              st -y,R20
+ 0002 5A93              st -y,R21
+ 0004                   .dbline -1
+ 0004                   .dbline 186
+ 0004           ; #include <iocan128v.h>        //The ATMEGA128 header file supplied by ICC AVR
+ 0004           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0004           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0004           ; 
+ 0004           ; #define SWITCH1_DEBOUNCE              255
+ 0004           ; #define SWITCH2_DEBOUNCE              255
+ 0004           ; #define ENCODER_COUNTER                   20
+ 0004           ; #define FINE_THRESHOLD                    10
+ 0004           ; #define ENCODER_MAX                       254
+ 0004           ; 
+ 0004           ; #define UP                                        1
+ 0004           ; #define DOWN                              2
+ 0004           ; 
+ 0004           ; unsigned int switch1, switch2;                                // these hold the status of the encoder switches
+ 0004           ; unsigned char encoder1_data, encoder2_data;   // these hold the status of all encoder I/O
+ 0004           ; unsigned char shaft_encoder1, shaft_encoder2;  // these hold the status of the encoder shaft
+ 0004           ; signed char encoder_action1, encoder_action2; // these hold the appropriate action as a result of the shaft encoder
+ 0004           ; unsigned char encoder_state1 = 0; // these hold the state machine status of the shaft encoder
+ 0004           ; unsigned char encoder_state2 = 0, encoder_state2_large = 0, encoder_state2_fine = 0; // these hold the state machine status of the shaft encoder
+ 0004           ; unsigned char counter = ENCODER_MAX, LARGE_change = 0, FINE_change = UP;                // holds the data pertaining to the encoder counter which allows variance volume changing
+ 0004           ; unsigned char FINE_counter = 0;                //holds the data pertaining to how many volumes made in a time frame
+ 0004           ; unsigned char release1, switch1_counter;
+ 0004           ; unsigned char release2, switch2_counter;
+ 0004           ; 
+ 0004           ; #define AES75                                         1
+ 0004           ; #define AES110                                                2
+ 0004           ; #define ANALOG                                                3
+ 0004           ; #define SDI12                                         4
+ 0004           ; #define SDI34                                         5
+ 0004           ; #define ASSIGNS                                               0
+ 0004           ; #define INTERNAL                                      0
+ 0004           ; #define NO                                                    0
+ 0004           ; #define YES                                                   1
+ 0004           ; #define SOURCE_SCREEN                         1
+ 0004           ; 
+ 0004           ; /* offsets used for displays */
+ 0004           ; 
+ 0004           ; #define Volume_Offset                  2
+ 0004           ; #define Volume_Number_Offset 3
+ 0004           ; #define Dim_Offset                     3
+ 0004           ; #define Dim_Number_Offset      4
+ 0004           ; #define Cal_Offset                     5
+ 0004           ; #define Cal_Number_Offset      6
+ 0004           ; #define Dialnorm_Offset                4
+ 0004           ; #define Audio_Offset           0
+ 0004           ; #define Com_Offset                     0
+ 0004           ; #define Type_Offset                    0
+ 0004           ; #define Video_Offset           0
+ 0004           ; #define Error_Offset           0
+ 0004           ; #define NoLock_Offset          0
+ 0004           ; #define Preset_Offset          7
+ 0004           ; #define Gain_Offset                    2
+ 0004           ; #define Speaker_Offset                 5
+ 0004           ; #define Mode_Offset                    6
+ 0004           ; #define Output_Offset          5
+ 0004           ; #define dB_Offset                      6
+ 0004           ; #define Off_Offset                     2
+ 0004           ; #define VoiceOver_Offset       7
+ 0004           ; #define PresetLR_Offset                0
+ 0004           ; #define Monitor_Offset                 4
+ 0004           ; #define Assign_Offset          1
+ 0004           ; 
+ 0004           ; /* parameters for encoders and backlight and uart */
+ 0004           ; 
+ 0004           ; #define Volume_Max                         76
+ 0004           ; #define Volume_Min                             0
+ 0004           ; #define VOLUME_START_UP                        30
+ 0004           ; #define VOL_HUND_START                         0
+ 0004           ; #define VOL_TENS_START                         3
+ 0004           ; #define VOL_ONES_START                         0
+ 0004           ; 
+ 0004           ; /* parameters for optrex characters */
+ 0004           ; 
+ 0004           ; #define chA                                                   0x41
+ 0004           ; #define chB                                                   0x42
+ 0004           ; #define chC                                                   0x43
+ 0004           ; #define chD                                                   0x44
+ 0004           ; #define chE                                           0x45
+ 0004           ; #define chF                                                   0x46
+ 0004           ; #define chG                                                   0x47
+ 0004           ; #define chH                                                   0x48
+ 0004           ; #define chI                                                   0x49
+ 0004           ; #define chJ                                                   0x4A
+ 0004           ; #define chK                                                   0x4B
+ 0004           ; #define chL                                                   0x4C
+ 0004           ; #define chM                                                   0x4D
+ 0004           ; #define chN                                                   0x4E
+ 0004           ; #define chO                                                   0x4F
+ 0004           ; #define chP                                           0x50
+ 0004           ; #define chQ                                                   0x51
+ 0004           ; #define chR                                                   0x52
+ 0004           ; #define chS                                                   0x53
+ 0004           ; #define chT                                                   0x54
+ 0004           ; #define chU                                                   0x55
+ 0004           ; #define chV                                                   0x56
+ 0004           ; #define chW                                                   0x57
+ 0004           ; #define chX                                                   0x58
+ 0004           ; #define chY                                                   0x59
+ 0004           ; #define chZ                                                   0x5A
+ 0004           ; 
+ 0004           ; #define cha                                                   0x61
+ 0004           ; #define chb                                                   0x62
+ 0004           ; #define chc                                                   0x63
+ 0004           ; #define chd                                                   0x64
+ 0004           ; #define che                                                   0x65
+ 0004           ; #define chf                                                   0x66
+ 0004           ; #define chg                                                   0x67
+ 0004           ; #define chh                                                   0x68
+ 0004           ; #define chi                                                   0x69
+ 0004           ; #define chj                                                   0x6A
+ 0004           ; #define chk                                                   0x6B
+ 0004           ; #define chl                                                   0x6C
+ 0004           ; #define chm                                                   0x6D
+ 0004           ; #define chn                                                   0x6E
+ 0004           ; #define cho                                                   0x6F
+ 0004           ; #define chp                                                   0x70
+ 0004           ; #define chq                                                   0x71
+ 0004           ; #define chr                                                   0x72
+ 0004           ; #define chs                                                   0x73
+ 0004           ; #define cht                                                   0x74
+ 0004           ; #define chu                                                   0x75
+ 0004           ; #define chv                                                   0x76
+ 0004           ; #define chw                                                   0x77
+ 0004           ; #define chx                                                   0x78
+ 0004           ; #define chy                                                   0x79
+ 0004           ; #define chz                                                   0x7A
+ 0004           ; 
+ 0004           ; #define NO0                                                   0x30
+ 0004           ; #define NO1                                                   0x31
+ 0004           ; #define NO2                                                   0x32
+ 0004           ; #define NO3                                                   0x33
+ 0004           ; #define NO4                                                   0x34
+ 0004           ; #define NO5                                                   0x35
+ 0004           ; #define NO6                                                   0x36
+ 0004           ; #define NO7                                                   0x37
+ 0004           ; #define NO8                                                   0x38
+ 0004           ; #define NO9                                                   0x39
+ 0004           ; 
+ 0004           ; #define SPACE                                         0x20
+ 0004           ; #define COLON                                         0x58
+ 0004           ; #define PLUS                                          0x2B
+ 0004           ; #define DOT                                                   0x2E
+ 0004           ; #define F_SLASH                                               0x2F
+ 0004           ; #define DASH                                          0x2D
+ 0004           ; #define NULL                                          0x00
+ 0004           ; #define OPEN_BRACKET                          0x28
+ 0004           ; #define CLOSED_BRACKET                                0x29
+ 0004           ; #define POUND                                         0x23
+ 0004           ; #define EQUAL                                         0x3D
+ 0004           ; #define DOLLAR                                                0x24
+ 0004           ; #define ACK                                                   0x06
+ 0004           ; #define PERCENT                                               0x25
+ 0004           ; #define QUESTION                                      0x3F
+ 0004           ; 
+ 0004           ; #define VOLUME_BAR                                    0x7F
+ 0004           ; #define VOLUME_BAR1                                   0x81
+ 0004           ; #define VOLUME_BAR2                                   0x82
+ 0004           ; #define VOLUME_BAR3                                   0x83
+ 0004           ; #define VOLUME_BAR4                                   0x84
+ 0004           ; #define VOLUME_BAR5                                   0x85
+ 0004           ; #define OMEGA                                         0x12
+ 0004           ; 
+ 0004           ; extern unsigned char source;
+ 0004           ; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled, sdi12_enabled, sdi34_enabled;
+ 0004           ; extern unsigned char inputs_enabled;
+ 0004           ; extern unsigned char screen_display;
+ 0004           ; extern unsigned char audio_source;
+ 0004           ; extern unsigned char refresh;
+ 0004           ; extern unsigned char screen;
+ 0004           ; extern unsigned char audio_source_max, audio_source_min;
+ 0004           ; extern unsigned char analog_available;
+ 0004           ; unsigned char volume_setup_level = VOLUME_START_UP, volume_setup_hundreds = VOL_HUND_START, volume_setup_tens = VOL_TENS_START, volume_setup_ones = VOL_ONES_START;
+ 0004           ; char volume_setup[] = {chV, cho, chl, SPACE, SPACE, DASH, NO3, NO0, NULL};
+ 0004           ; 
+ 0004           ; unsigned char READ_SHAFT_ENCODER2(void);
+ 0004           ; void TRANSLATE_SHAFT_ENCODER2(unsigned char encoder2);
+ 0004           ; void PROCESS_SHAFT_ENCODER2(unsigned char shaft);
+ 0004           ; unsigned char SOURCE_CHANGE(unsigned char input_source);
+ 0004           ; unsigned char SAVE_SOURCE(unsigned char data);
+ 0004           ; void PROCESS_VOLUME_SETUP_INFORMATION(void);
+ 0004           ; 
+ 0004           ; /****************************************************************/
+ 0004           ; /*    This section for initialization and useful subroutines          */
+ 0004           ; /****************************************************************/
+ 0004           ; void wait_ms(int time)
+ 0004           ; {
+ 0004 0BC0              xjmp L3
+ 0006           L2:
+ 0006                   .dbline 189
+ 0006           ;       int i;
+ 0006           ;       
+ 0006           ;       while(time){
+ 0006                   .dbline 190
+ 0006           ;                         for(i=0;i<100;i++)
+ 0006 4427              clr R20
+ 0008 5527              clr R21
+ 000A           L5:
+ 000A                   .dbline 191
+ 000A           ;                                 WDR();                  // this loop equals one ms
+ 000A A895              wdr
+ 000C           L6:
+ 000C                   .dbline 190
+ 000C 4F5F              subi R20,255  ; offset = 1
+ 000E 5F4F              sbci R21,255
+ 0010                   .dbline 190
+ 0010 4436              cpi R20,100
+ 0012 E0E0              ldi R30,0
+ 0014 5E07              cpc R21,R30
+ 0016 CCF3              brlt L5
+ 0018           X0:
+ 0018                   .dbline 193
+ 0018           ;                         
+ 0018           ;                         --time;
+ 0018 0150              subi R16,1
+ 001A 1040              sbci R17,0
+ 001C                   .dbline 194
+ 001C           ;                         }
+ 001C           L3:
+ 001C                   .dbline 189
+ 001C 0030              cpi R16,0
+ 001E 0107              cpc R16,R17
+ 0020 91F7              brne L2
+ 0022           X1:
+ 0022                   .dbline -2
+ 0022           L1:
+ 0022                   .dbline 0 ; func end
+ 0022 5991              ld R21,y+
+ 0024 4991              ld R20,y+
+ 0026 0895              ret
+ 0028                   .dbsym r i 20 I
+ 0028                   .dbsym r time 16 I
+ 0028                   .dbend
+ 0028                   .dbfunc e wait_us _wait_us fV
+ 0028           ;              i -> R20,R21
+ 0028           ;           time -> R16,R17
+                        .even
+ 0028           _wait_us::
+ 0028 4A93              st -y,R20
+ 002A 5A93              st -y,R21
+ 002C                   .dbline -1
+ 002C                   .dbline 199
+ 002C           ;                         
+ 002C           ; }      
+ 002C           ; /*************************************************************/
+ 002C           ; void wait_us(int time)
+ 002C           ; {
+ 002C 0CC0              xjmp L11
+ 002E           L10:
+ 002E                   .dbline 202
+ 002E           ;       int i;
+ 002E           ;       
+ 002E           ;       while(time){
+ 002E                   .dbline 203
+ 002E           ;                         for(i=0;i<=1;i++)
+ 002E 4427              clr R20
+ 0030 5527              clr R21
+ 0032           L13:
+ 0032                   .dbline 204
+ 0032           ;                                 WDR();                  // this loop equals one us
+ 0032 A895              wdr
+ 0034           L14:
+ 0034                   .dbline 203
+ 0034 4F5F              subi R20,255  ; offset = 1
+ 0036 5F4F              sbci R21,255
+ 0038                   .dbline 203
+ 0038 81E0              ldi R24,1
+ 003A 90E0              ldi R25,0
+ 003C 8417              cp R24,R20
+ 003E 9507              cpc R25,R21
+ 0040 C4F7              brge L13
+ 0042           X2:
+ 0042                   .dbline 206
+ 0042           ;                         
+ 0042           ;                         --time;
+ 0042 0150              subi R16,1
+ 0044 1040              sbci R17,0
+ 0046                   .dbline 207
+ 0046           ;                         }
+ 0046           L11:
+ 0046                   .dbline 202
+ 0046 0030              cpi R16,0
+ 0048 0107              cpc R16,R17
+ 004A 89F7              brne L10
+ 004C           X3:
+ 004C                   .dbline -2
+ 004C           L9:
+ 004C                   .dbline 0 ; func end
+ 004C 5991              ld R21,y+
+ 004E 4991              ld R20,y+
+ 0050 0895              ret
+ 0052                   .dbsym r i 20 I
+ 0052                   .dbsym r time 16 I
+ 0052                   .dbend
+ 0052                   .dbfunc e watchdog_init _watchdog_init fV
+                        .even
+ 0052           _watchdog_init::
+ 0052                   .dbline -1
+ 0052                   .dbline 215
+ 0052           ;                         
+ 0052           ; }                     
+ 0052           ; /****************************************************************/
+ 0052           ; //Watchdog initialisation
+ 0052           ; // prescale: 16K cycles
+ 0052           ; 
+ 0052           ; void watchdog_init(void)
+ 0052           ; {
+ 0052                   .dbline 216
+ 0052           ;        WDR();                                 //this prevents a timeout on enabling
+ 0052 A895              wdr
+ 0054                   .dbline 217
+ 0054           ;        WDTCR = 0x08;                  //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0054 88E0              ldi R24,8
+ 0056 80936000          sts 96,R24
+ 005A                   .dbline -2
+ 005A           L17:
+ 005A                   .dbline 0 ; func end
+ 005A 0895              ret
+ 005C                   .dbend
+ 005C                   .dbfunc e EEPROM_initialization _EEPROM_initialization fV
+                        .even
+ 005C           _EEPROM_initialization::
+ 005C                   .dbline -1
+ 005C                   .dbline 223
+ 005C           ; }
+ 005C           ; /***************************************************************/
+ 005C           ; /*    This is the section for the EEPROM subroutines                     */
+ 005C           ; /***************************************************************/
+ 005C           ; void EEPROM_initialization(void)
+ 005C           ; {
+ 005C                   .dbline 225
+ 005C           ;  // Reset the EEPROM control and data registers
+ 005C           ;  EEDR = 0;
+ 005C 2224              clr R2
+ 005E 20BC              out 0x20,R2
+ 0060                   .dbline 226
+ 0060           ;  EECR = 0;
+ 0060 2FBA              out 0x1f,R2
+ 0062                   .dbline -2
+ 0062           L18:
+ 0062                   .dbline 0 ; func end
+ 0062 0895              ret
+ 0064                   .dbend
+ 0064                   .dbfunc e SAVE_DATA _SAVE_DATA fV
+ 0064           ;          data1 -> R10
+ 0064           ;       address1 -> R12
+                        .even
+ 0064           _SAVE_DATA::
+ 0064 AA92              st -y,R10
+ 0066 CA92              st -y,R12
+ 0068 A22E              mov R10,R18
+ 006A C02E              mov R12,R16
+ 006C                   .dbline -1
+ 006C                   .dbline 230
+ 006C           ; }
+ 006C           ; /*************************************************************/
+ 006C           ; void SAVE_DATA(unsigned char address1, unsigned char data1)
+ 006C           ; {
+ 006C 01C0              xjmp L21
+ 006E           L20:
+ 006E                   .dbline 232
+ 006E           ;  while (EEPROMwrite(address1, data1))
+ 006E           ;       WDR();
+ 006E A895              wdr
+ 0070           L21:
+ 0070                   .dbline 231
+ 0070 2A2D              mov R18,R10
+ 0072 0C2D              mov R16,R12
+ 0074 1127              clr R17
+ 0076 0E940000          xcall _EEPROMwrite_extIO
+ 007A 0030              cpi R16,0
+ 007C 0107              cpc R16,R17
+ 007E B9F7              brne L20
+ 0080           X4:
+ 0080                   .dbline -2
+ 0080           L19:
+ 0080                   .dbline 0 ; func end
+ 0080 C990              ld R12,y+
+ 0082 A990              ld R10,y+
+ 0084 0895              ret
+ 0086                   .dbsym r data1 10 c
+ 0086                   .dbsym r address1 12 c
+ 0086                   .dbend
+ 0086                   .dbfunc e READ_ENCODER1 _READ_ENCODER1 fc
+ 0086           ;              i -> R16
+                        .even
+ 0086           _READ_ENCODER1::
+ 0086                   .dbline -1
+ 0086                   .dbline 237
+ 0086           ; }
+ 0086           ; /*****************************************************************/
+ 0086           ; 
+ 0086           ; unsigned char READ_ENCODER1(void)
+ 0086           ; {
+ 0086                   .dbline 242
+ 0086           ;        unsigned char i;
+ 0086           ;        
+ 0086           ;        /* Read Portc pins */
+ 0086           ; 
+ 0086           ;        i = PINE;
+ 0086 0CB1              in R16,0xc
+ 0088                   .dbline 244
+ 0088           ;        
+ 0088           ;        return i;
+ 0088                   .dbline -2
+ 0088           L23:
+ 0088                   .dbline 0 ; func end
+ 0088 0895              ret
+ 008A                   .dbsym r i 16 c
+ 008A                   .dbend
+ 008A                   .dbfunc e DEBOUNCE_ENCODER1 _DEBOUNCE_ENCODER1 fV
+                        .even
+ 008A           _DEBOUNCE_ENCODER1::
+ 008A                   .dbline -1
+ 008A                   .dbline 248
+ 008A           ; }      
+ 008A           ; /**************************************************************/
+ 008A           ; void DEBOUNCE_ENCODER1(void)
+ 008A           ; {
+ 008A                   .dbline 249
+ 008A           ;  if (release1 == 1){
+ 008A 80910300          lds R24,_release1
+ 008E 8130              cpi R24,1
+ 0090 91F4              brne L25
+ 0092           X5:
+ 0092                   .dbline 249
+ 0092                   .dbline 250
+ 0092           ;       if (switch1_counter < SWITCH1_DEBOUNCE)
+ 0092 80910200          lds R24,_switch1_counter
+ 0096 8F3F              cpi R24,255
+ 0098 20F4              brsh L27
+ 009A           X6:
+ 009A                   .dbline 251
+ 009A           ;          ++switch1_counter;
+ 009A 8F5F              subi R24,255    ; addi 1
+ 009C 80930200          sts _switch1_counter,R24
+ 00A0 0AC0              xjmp L28
+ 00A2           L27:
+ 00A2                   .dbline 252
+ 00A2           ;       else{
+ 00A2                   .dbline 253
+ 00A2           ;               switch1_counter = 0;
+ 00A2 2224              clr R2
+ 00A4 20920200          sts _switch1_counter,R2
+ 00A8                   .dbline 254
+ 00A8           ;               release1 = 0;
+ 00A8 20920300          sts _release1,R2
+ 00AC                   .dbline 255
+ 00AC           ;               switch1 = 0;
+ 00AC 3324              clr R3
+ 00AE 30920D00          sts _switch1+1,R3
+ 00B2 20920C00          sts _switch1,R2
+ 00B6                   .dbline 256
+ 00B6           ;               }
+ 00B6           L28:
+ 00B6                   .dbline 257
+ 00B6           ;       }
+ 00B6           L25:
+ 00B6                   .dbline -2
+ 00B6           L24:
+ 00B6                   .dbline 0 ; func end
+ 00B6 0895              ret
+ 00B8                   .dbend
+ 00B8                   .dbfunc e READ_SHAFT_ENCODER1 _READ_SHAFT_ENCODER1 fc
+ 00B8           ;              i -> R16
+                        .even
+ 00B8           _READ_SHAFT_ENCODER1::
+ 00B8                   .dbline -1
+ 00B8                   .dbline 261
+ 00B8           ; }
+ 00B8           ; /****************************************************************/
+ 00B8           ; unsigned char READ_SHAFT_ENCODER1(void)
+ 00B8           ; {
+ 00B8                   .dbline 266
+ 00B8           ;        unsigned char i;
+ 00B8           ;        
+ 00B8           ;        /* Read Portf pins */
+ 00B8           ; 
+ 00B8           ;        i = PINF;
+ 00B8 0FB1              in R16,0xf
+ 00BA                   .dbline 268
+ 00BA           ;        
+ 00BA           ;        return i;
+ 00BA                   .dbline -2
+ 00BA           L29:
+ 00BA                   .dbline 0 ; func end
+ 00BA 0895              ret
+ 00BC                   .dbsym r i 16 c
+ 00BC                   .dbend
+ 00BC                   .dbfunc e TRANSLATE_SHAFT_ENCODER1 _TRANSLATE_SHAFT_ENCODER1 fV
+ 00BC           ;       encoder1 -> R16
+                        .even
+ 00BC           _TRANSLATE_SHAFT_ENCODER1::
+ 00BC 4A93              st -y,R20
+ 00BE 5A93              st -y,R21
+ 00C0                   .dbline -1
+ 00C0                   .dbline 272
+ 00C0           ; }     
+ 00C0           ; /**************************************************************/
+ 00C0           ; void TRANSLATE_SHAFT_ENCODER1(unsigned char encoder1)
+ 00C0           ; {
+ 00C0                   .dbline 273
+ 00C0           ;        switch (encoder1 & 0x03){
+ 00C0 402F              mov R20,R16
+ 00C2 5527              clr R21
+ 00C4 4370              andi R20,3
+ 00C6 5070              andi R21,0
+ 00C8 4030              cpi R20,0
+ 00CA 4507              cpc R20,R21
+ 00CC 49F0              breq L34
+ 00CE           X7:
+ 00CE 4130              cpi R20,1
+ 00D0 E0E0              ldi R30,0
+ 00D2 5E07              cpc R21,R30
+ 00D4 69F0              breq L36
+ 00D6           X8:
+ 00D6 4230              cpi R20,2
+ 00D8 E0E0              ldi R30,0
+ 00DA 5E07              cpc R21,R30
+ 00DC 29F0              breq L35
+ 00DE           X9:
+ 00DE 0CC0              xjmp L31
+ 00E0           L34:
+ 00E0                   .dbline 275
+ 00E0           ;               case 0:
+ 00E0           ;                        shaft_encoder1 = 0;       // encoder1 switch is pressed
+ 00E0 2224              clr R2
+ 00E2 20920700          sts _shaft_encoder1,R2
+ 00E6                   .dbline 276
+ 00E6           ;                        break;
+ 00E6 0BC0              xjmp L32
+ 00E8           L35:
+ 00E8                   .dbline 278
+ 00E8           ;               case 2:
+ 00E8           ;                        shaft_encoder1 = 2;
+ 00E8 82E0              ldi R24,2
+ 00EA 80930700          sts _shaft_encoder1,R24
+ 00EE                   .dbline 279
+ 00EE           ;                        break;
+ 00EE 07C0              xjmp L32
+ 00F0           L36:
+ 00F0                   .dbline 281
+ 00F0           ;               case 1:
+ 00F0           ;                        shaft_encoder1 = 1;
+ 00F0 81E0              ldi R24,1
+ 00F2 80930700          sts _shaft_encoder1,R24
+ 00F6                   .dbline 282
+ 00F6           ;                        break;
+ 00F6 03C0              xjmp L32
+ 00F8           L31:
+ 00F8                   .dbline 284
+ 00F8           ;               default:
+ 00F8           ;                        shaft_encoder1 = 3;
+ 00F8 83E0              ldi R24,3
+ 00FA 80930700          sts _shaft_encoder1,R24
+ 00FE                   .dbline 285
+ 00FE           ;               }       
+ 00FE           L32:
+ 00FE                   .dbline -2
+ 00FE           L30:
+ 00FE                   .dbline 0 ; func end
+ 00FE 5991              ld R21,y+
+ 0100 4991              ld R20,y+
+ 0102 0895              ret
+ 0104                   .dbsym r encoder1 16 c
+ 0104                   .dbend
+ 0104                   .dbfunc e PROCESS_SHAFT_ENCODER1 _PROCESS_SHAFT_ENCODER1 fV
+                        .area  func_lit(rom, con, rel)
+ 0000           L72:
+ 0000 A100              .word `L41
+ 0002 A500              .word `L42
+ 0004 A900              .word `L43
+ 0006 B000              .word `L44
+ 0008 B400              .word `L45
+ 000A B800              .word `L46
+ 000C BC00              .word `L47
+ 000E C000              .word `L48
+ 0010 C400              .word `L49
+ 0012 C800              .word `L50
+ 0014 CC00              .word `L51
+ 0016 D000              .word `L52
+ 0018 D400              .word `L53
+ 001A D800              .word `L54
+ 001C DC00              .word `L55
+ 001E E000              .word `L56
+ 0020 E400              .word `L57
+ 0022 E800              .word `L58
+ 0024 EF00              .word `L59
+ 0026 F300              .word `L60
+ 0028 F700              .word `L61
+ 002A FB00              .word `L62
+ 002C FF00              .word `L63
+ 002E 0301              .word `L64
+ 0030 0701              .word `L65
+ 0032 0B01              .word `L66
+ 0034 0F01              .word `L67
+ 0036 1301              .word `L68
+ 0038 1701              .word `L69
+ 003A 1B01              .word `L70
+ 003C 1F01              .word `L71
+                        .area text(rom, con, rel)
+                ;          shaft -> R16
+                        .even
+ 0104           _PROCESS_SHAFT_ENCODER1::
+ 0104 4A93              st -y,R20
+ 0106 5A93              st -y,R21
+ 0108                   .dbline -1
+ 0108                   .dbline 289
+ 0108           ; }
+ 0108           ; /***************************************************************/
+ 0108           ; void PROCESS_SHAFT_ENCODER1(unsigned char shaft)
+ 0108           ; {
+ 0108                   .dbline 292
+ 0108           ;       // i is the state machine status 
+ 0108           ;        
+ 0108           ;        switch (encoder_state1+shaft){
+ 0108 202E              mov R2,R16
+ 010A 3324              clr R3
+ 010C 40910000          lds R20,_encoder_state1
+ 0110 5527              clr R21
+ 0112 420D              add R20,R2
+ 0114 531D              adc R21,R3
+ 0116 4030              cpi R20,0
+ 0118 E0E0              ldi R30,0
+ 011A 5E07              cpc R21,R30
+ 011C 0CF4              brge X13
+ 011E 93C0              xjmp L38
+ 0120           X13:
+ 0120           X10:
+ 0120 8EE1              ldi R24,30
+ 0122 90E0              ldi R25,0
+ 0124 8417              cp R24,R20
+ 0126 9507              cpc R25,R21
+ 0128 0CF4              brge X14
+ 012A 8DC0              xjmp L38
+ 012C           X14:
+ 012C           X11:
+ 012C 80E0              ldi R24,<L72
+ 012E 90E0              ldi R25,>L72
+ 0130 FA01              movw R30,R20
+ 0132 EE0F              lsl R30
+ 0134 FF1F              rol R31
+ 0136 E80F              add R30,R24
+ 0138 F91F              adc R31,R25
+ 013A 2790              elpm R2,Z+
+ 013C 3690              elpm R3,Z
+ 013E F101              movw R30,R2
+ 0140 0994               ijmp
+ 0142           X12:
+ 0142                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0142                   .dbline 292
+ 0142           L41:
+ 0142                   .dbline 294
+ 0142           ;        case 0:
+ 0142           ;                 encoder_state1 = 0;
+ 0142 2224              clr R2
+ 0144 20920000          sts _encoder_state1,R2
+ 0148                   .dbline 295
+ 0148           ;                 break;
+ 0148 81C0              xjmp L39
+ 014A           L42:
+ 014A                   .dbline 297
+ 014A           ;        case 1:
+ 014A           ;                 encoder_state1 = 20;
+ 014A 84E1              ldi R24,20
+ 014C 80930000          sts _encoder_state1,R24
+ 0150                   .dbline 298
+ 0150           ;                 break;
+ 0150 7DC0              xjmp L39
+ 0152           L43:
+ 0152                   .dbline 300
+ 0152           ;        case 2: 
+ 0152           ;                 encoder_state1 = 8;
+ 0152 88E0              ldi R24,8
+ 0154 80930000          sts _encoder_state1,R24
+ 0158                   .dbline 301
+ 0158           ;                 encoder_action1 = 1;
+ 0158 81E0              ldi R24,1
+ 015A 80930500          sts _encoder_action1,R24
+ 015E                   .dbline 303
+ 015E           ;                 //SIEMENS8_lcd_display(line3);
+ 015E           ;                 break;
+ 015E 76C0              xjmp L39
+ 0160           L44:
+ 0160                   .dbline 305
+ 0160           ;        case 3:
+ 0160           ;                 encoder_state1 = 0;
+ 0160 2224              clr R2
+ 0162 20920000          sts _encoder_state1,R2
+ 0166                   .dbline 306
+ 0166           ;                 break;
+ 0166 72C0              xjmp L39
+ 0168           L45:
+ 0168                   .dbline 310
+ 0168           ; 
+ 0168           ; 
+ 0168           ;        case 4:
+ 0168           ;                 encoder_state1 = 0;
+ 0168 2224              clr R2
+ 016A 20920000          sts _encoder_state1,R2
+ 016E                   .dbline 311
+ 016E           ;                 break;
+ 016E 6EC0              xjmp L39
+ 0170           L46:
+ 0170                   .dbline 313
+ 0170           ;        case 5:
+ 0170           ;                 encoder_state1 = 4;
+ 0170 84E0              ldi R24,4
+ 0172 80930000          sts _encoder_state1,R24
+ 0176                   .dbline 314
+ 0176           ;                 break;
+ 0176 6AC0              xjmp L39
+ 0178           L47:
+ 0178                   .dbline 316
+ 0178           ;        case 6:
+ 0178           ;                 encoder_state1 = 4;
+ 0178 84E0              ldi R24,4
+ 017A 80930000          sts _encoder_state1,R24
+ 017E                   .dbline 317
+ 017E           ;                 break;
+ 017E 66C0              xjmp L39
+ 0180           L48:
+ 0180                   .dbline 319
+ 0180           ;        case 7:
+ 0180           ;                 encoder_state1 = 28;
+ 0180 8CE1              ldi R24,28
+ 0182 80930000          sts _encoder_state1,R24
+ 0186                   .dbline 320
+ 0186           ;                 break;
+ 0186 62C0              xjmp L39
+ 0188           L49:
+ 0188                   .dbline 324
+ 0188           ; 
+ 0188           ; 
+ 0188           ;        case 8:
+ 0188           ;                 encoder_state1 = 16;
+ 0188 80E1              ldi R24,16
+ 018A 80930000          sts _encoder_state1,R24
+ 018E                   .dbline 325
+ 018E           ;                 break;
+ 018E 5EC0              xjmp L39
+ 0190           L50:
+ 0190                   .dbline 327
+ 0190           ;        case 9:
+ 0190           ;                 encoder_state1 = 8;
+ 0190 88E0              ldi R24,8
+ 0192 80930000          sts _encoder_state1,R24
+ 0196                   .dbline 328
+ 0196           ;                 break;
+ 0196 5AC0              xjmp L39
+ 0198           L51:
+ 0198                   .dbline 330
+ 0198           ;        case 10:
+ 0198           ;                 encoder_state1 = 8;
+ 0198 88E0              ldi R24,8
+ 019A 80930000          sts _encoder_state1,R24
+ 019E                   .dbline 331
+ 019E           ;                 break;
+ 019E 56C0              xjmp L39
+ 01A0           L52:
+ 01A0                   .dbline 333
+ 01A0           ;        case 11:
+ 01A0           ;                 encoder_state1 = 12;
+ 01A0 8CE0              ldi R24,12
+ 01A2 80930000          sts _encoder_state1,R24
+ 01A6                   .dbline 334
+ 01A6           ;                 break;
+ 01A6 52C0              xjmp L39
+ 01A8           L53:
+ 01A8                   .dbline 338
+ 01A8           ; 
+ 01A8           ; 
+ 01A8           ;        case 12:
+ 01A8           ;                 encoder_state1 = 12;
+ 01A8 8CE0              ldi R24,12
+ 01AA 80930000          sts _encoder_state1,R24
+ 01AE                   .dbline 339
+ 01AE           ;                 break;
+ 01AE 4EC0              xjmp L39
+ 01B0           L54:
+ 01B0                   .dbline 341
+ 01B0           ;        case 13:
+ 01B0           ;                 encoder_state1 = 4;
+ 01B0 84E0              ldi R24,4
+ 01B2 80930000          sts _encoder_state1,R24
+ 01B6                   .dbline 342
+ 01B6           ;                 break;
+ 01B6 4AC0              xjmp L39
+ 01B8           L55:
+ 01B8                   .dbline 344
+ 01B8           ;        case 14:
+ 01B8           ;                 encoder_state1 = 24;
+ 01B8 88E1              ldi R24,24
+ 01BA 80930000          sts _encoder_state1,R24
+ 01BE                   .dbline 345
+ 01BE           ;                 break;
+ 01BE 46C0              xjmp L39
+ 01C0           L56:
+ 01C0                   .dbline 347
+ 01C0           ;        case 15:
+ 01C0           ;                 encoder_state1 = 12;
+ 01C0 8CE0              ldi R24,12
+ 01C2 80930000          sts _encoder_state1,R24
+ 01C6                   .dbline 348
+ 01C6           ;                 break;
+ 01C6 42C0              xjmp L39
+ 01C8           L57:
+ 01C8                   .dbline 352
+ 01C8           ; 
+ 01C8           ; 
+ 01C8           ;        case 16:
+ 01C8           ;                 encoder_state1 = 16;
+ 01C8 80E1              ldi R24,16
+ 01CA 80930000          sts _encoder_state1,R24
+ 01CE                   .dbline 353
+ 01CE           ;                 break;
+ 01CE 3EC0              xjmp L39
+ 01D0           L58:
+ 01D0                   .dbline 355
+ 01D0           ;        case 17:
+ 01D0           ;                 encoder_state1 = 20;
+ 01D0 84E1              ldi R24,20
+ 01D2 80930000          sts _encoder_state1,R24
+ 01D6                   .dbline 356
+ 01D6           ;                 encoder_action1 = 2;
+ 01D6 82E0              ldi R24,2
+ 01D8 80930500          sts _encoder_action1,R24
+ 01DC                   .dbline 358
+ 01DC           ;                 //SIEMENS8_lcd_display(line1);
+ 01DC           ;                 break;
+ 01DC 37C0              xjmp L39
+ 01DE           L59:
+ 01DE                   .dbline 360
+ 01DE           ;        case 18:
+ 01DE           ;                 encoder_state1 = 8;
+ 01DE 88E0              ldi R24,8
+ 01E0 80930000          sts _encoder_state1,R24
+ 01E4                   .dbline 361
+ 01E4           ;                 break;
+ 01E4 33C0              xjmp L39
+ 01E6           L60:
+ 01E6                   .dbline 363
+ 01E6           ;        case 19:
+ 01E6           ;                 encoder_state1 = 16;
+ 01E6 80E1              ldi R24,16
+ 01E8 80930000          sts _encoder_state1,R24
+ 01EC                   .dbline 364
+ 01EC           ;                 break;
+ 01EC 2FC0              xjmp L39
+ 01EE           L61:
+ 01EE                   .dbline 368
+ 01EE           ; 
+ 01EE           ; 
+ 01EE           ;        case 20:
+ 01EE           ;                 encoder_state1 = 0;
+ 01EE 2224              clr R2
+ 01F0 20920000          sts _encoder_state1,R2
+ 01F4                   .dbline 369
+ 01F4           ;                 break;
+ 01F4 2BC0              xjmp L39
+ 01F6           L62:
+ 01F6                   .dbline 371
+ 01F6           ;        case 21:
+ 01F6           ;                 encoder_state1 = 20;
+ 01F6 84E1              ldi R24,20
+ 01F8 80930000          sts _encoder_state1,R24
+ 01FC                   .dbline 372
+ 01FC           ;                 break;
+ 01FC 27C0              xjmp L39
+ 01FE           L63:
+ 01FE                   .dbline 374
+ 01FE           ;        case 22:
+ 01FE           ;                 encoder_state1 = 20;
+ 01FE 84E1              ldi R24,20
+ 0200 80930000          sts _encoder_state1,R24
+ 0204                   .dbline 375
+ 0204           ;                 break;
+ 0204 23C0              xjmp L39
+ 0206           L64:
+ 0206                   .dbline 377
+ 0206           ;        case 23:
+ 0206           ;                 encoder_state1 = 28;
+ 0206 8CE1              ldi R24,28
+ 0208 80930000          sts _encoder_state1,R24
+ 020C                   .dbline 378
+ 020C           ;                 break;
+ 020C 1FC0              xjmp L39
+ 020E           L65:
+ 020E                   .dbline 382
+ 020E           ; 
+ 020E           ; 
+ 020E           ;        case 24:
+ 020E           ;                 encoder_state1 = 16;
+ 020E 80E1              ldi R24,16
+ 0210 80930000          sts _encoder_state1,R24
+ 0214                   .dbline 383
+ 0214           ;                 break;
+ 0214 1BC0              xjmp L39
+ 0216           L66:
+ 0216                   .dbline 385
+ 0216           ;        case 25:
+ 0216           ;                 encoder_state1 = 24;
+ 0216 88E1              ldi R24,24
+ 0218 80930000          sts _encoder_state1,R24
+ 021C                   .dbline 386
+ 021C           ;                 break;
+ 021C 17C0              xjmp L39
+ 021E           L67:
+ 021E                   .dbline 388
+ 021E           ;        case 26:
+ 021E           ;                 encoder_state1 = 24;
+ 021E 88E1              ldi R24,24
+ 0220 80930000          sts _encoder_state1,R24
+ 0224                   .dbline 389
+ 0224           ;                 break;
+ 0224 13C0              xjmp L39
+ 0226           L68:
+ 0226                   .dbline 391
+ 0226           ;        case 27:
+ 0226           ;                 encoder_state1 = 12;
+ 0226 8CE0              ldi R24,12
+ 0228 80930000          sts _encoder_state1,R24
+ 022C                   .dbline 392
+ 022C           ;                 break;
+ 022C 0FC0              xjmp L39
+ 022E           L69:
+ 022E                   .dbline 396
+ 022E           ; 
+ 022E           ; 
+ 022E           ;        case 28:
+ 022E           ;                 encoder_state1 = 28;
+ 022E 8CE1              ldi R24,28
+ 0230 80930000          sts _encoder_state1,R24
+ 0234                   .dbline 397
+ 0234           ;                 break;
+ 0234 0BC0              xjmp L39
+ 0236           L70:
+ 0236                   .dbline 399
+ 0236           ;        case 29:
+ 0236           ;                 encoder_state1 = 4;
+ 0236 84E0              ldi R24,4
+ 0238 80930000          sts _encoder_state1,R24
+ 023C                   .dbline 400
+ 023C           ;                 break;
+ 023C 07C0              xjmp L39
+ 023E           L71:
+ 023E                   .dbline 402
+ 023E           ;        case 30:
+ 023E           ;                 encoder_state1 = 24;
+ 023E 88E1              ldi R24,24
+ 0240 80930000          sts _encoder_state1,R24
+ 0244                   .dbline 403
+ 0244           ;                 break;
+ 0244 03C0              xjmp L39
+ 0246           L38:
+ 0246                   .dbline 405
+ 0246           ;        default:
+ 0246           ;                 encoder_state1 = 28;
+ 0246 8CE1              ldi R24,28
+ 0248 80930000          sts _encoder_state1,R24
+ 024C                   .dbline 406
+ 024C           ;       }
+ 024C           L39:
+ 024C                   .dbline -2
+ 024C           L37:
+ 024C                   .dbline 0 ; func end
+ 024C 5991              ld R21,y+
+ 024E 4991              ld R20,y+
+ 0250 0895              ret
+ 0252                   .dbsym r shaft 16 c
+ 0252                   .dbend
+ 0252                   .dbfunc e READ_ENCODER2 _READ_ENCODER2 fc
+ 0252           ;              i -> R16
+                        .even
+ 0252           _READ_ENCODER2::
+ 0252                   .dbline -1
+ 0252                   .dbline 411
+ 0252           ; }
+ 0252           ; /***** THIS IS THE END OF THE SHAFT ENCODER 1 SUBROUTINES ******/
+ 0252           ; /****************************************************************/
+ 0252           ; unsigned char READ_ENCODER2(void)
+ 0252           ; {
+ 0252                   .dbline 416
+ 0252           ;        unsigned char i;
+ 0252           ;        
+ 0252           ;         /* Read Porte pins */
+ 0252           ; 
+ 0252           ;        i = PINE;
+ 0252 0CB1              in R16,0xc
+ 0254                   .dbline 418
+ 0254           ;        
+ 0254           ;        return i;
+ 0254                   .dbline -2
+ 0254           L73:
+ 0254                   .dbline 0 ; func end
+ 0254 0895              ret
+ 0256                   .dbsym r i 16 c
+ 0256                   .dbend
+ 0256                   .dbfunc e DEBOUNCE_ENCODER2 _DEBOUNCE_ENCODER2 fV
+                        .even
+ 0256           _DEBOUNCE_ENCODER2::
+ 0256                   .dbline -1
+ 0256                   .dbline 422
+ 0256           ; }     
+ 0256           ; /**************************************************************/
+ 0256           ; void DEBOUNCE_ENCODER2(void)
+ 0256           ; {
+ 0256                   .dbline 423
+ 0256           ;  if (release2 == 1){
+ 0256 80910100          lds R24,_release2
+ 025A 8130              cpi R24,1
+ 025C 91F4              brne L75
+ 025E           X15:
+ 025E                   .dbline 423
+ 025E                   .dbline 424
+ 025E           ;       if (switch2_counter < SWITCH2_DEBOUNCE)
+ 025E 80910000          lds R24,_switch2_counter
+ 0262 8F3F              cpi R24,255
+ 0264 20F4              brsh L77
+ 0266           X16:
+ 0266                   .dbline 425
+ 0266           ;          ++switch2_counter;
+ 0266 8F5F              subi R24,255    ; addi 1
+ 0268 80930000          sts _switch2_counter,R24
+ 026C 0AC0              xjmp L78
+ 026E           L77:
+ 026E                   .dbline 426
+ 026E           ;       else{
+ 026E                   .dbline 427
+ 026E           ;               switch2_counter = 0;
+ 026E 2224              clr R2
+ 0270 20920000          sts _switch2_counter,R2
+ 0274                   .dbline 428
+ 0274           ;               release2 = 0;
+ 0274 20920100          sts _release2,R2
+ 0278                   .dbline 429
+ 0278           ;               switch2 = 0;
+ 0278 3324              clr R3
+ 027A 30920B00          sts _switch2+1,R3
+ 027E 20920A00          sts _switch2,R2
+ 0282                   .dbline 430
+ 0282           ;               }
+ 0282           L78:
+ 0282                   .dbline 431
+ 0282           ;       }
+ 0282           L75:
+ 0282                   .dbline -2
+ 0282           L74:
+ 0282                   .dbline 0 ; func end
+ 0282 0895              ret
+ 0284                   .dbend
+ 0284                   .dbfunc e SHAFT_ENCODER2 _SHAFT_ENCODER2 fV
+                        .even
+ 0284           _SHAFT_ENCODER2::
+ 0284                   .dbline -1
+ 0284                   .dbline 435
+ 0284           ; }
+ 0284           ; /*****************************************************************/
+ 0284           ; void SHAFT_ENCODER2(void)
+ 0284           ; {
+ 0284                   .dbline 436
+ 0284           ;  encoder2_data = READ_SHAFT_ENCODER2();                //read the encoder pins
+ 0284 07D0              xcall _READ_SHAFT_ENCODER2
+ 0286 00930800          sts _encoder2_data,R16
+ 028A                   .dbline 437
+ 028A           ;  TRANSLATE_SHAFT_ENCODER2(encoder2_data); //this routine translates the encoder data
+ 028A 06D0              xcall _TRANSLATE_SHAFT_ENCODER2
+ 028C                   .dbline 438
+ 028C           ;  PROCESS_SHAFT_ENCODER2(shaft_encoder2); //this routine processes the shaft encoder data
+ 028C 00910600          lds R16,_shaft_encoder2
+ 0290 27D0              xcall _PROCESS_SHAFT_ENCODER2
+ 0292                   .dbline -2
+ 0292           L79:
+ 0292                   .dbline 0 ; func end
+ 0292 0895              ret
+ 0294                   .dbend
+ 0294                   .dbfunc e READ_SHAFT_ENCODER2 _READ_SHAFT_ENCODER2 fc
+ 0294           ;              i -> R16
+                        .even
+ 0294           _READ_SHAFT_ENCODER2::
+ 0294                   .dbline -1
+ 0294                   .dbline 443
+ 0294           ; }
+ 0294           ;               
+ 0294           ; /*****************************************************************/
+ 0294           ; unsigned char READ_SHAFT_ENCODER2(void)
+ 0294           ; {
+ 0294                   .dbline 448
+ 0294           ;        unsigned char i;
+ 0294           ;        
+ 0294           ;         /* Read Portd pins */
+ 0294           ; 
+ 0294           ;        i = PIND;
+ 0294 09B1              in R16,0x9
+ 0296                   .dbline 450
+ 0296           ;        
+ 0296           ;        return i;
+ 0296                   .dbline -2
+ 0296           L80:
+ 0296                   .dbline 0 ; func end
+ 0296 0895              ret
+ 0298                   .dbsym r i 16 c
+ 0298                   .dbend
+ 0298                   .dbfunc e TRANSLATE_SHAFT_ENCODER2 _TRANSLATE_SHAFT_ENCODER2 fV
+ 0298           ;       encoder2 -> R16
+                        .even
+ 0298           _TRANSLATE_SHAFT_ENCODER2::
+ 0298 4A93              st -y,R20
+ 029A 5A93              st -y,R21
+ 029C                   .dbline -1
+ 029C                   .dbline 454
+ 029C           ; }             
+ 029C           ; /**************************************************************/
+ 029C           ; void TRANSLATE_SHAFT_ENCODER2(unsigned char encoder2)
+ 029C           ; {
+ 029C                   .dbline 455
+ 029C           ;        switch (encoder2 & 0x03){
+ 029C 402F              mov R20,R16
+ 029E 5527              clr R21
+ 02A0 4370              andi R20,3
+ 02A2 5070              andi R21,0
+ 02A4 4030              cpi R20,0
+ 02A6 4507              cpc R20,R21
+ 02A8 49F0              breq L85
+ 02AA           X17:
+ 02AA 4130              cpi R20,1
+ 02AC E0E0              ldi R30,0
+ 02AE 5E07              cpc R21,R30
+ 02B0 69F0              breq L87
+ 02B2           X18:
+ 02B2 4230              cpi R20,2
+ 02B4 E0E0              ldi R30,0
+ 02B6 5E07              cpc R21,R30
+ 02B8 29F0              breq L86
+ 02BA           X19:
+ 02BA 0CC0              xjmp L82
+ 02BC           L85:
+ 02BC                   .dbline 457
+ 02BC           ;               case 0:
+ 02BC           ;                        shaft_encoder2 = 0;       // encoder2 switch is pressed
+ 02BC 2224              clr R2
+ 02BE 20920600          sts _shaft_encoder2,R2
+ 02C2                   .dbline 458
+ 02C2           ;                        break;
+ 02C2 0BC0              xjmp L83
+ 02C4           L86:
+ 02C4                   .dbline 460
+ 02C4           ;               case 2:
+ 02C4           ;                        shaft_encoder2 = 1;
+ 02C4 81E0              ldi R24,1
+ 02C6 80930600          sts _shaft_encoder2,R24
+ 02CA                   .dbline 461
+ 02CA           ;                        break;
+ 02CA 07C0              xjmp L83
+ 02CC           L87:
+ 02CC                   .dbline 463
+ 02CC           ;               case 1:
+ 02CC           ;                        shaft_encoder2 = 2;
+ 02CC 82E0              ldi R24,2
+ 02CE 80930600          sts _shaft_encoder2,R24
+ 02D2                   .dbline 464
+ 02D2           ;                        break;
+ 02D2 03C0              xjmp L83
+ 02D4           L82:
+ 02D4                   .dbline 466
+ 02D4           ;               default:
+ 02D4           ;                        shaft_encoder2 = 3;
+ 02D4 83E0              ldi R24,3
+ 02D6 80930600          sts _shaft_encoder2,R24
+ 02DA                   .dbline 467
+ 02DA           ;               }       
+ 02DA           L83:
+ 02DA                   .dbline -2
+ 02DA           L81:
+ 02DA                   .dbline 0 ; func end
+ 02DA 5991              ld R21,y+
+ 02DC 4991              ld R20,y+
+ 02DE 0895              ret
+ 02E0                   .dbsym r encoder2 16 c
+ 02E0                   .dbend
+ 02E0                   .dbfunc e PROCESS_SHAFT_ENCODER2 _PROCESS_SHAFT_ENCODER2 fV
+                        .area  func_lit(rom, con, rel)
+ 003E           L123:
+ 003E 8F01              .word `L92
+ 0040 9301              .word `L93
+ 0042 9701              .word `L94
+ 0044 9E01              .word `L95
+ 0046 A201              .word `L96
+ 0048 A601              .word `L97
+ 004A AA01              .word `L98
+ 004C AE01              .word `L99
+ 004E B201              .word `L100
+ 0050 B601              .word `L101
+ 0052 BA01              .word `L102
+ 0054 BE01              .word `L103
+ 0056 C201              .word `L104
+ 0058 C601              .word `L105
+ 005A CA01              .word `L106
+ 005C CE01              .word `L107
+ 005E D201              .word `L108
+ 0060 D601              .word `L109
+ 0062 DD01              .word `L110
+ 0064 E101              .word `L111
+ 0066 E501              .word `L112
+ 0068 E901              .word `L113
+ 006A ED01              .word `L114
+ 006C F101              .word `L115
+ 006E F501              .word `L116
+ 0070 F901              .word `L117
+ 0072 FD01              .word `L118
+ 0074 0102              .word `L119
+ 0076 0502              .word `L120
+ 0078 0902              .word `L121
+ 007A 0D02              .word `L122
+                        .area text(rom, con, rel)
+                ;          shaft -> R16
+                        .even
+ 02E0           _PROCESS_SHAFT_ENCODER2::
+ 02E0 4A93              st -y,R20
+ 02E2 5A93              st -y,R21
+ 02E4                   .dbline -1
+ 02E4                   .dbline 472
+ 02E4           ; }             
+ 02E4           ; 
+ 02E4           ; /***************************************************************/
+ 02E4           ; void PROCESS_SHAFT_ENCODER2(unsigned char shaft)
+ 02E4           ; {
+ 02E4                   .dbline 476
+ 02E4           ;   //if (screen == MIX_GAIN_SCREEN){
+ 02E4           ;       // i is the state machine status 
+ 02E4           ;        
+ 02E4           ;        switch (encoder_state2+shaft){
+ 02E4 202E              mov R2,R16
+ 02E6 3324              clr R3
+ 02E8 40910100          lds R20,_encoder_state2
+ 02EC 5527              clr R21
+ 02EE 420D              add R20,R2
+ 02F0 531D              adc R21,R3
+ 02F2 4030              cpi R20,0
+ 02F4 E0E0              ldi R30,0
+ 02F6 5E07              cpc R21,R30
+ 02F8 0CF4              brge X23
+ 02FA 93C0              xjmp L89
+ 02FC           X23:
+ 02FC           X20:
+ 02FC 8EE1              ldi R24,30
+ 02FE 90E0              ldi R25,0
+ 0300 8417              cp R24,R20
+ 0302 9507              cpc R25,R21
+ 0304 0CF4              brge X24
+ 0306 8DC0              xjmp L89
+ 0308           X24:
+ 0308           X21:
+ 0308 80E0              ldi R24,<L123
+ 030A 90E0              ldi R25,>L123
+ 030C FA01              movw R30,R20
+ 030E EE0F              lsl R30
+ 0310 FF1F              rol R31
+ 0312 E80F              add R30,R24
+ 0314 F91F              adc R31,R25
+ 0316 2790              elpm R2,Z+
+ 0318 3690              elpm R3,Z
+ 031A F101              movw R30,R2
+ 031C 0994               ijmp
+ 031E           X22:
+ 031E                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 031E                   .dbline 476
+ 031E           L92:
+ 031E                   .dbline 478
+ 031E           ;        case 0:
+ 031E           ;                 encoder_state2 = 0;
+ 031E 2224              clr R2
+ 0320 20920100          sts _encoder_state2,R2
+ 0324                   .dbline 479
+ 0324           ;                 break;
+ 0324 81C0              xjmp L90
+ 0326           L93:
+ 0326                   .dbline 481
+ 0326           ;        case 1:
+ 0326           ;                 encoder_state2 = 20;
+ 0326 84E1              ldi R24,20
+ 0328 80930100          sts _encoder_state2,R24
+ 032C                   .dbline 482
+ 032C           ;                 break;
+ 032C 7DC0              xjmp L90
+ 032E           L94:
+ 032E                   .dbline 484
+ 032E           ;        case 2: 
+ 032E           ;                 encoder_state2 = 8;
+ 032E 88E0              ldi R24,8
+ 0330 80930100          sts _encoder_state2,R24
+ 0334                   .dbline 485
+ 0334           ;                 encoder_action2 = 1;
+ 0334 81E0              ldi R24,1
+ 0336 80930400          sts _encoder_action2,R24
+ 033A                   .dbline 487
+ 033A           ;                 //SIEMENS8_lcd_display(line3);
+ 033A           ;                 break;
+ 033A 76C0              xjmp L90
+ 033C           L95:
+ 033C                   .dbline 489
+ 033C           ;        case 3:
+ 033C           ;                 encoder_state2 = 0;
+ 033C 2224              clr R2
+ 033E 20920100          sts _encoder_state2,R2
+ 0342                   .dbline 490
+ 0342           ;                 break;
+ 0342 72C0              xjmp L90
+ 0344           L96:
+ 0344                   .dbline 494
+ 0344           ; 
+ 0344           ; 
+ 0344           ;        case 4:
+ 0344           ;                 encoder_state2 = 0;
+ 0344 2224              clr R2
+ 0346 20920100          sts _encoder_state2,R2
+ 034A                   .dbline 495
+ 034A           ;                 break;
+ 034A 6EC0              xjmp L90
+ 034C           L97:
+ 034C                   .dbline 497
+ 034C           ;        case 5:
+ 034C           ;                 encoder_state2 = 4;
+ 034C 84E0              ldi R24,4
+ 034E 80930100          sts _encoder_state2,R24
+ 0352                   .dbline 498
+ 0352           ;                 break;
+ 0352 6AC0              xjmp L90
+ 0354           L98:
+ 0354                   .dbline 500
+ 0354           ;        case 6:
+ 0354           ;                 encoder_state2 = 4;
+ 0354 84E0              ldi R24,4
+ 0356 80930100          sts _encoder_state2,R24
+ 035A                   .dbline 501
+ 035A           ;                 break;
+ 035A 66C0              xjmp L90
+ 035C           L99:
+ 035C                   .dbline 503
+ 035C           ;        case 7:
+ 035C           ;                 encoder_state2 = 28;
+ 035C 8CE1              ldi R24,28
+ 035E 80930100          sts _encoder_state2,R24
+ 0362                   .dbline 504
+ 0362           ;                 break;
+ 0362 62C0              xjmp L90
+ 0364           L100:
+ 0364                   .dbline 508
+ 0364           ; 
+ 0364           ; 
+ 0364           ;        case 8:
+ 0364           ;                 encoder_state2 = 16;
+ 0364 80E1              ldi R24,16
+ 0366 80930100          sts _encoder_state2,R24
+ 036A                   .dbline 509
+ 036A           ;                 break;
+ 036A 5EC0              xjmp L90
+ 036C           L101:
+ 036C                   .dbline 511
+ 036C           ;        case 9:
+ 036C           ;                 encoder_state2 = 8;
+ 036C 88E0              ldi R24,8
+ 036E 80930100          sts _encoder_state2,R24
+ 0372                   .dbline 512
+ 0372           ;                 break;
+ 0372 5AC0              xjmp L90
+ 0374           L102:
+ 0374                   .dbline 514
+ 0374           ;        case 10:
+ 0374           ;                 encoder_state2 = 8;
+ 0374 88E0              ldi R24,8
+ 0376 80930100          sts _encoder_state2,R24
+ 037A                   .dbline 515
+ 037A           ;                 break;
+ 037A 56C0              xjmp L90
+ 037C           L103:
+ 037C                   .dbline 517
+ 037C           ;        case 11:
+ 037C           ;                 encoder_state2 = 12;
+ 037C 8CE0              ldi R24,12
+ 037E 80930100          sts _encoder_state2,R24
+ 0382                   .dbline 518
+ 0382           ;                 break;
+ 0382 52C0              xjmp L90
+ 0384           L104:
+ 0384                   .dbline 522
+ 0384           ; 
+ 0384           ; 
+ 0384           ;        case 12:
+ 0384           ;                 encoder_state2 = 12;
+ 0384 8CE0              ldi R24,12
+ 0386 80930100          sts _encoder_state2,R24
+ 038A                   .dbline 523
+ 038A           ;                 break;
+ 038A 4EC0              xjmp L90
+ 038C           L105:
+ 038C                   .dbline 525
+ 038C           ;        case 13:
+ 038C           ;                 encoder_state2 = 4;
+ 038C 84E0              ldi R24,4
+ 038E 80930100          sts _encoder_state2,R24
+ 0392                   .dbline 526
+ 0392           ;                 break;
+ 0392 4AC0              xjmp L90
+ 0394           L106:
+ 0394                   .dbline 528
+ 0394           ;        case 14:
+ 0394           ;                 encoder_state2 = 24;
+ 0394 88E1              ldi R24,24
+ 0396 80930100          sts _encoder_state2,R24
+ 039A                   .dbline 529
+ 039A           ;                 break;
+ 039A 46C0              xjmp L90
+ 039C           L107:
+ 039C                   .dbline 531
+ 039C           ;        case 15:
+ 039C           ;                 encoder_state2 = 12;
+ 039C 8CE0              ldi R24,12
+ 039E 80930100          sts _encoder_state2,R24
+ 03A2                   .dbline 532
+ 03A2           ;                 break;
+ 03A2 42C0              xjmp L90
+ 03A4           L108:
+ 03A4                   .dbline 536
+ 03A4           ; 
+ 03A4           ; 
+ 03A4           ;        case 16:
+ 03A4           ;                 encoder_state2 = 16;
+ 03A4 80E1              ldi R24,16
+ 03A6 80930100          sts _encoder_state2,R24
+ 03AA                   .dbline 537
+ 03AA           ;                 break;
+ 03AA 3EC0              xjmp L90
+ 03AC           L109:
+ 03AC                   .dbline 539
+ 03AC           ;        case 17:
+ 03AC           ;                 encoder_state2 = 20;
+ 03AC 84E1              ldi R24,20
+ 03AE 80930100          sts _encoder_state2,R24
+ 03B2                   .dbline 540
+ 03B2           ;                 encoder_action2 = 2;
+ 03B2 82E0              ldi R24,2
+ 03B4 80930400          sts _encoder_action2,R24
+ 03B8                   .dbline 542
+ 03B8           ;                 //SIEMENS8_lcd_display(line1);
+ 03B8           ;                 break;
+ 03B8 37C0              xjmp L90
+ 03BA           L110:
+ 03BA                   .dbline 544
+ 03BA           ;        case 18:
+ 03BA           ;                 encoder_state2 = 8;
+ 03BA 88E0              ldi R24,8
+ 03BC 80930100          sts _encoder_state2,R24
+ 03C0                   .dbline 545
+ 03C0           ;                 break;
+ 03C0 33C0              xjmp L90
+ 03C2           L111:
+ 03C2                   .dbline 547
+ 03C2           ;        case 19:
+ 03C2           ;                 encoder_state2 = 16;
+ 03C2 80E1              ldi R24,16
+ 03C4 80930100          sts _encoder_state2,R24
+ 03C8                   .dbline 548
+ 03C8           ;                 break;
+ 03C8 2FC0              xjmp L90
+ 03CA           L112:
+ 03CA                   .dbline 552
+ 03CA           ; 
+ 03CA           ; 
+ 03CA           ;        case 20:
+ 03CA           ;                 encoder_state2 = 0;
+ 03CA 2224              clr R2
+ 03CC 20920100          sts _encoder_state2,R2
+ 03D0                   .dbline 553
+ 03D0           ;                 break;
+ 03D0 2BC0              xjmp L90
+ 03D2           L113:
+ 03D2                   .dbline 555
+ 03D2           ;        case 21:
+ 03D2           ;                 encoder_state2 = 20;
+ 03D2 84E1              ldi R24,20
+ 03D4 80930100          sts _encoder_state2,R24
+ 03D8                   .dbline 556
+ 03D8           ;                 break;
+ 03D8 27C0              xjmp L90
+ 03DA           L114:
+ 03DA                   .dbline 558
+ 03DA           ;        case 22:
+ 03DA           ;                 encoder_state2 = 20;
+ 03DA 84E1              ldi R24,20
+ 03DC 80930100          sts _encoder_state2,R24
+ 03E0                   .dbline 559
+ 03E0           ;                 break;
+ 03E0 23C0              xjmp L90
+ 03E2           L115:
+ 03E2                   .dbline 561
+ 03E2           ;        case 23:
+ 03E2           ;                 encoder_state2 = 28;
+ 03E2 8CE1              ldi R24,28
+ 03E4 80930100          sts _encoder_state2,R24
+ 03E8                   .dbline 562
+ 03E8           ;                 break;
+ 03E8 1FC0              xjmp L90
+ 03EA           L116:
+ 03EA                   .dbline 566
+ 03EA           ; 
+ 03EA           ; 
+ 03EA           ;        case 24:
+ 03EA           ;                 encoder_state2 = 16;
+ 03EA 80E1              ldi R24,16
+ 03EC 80930100          sts _encoder_state2,R24
+ 03F0                   .dbline 567
+ 03F0           ;                 break;
+ 03F0 1BC0              xjmp L90
+ 03F2           L117:
+ 03F2                   .dbline 569
+ 03F2           ;        case 25:
+ 03F2           ;                 encoder_state2 = 24;
+ 03F2 88E1              ldi R24,24
+ 03F4 80930100          sts _encoder_state2,R24
+ 03F8                   .dbline 570
+ 03F8           ;                 break;
+ 03F8 17C0              xjmp L90
+ 03FA           L118:
+ 03FA                   .dbline 572
+ 03FA           ;        case 26:
+ 03FA           ;                 encoder_state2 = 24;
+ 03FA 88E1              ldi R24,24
+ 03FC 80930100          sts _encoder_state2,R24
+ 0400                   .dbline 573
+ 0400           ;                 break;
+ 0400 13C0              xjmp L90
+ 0402           L119:
+ 0402                   .dbline 575
+ 0402           ;        case 27:
+ 0402           ;                 encoder_state2 = 12;
+ 0402 8CE0              ldi R24,12
+ 0404 80930100          sts _encoder_state2,R24
+ 0408                   .dbline 576
+ 0408           ;                 break;
+ 0408 0FC0              xjmp L90
+ 040A           L120:
+ 040A                   .dbline 580
+ 040A           ; 
+ 040A           ; 
+ 040A           ;        case 28:
+ 040A           ;                 encoder_state2 = 28;
+ 040A 8CE1              ldi R24,28
+ 040C 80930100          sts _encoder_state2,R24
+ 0410                   .dbline 581
+ 0410           ;                 break;
+ 0410 0BC0              xjmp L90
+ 0412           L121:
+ 0412                   .dbline 583
+ 0412           ;        case 29:
+ 0412           ;                 encoder_state2 = 4;
+ 0412 84E0              ldi R24,4
+ 0414 80930100          sts _encoder_state2,R24
+ 0418                   .dbline 584
+ 0418           ;                 break;
+ 0418 07C0              xjmp L90
+ 041A           L122:
+ 041A                   .dbline 586
+ 041A           ;        case 30:
+ 041A           ;                 encoder_state2 = 24;
+ 041A 88E1              ldi R24,24
+ 041C 80930100          sts _encoder_state2,R24
+ 0420                   .dbline 587
+ 0420           ;                 break;
+ 0420 03C0              xjmp L90
+ 0422           L89:
+ 0422                   .dbline 589
+ 0422           ;        default:
+ 0422           ;                 encoder_state2 = 28;
+ 0422 8CE1              ldi R24,28
+ 0424 80930100          sts _encoder_state2,R24
+ 0428                   .dbline 590
+ 0428           ;       }
+ 0428           L90:
+ 0428                   .dbline 591
+ 0428           ;  encoder_state2_fine = encoder_state2;
+ 0428 20900100          lds R2,_encoder_state2
+ 042C 20920300          sts _encoder_state2_fine,R2
+ 0430                   .dbline -2
+ 0430           L88:
+ 0430                   .dbline 0 ; func end
+ 0430 5991              ld R21,y+
+ 0432 4991              ld R20,y+
+ 0434 0895              ret
+ 0436                   .dbsym r shaft 16 c
+ 0436                   .dbend
+ 0436                   .dbfunc e SAVE_SOURCE _SAVE_SOURCE fc
+ 0436           ;   input_source -> R20
+ 0436           ;           data -> R16
+                        .even
+ 0436           _SAVE_SOURCE::
+ 0436 4A93              st -y,R20
+ 0438                   .dbline -1
+ 0438                   .dbline 720
+ 0438           ;  //}
+ 0438           ; }
+ 0438           ; /*** THIS IS THE END OF THE SHAFT ENCODER 2 SUBROUTINES ******/
+ 0438           ; /*************************************************************
+ 0438           ; void RETURN_FROM_INPUT_SCREEN(void)
+ 0438           ; {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - ASSIGNS - ANALOG
+ 0438           ;  switch(source){
+ 0438           ;       case ANALOG:
+ 0438           ;                if (analog_enabled == NO){
+ 0438           ;                       refresh = YES;
+ 0438           ;                       screen_display = SOURCE_SCREEN;
+ 0438           ;                       screen = SOURCE_SCREEN;
+ 0438           ;                       if (aes75_enabled == YES){
+ 0438           ;                          source = AES75;
+ 0438           ;                          }
+ 0438           ;                   else if (aes110_enabled == YES){
+ 0438           ;                                source = AES110;
+ 0438           ;                                }
+ 0438           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                            source = SDI12;
+ 0438           ;                                }
+ 0438           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                                source = SDI34;
+ 0438           ;                                }
+ 0438           ;                   else if (audio_source_min == ASSIGNS){
+ 0438           ;                                source = ASSIGNS;
+ 0438           ;                                }
+ 0438           ;                       }
+ 0438           ;                break;
+ 0438           ; 
+ 0438           ;       case AES75:
+ 0438           ;                if (aes75_enabled == NO){
+ 0438           ;                       refresh = YES;
+ 0438           ;                       screen_display = SOURCE_SCREEN;
+ 0438           ;                       screen = SOURCE_SCREEN;
+ 0438           ;                       if (aes110_enabled == YES){
+ 0438           ;                          source = AES110;
+ 0438           ;                          }
+ 0438           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                                source = SDI12;
+ 0438           ;                                }
+ 0438           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                                source = SDI34;
+ 0438           ;                                }
+ 0438           ;                   else if (audio_source_min == ASSIGNS){
+ 0438           ;                                source = ASSIGNS;
+ 0438           ;                                }
+ 0438           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0438           ;                                source = ANALOG;
+ 0438           ;                                }
+ 0438           ;                   }
+ 0438           ;                break;
+ 0438           ;       
+ 0438           ;       case AES110:
+ 0438           ;                if (aes110_enabled == NO){
+ 0438           ;                       refresh = YES;
+ 0438           ;                       screen_display = SOURCE_SCREEN;
+ 0438           ;                       screen = SOURCE_SCREEN;
+ 0438           ;                       if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                          source = SDI12;
+ 0438           ;                          }
+ 0438           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                                source = SDI34;
+ 0438           ;                                }
+ 0438           ;                   else if (audio_source_min == ASSIGNS){
+ 0438           ;                                source = ASSIGNS;
+ 0438           ;                                }
+ 0438           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0438           ;                                source = ANALOG;
+ 0438           ;                                }
+ 0438           ;                   else if (aes75_enabled == YES){
+ 0438           ;                                source = AES75;
+ 0438           ;                                }
+ 0438           ;                       }
+ 0438           ;                break;
+ 0438           ; 
+ 0438           ;       case SDI12:
+ 0438           ;                if (sdi12_enabled == NO){
+ 0438           ;                       refresh = YES;
+ 0438           ;                       screen_display = SOURCE_SCREEN;
+ 0438           ;                       screen = SOURCE_SCREEN;
+ 0438           ;                       if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                          source = SDI34;
+ 0438           ;                          }
+ 0438           ;                   else if (audio_source_min == ASSIGNS){
+ 0438           ;                                source = ASSIGNS;
+ 0438           ;                                }
+ 0438           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0438           ;                                source = ANALOG;
+ 0438           ;                                }
+ 0438           ;                   else if (aes75_enabled == YES){
+ 0438           ;                                source = AES75;
+ 0438           ;                                }
+ 0438           ;                   else if (aes110_enabled == YES){
+ 0438           ;                                source = AES110;
+ 0438           ;                                }
+ 0438           ;                   }
+ 0438           ;                break;
+ 0438           ; 
+ 0438           ;       case SDI34:
+ 0438           ;                if (sdi34_enabled == NO){
+ 0438           ;                       refresh = YES;
+ 0438           ;                       screen_display = SOURCE_SCREEN;
+ 0438           ;                       screen = SOURCE_SCREEN;
+ 0438           ;                       if (audio_source_min == ASSIGNS){
+ 0438           ;                          source = ASSIGNS;
+ 0438           ;                          }
+ 0438           ;                       else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0438           ;                                source = ANALOG;
+ 0438           ;                                }
+ 0438           ;                   else if (aes75_enabled == YES){
+ 0438           ;                                source = AES75;
+ 0438           ;                                }
+ 0438           ;                   else if (aes110_enabled == YES){
+ 0438           ;                                source = AES110;
+ 0438           ;                                }
+ 0438           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0438           ;                                source = SDI12;
+ 0438           ;                                }
+ 0438           ;                       }
+ 0438           ;                break;
+ 0438           ; 
+ 0438           ;       default:
+ 0438           ;                       NOP();
+ 0438           ;                       }
+ 0438           ; }
+ 0438           ; /************************************************************************/
+ 0438           ; unsigned char SAVE_SOURCE(unsigned char data)
+ 0438           ; {
+ 0438                   .dbline 723
+ 0438           ;  unsigned char input_source;
+ 0438           ;  
+ 0438           ;  if ((data & 0x40) != 0)
+ 0438 06FF              sbrs R16,6
+ 043A 02C0              rjmp L125
+ 043C           X25:
+ 043C                   .dbline 724
+ 043C           ;       input_source = 4;        // turn on input 4
+ 043C 44E0              ldi R20,4
+ 043E 0BC0              xjmp L126
+ 0440           L125:
+ 0440                   .dbline 725
+ 0440           ;  else if ((data & 0x10) != 0)
+ 0440 04FF              sbrs R16,4
+ 0442 02C0              rjmp L127
+ 0444           X26:
+ 0444                   .dbline 726
+ 0444           ;       input_source = 3;        // turn on input 3
+ 0444 43E0              ldi R20,3
+ 0446 07C0              xjmp L128
+ 0448           L127:
+ 0448                   .dbline 727
+ 0448           ;  else if ((data & 0x04) != 0)
+ 0448 02FF              sbrs R16,2
+ 044A 02C0              rjmp L129
+ 044C           X27:
+ 044C                   .dbline 728
+ 044C           ;       input_source = 2;        // turn on input 2
+ 044C 42E0              ldi R20,2
+ 044E 03C0              xjmp L130
+ 0450           L129:
+ 0450                   .dbline 729
+ 0450           ;  else if ((data & 0x02) != 0)
+ 0450 01FF              sbrs R16,1
+ 0452 01C0              rjmp L131
+ 0454           X28:
+ 0454                   .dbline 730
+ 0454           ;       input_source = 1;        // turn on input 1
+ 0454 41E0              ldi R20,1
+ 0456           L131:
+ 0456           L130:
+ 0456           L128:
+ 0456           L126:
+ 0456                   .dbline 732
+ 0456           ;       
+ 0456           ; return input_source;
+ 0456 042F              mov R16,R20
+ 0458                   .dbline -2
+ 0458           L124:
+ 0458                   .dbline 0 ; func end
+ 0458 4991              ld R20,y+
+ 045A 0895              ret
+ 045C                   .dbsym r input_source 20 c
+ 045C                   .dbsym r data 16 c
+ 045C                   .dbend
+ 045C                   .dbfunc e SOURCE_CHANGE _SOURCE_CHANGE fc
+ 045C           ;           data -> R20
+ 045C           ;   input_source -> R16
+                        .even
+ 045C           _SOURCE_CHANGE::
+ 045C 4A93              st -y,R20
+ 045E 5A93              st -y,R21
+ 0460                   .dbline -1
+ 0460                   .dbline 736
+ 0460           ; }
+ 0460           ; /**************************************************************/
+ 0460           ; unsigned char SOURCE_CHANGE(unsigned char input_source)
+ 0460           ; {
+ 0460                   .dbline 739
+ 0460           ;  unsigned char data;
+ 0460           ;  
+ 0460           ;       switch(input_source){
+ 0460 402F              mov R20,R16
+ 0462 5527              clr R21
+ 0464 4130              cpi R20,1
+ 0466 E0E0              ldi R30,0
+ 0468 5E07              cpc R21,R30
+ 046A 49F0              breq L137
+ 046C           X29:
+ 046C 4230              cpi R20,2
+ 046E E0E0              ldi R30,0
+ 0470 5E07              cpc R21,R30
+ 0472 39F0              breq L138
+ 0474           X30:
+ 0474 4330              cpi R20,3
+ 0476 E0E0              ldi R30,0
+ 0478 5E07              cpc R21,R30
+ 047A 29F0              breq L139
+ 047C           X31:
+ 047C 06C0              xjmp L134
+ 047E           L137:
+ 047E                   .dbline 741
+ 047E           ;               case 1:
+ 047E           ;                        data = 0x02;
+ 047E 42E0              ldi R20,2
+ 0480                   .dbline 742
+ 0480           ;                        break;
+ 0480 05C0              xjmp L135
+ 0482           L138:
+ 0482                   .dbline 744
+ 0482           ;               case 2:
+ 0482           ;                        data = 0x04;
+ 0482 44E0              ldi R20,4
+ 0484                   .dbline 745
+ 0484           ;                        break;
+ 0484 03C0              xjmp L135
+ 0486           L139:
+ 0486                   .dbline 747
+ 0486           ;               case 3:
+ 0486           ;                        data = 0x10;
+ 0486 40E1              ldi R20,16
+ 0488                   .dbline 748
+ 0488           ;                        break;
+ 0488 01C0              xjmp L135
+ 048A           L134:
+ 048A                   .dbline 750
+ 048A           ;               default:
+ 048A           ;                        data = 0x40;
+ 048A 40E4              ldi R20,64
+ 048C                   .dbline 751
+ 048C           ;                        }
+ 048C           L135:
+ 048C                   .dbline 752
+ 048C           ;  return data;
+ 048C 042F              mov R16,R20
+ 048E                   .dbline -2
+ 048E           L133:
+ 048E                   .dbline 0 ; func end
+ 048E 5991              ld R21,y+
+ 0490 4991              ld R20,y+
+ 0492 0895              ret
+ 0494                   .dbsym r data 20 c
+ 0494                   .dbsym r input_source 16 c
+ 0494                   .dbend
+ 0494                   .dbfunc e PROCESS_VOLUME_SETUP_INFORMATION _PROCESS_VOLUME_SETUP_INFORMATION fV
+                        .area  func_lit(rom, con, rel)
+ 007C           L470:
+ 007C BF02              .word `L166
+ 007E C602              .word `L170
+ 0080 CD02              .word `L174
+ 0082 D402              .word `L178
+ 0084 DB02              .word `L182
+ 0086 E202              .word `L186
+ 0088 E802              .word `L190
+ 008A EF02              .word `L194
+ 008C F602              .word `L198
+ 008E FD02              .word `L202
+ 0090 0403              .word `L206
+ 0092 0B03              .word `L210
+ 0094 1203              .word `L214
+ 0096 1903              .word `L218
+ 0098 2003              .word `L222
+ 009A 2703              .word `L226
+ 009C 2E03              .word `L230
+ 009E 3403              .word `L234
+ 00A0 3B03              .word `L238
+ 00A2 4203              .word `L242
+ 00A4 4903              .word `L246
+ 00A6 5003              .word `L250
+ 00A8 5703              .word `L254
+ 00AA 5E03              .word `L258
+ 00AC 6503              .word `L262
+ 00AE 6C03              .word `L266
+ 00B0 7303              .word `L270
+ 00B2 7A03              .word `L274
+ 00B4 8003              .word `L278
+ 00B6 8703              .word `L282
+ 00B8 8E03              .word `L286
+ 00BA 9503              .word `L290
+ 00BC 9C03              .word `L294
+ 00BE A303              .word `L298
+ 00C0 AA03              .word `L302
+ 00C2 B103              .word `L306
+ 00C4 B803              .word `L310
+ 00C6 BF03              .word `L314
+ 00C8 C603              .word `L318
+ 00CA CC03              .word `L322
+ 00CC D303              .word `L326
+ 00CE DA03              .word `L330
+ 00D0 E103              .word `L334
+ 00D2 E803              .word `L338
+ 00D4 EF03              .word `L342
+ 00D6 F603              .word `L346
+ 00D8 FD03              .word `L350
+ 00DA 0404              .word `L354
+ 00DC 0B04              .word `L358
+ 00DE 1204              .word `L362
+ 00E0 1804              .word `L366
+ 00E2 1F04              .word `L370
+ 00E4 2604              .word `L374
+ 00E6 2D04              .word `L378
+ 00E8 3404              .word `L382
+ 00EA 3B04              .word `L386
+ 00EC 4204              .word `L390
+ 00EE 4904              .word `L394
+ 00F0 5004              .word `L398
+ 00F2 5704              .word `L402
+ 00F4 5E04              .word `L406
+ 00F6 6504              .word `L410
+ 00F8 6C04              .word `L414
+ 00FA 7304              .word `L418
+ 00FC 7A04              .word `L422
+ 00FE 8104              .word `L426
+ 0100 8804              .word `L430
+ 0102 8F04              .word `L434
+ 0104 9604              .word `L438
+ 0106 9D04              .word `L442
+ 0108 A404              .word `L446
+ 010A AB04              .word `L450
+ 010C B104              .word `L454
+ 010E B804              .word `L458
+ 0110 BF04              .word `L462
+ 0112 C604              .word `L466
+                        .area text(rom, con, rel)
+                        .even
+ 0494           _PROCESS_VOLUME_SETUP_INFORMATION::
+ 0494 0E940000          xcall push_xgset300C
+ 0498                   .dbline -1
+ 0498                   .dbline 756
+ 0498           ; }
+ 0498           ; /*************************************************************/
+ 0498           ; void PROCESS_VOLUME_SETUP_INFORMATION(void)
+ 0498           ; {
+ 0498                   .dbline 758
+ 0498           ;   
+ 0498           ;  volume_setup_hundreds = volume_setup_level/100;
+ 0498 14E6              ldi R17,100
+ 049A 00910800          lds R16,_volume_setup_level
+ 049E 0E940000          xcall div8u
+ 04A2 00930900          sts _volume_setup_hundreds,R16
+ 04A6                   .dbline 759
+ 04A6           ;  volume_setup_tens = ((volume_setup_level/10) - (volume_setup_hundreds*10));
+ 04A6 202E              mov R2,R16
+ 04A8 8AE0              ldi R24,10
+ 04AA 829D              mul R24,R2
+ 04AC 1001              movw R2,R0
+ 04AE 1AE0              ldi R17,10
+ 04B0 00910800          lds R16,_volume_setup_level
+ 04B4 0E940000          xcall div8u
+ 04B8 402E              mov R4,R16
+ 04BA 4218              sub R4,R2
+ 04BC 40920A00          sts _volume_setup_tens,R4
+ 04C0                   .dbline 760
+ 04C0           ;  volume_setup_ones = volume_setup_level - ((volume_setup_level/10)*10);
+ 04C0 20900800          lds R2,_volume_setup_level
+ 04C4 1AE0              ldi R17,10
+ 04C6 022D              mov R16,R2
+ 04C8 0E940000          xcall div8u
+ 04CC 8AE0              ldi R24,10
+ 04CE 809F              mul R24,R16
+ 04D0 2018              sub R2,R0
+ 04D2 20920B00          sts _volume_setup_ones,R2
+ 04D6                   .dbline 764
+ 04D6           ; 
+ 04D6           ;  //*(volume_setup_setup + dB_Offset) = chd;
+ 04D6           ;  //*(volume_setup_setup + dB_Offset + 1) = chB;
+ 04D6           ;  *(volume_setup + Cal_Number_Offset - 1) = SPACE; 
+ 04D6 80E2              ldi R24,32
+ 04D8 80931100          sts _volume_setup+6-1,R24
+ 04DC                   .dbline 765
+ 04DC           ;  *(volume_setup + Cal_Number_Offset + 0) = SPACE;
+ 04DC 80931200          sts _volume_setup+6,R24
+ 04E0                   .dbline 766
+ 04E0           ;  *(volume_setup + Cal_Number_Offset + 1) = SPACE;
+ 04E0 80931300          sts _volume_setup+6+1,R24
+ 04E4                   .dbline 768
+ 04E4           ;                                
+ 04E4           ;  if (volume_setup_level == 0){
+ 04E4 20900800          lds R2,_volume_setup_level
+ 04E8 2220              tst R2
+ 04EA 49F4              brne L146
+ 04EC           X32:
+ 04EC                   .dbline 768
+ 04EC                   .dbline 769
+ 04EC           ;       *(volume_setup + Cal_Number_Offset - 1) = chO;
+ 04EC 8FE4              ldi R24,79
+ 04EE 80931100          sts _volume_setup+6-1,R24
+ 04F2                   .dbline 770
+ 04F2           ;       *(volume_setup + Cal_Number_Offset + 0) = chF;
+ 04F2 86E4              ldi R24,70
+ 04F4 80931200          sts _volume_setup+6,R24
+ 04F8                   .dbline 771
+ 04F8           ;       *(volume_setup + Cal_Number_Offset + 1) = chF;
+ 04F8 80931300          sts _volume_setup+6+1,R24
+ 04FC                   .dbline 774
+ 04FC           ;       //*(volume_setup + dB_Offset) = SPACE;
+ 04FC           ;       //*(volume_setup + dB_Offset + 1) = SPACE;
+ 04FC           ;       }
+ 04FC 26C0              xjmp L147
+ 04FE           L146:
+ 04FE                   .dbline 775
+ 04FE           ;  else if ((volume_setup_level > 0) && (volume_setup_level <= 60)){
+ 04FE 20900800          lds R2,_volume_setup_level
+ 0502 80E0              ldi R24,0
+ 0504 8215              cp R24,R2
+ 0506 38F4              brsh L153
+ 0508           X33:
+ 0508 8CE3              ldi R24,60
+ 050A 8215              cp R24,R2
+ 050C 20F0              brlo L153
+ 050E           X34:
+ 050E                   .dbline 775
+ 050E                   .dbline 776
+ 050E           ;       *(volume_setup + Cal_Offset) = DASH;
+ 050E 8DE2              ldi R24,45
+ 0510 80931100          sts _volume_setup+5,R24
+ 0514                   .dbline 777
+ 0514           ;       }
+ 0514 1AC0              xjmp L154
+ 0516           L153:
+ 0516                   .dbline 778
+ 0516           ;  else if (volume_setup_level == 61){
+ 0516 80910800          lds R24,_volume_setup_level
+ 051A 8D33              cpi R24,61
+ 051C 21F4              brne L156
+ 051E           X35:
+ 051E                   .dbline 778
+ 051E                   .dbline 779
+ 051E           ;       *(volume_setup + Cal_Offset) = SPACE;
+ 051E 80E2              ldi R24,32
+ 0520 80931100          sts _volume_setup+5,R24
+ 0524                   .dbline 780
+ 0524           ;       }
+ 0524 12C0              xjmp L157
+ 0526           L156:
+ 0526                   .dbline 781
+ 0526           ;  else if ((volume_setup_level > 61) && (volume_setup_level <= Volume_Max)){
+ 0526 A0900800          lds R10,_volume_setup_level
+ 052A 8DE3              ldi R24,61
+ 052C 8A15              cp R24,R10
+ 052E 38F4              brsh L159
+ 0530           X36:
+ 0530 8CE4              ldi R24,76
+ 0532 8A15              cp R24,R10
+ 0534 20F0              brlo L159
+ 0536           X37:
+ 0536                   .dbline 781
+ 0536                   .dbline 782
+ 0536           ;       *(volume_setup + Cal_Offset) = PLUS;
+ 0536 8BE2              ldi R24,43
+ 0538 80931100          sts _volume_setup+5,R24
+ 053C                   .dbline 783
+ 053C           ;       }
+ 053C 06C0              xjmp L160
+ 053E           L159:
+ 053E                   .dbline 784
+ 053E           ;  else{
+ 053E                   .dbline 785
+ 053E           ;        volume_setup_level = 41;
+ 053E 89E2              ldi R24,41
+ 0540 80930800          sts _volume_setup_level,R24
+ 0544                   .dbline 786
+ 0544           ;        *(volume_setup + Cal_Offset) = DASH;
+ 0544 8DE2              ldi R24,45
+ 0546 80931100          sts _volume_setup+5,R24
+ 054A                   .dbline 787
+ 054A           ;        }
+ 054A           L160:
+ 054A           L157:
+ 054A           L154:
+ 054A           L147:
+ 054A                   .dbline 789
+ 054A           ;        
+ 054A           ;  switch(volume_setup_level){
+ 054A 40910800          lds R20,_volume_setup_level
+ 054E 5527              clr R21
+ 0550 4130              cpi R20,1
+ 0552 E0E0              ldi R30,0
+ 0554 5E07              cpc R21,R30
+ 0556 0CF4              brge X41
+ 0558 1FC2              xjmp L164
+ 055A           X41:
+ 055A           X38:
+ 055A 8CE4              ldi R24,76
+ 055C 90E0              ldi R25,0
+ 055E 8417              cp R24,R20
+ 0560 9507              cpc R25,R21
+ 0562 0CF4              brge X42
+ 0564 19C2              xjmp L164
+ 0566           X42:
+ 0566           X39:
+ 0566 80E0              ldi R24,<L470
+ 0568 90E0              ldi R25,>L470
+ 056A FA01              movw R30,R20
+ 056C 3197              sbiw R30,1
+ 056E EE0F              lsl R30
+ 0570 FF1F              rol R31
+ 0572 E80F              add R30,R24
+ 0574 F91F              adc R31,R25
+ 0576 2790              elpm R2,Z+
+ 0578 3690              elpm R3,Z
+ 057A F101              movw R30,R2
+ 057C 0994               ijmp
+ 057E           X40:
+ 057E                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 057E                   .dbline 789
+ 057E                   .dbline 791
+ 057E           ;       default:
+ 057E           ;               ;
+ 057E                   .dbline 792
+ 057E           ;               break;
+ 057E           L166:
+ 057E                   .dbline 794
+ 057E           ;       case 1:                                 // -60.0
+ 057E           ;               *(volume_setup + Cal_Number_Offset) = NO6;
+ 057E 86E3              ldi R24,54
+ 0580 80931200          sts _volume_setup+6,R24
+ 0584                   .dbline 795
+ 0584           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 0584 80E3              ldi R24,48
+ 0586 80931300          sts _volume_setup+6+1,R24
+ 058A                   .dbline 796
+ 058A           ;               break;
+ 058A 06C2              xjmp L164
+ 058C           L170:
+ 058C                   .dbline 798
+ 058C           ;       case 2:                                 // -59.0
+ 058C           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 058C 85E3              ldi R24,53
+ 058E 80931200          sts _volume_setup+6,R24
+ 0592                   .dbline 799
+ 0592           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 0592 89E3              ldi R24,57
+ 0594 80931300          sts _volume_setup+6+1,R24
+ 0598                   .dbline 800
+ 0598           ;               break;
+ 0598 FFC1              xjmp L164
+ 059A           L174:
+ 059A                   .dbline 802
+ 059A           ;       case 3:                                 // -58.0
+ 059A           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 059A 85E3              ldi R24,53
+ 059C 80931200          sts _volume_setup+6,R24
+ 05A0                   .dbline 803
+ 05A0           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 05A0 88E3              ldi R24,56
+ 05A2 80931300          sts _volume_setup+6+1,R24
+ 05A6                   .dbline 804
+ 05A6           ;               break;
+ 05A6 F8C1              xjmp L164
+ 05A8           L178:
+ 05A8                   .dbline 806
+ 05A8           ;       case 4:                                 // -57.0
+ 05A8           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05A8 85E3              ldi R24,53
+ 05AA 80931200          sts _volume_setup+6,R24
+ 05AE                   .dbline 807
+ 05AE           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 05AE 87E3              ldi R24,55
+ 05B0 80931300          sts _volume_setup+6+1,R24
+ 05B4                   .dbline 808
+ 05B4           ;               break;
+ 05B4 F1C1              xjmp L164
+ 05B6           L182:
+ 05B6                   .dbline 810
+ 05B6           ;       case 5:                                 // -56.0
+ 05B6           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05B6 85E3              ldi R24,53
+ 05B8 80931200          sts _volume_setup+6,R24
+ 05BC                   .dbline 811
+ 05BC           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 05BC 86E3              ldi R24,54
+ 05BE 80931300          sts _volume_setup+6+1,R24
+ 05C2                   .dbline 812
+ 05C2           ;               break;
+ 05C2 EAC1              xjmp L164
+ 05C4           L186:
+ 05C4                   .dbline 814
+ 05C4           ;       case 6:                         // -55.0
+ 05C4           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05C4 85E3              ldi R24,53
+ 05C6 80931200          sts _volume_setup+6,R24
+ 05CA                   .dbline 815
+ 05CA           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 05CA 80931300          sts _volume_setup+6+1,R24
+ 05CE                   .dbline 816
+ 05CE           ;               break;
+ 05CE E4C1              xjmp L164
+ 05D0           L190:
+ 05D0                   .dbline 818
+ 05D0           ;       case 7:                         // -54.0
+ 05D0           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05D0 85E3              ldi R24,53
+ 05D2 80931200          sts _volume_setup+6,R24
+ 05D6                   .dbline 819
+ 05D6           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 05D6 84E3              ldi R24,52
+ 05D8 80931300          sts _volume_setup+6+1,R24
+ 05DC                   .dbline 820
+ 05DC           ;               break;
+ 05DC DDC1              xjmp L164
+ 05DE           L194:
+ 05DE                   .dbline 822
+ 05DE           ;       case 8:                         // -53.0
+ 05DE           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05DE 85E3              ldi R24,53
+ 05E0 80931200          sts _volume_setup+6,R24
+ 05E4                   .dbline 823
+ 05E4           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 05E4 83E3              ldi R24,51
+ 05E6 80931300          sts _volume_setup+6+1,R24
+ 05EA                   .dbline 824
+ 05EA           ;               break;
+ 05EA D6C1              xjmp L164
+ 05EC           L198:
+ 05EC                   .dbline 826
+ 05EC           ;       case 9:                         // -52.0
+ 05EC           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05EC 85E3              ldi R24,53
+ 05EE 80931200          sts _volume_setup+6,R24
+ 05F2                   .dbline 827
+ 05F2           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 05F2 82E3              ldi R24,50
+ 05F4 80931300          sts _volume_setup+6+1,R24
+ 05F8                   .dbline 828
+ 05F8           ;               break;
+ 05F8 CFC1              xjmp L164
+ 05FA           L202:
+ 05FA                   .dbline 830
+ 05FA           ;       case 10:                                // -51.0
+ 05FA           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 05FA 85E3              ldi R24,53
+ 05FC 80931200          sts _volume_setup+6,R24
+ 0600                   .dbline 831
+ 0600           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 0600 81E3              ldi R24,49
+ 0602 80931300          sts _volume_setup+6+1,R24
+ 0606                   .dbline 832
+ 0606           ;               break;
+ 0606 C8C1              xjmp L164
+ 0608           L206:
+ 0608                   .dbline 834
+ 0608           ;       case 11:                                // -50.0
+ 0608           ;               *(volume_setup + Cal_Number_Offset) = NO5;
+ 0608 85E3              ldi R24,53
+ 060A 80931200          sts _volume_setup+6,R24
+ 060E                   .dbline 835
+ 060E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 060E 80E3              ldi R24,48
+ 0610 80931300          sts _volume_setup+6+1,R24
+ 0614                   .dbline 836
+ 0614           ;               break;
+ 0614 C1C1              xjmp L164
+ 0616           L210:
+ 0616                   .dbline 838
+ 0616           ;       case 12:                                // -49.0
+ 0616           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0616 84E3              ldi R24,52
+ 0618 80931200          sts _volume_setup+6,R24
+ 061C                   .dbline 839
+ 061C           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 061C 89E3              ldi R24,57
+ 061E 80931300          sts _volume_setup+6+1,R24
+ 0622                   .dbline 840
+ 0622           ;               break;
+ 0622 BAC1              xjmp L164
+ 0624           L214:
+ 0624                   .dbline 842
+ 0624           ;       case 13:                                // -48.0
+ 0624           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0624 84E3              ldi R24,52
+ 0626 80931200          sts _volume_setup+6,R24
+ 062A                   .dbline 843
+ 062A           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 062A 88E3              ldi R24,56
+ 062C 80931300          sts _volume_setup+6+1,R24
+ 0630                   .dbline 844
+ 0630           ;               break;
+ 0630 B3C1              xjmp L164
+ 0632           L218:
+ 0632                   .dbline 846
+ 0632           ;       case 14:                                // -47.0
+ 0632           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0632 84E3              ldi R24,52
+ 0634 80931200          sts _volume_setup+6,R24
+ 0638                   .dbline 847
+ 0638           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 0638 87E3              ldi R24,55
+ 063A 80931300          sts _volume_setup+6+1,R24
+ 063E                   .dbline 848
+ 063E           ;               break;
+ 063E ACC1              xjmp L164
+ 0640           L222:
+ 0640                   .dbline 850
+ 0640           ;       case 15:                                // -46.0
+ 0640           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0640 84E3              ldi R24,52
+ 0642 80931200          sts _volume_setup+6,R24
+ 0646                   .dbline 851
+ 0646           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 0646 86E3              ldi R24,54
+ 0648 80931300          sts _volume_setup+6+1,R24
+ 064C                   .dbline 852
+ 064C           ;               break;
+ 064C A5C1              xjmp L164
+ 064E           L226:
+ 064E                   .dbline 854
+ 064E           ;       case 16:                                // -45.0
+ 064E           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 064E 84E3              ldi R24,52
+ 0650 80931200          sts _volume_setup+6,R24
+ 0654                   .dbline 855
+ 0654           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 0654 85E3              ldi R24,53
+ 0656 80931300          sts _volume_setup+6+1,R24
+ 065A                   .dbline 856
+ 065A           ;               break;
+ 065A 9EC1              xjmp L164
+ 065C           L230:
+ 065C                   .dbline 858
+ 065C           ;       case 17:                                // -44.0
+ 065C           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 065C 84E3              ldi R24,52
+ 065E 80931200          sts _volume_setup+6,R24
+ 0662                   .dbline 859
+ 0662           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 0662 80931300          sts _volume_setup+6+1,R24
+ 0666                   .dbline 860
+ 0666           ;               break;
+ 0666 98C1              xjmp L164
+ 0668           L234:
+ 0668                   .dbline 862
+ 0668           ;       case 18:                                // -43.0
+ 0668           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0668 84E3              ldi R24,52
+ 066A 80931200          sts _volume_setup+6,R24
+ 066E                   .dbline 863
+ 066E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 066E 83E3              ldi R24,51
+ 0670 80931300          sts _volume_setup+6+1,R24
+ 0674                   .dbline 864
+ 0674           ;               break;
+ 0674 91C1              xjmp L164
+ 0676           L238:
+ 0676                   .dbline 866
+ 0676           ;       case 19:                                // -42.0
+ 0676           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0676 84E3              ldi R24,52
+ 0678 80931200          sts _volume_setup+6,R24
+ 067C                   .dbline 867
+ 067C           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 067C 82E3              ldi R24,50
+ 067E 80931300          sts _volume_setup+6+1,R24
+ 0682                   .dbline 868
+ 0682           ;               break;
+ 0682 8AC1              xjmp L164
+ 0684           L242:
+ 0684                   .dbline 870
+ 0684           ;       case 20:                                // -41.0
+ 0684           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0684 84E3              ldi R24,52
+ 0686 80931200          sts _volume_setup+6,R24
+ 068A                   .dbline 871
+ 068A           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 068A 81E3              ldi R24,49
+ 068C 80931300          sts _volume_setup+6+1,R24
+ 0690                   .dbline 872
+ 0690           ;               break;
+ 0690 83C1              xjmp L164
+ 0692           L246:
+ 0692                   .dbline 874
+ 0692           ;       case 21:                                // -40.0
+ 0692           ;               *(volume_setup + Cal_Number_Offset) = NO4;
+ 0692 84E3              ldi R24,52
+ 0694 80931200          sts _volume_setup+6,R24
+ 0698                   .dbline 875
+ 0698           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 0698 80E3              ldi R24,48
+ 069A 80931300          sts _volume_setup+6+1,R24
+ 069E                   .dbline 876
+ 069E           ;               break;
+ 069E 7CC1              xjmp L164
+ 06A0           L250:
+ 06A0                   .dbline 878
+ 06A0           ;       case 22:                                // -39.0
+ 06A0           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06A0 83E3              ldi R24,51
+ 06A2 80931200          sts _volume_setup+6,R24
+ 06A6                   .dbline 879
+ 06A6           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 06A6 89E3              ldi R24,57
+ 06A8 80931300          sts _volume_setup+6+1,R24
+ 06AC                   .dbline 880
+ 06AC           ;               break;
+ 06AC 75C1              xjmp L164
+ 06AE           L254:
+ 06AE                   .dbline 882
+ 06AE           ;       case 23:                                // -38.0
+ 06AE           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06AE 83E3              ldi R24,51
+ 06B0 80931200          sts _volume_setup+6,R24
+ 06B4                   .dbline 883
+ 06B4           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 06B4 88E3              ldi R24,56
+ 06B6 80931300          sts _volume_setup+6+1,R24
+ 06BA                   .dbline 884
+ 06BA           ;               break;
+ 06BA 6EC1              xjmp L164
+ 06BC           L258:
+ 06BC                   .dbline 886
+ 06BC           ;       case 24:                                // -37.0
+ 06BC           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06BC 83E3              ldi R24,51
+ 06BE 80931200          sts _volume_setup+6,R24
+ 06C2                   .dbline 887
+ 06C2           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 06C2 87E3              ldi R24,55
+ 06C4 80931300          sts _volume_setup+6+1,R24
+ 06C8                   .dbline 888
+ 06C8           ;               break;
+ 06C8 67C1              xjmp L164
+ 06CA           L262:
+ 06CA                   .dbline 890
+ 06CA           ;       case 25:                                // -36.0
+ 06CA           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06CA 83E3              ldi R24,51
+ 06CC 80931200          sts _volume_setup+6,R24
+ 06D0                   .dbline 891
+ 06D0           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 06D0 86E3              ldi R24,54
+ 06D2 80931300          sts _volume_setup+6+1,R24
+ 06D6                   .dbline 892
+ 06D6           ;               break;
+ 06D6 60C1              xjmp L164
+ 06D8           L266:
+ 06D8                   .dbline 894
+ 06D8           ;       case 26:                                // -35.0
+ 06D8           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06D8 83E3              ldi R24,51
+ 06DA 80931200          sts _volume_setup+6,R24
+ 06DE                   .dbline 895
+ 06DE           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 06DE 85E3              ldi R24,53
+ 06E0 80931300          sts _volume_setup+6+1,R24
+ 06E4                   .dbline 896
+ 06E4           ;               break;
+ 06E4 59C1              xjmp L164
+ 06E6           L270:
+ 06E6                   .dbline 898
+ 06E6           ;       case 27:                                // -34.0
+ 06E6           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06E6 83E3              ldi R24,51
+ 06E8 80931200          sts _volume_setup+6,R24
+ 06EC                   .dbline 899
+ 06EC           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 06EC 84E3              ldi R24,52
+ 06EE 80931300          sts _volume_setup+6+1,R24
+ 06F2                   .dbline 900
+ 06F2           ;               break;
+ 06F2 52C1              xjmp L164
+ 06F4           L274:
+ 06F4                   .dbline 902
+ 06F4           ;       case 28:                                // -33.0
+ 06F4           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 06F4 83E3              ldi R24,51
+ 06F6 80931200          sts _volume_setup+6,R24
+ 06FA                   .dbline 903
+ 06FA           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 06FA 80931300          sts _volume_setup+6+1,R24
+ 06FE                   .dbline 904
+ 06FE           ;               break;
+ 06FE 4CC1              xjmp L164
+ 0700           L278:
+ 0700                   .dbline 906
+ 0700           ;       case 29:                                // -32.0
+ 0700           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 0700 83E3              ldi R24,51
+ 0702 80931200          sts _volume_setup+6,R24
+ 0706                   .dbline 907
+ 0706           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 0706 82E3              ldi R24,50
+ 0708 80931300          sts _volume_setup+6+1,R24
+ 070C                   .dbline 908
+ 070C           ;               break;
+ 070C 45C1              xjmp L164
+ 070E           L282:
+ 070E                   .dbline 910
+ 070E           ;       case 30:                                // -31.0
+ 070E           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 070E 83E3              ldi R24,51
+ 0710 80931200          sts _volume_setup+6,R24
+ 0714                   .dbline 911
+ 0714           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 0714 81E3              ldi R24,49
+ 0716 80931300          sts _volume_setup+6+1,R24
+ 071A                   .dbline 912
+ 071A           ;               break;
+ 071A 3EC1              xjmp L164
+ 071C           L286:
+ 071C                   .dbline 914
+ 071C           ;       case 31:                                // -30.0
+ 071C           ;               *(volume_setup + Cal_Number_Offset) = NO3;
+ 071C 83E3              ldi R24,51
+ 071E 80931200          sts _volume_setup+6,R24
+ 0722                   .dbline 915
+ 0722           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 0722 80E3              ldi R24,48
+ 0724 80931300          sts _volume_setup+6+1,R24
+ 0728                   .dbline 916
+ 0728           ;               break;
+ 0728 37C1              xjmp L164
+ 072A           L290:
+ 072A                   .dbline 918
+ 072A           ;       case 32:                                // -29.0
+ 072A           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 072A 82E3              ldi R24,50
+ 072C 80931200          sts _volume_setup+6,R24
+ 0730                   .dbline 919
+ 0730           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 0730 89E3              ldi R24,57
+ 0732 80931300          sts _volume_setup+6+1,R24
+ 0736                   .dbline 920
+ 0736           ;               break;
+ 0736 30C1              xjmp L164
+ 0738           L294:
+ 0738                   .dbline 922
+ 0738           ;       case 33:                                // -28.0
+ 0738           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 0738 82E3              ldi R24,50
+ 073A 80931200          sts _volume_setup+6,R24
+ 073E                   .dbline 923
+ 073E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 073E 88E3              ldi R24,56
+ 0740 80931300          sts _volume_setup+6+1,R24
+ 0744                   .dbline 924
+ 0744           ;               break;
+ 0744 29C1              xjmp L164
+ 0746           L298:
+ 0746                   .dbline 926
+ 0746           ;       case 34:                                // -27.0
+ 0746           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 0746 82E3              ldi R24,50
+ 0748 80931200          sts _volume_setup+6,R24
+ 074C                   .dbline 927
+ 074C           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 074C 87E3              ldi R24,55
+ 074E 80931300          sts _volume_setup+6+1,R24
+ 0752                   .dbline 928
+ 0752           ;               break;
+ 0752 22C1              xjmp L164
+ 0754           L302:
+ 0754                   .dbline 930
+ 0754           ;       case 35:                                // -26.0
+ 0754           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 0754 82E3              ldi R24,50
+ 0756 80931200          sts _volume_setup+6,R24
+ 075A                   .dbline 931
+ 075A           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 075A 86E3              ldi R24,54
+ 075C 80931300          sts _volume_setup+6+1,R24
+ 0760                   .dbline 932
+ 0760           ;               break;
+ 0760 1BC1              xjmp L164
+ 0762           L306:
+ 0762                   .dbline 934
+ 0762           ;       case 36:                                // -25.0
+ 0762           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 0762 82E3              ldi R24,50
+ 0764 80931200          sts _volume_setup+6,R24
+ 0768                   .dbline 935
+ 0768           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 0768 85E3              ldi R24,53
+ 076A 80931300          sts _volume_setup+6+1,R24
+ 076E                   .dbline 936
+ 076E           ;               break;
+ 076E 14C1              xjmp L164
+ 0770           L310:
+ 0770                   .dbline 938
+ 0770           ;       case 37:                                // -24.0
+ 0770           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 0770 82E3              ldi R24,50
+ 0772 80931200          sts _volume_setup+6,R24
+ 0776                   .dbline 939
+ 0776           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 0776 84E3              ldi R24,52
+ 0778 80931300          sts _volume_setup+6+1,R24
+ 077C                   .dbline 940
+ 077C           ;               break;
+ 077C 0DC1              xjmp L164
+ 077E           L314:
+ 077E                   .dbline 942
+ 077E           ;       case 38:                                // -23.0
+ 077E           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 077E 82E3              ldi R24,50
+ 0780 80931200          sts _volume_setup+6,R24
+ 0784                   .dbline 943
+ 0784           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 0784 83E3              ldi R24,51
+ 0786 80931300          sts _volume_setup+6+1,R24
+ 078A                   .dbline 944
+ 078A           ;               break;
+ 078A 06C1              xjmp L164
+ 078C           L318:
+ 078C                   .dbline 946
+ 078C           ;       case 39:                                // -22.0
+ 078C           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 078C 82E3              ldi R24,50
+ 078E 80931200          sts _volume_setup+6,R24
+ 0792                   .dbline 947
+ 0792           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 0792 80931300          sts _volume_setup+6+1,R24
+ 0796                   .dbline 948
+ 0796           ;               break;
+ 0796 00C1              xjmp L164
+ 0798           L322:
+ 0798                   .dbline 950
+ 0798           ;       case 40:                                // -21.0
+ 0798           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 0798 82E3              ldi R24,50
+ 079A 80931200          sts _volume_setup+6,R24
+ 079E                   .dbline 951
+ 079E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 079E 81E3              ldi R24,49
+ 07A0 80931300          sts _volume_setup+6+1,R24
+ 07A4                   .dbline 952
+ 07A4           ;               break;
+ 07A4 F9C0              xjmp L164
+ 07A6           L326:
+ 07A6                   .dbline 954
+ 07A6           ;       case 41:                                // -20.0
+ 07A6           ;               *(volume_setup + Cal_Number_Offset) = NO2;
+ 07A6 82E3              ldi R24,50
+ 07A8 80931200          sts _volume_setup+6,R24
+ 07AC                   .dbline 955
+ 07AC           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 07AC 80E3              ldi R24,48
+ 07AE 80931300          sts _volume_setup+6+1,R24
+ 07B2                   .dbline 956
+ 07B2           ;               break;
+ 07B2 F2C0              xjmp L164
+ 07B4           L330:
+ 07B4                   .dbline 958
+ 07B4           ;       case 42:                                // -19.0
+ 07B4           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 07B4 81E3              ldi R24,49
+ 07B6 80931200          sts _volume_setup+6,R24
+ 07BA                   .dbline 959
+ 07BA           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 07BA 89E3              ldi R24,57
+ 07BC 80931300          sts _volume_setup+6+1,R24
+ 07C0                   .dbline 960
+ 07C0           ;               break;
+ 07C0 EBC0              xjmp L164
+ 07C2           L334:
+ 07C2                   .dbline 962
+ 07C2           ;       case 43:                                // -18.0
+ 07C2           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 07C2 81E3              ldi R24,49
+ 07C4 80931200          sts _volume_setup+6,R24
+ 07C8                   .dbline 963
+ 07C8           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 07C8 88E3              ldi R24,56
+ 07CA 80931300          sts _volume_setup+6+1,R24
+ 07CE                   .dbline 964
+ 07CE           ;               break;
+ 07CE E4C0              xjmp L164
+ 07D0           L338:
+ 07D0                   .dbline 966
+ 07D0           ;       case 44:                                // -17.0
+ 07D0           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 07D0 81E3              ldi R24,49
+ 07D2 80931200          sts _volume_setup+6,R24
+ 07D6                   .dbline 967
+ 07D6           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 07D6 87E3              ldi R24,55
+ 07D8 80931300          sts _volume_setup+6+1,R24
+ 07DC                   .dbline 968
+ 07DC           ;               break;
+ 07DC DDC0              xjmp L164
+ 07DE           L342:
+ 07DE                   .dbline 970
+ 07DE           ;       case 45:                                // -16.0
+ 07DE           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 07DE 81E3              ldi R24,49
+ 07E0 80931200          sts _volume_setup+6,R24
+ 07E4                   .dbline 971
+ 07E4           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 07E4 86E3              ldi R24,54
+ 07E6 80931300          sts _volume_setup+6+1,R24
+ 07EA                   .dbline 972
+ 07EA           ;               break;
+ 07EA D6C0              xjmp L164
+ 07EC           L346:
+ 07EC                   .dbline 974
+ 07EC           ;       case 46:                                // -15.0
+ 07EC           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 07EC 81E3              ldi R24,49
+ 07EE 80931200          sts _volume_setup+6,R24
+ 07F2                   .dbline 975
+ 07F2           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 07F2 85E3              ldi R24,53
+ 07F4 80931300          sts _volume_setup+6+1,R24
+ 07F8                   .dbline 976
+ 07F8           ;               break;
+ 07F8 CFC0              xjmp L164
+ 07FA           L350:
+ 07FA                   .dbline 978
+ 07FA           ;       case 47:                                // -14.0
+ 07FA           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 07FA 81E3              ldi R24,49
+ 07FC 80931200          sts _volume_setup+6,R24
+ 0800                   .dbline 979
+ 0800           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 0800 84E3              ldi R24,52
+ 0802 80931300          sts _volume_setup+6+1,R24
+ 0806                   .dbline 980
+ 0806           ;               break;
+ 0806 C8C0              xjmp L164
+ 0808           L354:
+ 0808                   .dbline 982
+ 0808           ;       case 48:                                // -13.0
+ 0808           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0808 81E3              ldi R24,49
+ 080A 80931200          sts _volume_setup+6,R24
+ 080E                   .dbline 983
+ 080E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 080E 83E3              ldi R24,51
+ 0810 80931300          sts _volume_setup+6+1,R24
+ 0814                   .dbline 984
+ 0814           ;               break;
+ 0814 C1C0              xjmp L164
+ 0816           L358:
+ 0816                   .dbline 986
+ 0816           ;       case 49:                                // -12.0
+ 0816           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0816 81E3              ldi R24,49
+ 0818 80931200          sts _volume_setup+6,R24
+ 081C                   .dbline 987
+ 081C           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 081C 82E3              ldi R24,50
+ 081E 80931300          sts _volume_setup+6+1,R24
+ 0822                   .dbline 988
+ 0822           ;               break;
+ 0822 BAC0              xjmp L164
+ 0824           L362:
+ 0824                   .dbline 990
+ 0824           ;       case 50:                                // -11.0
+ 0824           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0824 81E3              ldi R24,49
+ 0826 80931200          sts _volume_setup+6,R24
+ 082A                   .dbline 991
+ 082A           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 082A 80931300          sts _volume_setup+6+1,R24
+ 082E                   .dbline 992
+ 082E           ;               break;
+ 082E B4C0              xjmp L164
+ 0830           L366:
+ 0830                   .dbline 994
+ 0830           ;       case 51:                                // -10.0
+ 0830           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0830 81E3              ldi R24,49
+ 0832 80931200          sts _volume_setup+6,R24
+ 0836                   .dbline 995
+ 0836           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 0836 80E3              ldi R24,48
+ 0838 80931300          sts _volume_setup+6+1,R24
+ 083C                   .dbline 996
+ 083C           ;               break;
+ 083C ADC0              xjmp L164
+ 083E           L370:
+ 083E                   .dbline 998
+ 083E           ;       case 52:                                // -9.0
+ 083E           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 083E 80E2              ldi R24,32
+ 0840 80931200          sts _volume_setup+6,R24
+ 0844                   .dbline 999
+ 0844           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 0844 89E3              ldi R24,57
+ 0846 80931300          sts _volume_setup+6+1,R24
+ 084A                   .dbline 1000
+ 084A           ;               break;
+ 084A A6C0              xjmp L164
+ 084C           L374:
+ 084C                   .dbline 1002
+ 084C           ;       case 53:                                // -8.0
+ 084C           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 084C 80E2              ldi R24,32
+ 084E 80931200          sts _volume_setup+6,R24
+ 0852                   .dbline 1003
+ 0852           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 0852 88E3              ldi R24,56
+ 0854 80931300          sts _volume_setup+6+1,R24
+ 0858                   .dbline 1004
+ 0858           ;               break;
+ 0858 9FC0              xjmp L164
+ 085A           L378:
+ 085A                   .dbline 1006
+ 085A           ;       case 54:                                // -7.0
+ 085A           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 085A 80E2              ldi R24,32
+ 085C 80931200          sts _volume_setup+6,R24
+ 0860                   .dbline 1007
+ 0860           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 0860 87E3              ldi R24,55
+ 0862 80931300          sts _volume_setup+6+1,R24
+ 0866                   .dbline 1008
+ 0866           ;               break;
+ 0866 98C0              xjmp L164
+ 0868           L382:
+ 0868                   .dbline 1010
+ 0868           ;       case 55:                                // -6.0
+ 0868           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 0868 80E2              ldi R24,32
+ 086A 80931200          sts _volume_setup+6,R24
+ 086E                   .dbline 1011
+ 086E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 086E 86E3              ldi R24,54
+ 0870 80931300          sts _volume_setup+6+1,R24
+ 0874                   .dbline 1012
+ 0874           ;               break;
+ 0874 91C0              xjmp L164
+ 0876           L386:
+ 0876                   .dbline 1014
+ 0876           ;       case 56:                                // -5.0
+ 0876           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 0876 80E2              ldi R24,32
+ 0878 80931200          sts _volume_setup+6,R24
+ 087C                   .dbline 1015
+ 087C           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 087C 85E3              ldi R24,53
+ 087E 80931300          sts _volume_setup+6+1,R24
+ 0882                   .dbline 1016
+ 0882           ;               break;
+ 0882 8AC0              xjmp L164
+ 0884           L390:
+ 0884                   .dbline 1018
+ 0884           ;       case 57:                                // -4.0
+ 0884           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 0884 80E2              ldi R24,32
+ 0886 80931200          sts _volume_setup+6,R24
+ 088A                   .dbline 1019
+ 088A           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 088A 84E3              ldi R24,52
+ 088C 80931300          sts _volume_setup+6+1,R24
+ 0890                   .dbline 1020
+ 0890           ;               break;
+ 0890 83C0              xjmp L164
+ 0892           L394:
+ 0892                   .dbline 1022
+ 0892           ;       case 58:                                // -3.0
+ 0892           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 0892 80E2              ldi R24,32
+ 0894 80931200          sts _volume_setup+6,R24
+ 0898                   .dbline 1023
+ 0898           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 0898 83E3              ldi R24,51
+ 089A 80931300          sts _volume_setup+6+1,R24
+ 089E                   .dbline 1024
+ 089E           ;               break;
+ 089E 7CC0              xjmp L164
+ 08A0           L398:
+ 08A0                   .dbline 1026
+ 08A0           ;       case 59:                                // -2.0
+ 08A0           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08A0 80E2              ldi R24,32
+ 08A2 80931200          sts _volume_setup+6,R24
+ 08A6                   .dbline 1027
+ 08A6           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 08A6 82E3              ldi R24,50
+ 08A8 80931300          sts _volume_setup+6+1,R24
+ 08AC                   .dbline 1028
+ 08AC           ;               break;
+ 08AC 75C0              xjmp L164
+ 08AE           L402:
+ 08AE                   .dbline 1030
+ 08AE           ;       case 60:                                // -1.0
+ 08AE           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08AE 80E2              ldi R24,32
+ 08B0 80931200          sts _volume_setup+6,R24
+ 08B4                   .dbline 1031
+ 08B4           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 08B4 81E3              ldi R24,49
+ 08B6 80931300          sts _volume_setup+6+1,R24
+ 08BA                   .dbline 1032
+ 08BA           ;               break;
+ 08BA 6EC0              xjmp L164
+ 08BC           L406:
+ 08BC                   .dbline 1034
+ 08BC           ;       case 61:                                // 0.0
+ 08BC           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08BC 80E2              ldi R24,32
+ 08BE 80931200          sts _volume_setup+6,R24
+ 08C2                   .dbline 1035
+ 08C2           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 08C2 80E3              ldi R24,48
+ 08C4 80931300          sts _volume_setup+6+1,R24
+ 08C8                   .dbline 1036
+ 08C8           ;               break;
+ 08C8 67C0              xjmp L164
+ 08CA           L410:
+ 08CA                   .dbline 1038
+ 08CA           ;       case 62:                                // 1.0
+ 08CA           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08CA 80E2              ldi R24,32
+ 08CC 80931200          sts _volume_setup+6,R24
+ 08D0                   .dbline 1039
+ 08D0           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 08D0 81E3              ldi R24,49
+ 08D2 80931300          sts _volume_setup+6+1,R24
+ 08D6                   .dbline 1040
+ 08D6           ;               break;
+ 08D6 60C0              xjmp L164
+ 08D8           L414:
+ 08D8                   .dbline 1042
+ 08D8           ;       case 63:                                // 2.0
+ 08D8           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08D8 80E2              ldi R24,32
+ 08DA 80931200          sts _volume_setup+6,R24
+ 08DE                   .dbline 1043
+ 08DE           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 08DE 82E3              ldi R24,50
+ 08E0 80931300          sts _volume_setup+6+1,R24
+ 08E4                   .dbline 1044
+ 08E4           ;               break;
+ 08E4 59C0              xjmp L164
+ 08E6           L418:
+ 08E6                   .dbline 1046
+ 08E6           ;       case 64:                                // 3.0
+ 08E6           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08E6 80E2              ldi R24,32
+ 08E8 80931200          sts _volume_setup+6,R24
+ 08EC                   .dbline 1047
+ 08EC           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 08EC 83E3              ldi R24,51
+ 08EE 80931300          sts _volume_setup+6+1,R24
+ 08F2                   .dbline 1048
+ 08F2           ;               break;
+ 08F2 52C0              xjmp L164
+ 08F4           L422:
+ 08F4                   .dbline 1050
+ 08F4           ;       case 65:                                // 4.0
+ 08F4           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 08F4 80E2              ldi R24,32
+ 08F6 80931200          sts _volume_setup+6,R24
+ 08FA                   .dbline 1051
+ 08FA           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 08FA 84E3              ldi R24,52
+ 08FC 80931300          sts _volume_setup+6+1,R24
+ 0900                   .dbline 1052
+ 0900           ;               break;
+ 0900 4BC0              xjmp L164
+ 0902           L426:
+ 0902                   .dbline 1054
+ 0902           ;       case 66:                                // 5.0
+ 0902           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 0902 80E2              ldi R24,32
+ 0904 80931200          sts _volume_setup+6,R24
+ 0908                   .dbline 1055
+ 0908           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 0908 85E3              ldi R24,53
+ 090A 80931300          sts _volume_setup+6+1,R24
+ 090E                   .dbline 1056
+ 090E           ;               break;
+ 090E 44C0              xjmp L164
+ 0910           L430:
+ 0910                   .dbline 1058
+ 0910           ;       case 67:                                // 6.0
+ 0910           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 0910 80E2              ldi R24,32
+ 0912 80931200          sts _volume_setup+6,R24
+ 0916                   .dbline 1059
+ 0916           ;               *(volume_setup + Cal_Number_Offset + 1) = NO6;
+ 0916 86E3              ldi R24,54
+ 0918 80931300          sts _volume_setup+6+1,R24
+ 091C                   .dbline 1060
+ 091C           ;               break;
+ 091C 3DC0              xjmp L164
+ 091E           L434:
+ 091E                   .dbline 1062
+ 091E           ;       case 68:                                // 7.0
+ 091E           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 091E 80E2              ldi R24,32
+ 0920 80931200          sts _volume_setup+6,R24
+ 0924                   .dbline 1063
+ 0924           ;               *(volume_setup + Cal_Number_Offset + 1) = NO7;
+ 0924 87E3              ldi R24,55
+ 0926 80931300          sts _volume_setup+6+1,R24
+ 092A                   .dbline 1064
+ 092A           ;               break;
+ 092A 36C0              xjmp L164
+ 092C           L438:
+ 092C                   .dbline 1066
+ 092C           ;       case 69:                                // 8.0
+ 092C           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 092C 80E2              ldi R24,32
+ 092E 80931200          sts _volume_setup+6,R24
+ 0932                   .dbline 1067
+ 0932           ;               *(volume_setup + Cal_Number_Offset + 1) = NO8;
+ 0932 88E3              ldi R24,56
+ 0934 80931300          sts _volume_setup+6+1,R24
+ 0938                   .dbline 1068
+ 0938           ;               break;
+ 0938 2FC0              xjmp L164
+ 093A           L442:
+ 093A                   .dbline 1070
+ 093A           ;       case 70:                                // 9.0
+ 093A           ;               *(volume_setup + Cal_Number_Offset) = SPACE;
+ 093A 80E2              ldi R24,32
+ 093C 80931200          sts _volume_setup+6,R24
+ 0940                   .dbline 1071
+ 0940           ;               *(volume_setup + Cal_Number_Offset + 1) = NO9;
+ 0940 89E3              ldi R24,57
+ 0942 80931300          sts _volume_setup+6+1,R24
+ 0946                   .dbline 1072
+ 0946           ;               break;
+ 0946 28C0              xjmp L164
+ 0948           L446:
+ 0948                   .dbline 1074
+ 0948           ;       case 71:                                // 10.0
+ 0948           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0948 81E3              ldi R24,49
+ 094A 80931200          sts _volume_setup+6,R24
+ 094E                   .dbline 1075
+ 094E           ;               *(volume_setup + Cal_Number_Offset + 1) = NO0;
+ 094E 80E3              ldi R24,48
+ 0950 80931300          sts _volume_setup+6+1,R24
+ 0954                   .dbline 1076
+ 0954           ;               break;
+ 0954 21C0              xjmp L164
+ 0956           L450:
+ 0956                   .dbline 1078
+ 0956           ;       case 72:                                // 11.0
+ 0956           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0956 81E3              ldi R24,49
+ 0958 80931200          sts _volume_setup+6,R24
+ 095C                   .dbline 1079
+ 095C           ;               *(volume_setup + Cal_Number_Offset + 1) = NO1;
+ 095C 80931300          sts _volume_setup+6+1,R24
+ 0960                   .dbline 1080
+ 0960           ;               break;
+ 0960 1BC0              xjmp L164
+ 0962           L454:
+ 0962                   .dbline 1082
+ 0962           ;       case 73:                                // 12.0
+ 0962           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0962 81E3              ldi R24,49
+ 0964 80931200          sts _volume_setup+6,R24
+ 0968                   .dbline 1083
+ 0968           ;               *(volume_setup + Cal_Number_Offset + 1) = NO2;
+ 0968 82E3              ldi R24,50
+ 096A 80931300          sts _volume_setup+6+1,R24
+ 096E                   .dbline 1084
+ 096E           ;               break;
+ 096E 14C0              xjmp L164
+ 0970           L458:
+ 0970                   .dbline 1086
+ 0970           ;       case 74:                                // 13.0
+ 0970           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 0970 81E3              ldi R24,49
+ 0972 80931200          sts _volume_setup+6,R24
+ 0976                   .dbline 1087
+ 0976           ;               *(volume_setup + Cal_Number_Offset + 1) = NO3;
+ 0976 83E3              ldi R24,51
+ 0978 80931300          sts _volume_setup+6+1,R24
+ 097C                   .dbline 1088
+ 097C           ;               break;
+ 097C 0DC0              xjmp L164
+ 097E           L462:
+ 097E                   .dbline 1090
+ 097E           ;       case 75:                                // 14.0
+ 097E           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 097E 81E3              ldi R24,49
+ 0980 80931200          sts _volume_setup+6,R24
+ 0984                   .dbline 1091
+ 0984           ;               *(volume_setup + Cal_Number_Offset + 1) = NO4;
+ 0984 84E3              ldi R24,52
+ 0986 80931300          sts _volume_setup+6+1,R24
+ 098A                   .dbline 1092
+ 098A           ;               break;
+ 098A 06C0              xjmp L164
+ 098C           L466:
+ 098C                   .dbline 1094
+ 098C           ;       case 76:                                // 15.0
+ 098C           ;               *(volume_setup + Cal_Number_Offset) = NO1;
+ 098C 81E3              ldi R24,49
+ 098E 80931200          sts _volume_setup+6,R24
+ 0992                   .dbline 1095
+ 0992           ;               *(volume_setup + Cal_Number_Offset + 1) = NO5;
+ 0992 85E3              ldi R24,53
+ 0994 80931300          sts _volume_setup+6+1,R24
+ 0998                   .dbline 1096
+ 0998           ;               break;
+ 0998           L164:
+ 0998                   .dbline -2
+ 0998           L140:
+ 0998                   .dbline 0 ; func end
+ 0998 0C940000          xjmp pop_xgset300C
+ 099C                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\DOUGLA~1\Desktop\v2118dome\common.c
+ 0000           _switch2_counter::
+ 0000                   .blkb 1
+ 0001                   .dbsym e switch2_counter _switch2_counter c
+ 0001           _release2::
+ 0001                   .blkb 1
+ 0002                   .dbsym e release2 _release2 c
+ 0002           _switch1_counter::
+ 0002                   .blkb 1
+ 0003                   .dbsym e switch1_counter _switch1_counter c
+ 0003           _release1::
+ 0003                   .blkb 1
+ 0004                   .dbsym e release1 _release1 c
+ 0004           _encoder_action2::
+ 0004                   .blkb 1
+ 0005                   .dbsym e encoder_action2 _encoder_action2 C
+ 0005           _encoder_action1::
+ 0005                   .blkb 1
+ 0006                   .dbsym e encoder_action1 _encoder_action1 C
+ 0006           _shaft_encoder2::
+ 0006                   .blkb 1
+ 0007                   .dbsym e shaft_encoder2 _shaft_encoder2 c
+ 0007           _shaft_encoder1::
+ 0007                   .blkb 1
+ 0008                   .dbsym e shaft_encoder1 _shaft_encoder1 c
+ 0008           _encoder2_data::
+ 0008                   .blkb 1
+ 0009                   .dbsym e encoder2_data _encoder2_data c
+ 0009           _encoder1_data::
+ 0009                   .blkb 1
+ 000A                   .dbsym e encoder1_data _encoder1_data c
+ 000A           _switch2::
+ 000A                   .blkb 2
+ 000C                   .dbsym e switch2 _switch2 i
+ 000C           _switch1::
+ 000C                   .blkb 2
+ 000E                   .dbsym e switch1 _switch1 i
+ 000E           ;       }
+ 000E           ; }
+ 000E           ; 

@@ -1,0 +1,1935 @@
+                        .module mode3.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile H:\AMS8\AMS82\Software\Atmel\Ams8e-5\mode3\mode3.c
+ 0000                   .dbfunc e MODE3_PUSHBUTTON _MODE3_PUSHBUTTON fV
+ 0000           ;           data -> R20
+                        .even
+ 0000           _MODE3_PUSHBUTTON::
+ 0000 0E940000          xcall push_gset2
+ 0004 402F              mov R20,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 221
+ 0006           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0006           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0006           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0006           ; 
+ 0006           ; #define AES75                                         1
+ 0006           ; #define AES110                                                2
+ 0006           ; #define ANALOG                                                3
+ 0006           ; #define SDI12                                         4
+ 0006           ; #define SDI34                                         5
+ 0006           ; #define ASSIGNS                                               0
+ 0006           ; #define INTERNAL                                      0
+ 0006           ; #define HD                                                    0
+ 0006           ; #define SD                                                    1
+ 0006           ; 
+ 0006           ; #define NO                                                    0
+ 0006           ; #define YES                                                   1
+ 0006           ; 
+ 0006           ; #define SET1_ANALOG                                   10
+ 0006           ; #define SET1_AES75                                    11
+ 0006           ; #define SET1_AES110                                   12
+ 0006           ; #define SET1_SDI12                                    13
+ 0006           ; #define SET1_SDI34                                    14
+ 0006           ; #define SET2_ANALOG                                   15
+ 0006           ; #define SET2_AES75                                    16
+ 0006           ; #define SET2_AES110                                   17
+ 0006           ; #define SET2_SDI12                                    18
+ 0006           ; #define SET2_SDI34                                    19
+ 0006           ; #define SET3_ANALOG                                   20
+ 0006           ; #define SET3_AES75                                    21
+ 0006           ; #define SET3_AES110                                   22
+ 0006           ; #define SET3_SDI12                                    23
+ 0006           ; #define SET3_SDI34                                    24
+ 0006           ; 
+ 0006           ; #define SET1                                          1
+ 0006           ; #define SET2                                          2
+ 0006           ; #define SET3                                          3
+ 0006           ; #define SET4                                          4
+ 0006           ; 
+ 0006           ; #define MODE1                          1
+ 0006           ; #define MODE2                          2
+ 0006           ; #define MODE3                          3
+ 0006           ; #define MODE4                          4
+ 0006           ; #define MODE5                          5
+ 0006           ; 
+ 0006           ; #define LEFT                                          0
+ 0006           ; #define RIGHT                                         1
+ 0006           ; #define LEFT_AND_RIGHT                                2
+ 0006           ; #define LEFT_PLUS_RIGHT                               3
+ 0006           ; #define LEFT_AND_RIGHT_OFF                    255
+ 0006           ; #define NOT_APPLICABLE                                255
+ 0006           ; 
+ 0006           ; /* parameters for optrex characters */
+ 0006           ; 
+ 0006           ; #define chA                                                   0x41
+ 0006           ; #define chB                                                   0x42
+ 0006           ; #define chC                                                   0x43
+ 0006           ; #define chD                                                   0x44
+ 0006           ; #define chE                                           0x45
+ 0006           ; #define chF                                                   0x46
+ 0006           ; #define chG                                                   0x47
+ 0006           ; #define chH                                                   0x48
+ 0006           ; #define chI                                                   0x49
+ 0006           ; #define chJ                                                   0x4A
+ 0006           ; #define chK                                                   0x4B
+ 0006           ; #define chL                                                   0x4C
+ 0006           ; #define chM                                                   0x4D
+ 0006           ; #define chN                                                   0x4E
+ 0006           ; #define chO                                                   0x4F
+ 0006           ; #define chP                                           0x50
+ 0006           ; #define chQ                                                   0x51
+ 0006           ; #define chR                                                   0x52
+ 0006           ; #define chS                                                   0x53
+ 0006           ; #define chT                                                   0x54
+ 0006           ; #define chU                                                   0x55
+ 0006           ; #define chV                                                   0x56
+ 0006           ; #define chW                                                   0x57
+ 0006           ; #define chX                                                   0x58
+ 0006           ; #define chY                                                   0x59
+ 0006           ; #define chZ                                                   0x5A
+ 0006           ; 
+ 0006           ; #define cha                                                   0x61
+ 0006           ; #define chb                                                   0x62
+ 0006           ; #define chc                                                   0x63
+ 0006           ; #define chd                                                   0x64
+ 0006           ; #define che                                                   0x65
+ 0006           ; #define chf                                                   0x66
+ 0006           ; #define chg                                                   0x67
+ 0006           ; #define chh                                                   0x68
+ 0006           ; #define chi                                                   0x69
+ 0006           ; #define chj                                                   0x6A
+ 0006           ; #define chk                                                   0x6B
+ 0006           ; #define chl                                                   0x6C
+ 0006           ; #define chm                                                   0x6D
+ 0006           ; #define chn                                                   0x6E
+ 0006           ; #define cho                                                   0x6F
+ 0006           ; #define chp                                                   0x70
+ 0006           ; #define chq                                                   0x71
+ 0006           ; #define chr                                                   0x72
+ 0006           ; #define chs                                                   0x73
+ 0006           ; #define cht                                                   0x74
+ 0006           ; #define chu                                                   0x75
+ 0006           ; #define chv                                                   0x76
+ 0006           ; #define chw                                                   0x77
+ 0006           ; #define chx                                                   0x78
+ 0006           ; #define chy                                                   0x79
+ 0006           ; #define chz                                                   0x7A
+ 0006           ; 
+ 0006           ; #define NO0                                                   0x30
+ 0006           ; #define NO1                                                   0x31
+ 0006           ; #define NO2                                                   0x32
+ 0006           ; #define NO3                                                   0x33
+ 0006           ; #define NO4                                                   0x34
+ 0006           ; #define NO5                                                   0x35
+ 0006           ; #define NO6                                                   0x36
+ 0006           ; #define NO7                                                   0x37
+ 0006           ; #define NO8                                                   0x38
+ 0006           ; #define NO9                                                   0x39
+ 0006           ; 
+ 0006           ; #define SPACE                                         0x20
+ 0006           ; #define NULL                                          0x00
+ 0006           ; #define DASH                                          0x2D
+ 0006           ; #define F_SLASH                                               0x2F
+ 0006           ; #define PLUS                                          0x2B
+ 0006           ; #define OMEGA                                         0x12
+ 0006           ; 
+ 0006           ; #define INFORMATION_SCREEN                    0
+ 0006           ; #define SOURCE_SCREEN                         1
+ 0006           ; #define PRESET_SCREEN                         3
+ 0006           ; #define VOLUME_SCREEN                         10
+ 0006           ; #define LEFT_MIX_SCREEN                               11
+ 0006           ; #define RIGHT_MIX_SCREEN                      12
+ 0006           ; #define VOICE_OVER_SCREEN                     13
+ 0006           ; 
+ 0006           ; #define PRESET_MASK                    0xA9
+ 0006           ; 
+ 0006           ; #define PRESETA                                               0
+ 0006           ; #define PRESETB                                               1
+ 0006           ; #define PRESETC                                               2
+ 0006           ; #define PRESETD                                               3
+ 0006           ; #define NO_PRESET                                     255
+ 0006           ; 
+ 0006           ; #define SYSTEM_SETUP_SCREEN                   100
+ 0006           ; #define SETUP_SCREEN                          101
+ 0006           ; #define INPUT_SCREEN                          102
+ 0006           ; #define ASSIGN_SETUP_SCREEN                   103
+ 0006           ; #define VERSION_SCREEN                                104
+ 0006           ; #define EXIT_SCREEN                                   105
+ 0006           ; 
+ 0006           ; #define NO_ACTIVITY_THRESHOLD   10000
+ 0006           ; #define CHANGE_COMMUNICATION_THRESHOLD   1000
+ 0006           ; 
+ 0006           ; #define Audio_Offset           0
+ 0006           ; #define Preset_Offset          7
+ 0006           ; 
+ 0006           ; extern unsigned char mode5_input_source;
+ 0006           ; extern unsigned char source;
+ 0006           ; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled;
+ 0006           ; extern unsigned char sdi12_enabled, sdi34_enabled;
+ 0006           ; extern unsigned char inputs_enabled;
+ 0006           ; extern unsigned char refresh;
+ 0006           ; extern unsigned char screen, screen_display;
+ 0006           ; extern unsigned char audio_source_max, audio_source_min;
+ 0006           ; extern unsigned char analog_available;
+ 0006           ; extern unsigned char mode;
+ 0006           ; extern unsigned char mode5_setup;
+ 0006           ; extern unsigned char input_refresh;
+ 0006           ; extern unsigned int activity_counter;
+ 0006           ; extern unsigned char communication_mode;
+ 0006           ; extern unsigned char preset;
+ 0006           ; extern unsigned char input;
+ 0006           ; extern unsigned char preset_tally;
+ 0006           ; extern unsigned char input_number;
+ 0006           ; extern unsigned char preset_selector;
+ 0006           ; extern unsigned int communication_monitor_counter;
+ 0006           ; extern unsigned char preset_index;
+ 0006           ; extern unsigned char command1, command2;
+ 0006           ; extern unsigned char mix_channelsA_Ldata;
+ 0006           ; extern unsigned char mix_channelsB_Ldata;
+ 0006           ; extern unsigned char mix_channelsC_Ldata;
+ 0006           ; extern unsigned char mix_channelsD_Ldata;
+ 0006           ; extern unsigned char mix_channelsA_Rdata;
+ 0006           ; extern unsigned char mix_channelsB_Rdata;
+ 0006           ; extern unsigned char mix_channelsC_Rdata;
+ 0006           ; extern unsigned char mix_channelsD_Rdata;
+ 0006           ; extern unsigned char user_change;
+ 0006           ; extern unsigned char s_input_number;
+ 0006           ; extern unsigned char information_refresh;
+ 0006           ; extern unsigned char communication_refresh;
+ 0006           ; extern unsigned char HD_SD;
+ 0006           ; extern unsigned char voiceover, voiceover_tally;
+ 0006           ; 
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESA_L(unsigned char data1);
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESB_L(unsigned char data1);
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESC_L(unsigned char data1);
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESD_L(unsigned char data1);
+ 0006           ; 
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESA_R(unsigned char data1);
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESB_R(unsigned char data1);
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESC_R(unsigned char data1);
+ 0006           ; extern void STORE_MIX_CHANNELS_VALUESD_R(unsigned char data1);
+ 0006           ; 
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSA_L(void);
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSB_L(void);
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSC_L(void);
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSD_L(void);
+ 0006           ; 
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSA_R(void);
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSB_R(void);
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSC_R(void);
+ 0006           ; extern void REFRESH_MIX_OUTPUT_LEDSD_R(void);
+ 0006           ; 
+ 0006           ; extern void SAVE_INPUT_SOURCE_INFORMATION(void);
+ 0006           ; extern void PROCESS_AUDIO_SOURCE(unsigned char audio_source1);
+ 0006           ; extern void PROCESS_PRESET_SOURCES(void);
+ 0006           ; extern unsigned char OUTPUT_LEDS(unsigned char data, unsigned char mask);
+ 0006           ; 
+ 0006           ; void MODE3_PUSHBUTTON(unsigned char data);
+ 0006           ; 
+ 0006           ; /***************************************************************/
+ 0006           ; void MODE3_PUSHBUTTON(unsigned char data)
+ 0006           ; {
+ 0006                   .dbline 223
+ 0006           ;  //else if (mode == MODE3){
+ 0006           ;   if (input_refresh == YES){
+ 0006 80910000          lds R24,_input_refresh
+ 000A 8130              cpi R24,1
+ 000C 09F0              breq X2
+ 000E A6C3              xjmp L2
+ 0010           X2:
+ 0010                   .dbline 223
+ 0010                   .dbline 224
+ 0010           ;       switch (screen){
+ 0010 60910000          lds R22,_screen
+ 0014 7727              clr R23
+ 0016 6B30              cpi R22,11
+ 0018 E0E0              ldi R30,0
+ 001A 7E07              cpc R23,R30
+ 001C 09F4              brne X3
+ 001E 4FC2              xjmp L80
+ 0020           X3:
+ 0020 6C30              cpi R22,12
+ 0022 E0E0              ldi R30,0
+ 0024 7E07              cpc R23,R30
+ 0026 09F4              brne X4
+ 0028 88C2              xjmp L93
+ 002A           X4:
+ 002A 6D30              cpi R22,13
+ 002C E0E0              ldi R30,0
+ 002E 7E07              cpc R23,R30
+ 0030 09F4              brne X5
+ 0032 E6C0              xjmp L32
+ 0034           X5:
+ 0034 8DE0              ldi R24,13
+ 0036 90E0              ldi R25,0
+ 0038 8617              cp R24,R22
+ 003A 9707              cpc R25,R23
+ 003C 54F0              brlt L127
+ 003E           L126:
+ 003E 6130              cpi R22,1
+ 0040 E0E0              ldi R30,0
+ 0042 7E07              cpc R23,R30
+ 0044 D9F0              breq L7
+ 0046 6330              cpi R22,3
+ 0048 E0E0              ldi R30,0
+ 004A 7E07              cpc R23,R30
+ 004C 09F4              brne X6
+ 004E 8DC1              xjmp L57
+ 0050           X6:
+ 0050 B2C2              xjmp L4
+ 0052           L127:
+ 0052 6436              cpi R22,100
+ 0054 E0E0              ldi R30,0
+ 0056 7E07              cpc R23,R30
+ 0058 09F4              brne X7
+ 005A 77C3              xjmp L5
+ 005C           X7:
+ 005C 6536              cpi R22,101
+ 005E E0E0              ldi R30,0
+ 0060 7E07              cpc R23,R30
+ 0062 09F4              brne X8
+ 0064 72C3              xjmp L5
+ 0066           X8:
+ 0066 6736              cpi R22,103
+ 0068 E0E0              ldi R30,0
+ 006A 7E07              cpc R23,R30
+ 006C 09F4              brne X9
+ 006E 6DC3              xjmp L5
+ 0070           X9:
+ 0070 6836              cpi R22,104
+ 0072 E0E0              ldi R30,0
+ 0074 7E07              cpc R23,R30
+ 0076 09F4              brne X10
+ 0078 68C3              xjmp L5
+ 007A           X10:
+ 007A 9DC2              xjmp L4
+ 007C           X0:
+ 007C                   .dbline 224
+ 007C           L7:
+ 007C                   .dbline 227
+ 007C           ;       case SOURCE_SCREEN:                     // different source inputs
+ 007C           ;                //screen_display = SOURCE_SCREEN;       // display the source screen
+ 007C           ;                activity_counter = 0;          //reset the counter for supplementary screens
+ 007C 2224              clr R2
+ 007E 3324              clr R3
+ 0080 30920100          sts _activity_counter+1,R3
+ 0084 20920000          sts _activity_counter,R2
+ 0088                   .dbline 229
+ 0088           ;                
+ 0088           ;                communication_monitor_counter = 0;
+ 0088 30920100          sts _communication_monitor_counter+1,R3
+ 008C 20920000          sts _communication_monitor_counter,R2
+ 0090                   .dbline 230
+ 0090           ;                communication_mode = SOURCE_SCREEN;
+ 0090 81E0              ldi R24,1
+ 0092 80930000          sts _communication_mode,R24
+ 0096                   .dbline 233
+ 0096           ;                       
+ 0096           ;                // as you enter the screen assume voiceover is activated until deactivated by input 4
+ 0096           ;                input |= 0x06;                         // turn on input 1 and 2
+ 0096 80910000          lds R24,_input
+ 009A 8660              ori R24,6
+ 009C 80930000          sts _input,R24
+ 00A0                   .dbline 234
+ 00A0           ;                if (voiceover == YES)          
+ 00A0 80910000          lds R24,_voiceover
+ 00A4 8130              cpi R24,1
+ 00A6 29F4              brne L8
+ 00A8                   .dbline 235
+ 00A8           ;                       input |= 0x40;                  // turn on input 4
+ 00A8 80910000          lds R24,_input
+ 00AC 8064              ori R24,64
+ 00AE 80930000          sts _input,R24
+ 00B2           L8:
+ 00B2                   .dbline 237
+ 00B2           ;                       
+ 00B2           ;                if ((data & 0x02) != 0){       // input 4
+ 00B2 41FF              sbrs R20,1
+ 00B4 32C0              rjmp L10
+ 00B6                   .dbline 237
+ 00B6                   .dbline 238
+ 00B6           ;                       screen = VOICE_OVER_SCREEN;      //next time in go to voiceover screen
+ 00B6 8DE0              ldi R24,13
+ 00B8 80930000          sts _screen,R24
+ 00BC                   .dbline 239
+ 00BC           ;                       screen_display = VOICE_OVER_SCREEN;      // display the voiceover screen
+ 00BC 80930000          sts _screen_display,R24
+ 00C0                   .dbline 240
+ 00C0           ;                       refresh = YES;
+ 00C0 81E0              ldi R24,1
+ 00C2 80930000          sts _refresh,R24
+ 00C6                   .dbline 241
+ 00C6           ;                       activity_counter = 0;
+ 00C6 2224              clr R2
+ 00C8 3324              clr R3
+ 00CA 30920100          sts _activity_counter+1,R3
+ 00CE 20920000          sts _activity_counter,R2
+ 00D2                   .dbline 243
+ 00D2           ;                       
+ 00D2           ;                       communication_monitor_counter = 0;
+ 00D2 30920100          sts _communication_monitor_counter+1,R3
+ 00D6 20920000          sts _communication_monitor_counter,R2
+ 00DA                   .dbline 244
+ 00DA           ;                       communication_mode = VOICE_OVER_SCREEN;
+ 00DA 8DE0              ldi R24,13
+ 00DC 80930000          sts _communication_mode,R24
+ 00E0                   .dbline 246
+ 00E0           ;                
+ 00E0           ;                       if (voiceover == YES){
+ 00E0 80910000          lds R24,_voiceover
+ 00E4 8130              cpi R24,1
+ 00E6 51F4              brne L12
+ 00E8                   .dbline 246
+ 00E8                   .dbline 247
+ 00E8           ;                          input &= ~0x40;              // turn off input 4
+ 00E8 80910000          lds R24,_input
+ 00EC 8F7B              andi R24,191
+ 00EE 80930000          sts _input,R24
+ 00F2                   .dbline 248
+ 00F2           ;                          voiceover = NO;
+ 00F2 20920000          sts _voiceover,R2
+ 00F6                   .dbline 249
+ 00F6           ;                          voiceover_tally = 0;
+ 00F6 20920000          sts _voiceover_tally,R2
+ 00FA                   .dbline 250
+ 00FA           ;                          }
+ 00FA 0FC0              xjmp L13
+ 00FC           L12:
+ 00FC                   .dbline 251
+ 00FC           ;                       else if (voiceover == NO){
+ 00FC 20900000          lds R2,_voiceover
+ 0100 2220              tst R2
+ 0102 59F4              brne L14
+ 0104                   .dbline 251
+ 0104                   .dbline 252
+ 0104           ;                          input |= 0x40;           // turn on input 4
+ 0104 80910000          lds R24,_input
+ 0108 8064              ori R24,64
+ 010A 80930000          sts _input,R24
+ 010E                   .dbline 253
+ 010E           ;                          voiceover = YES;
+ 010E 81E0              ldi R24,1
+ 0110 80930000          sts _voiceover,R24
+ 0114                   .dbline 254
+ 0114           ;                          voiceover_tally = 0x40;
+ 0114 80E4              ldi R24,64
+ 0116 80930000          sts _voiceover_tally,R24
+ 011A                   .dbline 255
+ 011A           ;                          }
+ 011A           L14:
+ 011A           L13:
+ 011A                   .dbline 256
+ 011A           ;                }
+ 011A           L10:
+ 011A                   .dbline 295
+ 011A           ; /*             if ((data & 0x08) != 0){       // input 3
+ 011A           ;                       preset = 0;
+ 011A           ;                   input &= ~0xA9;
+ 011A           ;                   preset_tally = 0;                            // clear presets
+ 011A           ;                       
+ 011A           ;                       if ((input & 0x10) == 0){
+ 011A           ;                          input |= 0x10;        // turn on input 3
+ 011A           ;                          input &= ~0x46;       // turn off input 1,2 and 4
+ 011A           ;                          input_number = NO3;
+ 011A           ;                       }
+ 011A           ;                 }
+ 011A           ;                if ((data & 0x20) != 0){       // input 2
+ 011A           ;                       preset = 0;
+ 011A           ;                   input &= ~0xA9;
+ 011A           ;                   preset_tally = 0;                            // clear presets
+ 011A           ;                       
+ 011A           ;                       if ((input & 0x04) == 0){
+ 011A           ;                          input |= 0x04;        // turn on input 2
+ 011A           ;                          input &= ~0x02;       // turn off input 1
+ 011A           ;                          input_number = NO2;
+ 011A           ;                       }
+ 011A           ;                }
+ 011A           ;                if ((data & 0x40) != 0){       // input 1
+ 011A           ;                       preset = 0;
+ 011A           ;                   input &= ~0xA9;
+ 011A           ;                   preset_tally = 0;                            // clear presets
+ 011A           ;                       
+ 011A           ;                       if ((input & 0x02) == 0){
+ 011A           ;                          input |= 0x02;        // turn on input 1
+ 011A           ;                          input &= ~ 0x04;      // turn off input 2
+ 011A           ;                          input_number = NO1;
+ 011A           ;                       }
+ 011A           ;                }*/
+ 011A           ;                
+ 011A           ;                // PRESET CHANGES
+ 011A           ;                
+ 011A           ;                //if (format > PCM){
+ 011A           ;                   
+ 011A           ;                       if ((data & 0x01) != 0){         // preset D
+ 011A 40FF              sbrs R20,0
+ 011C 1AC0              rjmp L16
+ 011E                   .dbline 295
+ 011E                   .dbline 296
+ 011E           ;                          screen = PRESET_SCREEN;       //next time in go to preset select screen
+ 011E 83E0              ldi R24,3
+ 0120 80930000          sts _screen,R24
+ 0124                   .dbline 297
+ 0124           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 0124 80930000          sts _screen_display,R24
+ 0128                   .dbline 300
+ 0128           ;                          //information_refresh = YES; // send preset information
+ 0128           ;                          
+ 0128           ;                          communication_mode = PRESET_SCREEN;
+ 0128 80930000          sts _communication_mode,R24
+ 012C                   .dbline 302
+ 012C           ;                
+ 012C           ;                          if ((input & 0x80) == 0){
+ 012C 20900000          lds R2,_input
+ 0130 27FC              sbrc R2,7
+ 0132 0FC0              rjmp L18
+ 0134                   .dbline 302
+ 0134                   .dbline 303
+ 0134           ;                                 input |=  0x80;                // turn on preset D
+ 0134 822D              mov R24,R2
+ 0136 8068              ori R24,128
+ 0138 80930000          sts _input,R24
+ 013C                   .dbline 304
+ 013C           ;                                 input &= ~0x29;        // turn off input A-C
+ 013C 867D              andi R24,214
+ 013E 80930000          sts _input,R24
+ 0142                   .dbline 305
+ 0142           ;                                 preset = chD;
+ 0142 84E4              ldi R24,68
+ 0144 80930000          sts _preset,R24
+ 0148                   .dbline 306
+ 0148           ;                                 preset_tally = input & PRESET_MASK;
+ 0148 80910000          lds R24,_input
+ 014C 897A              andi R24,169
+ 014E 80930000          sts _preset_tally,R24
+ 0152                   .dbline 307
+ 0152           ;                                 }
+ 0152           L18:
+ 0152                   .dbline 308
+ 0152           ;                       }
+ 0152           L16:
+ 0152                   .dbline 309
+ 0152           ;                       if ((data & 0x04) != 0){        // preset C
+ 0152 42FF              sbrs R20,2
+ 0154 1AC0              rjmp L20
+ 0156                   .dbline 309
+ 0156                   .dbline 310
+ 0156           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 0156 83E0              ldi R24,3
+ 0158 80930000          sts _screen,R24
+ 015C                   .dbline 311
+ 015C           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 015C 80930000          sts _screen_display,R24
+ 0160                   .dbline 314
+ 0160           ;                          //information_refresh = YES; // send preset information
+ 0160           ;                          
+ 0160           ;                          communication_mode = PRESET_SCREEN;
+ 0160 80930000          sts _communication_mode,R24
+ 0164                   .dbline 316
+ 0164           ;                
+ 0164           ;                          if ((input & 0x20) == 0){
+ 0164 20900000          lds R2,_input
+ 0168 25FC              sbrc R2,5
+ 016A 0FC0              rjmp L22
+ 016C                   .dbline 316
+ 016C                   .dbline 317
+ 016C           ;                                 input |=  0x20;                // turn on preset C
+ 016C 822D              mov R24,R2
+ 016E 8062              ori R24,32
+ 0170 80930000          sts _input,R24
+ 0174                   .dbline 318
+ 0174           ;                                 input &= ~0x89;        // turn off input A,B,D
+ 0174 8677              andi R24,118
+ 0176 80930000          sts _input,R24
+ 017A                   .dbline 319
+ 017A           ;                                 preset = chC;
+ 017A 83E4              ldi R24,67
+ 017C 80930000          sts _preset,R24
+ 0180                   .dbline 320
+ 0180           ;                                 preset_tally = input & PRESET_MASK;
+ 0180 80910000          lds R24,_input
+ 0184 897A              andi R24,169
+ 0186 80930000          sts _preset_tally,R24
+ 018A                   .dbline 321
+ 018A           ;                                 }
+ 018A           L22:
+ 018A                   .dbline 322
+ 018A           ;                       }
+ 018A           L20:
+ 018A                   .dbline 323
+ 018A           ;                       if ((data & 0x10) != 0){        // preset B
+ 018A 44FF              sbrs R20,4
+ 018C 1AC0              rjmp L24
+ 018E                   .dbline 323
+ 018E                   .dbline 324
+ 018E           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 018E 83E0              ldi R24,3
+ 0190 80930000          sts _screen,R24
+ 0194                   .dbline 325
+ 0194           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 0194 80930000          sts _screen_display,R24
+ 0198                   .dbline 328
+ 0198           ;                          //information_refresh = YES; // send preset information
+ 0198           ;                          
+ 0198           ;                          communication_mode = PRESET_SCREEN;
+ 0198 80930000          sts _communication_mode,R24
+ 019C                   .dbline 330
+ 019C           ;                
+ 019C           ;                          if ((input & 0x08) == 0){
+ 019C 20900000          lds R2,_input
+ 01A0 23FC              sbrc R2,3
+ 01A2 0FC0              rjmp L26
+ 01A4                   .dbline 330
+ 01A4                   .dbline 331
+ 01A4           ;                                 input |=  0x08;                // turn on preset B
+ 01A4 822D              mov R24,R2
+ 01A6 8860              ori R24,8
+ 01A8 80930000          sts _input,R24
+ 01AC                   .dbline 332
+ 01AC           ;                                 input &= ~0xA1;        // turn off input A,C,D
+ 01AC 8E75              andi R24,94
+ 01AE 80930000          sts _input,R24
+ 01B2                   .dbline 333
+ 01B2           ;                                 preset = chB;
+ 01B2 82E4              ldi R24,66
+ 01B4 80930000          sts _preset,R24
+ 01B8                   .dbline 334
+ 01B8           ;                                 preset_tally = input & PRESET_MASK;
+ 01B8 80910000          lds R24,_input
+ 01BC 897A              andi R24,169
+ 01BE 80930000          sts _preset_tally,R24
+ 01C2                   .dbline 335
+ 01C2           ;                                 }
+ 01C2           L26:
+ 01C2                   .dbline 336
+ 01C2           ;                       }
+ 01C2           L24:
+ 01C2                   .dbline 337
+ 01C2           ;                       if ((data & 0x80) != 0){        // preset A
+ 01C2 47FF              sbrs R20,7
+ 01C4 1AC0              rjmp L28
+ 01C6                   .dbline 337
+ 01C6                   .dbline 338
+ 01C6           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 01C6 83E0              ldi R24,3
+ 01C8 80930000          sts _screen,R24
+ 01CC                   .dbline 339
+ 01CC           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 01CC 80930000          sts _screen_display,R24
+ 01D0                   .dbline 342
+ 01D0           ;                          //information_refresh = YES; // send preset information
+ 01D0           ;                          
+ 01D0           ;                          communication_mode = PRESET_SCREEN;
+ 01D0 80930000          sts _communication_mode,R24
+ 01D4                   .dbline 344
+ 01D4           ;                
+ 01D4           ;                          if ((input & 0x01) == 0){
+ 01D4 20900000          lds R2,_input
+ 01D8 20FC              sbrc R2,0
+ 01DA 0FC0              rjmp L30
+ 01DC                   .dbline 344
+ 01DC                   .dbline 345
+ 01DC           ;                                 input |=  0x01;                // turn on preset A
+ 01DC 822D              mov R24,R2
+ 01DE 8160              ori R24,1
+ 01E0 80930000          sts _input,R24
+ 01E4                   .dbline 346
+ 01E4           ;                                 input &= ~0xA8;        // turn off input B-D
+ 01E4 8775              andi R24,87
+ 01E6 80930000          sts _input,R24
+ 01EA                   .dbline 347
+ 01EA           ;                                 preset = chA;
+ 01EA 81E4              ldi R24,65
+ 01EC 80930000          sts _preset,R24
+ 01F0                   .dbline 348
+ 01F0           ;                                 preset_tally = input & PRESET_MASK;
+ 01F0 80910000          lds R24,_input
+ 01F4 897A              andi R24,169
+ 01F6 80930000          sts _preset_tally,R24
+ 01FA                   .dbline 349
+ 01FA           ;                                 }
+ 01FA           L30:
+ 01FA                   .dbline 350
+ 01FA           ;                   }
+ 01FA           L28:
+ 01FA                   .dbline 359
+ 01FA           ;                //}
+ 01FA           ;                /*else{          // if the format is PCM or NO LOCK, the presets are not applicable
+ 01FA           ;                       //information_refresh = YES; // send preset information
+ 01FA           ;                       input &= ~0xA9;          // turn off input A-D
+ 01FA           ;                       preset = 0;
+ 01FA           ;                       preset_tally = input & PRESET_MASK;
+ 01FA           ;                       }*/     
+ 01FA           ;                       
+ 01FA           ;                SAVE_INPUT_SOURCE_INFORMATION();
+ 01FA 0E940000          xcall _SAVE_INPUT_SOURCE_INFORMATION
+ 01FE                   .dbline 360
+ 01FE           ;                break;
+ 01FE A5C2              xjmp L5
+ 0200           L32:
+ 0200                   .dbline 364
+ 0200           ;                
+ 0200           ;       case VOICE_OVER_SCREEN:                 // different source inputs
+ 0200           ;                // as you enter the screen assume voiceover is activated until deactivated by input 4
+ 0200           ;                input |= 0x06;                         // turn on input 1 and 2
+ 0200 80910000          lds R24,_input
+ 0204 8660              ori R24,6
+ 0206 80930000          sts _input,R24
+ 020A                   .dbline 365
+ 020A           ;                if (voiceover == YES)          
+ 020A 80910000          lds R24,_voiceover
+ 020E 8130              cpi R24,1
+ 0210 29F4              brne L33
+ 0212                   .dbline 366
+ 0212           ;                       input |= 0x40;                  // turn on input 4
+ 0212 80910000          lds R24,_input
+ 0216 8064              ori R24,64
+ 0218 80930000          sts _input,R24
+ 021C           L33:
+ 021C                   .dbline 368
+ 021C           ;                       
+ 021C           ;                if ((data & 0x02) != 0){       // input 4
+ 021C 41FF              sbrs R20,1
+ 021E 32C0              rjmp L35
+ 0220                   .dbline 368
+ 0220                   .dbline 369
+ 0220           ;                       screen = VOICE_OVER_SCREEN;      //next time in go to voiceover screen
+ 0220 8DE0              ldi R24,13
+ 0222 80930000          sts _screen,R24
+ 0226                   .dbline 370
+ 0226           ;                       screen_display = VOICE_OVER_SCREEN;      // display the voiceover screen
+ 0226 80930000          sts _screen_display,R24
+ 022A                   .dbline 371
+ 022A           ;                       refresh = YES;
+ 022A 81E0              ldi R24,1
+ 022C 80930000          sts _refresh,R24
+ 0230                   .dbline 372
+ 0230           ;                       activity_counter = 0;
+ 0230 2224              clr R2
+ 0232 3324              clr R3
+ 0234 30920100          sts _activity_counter+1,R3
+ 0238 20920000          sts _activity_counter,R2
+ 023C                   .dbline 374
+ 023C           ;                   
+ 023C           ;                       communication_mode = VOICE_OVER_SCREEN;
+ 023C 8DE0              ldi R24,13
+ 023E 80930000          sts _communication_mode,R24
+ 0242                   .dbline 375
+ 0242           ;                   communication_monitor_counter = 0;
+ 0242 30920100          sts _communication_monitor_counter+1,R3
+ 0246 20920000          sts _communication_monitor_counter,R2
+ 024A                   .dbline 377
+ 024A           ;                
+ 024A           ;                       if (voiceover == YES){
+ 024A 80910000          lds R24,_voiceover
+ 024E 8130              cpi R24,1
+ 0250 51F4              brne L37
+ 0252                   .dbline 377
+ 0252                   .dbline 378
+ 0252           ;                          input &= ~0x40;              // turn off input 4
+ 0252 80910000          lds R24,_input
+ 0256 8F7B              andi R24,191
+ 0258 80930000          sts _input,R24
+ 025C                   .dbline 379
+ 025C           ;                          voiceover = NO;
+ 025C 20920000          sts _voiceover,R2
+ 0260                   .dbline 380
+ 0260           ;                          voiceover_tally = 0;
+ 0260 20920000          sts _voiceover_tally,R2
+ 0264                   .dbline 381
+ 0264           ;                          }
+ 0264 0FC0              xjmp L38
+ 0266           L37:
+ 0266                   .dbline 382
+ 0266           ;                       else if (voiceover == NO){
+ 0266 20900000          lds R2,_voiceover
+ 026A 2220              tst R2
+ 026C 59F4              brne L39
+ 026E                   .dbline 382
+ 026E                   .dbline 383
+ 026E           ;                          input |= 0x40;           // turn on input 4
+ 026E 80910000          lds R24,_input
+ 0272 8064              ori R24,64
+ 0274 80930000          sts _input,R24
+ 0278                   .dbline 384
+ 0278           ;                          voiceover = YES;
+ 0278 81E0              ldi R24,1
+ 027A 80930000          sts _voiceover,R24
+ 027E                   .dbline 385
+ 027E           ;                          voiceover_tally = 0x40;
+ 027E 80E4              ldi R24,64
+ 0280 80930000          sts _voiceover_tally,R24
+ 0284                   .dbline 386
+ 0284           ;                          }
+ 0284           L39:
+ 0284           L38:
+ 0284                   .dbline 387
+ 0284           ;                }
+ 0284           L35:
+ 0284                   .dbline 426
+ 0284           ; /*             if ((data & 0x08) != 0){       // input 3
+ 0284           ;                       preset = 0;
+ 0284           ;                   input &= ~0xA9;
+ 0284           ;                   preset_tally = 0;                            // clear presets
+ 0284           ;                       
+ 0284           ;                       if ((input & 0x10) == 0){
+ 0284           ;                          input |= 0x10;        // turn on input 3
+ 0284           ;                          input &= ~0x46;       // turn off input 1,2 and 4
+ 0284           ;                          input_number = NO3;
+ 0284           ;                       }
+ 0284           ;                 }
+ 0284           ;                if ((data & 0x20) != 0){       // input 2
+ 0284           ;                       preset = 0;
+ 0284           ;                   input &= ~0xA9;
+ 0284           ;                   preset_tally = 0;                            // clear presets
+ 0284           ;                       
+ 0284           ;                       if ((input & 0x04) == 0){
+ 0284           ;                          input |= 0x04;        // turn on input 2
+ 0284           ;                          input &= ~0x02;       // turn off input 1
+ 0284           ;                          input_number = NO2;
+ 0284           ;                       }
+ 0284           ;                }
+ 0284           ;                if ((data & 0x40) != 0){       // input 1
+ 0284           ;                       preset = 0;
+ 0284           ;                   input &= ~0xA9;
+ 0284           ;                   preset_tally = 0;                            // clear presets
+ 0284           ;                       
+ 0284           ;                       if ((input & 0x02) == 0){
+ 0284           ;                          input |= 0x02;        // turn on input 1
+ 0284           ;                          input &= ~ 0x04;      // turn off input 2
+ 0284           ;                          input_number = NO1;
+ 0284           ;                       }
+ 0284           ;                }*/
+ 0284           ;                
+ 0284           ;                // PRESET CHANGES
+ 0284           ;                
+ 0284           ;                //if (format > PCM){
+ 0284           ;                   
+ 0284           ;                       if ((data & 0x01) != 0){         // preset D
+ 0284 40FF              sbrs R20,0
+ 0286 1AC0              rjmp L41
+ 0288                   .dbline 426
+ 0288                   .dbline 427
+ 0288           ;                          screen = PRESET_SCREEN;       //next time in go to preset select screen
+ 0288 83E0              ldi R24,3
+ 028A 80930000          sts _screen,R24
+ 028E                   .dbline 428
+ 028E           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 028E 80930000          sts _screen_display,R24
+ 0292                   .dbline 431
+ 0292           ;                          //information_refresh = YES; // send preset information
+ 0292           ;                          
+ 0292           ;                          communication_mode = PRESET_SCREEN;
+ 0292 80930000          sts _communication_mode,R24
+ 0296                   .dbline 433
+ 0296           ;                      
+ 0296           ;                          if ((input & 0x80) == 0){
+ 0296 20900000          lds R2,_input
+ 029A 27FC              sbrc R2,7
+ 029C 0FC0              rjmp L43
+ 029E                   .dbline 433
+ 029E                   .dbline 434
+ 029E           ;                                 input |=  0x80;                // turn on preset D
+ 029E 822D              mov R24,R2
+ 02A0 8068              ori R24,128
+ 02A2 80930000          sts _input,R24
+ 02A6                   .dbline 435
+ 02A6           ;                                 input &= ~0x29;        // turn off input A-C
+ 02A6 867D              andi R24,214
+ 02A8 80930000          sts _input,R24
+ 02AC                   .dbline 436
+ 02AC           ;                                 preset = chD;
+ 02AC 84E4              ldi R24,68
+ 02AE 80930000          sts _preset,R24
+ 02B2                   .dbline 437
+ 02B2           ;                                 preset_tally = input & PRESET_MASK;
+ 02B2 80910000          lds R24,_input
+ 02B6 897A              andi R24,169
+ 02B8 80930000          sts _preset_tally,R24
+ 02BC                   .dbline 438
+ 02BC           ;                                 }
+ 02BC           L43:
+ 02BC                   .dbline 439
+ 02BC           ;                       }
+ 02BC           L41:
+ 02BC                   .dbline 440
+ 02BC           ;                       if ((data & 0x04) != 0){        // preset C
+ 02BC 42FF              sbrs R20,2
+ 02BE 1AC0              rjmp L45
+ 02C0                   .dbline 440
+ 02C0                   .dbline 441
+ 02C0           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 02C0 83E0              ldi R24,3
+ 02C2 80930000          sts _screen,R24
+ 02C6                   .dbline 442
+ 02C6           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 02C6 80930000          sts _screen_display,R24
+ 02CA                   .dbline 445
+ 02CA           ;                          //information_refresh = YES; // send preset information
+ 02CA           ;                          
+ 02CA           ;                          communication_mode = PRESET_SCREEN;
+ 02CA 80930000          sts _communication_mode,R24
+ 02CE                   .dbline 447
+ 02CE           ;                      
+ 02CE           ;                          if ((input & 0x20) == 0){
+ 02CE 20900000          lds R2,_input
+ 02D2 25FC              sbrc R2,5
+ 02D4 0FC0              rjmp L47
+ 02D6                   .dbline 447
+ 02D6                   .dbline 448
+ 02D6           ;                                 input |=  0x20;                // turn on preset C
+ 02D6 822D              mov R24,R2
+ 02D8 8062              ori R24,32
+ 02DA 80930000          sts _input,R24
+ 02DE                   .dbline 449
+ 02DE           ;                                 input &= ~0x89;        // turn off input A,B,D
+ 02DE 8677              andi R24,118
+ 02E0 80930000          sts _input,R24
+ 02E4                   .dbline 450
+ 02E4           ;                                 preset = chC;
+ 02E4 83E4              ldi R24,67
+ 02E6 80930000          sts _preset,R24
+ 02EA                   .dbline 451
+ 02EA           ;                                 preset_tally = input & PRESET_MASK;
+ 02EA 80910000          lds R24,_input
+ 02EE 897A              andi R24,169
+ 02F0 80930000          sts _preset_tally,R24
+ 02F4                   .dbline 452
+ 02F4           ;                                 }
+ 02F4           L47:
+ 02F4                   .dbline 453
+ 02F4           ;                       }
+ 02F4           L45:
+ 02F4                   .dbline 454
+ 02F4           ;                       if ((data & 0x10) != 0){        // preset B
+ 02F4 44FF              sbrs R20,4
+ 02F6 1AC0              rjmp L49
+ 02F8                   .dbline 454
+ 02F8                   .dbline 455
+ 02F8           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 02F8 83E0              ldi R24,3
+ 02FA 80930000          sts _screen,R24
+ 02FE                   .dbline 456
+ 02FE           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 02FE 80930000          sts _screen_display,R24
+ 0302                   .dbline 459
+ 0302           ;                          //information_refresh = YES; // send preset information
+ 0302           ;                          
+ 0302           ;                          communication_mode = PRESET_SCREEN;
+ 0302 80930000          sts _communication_mode,R24
+ 0306                   .dbline 461
+ 0306           ;                      
+ 0306           ;                          if ((input & 0x08) == 0){
+ 0306 20900000          lds R2,_input
+ 030A 23FC              sbrc R2,3
+ 030C 0FC0              rjmp L51
+ 030E                   .dbline 461
+ 030E                   .dbline 462
+ 030E           ;                                 input |=  0x08;                // turn on preset B
+ 030E 822D              mov R24,R2
+ 0310 8860              ori R24,8
+ 0312 80930000          sts _input,R24
+ 0316                   .dbline 463
+ 0316           ;                                 input &= ~0xA1;        // turn off input A,C,D
+ 0316 8E75              andi R24,94
+ 0318 80930000          sts _input,R24
+ 031C                   .dbline 464
+ 031C           ;                                 preset = chB;
+ 031C 82E4              ldi R24,66
+ 031E 80930000          sts _preset,R24
+ 0322                   .dbline 465
+ 0322           ;                                 preset_tally = input & PRESET_MASK;
+ 0322 80910000          lds R24,_input
+ 0326 897A              andi R24,169
+ 0328 80930000          sts _preset_tally,R24
+ 032C                   .dbline 466
+ 032C           ;                                 }
+ 032C           L51:
+ 032C                   .dbline 467
+ 032C           ;                       }
+ 032C           L49:
+ 032C                   .dbline 468
+ 032C           ;                       if ((data & 0x80) != 0){        // preset A
+ 032C 47FF              sbrs R20,7
+ 032E 1AC0              rjmp L53
+ 0330                   .dbline 468
+ 0330                   .dbline 469
+ 0330           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 0330 83E0              ldi R24,3
+ 0332 80930000          sts _screen,R24
+ 0336                   .dbline 470
+ 0336           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 0336 80930000          sts _screen_display,R24
+ 033A                   .dbline 473
+ 033A           ;                          //information_refresh = YES; // send preset information
+ 033A           ;                          
+ 033A           ;                          communication_mode = PRESET_SCREEN;
+ 033A 80930000          sts _communication_mode,R24
+ 033E                   .dbline 475
+ 033E           ;                      
+ 033E           ;                          if ((input & 0x01) == 0){
+ 033E 20900000          lds R2,_input
+ 0342 20FC              sbrc R2,0
+ 0344 0FC0              rjmp L55
+ 0346                   .dbline 475
+ 0346                   .dbline 476
+ 0346           ;                                 input |=  0x01;                // turn on preset A
+ 0346 822D              mov R24,R2
+ 0348 8160              ori R24,1
+ 034A 80930000          sts _input,R24
+ 034E                   .dbline 477
+ 034E           ;                                 input &= ~0xA8;        // turn off input B-D
+ 034E 8775              andi R24,87
+ 0350 80930000          sts _input,R24
+ 0354                   .dbline 478
+ 0354           ;                                 preset = chA;
+ 0354 81E4              ldi R24,65
+ 0356 80930000          sts _preset,R24
+ 035A                   .dbline 479
+ 035A           ;                                 preset_tally = input & PRESET_MASK;
+ 035A 80910000          lds R24,_input
+ 035E 897A              andi R24,169
+ 0360 80930000          sts _preset_tally,R24
+ 0364                   .dbline 480
+ 0364           ;                                 }
+ 0364           L55:
+ 0364                   .dbline 481
+ 0364           ;                   }
+ 0364           L53:
+ 0364                   .dbline 490
+ 0364           ;                //}
+ 0364           ;                /*else{          // if the format is PCM or NO LOCK, the presets are not applicable
+ 0364           ;                       //information_refresh = YES; // send preset information
+ 0364           ;                       input &= ~0xA9;          // turn off input A-D
+ 0364           ;                       preset = 0;
+ 0364           ;                       preset_tally = input & PRESET_MASK;
+ 0364           ;                       }       */
+ 0364           ;                       
+ 0364           ;                SAVE_INPUT_SOURCE_INFORMATION();
+ 0364 0E940000          xcall _SAVE_INPUT_SOURCE_INFORMATION
+ 0368                   .dbline 491
+ 0368           ;                break;
+ 0368 F0C1              xjmp L5
+ 036A           L57:
+ 036A                   .dbline 493
+ 036A           ;       case PRESET_SCREEN:                     // different mix inputs
+ 036A           ;                activity_counter = 0;
+ 036A 2224              clr R2
+ 036C 3324              clr R3
+ 036E 30920100          sts _activity_counter+1,R3
+ 0372 20920000          sts _activity_counter,R2
+ 0376                   .dbline 494
+ 0376           ;                screen_display = PRESET_SCREEN;         // display the source screen
+ 0376 83E0              ldi R24,3
+ 0378 80930000          sts _screen_display,R24
+ 037C                   .dbline 498
+ 037C           ;                //refresh = YES;          //you must update the screen to acknowledge the change
+ 037C           ;                //information_refresh = YES; // send preset information
+ 037C           ;                
+ 037C           ;                communication_mode = PRESET_SCREEN;
+ 037C 80930000          sts _communication_mode,R24
+ 0380                   .dbline 499
+ 0380           ;                communication_monitor_counter = 0;
+ 0380 30920100          sts _communication_monitor_counter+1,R3
+ 0384 20920000          sts _communication_monitor_counter,R2
+ 0388                   .dbline 501
+ 0388           ;                      
+ 0388           ;                if ((data & 0x01) != 0){       // preset D
+ 0388 40FF              sbrs R20,0
+ 038A 16C0              rjmp L58
+ 038C                   .dbline 501
+ 038C                   .dbline 502
+ 038C           ;                       refresh = YES;     //you must update the screen to acknowledge the change
+ 038C 81E0              ldi R24,1
+ 038E 80930000          sts _refresh,R24
+ 0392                   .dbline 503
+ 0392           ;                       if ((input & 0x80) == 0){
+ 0392 20900000          lds R2,_input
+ 0396 27FC              sbrc R2,7
+ 0398 0FC0              rjmp L60
+ 039A                   .dbline 503
+ 039A                   .dbline 504
+ 039A           ;                          input |=  0x80;               // turn on preset D
+ 039A 822D              mov R24,R2
+ 039C 8068              ori R24,128
+ 039E 80930000          sts _input,R24
+ 03A2                   .dbline 505
+ 03A2           ;                          input &= ~0x29;       // turn off input A-C
+ 03A2 867D              andi R24,214
+ 03A4 80930000          sts _input,R24
+ 03A8                   .dbline 506
+ 03A8           ;                          preset = chD;
+ 03A8 84E4              ldi R24,68
+ 03AA 80930000          sts _preset,R24
+ 03AE                   .dbline 507
+ 03AE           ;                          preset_tally = input & PRESET_MASK;
+ 03AE 80910000          lds R24,_input
+ 03B2 897A              andi R24,169
+ 03B4 80930000          sts _preset_tally,R24
+ 03B8                   .dbline 508
+ 03B8           ;                          }
+ 03B8           L60:
+ 03B8                   .dbline 509
+ 03B8           ;                }
+ 03B8           L58:
+ 03B8                   .dbline 510
+ 03B8           ;                if ((data & 0x04) != 0){       // preset C
+ 03B8 42FF              sbrs R20,2
+ 03BA 16C0              rjmp L62
+ 03BC                   .dbline 510
+ 03BC                   .dbline 511
+ 03BC           ;                       refresh = YES;     //you must update the screen to acknowledge the change
+ 03BC 81E0              ldi R24,1
+ 03BE 80930000          sts _refresh,R24
+ 03C2                   .dbline 512
+ 03C2           ;                       if ((input & 0x20) == 0){
+ 03C2 20900000          lds R2,_input
+ 03C6 25FC              sbrc R2,5
+ 03C8 0FC0              rjmp L64
+ 03CA                   .dbline 512
+ 03CA                   .dbline 513
+ 03CA           ;                          input |=  0x20;               // turn on preset C
+ 03CA 822D              mov R24,R2
+ 03CC 8062              ori R24,32
+ 03CE 80930000          sts _input,R24
+ 03D2                   .dbline 514
+ 03D2           ;                          input &= ~0x89;       // turn off input A,B,D
+ 03D2 8677              andi R24,118
+ 03D4 80930000          sts _input,R24
+ 03D8                   .dbline 515
+ 03D8           ;                          preset = chC;
+ 03D8 83E4              ldi R24,67
+ 03DA 80930000          sts _preset,R24
+ 03DE                   .dbline 516
+ 03DE           ;                          preset_tally = input & PRESET_MASK;
+ 03DE 80910000          lds R24,_input
+ 03E2 897A              andi R24,169
+ 03E4 80930000          sts _preset_tally,R24
+ 03E8                   .dbline 517
+ 03E8           ;                          }
+ 03E8           L64:
+ 03E8                   .dbline 518
+ 03E8           ;                }
+ 03E8           L62:
+ 03E8                   .dbline 519
+ 03E8           ;                if ((data & 0x10) != 0){       // preset B
+ 03E8 44FF              sbrs R20,4
+ 03EA 16C0              rjmp L66
+ 03EC                   .dbline 519
+ 03EC                   .dbline 520
+ 03EC           ;                       refresh = YES;     //you must update the screen to acknowledge the change
+ 03EC 81E0              ldi R24,1
+ 03EE 80930000          sts _refresh,R24
+ 03F2                   .dbline 521
+ 03F2           ;                       if ((input & 0x08) == 0){
+ 03F2 20900000          lds R2,_input
+ 03F6 23FC              sbrc R2,3
+ 03F8 0FC0              rjmp L68
+ 03FA                   .dbline 521
+ 03FA                   .dbline 522
+ 03FA           ;                          input |=  0x08;               // turn on preset B
+ 03FA 822D              mov R24,R2
+ 03FC 8860              ori R24,8
+ 03FE 80930000          sts _input,R24
+ 0402                   .dbline 523
+ 0402           ;                          input &= ~0xA1;       // turn off input A,C,D
+ 0402 8E75              andi R24,94
+ 0404 80930000          sts _input,R24
+ 0408                   .dbline 524
+ 0408           ;                          preset = chB;
+ 0408 82E4              ldi R24,66
+ 040A 80930000          sts _preset,R24
+ 040E                   .dbline 525
+ 040E           ;                          preset_tally = input & PRESET_MASK;
+ 040E 80910000          lds R24,_input
+ 0412 897A              andi R24,169
+ 0414 80930000          sts _preset_tally,R24
+ 0418                   .dbline 526
+ 0418           ;                          }
+ 0418           L68:
+ 0418                   .dbline 527
+ 0418           ;                }
+ 0418           L66:
+ 0418                   .dbline 528
+ 0418           ;                if ((data & 0x80) != 0){       // preset A
+ 0418 47FF              sbrs R20,7
+ 041A 16C0              rjmp L70
+ 041C                   .dbline 528
+ 041C                   .dbline 529
+ 041C           ;                       refresh = YES;     //you must update the screen to acknowledge the change
+ 041C 81E0              ldi R24,1
+ 041E 80930000          sts _refresh,R24
+ 0422                   .dbline 530
+ 0422           ;                       if ((input & 0x01) == 0){
+ 0422 20900000          lds R2,_input
+ 0426 20FC              sbrc R2,0
+ 0428 0FC0              rjmp L72
+ 042A                   .dbline 530
+ 042A                   .dbline 531
+ 042A           ;                          input |=  0x01;               // turn on preset A
+ 042A 822D              mov R24,R2
+ 042C 8160              ori R24,1
+ 042E 80930000          sts _input,R24
+ 0432                   .dbline 532
+ 0432           ;                          input &= ~0xA8;       // turn off input B-D
+ 0432 8775              andi R24,87
+ 0434 80930000          sts _input,R24
+ 0438                   .dbline 533
+ 0438           ;                          preset = chA;
+ 0438 81E4              ldi R24,65
+ 043A 80930000          sts _preset,R24
+ 043E                   .dbline 534
+ 043E           ;                          preset_tally = input & PRESET_MASK;
+ 043E 80910000          lds R24,_input
+ 0442 897A              andi R24,169
+ 0444 80930000          sts _preset_tally,R24
+ 0448                   .dbline 535
+ 0448           ;                          }
+ 0448           L72:
+ 0448                   .dbline 536
+ 0448           ;                }
+ 0448           L70:
+ 0448                   .dbline 539
+ 0448           ;                
+ 0448           ;                // SOURCE CHANGES
+ 0448           ;                input |= 0x06;                         // turn on input 1 and 2
+ 0448 80910000          lds R24,_input
+ 044C 8660              ori R24,6
+ 044E 80930000          sts _input,R24
+ 0452                   .dbline 541
+ 0452           ;                
+ 0452           ;                if ((data & 0x02) != 0){       // input 4
+ 0452 41FF              sbrs R20,1
+ 0454 7AC1              rjmp L5
+ 0456                   .dbline 541
+ 0456                   .dbline 542
+ 0456           ;                       screen = VOICE_OVER_SCREEN;      //next time in go to voiceover screen
+ 0456 8DE0              ldi R24,13
+ 0458 80930000          sts _screen,R24
+ 045C                   .dbline 543
+ 045C           ;                       screen_display = VOICE_OVER_SCREEN;      // display the voiceover screen
+ 045C 80930000          sts _screen_display,R24
+ 0460                   .dbline 544
+ 0460           ;                       activity_counter = 0;
+ 0460 2224              clr R2
+ 0462 3324              clr R3
+ 0464 30920100          sts _activity_counter+1,R3
+ 0468 20920000          sts _activity_counter,R2
+ 046C                   .dbline 545
+ 046C           ;                       refresh = YES;     //you must update the screen to acknowledge the change
+ 046C 81E0              ldi R24,1
+ 046E 80930000          sts _refresh,R24
+ 0472                   .dbline 547
+ 0472           ;                       
+ 0472           ;                       communication_mode = VOICE_OVER_SCREEN;
+ 0472 8DE0              ldi R24,13
+ 0474 80930000          sts _communication_mode,R24
+ 0478                   .dbline 548
+ 0478           ;                   communication_monitor_counter = 0;
+ 0478 30920100          sts _communication_monitor_counter+1,R3
+ 047C 20920000          sts _communication_monitor_counter,R2
+ 0480                   .dbline 550
+ 0480           ;                
+ 0480           ;                       if (voiceover == YES){
+ 0480 80910000          lds R24,_voiceover
+ 0484 8130              cpi R24,1
+ 0486 51F4              brne L76
+ 0488                   .dbline 550
+ 0488                   .dbline 551
+ 0488           ;                          input &=  ~0x40;      // turn off input 4
+ 0488 80910000          lds R24,_input
+ 048C 8F7B              andi R24,191
+ 048E 80930000          sts _input,R24
+ 0492                   .dbline 552
+ 0492           ;                          voiceover = NO;
+ 0492 20920000          sts _voiceover,R2
+ 0496                   .dbline 553
+ 0496           ;                          voiceover_tally = 0;
+ 0496 20920000          sts _voiceover_tally,R2
+ 049A                   .dbline 554
+ 049A           ;                          }
+ 049A 57C1              xjmp L5
+ 049C           L76:
+ 049C                   .dbline 555
+ 049C           ;                       else if (voiceover == NO){
+ 049C 20900000          lds R2,_voiceover
+ 04A0 2220              tst R2
+ 04A2 09F0              breq X11
+ 04A4 52C1              xjmp L5
+ 04A6           X11:
+ 04A6                   .dbline 555
+ 04A6                   .dbline 556
+ 04A6           ;                          input |= 0x40;        // turn on input 4
+ 04A6 80910000          lds R24,_input
+ 04AA 8064              ori R24,64
+ 04AC 80930000          sts _input,R24
+ 04B0                   .dbline 557
+ 04B0           ;                          voiceover = YES;
+ 04B0 81E0              ldi R24,1
+ 04B2 80930000          sts _voiceover,R24
+ 04B6                   .dbline 558
+ 04B6           ;                          voiceover_tally = 0x40;
+ 04B6 80E4              ldi R24,64
+ 04B8 80930000          sts _voiceover_tally,R24
+ 04BC                   .dbline 559
+ 04BC           ;                          }
+ 04BC                   .dbline 560
+ 04BC           ;                }
+ 04BC                   .dbline 600
+ 04BC           ; /*             if ((data & 0x08) != 0){       // input 3
+ 04BC           ;                       screen = SOURCE_SCREEN;    //next time in go to source input screen
+ 04BC           ;                       screen_display = SOURCE_SCREEN;  // display the source screen
+ 04BC           ;                       preset = 0;
+ 04BC           ;                   input &= ~0xA9;
+ 04BC           ;                   preset_tally = 0;                            // clear presets
+ 04BC           ;                       
+ 04BC           ;                       if ((input & 0x10) == 0){
+ 04BC           ;                          input |= 0x10;        // turn on input 3
+ 04BC           ;                          input &= ~0x46;       // turn off input 1,2 and 4
+ 04BC           ;                          input_number = NO3;
+ 04BC           ;                          }
+ 04BC           ;                 }
+ 04BC           ;                if ((data & 0x20) != 0){       // input 2
+ 04BC           ;                       screen = SOURCE_SCREEN;    //next time in go to source input screen
+ 04BC           ;                       screen_display = SOURCE_SCREEN;  // display the source screen
+ 04BC           ;                       preset = 0;
+ 04BC           ;                   input &= ~0xA9;
+ 04BC           ;                   preset_tally = 0;                            // clear presets
+ 04BC           ;                       
+ 04BC           ;                       if ((input & 0x04) == 0){
+ 04BC           ;                          input |= 0x04;        // turn on input 2
+ 04BC           ;                          input &= ~0x02;       // turn off input 1
+ 04BC           ;                          input_number = NO2;
+ 04BC           ;                          }
+ 04BC           ;                }
+ 04BC           ;                if ((data & 0x40) != 0){       // input 1
+ 04BC           ;                       screen = SOURCE_SCREEN;    //next time in go to source input screen
+ 04BC           ;                   screen_display = SOURCE_SCREEN;      // display the source screen
+ 04BC           ;                       preset = 0;
+ 04BC           ;                   input &= ~0xA9;
+ 04BC           ;                   preset_tally = 0;                            // clear presets
+ 04BC           ;                       
+ 04BC           ;                       if ((input & 0x02) == 0){
+ 04BC           ;                          input |= 0x02;        // turn on input 1
+ 04BC           ;                          input &= ~ 0x04;      // turn off input 2
+ 04BC           ;                          input_number = NO1;
+ 04BC           ;                          }
+ 04BC           ;                }*/
+ 04BC           ;                break;
+ 04BC 46C1              xjmp L5
+ 04BE           L80:
+ 04BE                   .dbline 603
+ 04BE           ;       
+ 04BE           ;       case LEFT_MIX_SCREEN:
+ 04BE           ;                refresh = YES;    //you must update the screen to acknowledge the change
+ 04BE 81E0              ldi R24,1
+ 04C0 80930000          sts _refresh,R24
+ 04C4                   .dbline 605
+ 04C4           ;                
+ 04C4           ;                communication_mode = LEFT_MIX_SCREEN;
+ 04C4 8BE0              ldi R24,11
+ 04C6 80930000          sts _communication_mode,R24
+ 04CA                   .dbline 607
+ 04CA           ;                
+ 04CA           ;                if (preset_index == PRESETA){
+ 04CA 20900000          lds R2,_preset_index
+ 04CE 2220              tst R2
+ 04D0 49F4              brne L81
+ 04D2                   .dbline 607
+ 04D2                   .dbline 608
+ 04D2           ;                       STORE_MIX_CHANNELS_VALUESA_L(data);
+ 04D2 042F              mov R16,R20
+ 04D4 0E940000          xcall _STORE_MIX_CHANNELS_VALUESA_L
+ 04D8                   .dbline 609
+ 04D8           ;                       REFRESH_MIX_OUTPUT_LEDSA_L();
+ 04D8 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSA_L
+ 04DC                   .dbline 610
+ 04DC           ;                       command1 = mix_channelsA_Ldata;
+ 04DC 20900000          lds R2,_mix_channelsA_Ldata
+ 04E0 20920000          sts _command1,R2
+ 04E4                   .dbline 611
+ 04E4           ;                       }
+ 04E4           L81:
+ 04E4                   .dbline 613
+ 04E4           ;                
+ 04E4           ;                if (preset_index == PRESETB){
+ 04E4 80910000          lds R24,_preset_index
+ 04E8 8130              cpi R24,1
+ 04EA 49F4              brne L83
+ 04EC                   .dbline 613
+ 04EC                   .dbline 614
+ 04EC           ;                       STORE_MIX_CHANNELS_VALUESB_L(data);
+ 04EC 042F              mov R16,R20
+ 04EE 0E940000          xcall _STORE_MIX_CHANNELS_VALUESB_L
+ 04F2                   .dbline 615
+ 04F2           ;                       REFRESH_MIX_OUTPUT_LEDSB_L();
+ 04F2 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSB_L
+ 04F6                   .dbline 616
+ 04F6           ;                       command1 = mix_channelsB_Ldata;
+ 04F6 20900000          lds R2,_mix_channelsB_Ldata
+ 04FA 20920000          sts _command1,R2
+ 04FE                   .dbline 617
+ 04FE           ;                       }
+ 04FE           L83:
+ 04FE                   .dbline 619
+ 04FE           ;                
+ 04FE           ;                if (preset_index == PRESETC){
+ 04FE 80910000          lds R24,_preset_index
+ 0502 8230              cpi R24,2
+ 0504 49F4              brne L85
+ 0506                   .dbline 619
+ 0506                   .dbline 620
+ 0506           ;                       STORE_MIX_CHANNELS_VALUESC_L(data);
+ 0506 042F              mov R16,R20
+ 0508 0E940000          xcall _STORE_MIX_CHANNELS_VALUESC_L
+ 050C                   .dbline 621
+ 050C           ;                       REFRESH_MIX_OUTPUT_LEDSC_L();
+ 050C 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSC_L
+ 0510                   .dbline 622
+ 0510           ;                       command1 = mix_channelsC_Ldata;
+ 0510 20900000          lds R2,_mix_channelsC_Ldata
+ 0514 20920000          sts _command1,R2
+ 0518                   .dbline 623
+ 0518           ;                       }
+ 0518           L85:
+ 0518                   .dbline 625
+ 0518           ;                
+ 0518           ;                if (preset_index == PRESETD){
+ 0518 80910000          lds R24,_preset_index
+ 051C 8330              cpi R24,3
+ 051E 49F4              brne L87
+ 0520                   .dbline 625
+ 0520                   .dbline 626
+ 0520           ;                       STORE_MIX_CHANNELS_VALUESD_L(data);
+ 0520 042F              mov R16,R20
+ 0522 0E940000          xcall _STORE_MIX_CHANNELS_VALUESD_L
+ 0526                   .dbline 627
+ 0526           ;                       REFRESH_MIX_OUTPUT_LEDSD_L();
+ 0526 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSD_L
+ 052A                   .dbline 628
+ 052A           ;                       command1 = mix_channelsD_Ldata;
+ 052A 20900000          lds R2,_mix_channelsD_Ldata
+ 052E 20920000          sts _command1,R2
+ 0532                   .dbline 629
+ 0532           ;                       }
+ 0532           L87:
+ 0532                   .dbline 631
+ 0532           ;                       
+ 0532           ;                user_change = YES;                // do not show the MIX SETUP window
+ 0532 81E0              ldi R24,1
+ 0534 80930000          sts _user_change,R24
+ 0538                   .dbline 633
+ 0538           ;                                 
+ 0538           ;                break;
+ 0538 08C1              xjmp L5
+ 053A           X1:
+ 053A                   .dbline 637
+ 053A           ;       
+ 053A           ;       case SETUP_SCREEN:
+ 053A           ;                // if in SETUP the pushbuttons will do nothing
+ 053A           ;                break;
+ 053A                   .dbline 641
+ 053A           ;       
+ 053A           ;       case SYSTEM_SETUP_SCREEN:
+ 053A           ;                // if in SYSTEM SETUP the pushbuttons will do nothing
+ 053A           ;                break;
+ 053A                   .dbline 645
+ 053A           ;       
+ 053A           ;       case ASSIGN_SETUP_SCREEN:
+ 053A           ;                // if in ASSIGN SETUP the pushbuttons will do nothing
+ 053A           ;                break;
+ 053A                   .dbline 649
+ 053A           ;                
+ 053A           ;       case VERSION_SCREEN:
+ 053A           ;                // if in VERSION the pushbuttons will do nothing
+ 053A           ;                break;
+ 053A           L93:
+ 053A                   .dbline 656
+ 053A           ;       
+ 053A           ; /*    case FAVOURITE_SCREEN:
+ 053A           ;                // if in FAVOURITE the pushbuttons will do nothing
+ 053A           ;                break;*/
+ 053A           ;                        
+ 053A           ;       case RIGHT_MIX_SCREEN:
+ 053A           ;                refresh = YES;    //you must update the screen to acknowledge the change
+ 053A 81E0              ldi R24,1
+ 053C 80930000          sts _refresh,R24
+ 0540                   .dbline 658
+ 0540           ;                
+ 0540           ;                communication_mode = RIGHT_MIX_SCREEN;
+ 0540 8CE0              ldi R24,12
+ 0542 80930000          sts _communication_mode,R24
+ 0546                   .dbline 660
+ 0546           ;                
+ 0546           ;                if (preset_index == PRESETA){
+ 0546 20900000          lds R2,_preset_index
+ 054A 2220              tst R2
+ 054C 49F4              brne L94
+ 054E                   .dbline 660
+ 054E                   .dbline 661
+ 054E           ;                       STORE_MIX_CHANNELS_VALUESA_R(data);
+ 054E 042F              mov R16,R20
+ 0550 0E940000          xcall _STORE_MIX_CHANNELS_VALUESA_R
+ 0554                   .dbline 662
+ 0554           ;                       REFRESH_MIX_OUTPUT_LEDSA_R();
+ 0554 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSA_R
+ 0558                   .dbline 663
+ 0558           ;                       command2 = mix_channelsA_Rdata;
+ 0558 20900000          lds R2,_mix_channelsA_Rdata
+ 055C 20920000          sts _command2,R2
+ 0560                   .dbline 664
+ 0560           ;                       }
+ 0560           L94:
+ 0560                   .dbline 665
+ 0560           ;                if (preset_index == PRESETB){
+ 0560 80910000          lds R24,_preset_index
+ 0564 8130              cpi R24,1
+ 0566 49F4              brne L96
+ 0568                   .dbline 665
+ 0568                   .dbline 666
+ 0568           ;                   STORE_MIX_CHANNELS_VALUESB_R(data);
+ 0568 042F              mov R16,R20
+ 056A 0E940000          xcall _STORE_MIX_CHANNELS_VALUESB_R
+ 056E                   .dbline 667
+ 056E           ;                       REFRESH_MIX_OUTPUT_LEDSB_R();
+ 056E 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSB_R
+ 0572                   .dbline 668
+ 0572           ;                       command2 = mix_channelsB_Rdata;
+ 0572 20900000          lds R2,_mix_channelsB_Rdata
+ 0576 20920000          sts _command2,R2
+ 057A                   .dbline 669
+ 057A           ;                       }
+ 057A           L96:
+ 057A                   .dbline 670
+ 057A           ;                if (preset_index == PRESETC){
+ 057A 80910000          lds R24,_preset_index
+ 057E 8230              cpi R24,2
+ 0580 49F4              brne L98
+ 0582                   .dbline 670
+ 0582                   .dbline 671
+ 0582           ;                       STORE_MIX_CHANNELS_VALUESC_R(data);
+ 0582 042F              mov R16,R20
+ 0584 0E940000          xcall _STORE_MIX_CHANNELS_VALUESC_R
+ 0588                   .dbline 672
+ 0588           ;                       REFRESH_MIX_OUTPUT_LEDSC_R();
+ 0588 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSC_R
+ 058C                   .dbline 673
+ 058C           ;                       command2 = mix_channelsC_Rdata;
+ 058C 20900000          lds R2,_mix_channelsC_Rdata
+ 0590 20920000          sts _command2,R2
+ 0594                   .dbline 674
+ 0594           ;                       }
+ 0594           L98:
+ 0594                   .dbline 675
+ 0594           ;                if (preset_index == PRESETD){
+ 0594 80910000          lds R24,_preset_index
+ 0598 8330              cpi R24,3
+ 059A 49F4              brne L100
+ 059C                   .dbline 675
+ 059C                   .dbline 676
+ 059C           ;                       STORE_MIX_CHANNELS_VALUESD_R(data);
+ 059C 042F              mov R16,R20
+ 059E 0E940000          xcall _STORE_MIX_CHANNELS_VALUESD_R
+ 05A2                   .dbline 677
+ 05A2           ;                       REFRESH_MIX_OUTPUT_LEDSD_R();
+ 05A2 0E940000          xcall _REFRESH_MIX_OUTPUT_LEDSD_R
+ 05A6                   .dbline 678
+ 05A6           ;                       command2 = mix_channelsD_Rdata;
+ 05A6 20900000          lds R2,_mix_channelsD_Rdata
+ 05AA 20920000          sts _command2,R2
+ 05AE                   .dbline 679
+ 05AE           ;                       }
+ 05AE           L100:
+ 05AE                   .dbline 681
+ 05AE           ;                       
+ 05AE           ;                user_change = YES;                // do not show the MIX SETUP window
+ 05AE 81E0              ldi R24,1
+ 05B0 80930000          sts _user_change,R24
+ 05B4                   .dbline 683
+ 05B4           ;                                 
+ 05B4           ;                break;
+ 05B4 CAC0              xjmp L5
+ 05B6           L4:
+ 05B6                   .dbline 686
+ 05B6           ;                
+ 05B6           ;       default:                        // different source inputs
+ 05B6           ;                refresh = YES;    //you must update the screen to acknowledge the change
+ 05B6 81E0              ldi R24,1
+ 05B8 80930000          sts _refresh,R24
+ 05BC                   .dbline 688
+ 05BC           ;                //PROCESS_AUDIO_SOURCE(source);
+ 05BC           ;                input |= 0x06;                         // turn on input 1 and 2
+ 05BC 80910000          lds R24,_input
+ 05C0 8660              ori R24,6
+ 05C2 80930000          sts _input,R24
+ 05C6                   .dbline 689
+ 05C6           ;                if (voiceover == YES)          
+ 05C6 80910000          lds R24,_voiceover
+ 05CA 8130              cpi R24,1
+ 05CC 29F4              brne L102
+ 05CE                   .dbline 690
+ 05CE           ;                       input |= 0x40;                  // turn on input 4
+ 05CE 80910000          lds R24,_input
+ 05D2 8064              ori R24,64
+ 05D4 80930000          sts _input,R24
+ 05D8           L102:
+ 05D8                   .dbline 694
+ 05D8           ;                  
+ 05D8           ;               // if (format > PCM){
+ 05D8           ;                   
+ 05D8           ;                       if ((data & 0x01) != 0){         // preset D
+ 05D8 40FF              sbrs R20,0
+ 05DA 28C0              rjmp L104
+ 05DC                   .dbline 694
+ 05DC                   .dbline 695
+ 05DC           ;                          screen = PRESET_SCREEN;       //next time in go to preset select screen
+ 05DC 83E0              ldi R24,3
+ 05DE 80930000          sts _screen,R24
+ 05E2                   .dbline 696
+ 05E2           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 05E2 80930000          sts _screen_display,R24
+ 05E6                   .dbline 698
+ 05E6           ;                          //information_refresh = YES; // send preset information
+ 05E6           ;                          refresh = YES;
+ 05E6 81E0              ldi R24,1
+ 05E8 80930000          sts _refresh,R24
+ 05EC                   .dbline 699
+ 05EC           ;                          activity_counter = 0;
+ 05EC 2224              clr R2
+ 05EE 3324              clr R3
+ 05F0 30920100          sts _activity_counter+1,R3
+ 05F4 20920000          sts _activity_counter,R2
+ 05F8                   .dbline 701
+ 05F8           ;                          
+ 05F8           ;                          communication_mode = PRESET_SCREEN;
+ 05F8 83E0              ldi R24,3
+ 05FA 80930000          sts _communication_mode,R24
+ 05FE                   .dbline 702
+ 05FE           ;                          communication_monitor_counter = 0;
+ 05FE 30920100          sts _communication_monitor_counter+1,R3
+ 0602 20920000          sts _communication_monitor_counter,R2
+ 0606                   .dbline 704
+ 0606           ;                
+ 0606           ;                          if ((input & 0x80) == 0){
+ 0606 20900000          lds R2,_input
+ 060A 27FC              sbrc R2,7
+ 060C 0FC0              rjmp L106
+ 060E                   .dbline 704
+ 060E                   .dbline 705
+ 060E           ;                                 input |=  0x80;                // turn on preset D
+ 060E 822D              mov R24,R2
+ 0610 8068              ori R24,128
+ 0612 80930000          sts _input,R24
+ 0616                   .dbline 706
+ 0616           ;                                 input &= ~0x29;        // turn off input A-C
+ 0616 867D              andi R24,214
+ 0618 80930000          sts _input,R24
+ 061C                   .dbline 707
+ 061C           ;                                 preset = chD;
+ 061C 84E4              ldi R24,68
+ 061E 80930000          sts _preset,R24
+ 0622                   .dbline 708
+ 0622           ;                                 preset_tally = input & PRESET_MASK;
+ 0622 80910000          lds R24,_input
+ 0626 897A              andi R24,169
+ 0628 80930000          sts _preset_tally,R24
+ 062C                   .dbline 709
+ 062C           ;                                 }
+ 062C           L106:
+ 062C                   .dbline 710
+ 062C           ;                       }
+ 062C           L104:
+ 062C                   .dbline 711
+ 062C           ;                       if ((data & 0x04) != 0){        // preset C
+ 062C 42FF              sbrs R20,2
+ 062E 20C0              rjmp L108
+ 0630                   .dbline 711
+ 0630                   .dbline 712
+ 0630           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 0630 83E0              ldi R24,3
+ 0632 80930000          sts _screen,R24
+ 0636                   .dbline 713
+ 0636           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 0636 80930000          sts _screen_display,R24
+ 063A                   .dbline 716
+ 063A           ;                          //information_refresh = YES; // send preset information
+ 063A           ;                          
+ 063A           ;                          communication_mode = PRESET_SCREEN;
+ 063A 80930000          sts _communication_mode,R24
+ 063E                   .dbline 717
+ 063E           ;                          communication_monitor_counter = 0;
+ 063E 2224              clr R2
+ 0640 3324              clr R3
+ 0642 30920100          sts _communication_monitor_counter+1,R3
+ 0646 20920000          sts _communication_monitor_counter,R2
+ 064A                   .dbline 719
+ 064A           ;                
+ 064A           ;                          if ((input & 0x20) == 0){
+ 064A 20900000          lds R2,_input
+ 064E 25FC              sbrc R2,5
+ 0650 0FC0              rjmp L110
+ 0652                   .dbline 719
+ 0652                   .dbline 720
+ 0652           ;                                 input |=  0x20;                // turn on preset C
+ 0652 822D              mov R24,R2
+ 0654 8062              ori R24,32
+ 0656 80930000          sts _input,R24
+ 065A                   .dbline 721
+ 065A           ;                                 input &= ~0x89;        // turn off input A,B,D
+ 065A 8677              andi R24,118
+ 065C 80930000          sts _input,R24
+ 0660                   .dbline 722
+ 0660           ;                                 preset = chC;
+ 0660 83E4              ldi R24,67
+ 0662 80930000          sts _preset,R24
+ 0666                   .dbline 723
+ 0666           ;                                 preset_tally = input & PRESET_MASK;
+ 0666 80910000          lds R24,_input
+ 066A 897A              andi R24,169
+ 066C 80930000          sts _preset_tally,R24
+ 0670                   .dbline 724
+ 0670           ;                                 }
+ 0670           L110:
+ 0670                   .dbline 725
+ 0670           ;                       }
+ 0670           L108:
+ 0670                   .dbline 726
+ 0670           ;                       if ((data & 0x10) != 0){        // preset B
+ 0670 44FF              sbrs R20,4
+ 0672 20C0              rjmp L112
+ 0674                   .dbline 726
+ 0674                   .dbline 727
+ 0674           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 0674 83E0              ldi R24,3
+ 0676 80930000          sts _screen,R24
+ 067A                   .dbline 728
+ 067A           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 067A 80930000          sts _screen_display,R24
+ 067E                   .dbline 731
+ 067E           ;                          //information_refresh = YES; // send preset information
+ 067E           ;                          
+ 067E           ;                          communication_mode = PRESET_SCREEN;
+ 067E 80930000          sts _communication_mode,R24
+ 0682                   .dbline 732
+ 0682           ;                          communication_monitor_counter = 0;
+ 0682 2224              clr R2
+ 0684 3324              clr R3
+ 0686 30920100          sts _communication_monitor_counter+1,R3
+ 068A 20920000          sts _communication_monitor_counter,R2
+ 068E                   .dbline 734
+ 068E           ;                
+ 068E           ;                          if ((input & 0x08) == 0){
+ 068E 20900000          lds R2,_input
+ 0692 23FC              sbrc R2,3
+ 0694 0FC0              rjmp L114
+ 0696                   .dbline 734
+ 0696                   .dbline 735
+ 0696           ;                                 input |=  0x08;                // turn on preset B
+ 0696 822D              mov R24,R2
+ 0698 8860              ori R24,8
+ 069A 80930000          sts _input,R24
+ 069E                   .dbline 736
+ 069E           ;                                 input &= ~0xA1;        // turn off input A,C,D
+ 069E 8E75              andi R24,94
+ 06A0 80930000          sts _input,R24
+ 06A4                   .dbline 737
+ 06A4           ;                                 preset = chB;
+ 06A4 82E4              ldi R24,66
+ 06A6 80930000          sts _preset,R24
+ 06AA                   .dbline 738
+ 06AA           ;                                 preset_tally = input & PRESET_MASK;
+ 06AA 80910000          lds R24,_input
+ 06AE 897A              andi R24,169
+ 06B0 80930000          sts _preset_tally,R24
+ 06B4                   .dbline 739
+ 06B4           ;                                 }
+ 06B4           L114:
+ 06B4                   .dbline 740
+ 06B4           ;                       }
+ 06B4           L112:
+ 06B4                   .dbline 741
+ 06B4           ;                       if ((data & 0x80) != 0){        // preset A
+ 06B4 47FF              sbrs R20,7
+ 06B6 20C0              rjmp L116
+ 06B8                   .dbline 741
+ 06B8                   .dbline 742
+ 06B8           ;                          screen = PRESET_SCREEN;         //next time in go to preset select screen
+ 06B8 83E0              ldi R24,3
+ 06BA 80930000          sts _screen,R24
+ 06BE                   .dbline 743
+ 06BE           ;                          screen_display = PRESET_SCREEN;       // display the preset screen
+ 06BE 80930000          sts _screen_display,R24
+ 06C2                   .dbline 746
+ 06C2           ;                          //information_refresh = YES; // send preset information
+ 06C2           ;                          
+ 06C2           ;                          communication_mode = PRESET_SCREEN;
+ 06C2 80930000          sts _communication_mode,R24
+ 06C6                   .dbline 747
+ 06C6           ;                          communication_monitor_counter = 0;
+ 06C6 2224              clr R2
+ 06C8 3324              clr R3
+ 06CA 30920100          sts _communication_monitor_counter+1,R3
+ 06CE 20920000          sts _communication_monitor_counter,R2
+ 06D2                   .dbline 749
+ 06D2           ;                
+ 06D2           ;                          if ((input & 0x01) == 0){
+ 06D2 20900000          lds R2,_input
+ 06D6 20FC              sbrc R2,0
+ 06D8 0FC0              rjmp L118
+ 06DA                   .dbline 749
+ 06DA                   .dbline 750
+ 06DA           ;                                 input |=  0x01;                // turn on preset A
+ 06DA 822D              mov R24,R2
+ 06DC 8160              ori R24,1
+ 06DE 80930000          sts _input,R24
+ 06E2                   .dbline 751
+ 06E2           ;                                 input &= ~0xA8;        // turn off input B-D
+ 06E2 8775              andi R24,87
+ 06E4 80930000          sts _input,R24
+ 06E8                   .dbline 752
+ 06E8           ;                                 preset = chA;
+ 06E8 81E4              ldi R24,65
+ 06EA 80930000          sts _preset,R24
+ 06EE                   .dbline 753
+ 06EE           ;                                 preset_tally = input & PRESET_MASK;
+ 06EE 80910000          lds R24,_input
+ 06F2 897A              andi R24,169
+ 06F4 80930000          sts _preset_tally,R24
+ 06F8                   .dbline 754
+ 06F8           ;                                 }
+ 06F8           L118:
+ 06F8                   .dbline 755
+ 06F8           ;                   }
+ 06F8           L116:
+ 06F8                   .dbline 764
+ 06F8           ;                //}
+ 06F8           ;               /* else{          // if the format is PCM or NO LOCK, the presets are not applicable
+ 06F8           ;                       //information_refresh = YES; // send preset information
+ 06F8           ;                       input &= ~0xA9;          // turn off input A-D
+ 06F8           ;                       preset = 0;
+ 06F8           ;                       preset_tally = input & PRESET_MASK;
+ 06F8           ;                       }*/       
+ 06F8           ;                
+ 06F8           ;                if ((data & 0x02) != 0){       // input 4
+ 06F8 41FF              sbrs R20,1
+ 06FA 25C0              rjmp L120
+ 06FC                   .dbline 764
+ 06FC                   .dbline 765
+ 06FC           ;                       screen = VOICE_OVER_SCREEN;      //next time in go to voiceover screen
+ 06FC 8DE0              ldi R24,13
+ 06FE 80930000          sts _screen,R24
+ 0702                   .dbline 766
+ 0702           ;                       screen_display = VOICE_OVER_SCREEN;      // display the voiceover screen
+ 0702 80930000          sts _screen_display,R24
+ 0706                   .dbline 768
+ 0706           ;                       
+ 0706           ;                       communication_mode = VOICE_OVER_SCREEN;
+ 0706 80930000          sts _communication_mode,R24
+ 070A                   .dbline 770
+ 070A           ;                
+ 070A           ;                       if (voiceover == YES){
+ 070A 80910000          lds R24,_voiceover
+ 070E 8130              cpi R24,1
+ 0710 59F4              brne L122
+ 0712                   .dbline 770
+ 0712                   .dbline 771
+ 0712           ;                          input &= ~0x40;   // turn off input 4
+ 0712 80910000          lds R24,_input
+ 0716 8F7B              andi R24,191
+ 0718 80930000          sts _input,R24
+ 071C                   .dbline 772
+ 071C           ;                          voiceover = NO;
+ 071C 2224              clr R2
+ 071E 20920000          sts _voiceover,R2
+ 0722                   .dbline 773
+ 0722           ;                          voiceover_tally = 0;
+ 0722 20920000          sts _voiceover_tally,R2
+ 0726                   .dbline 774
+ 0726           ;                          }
+ 0726 0FC0              xjmp L123
+ 0728           L122:
+ 0728                   .dbline 775
+ 0728           ;                       else if (voiceover == NO){
+ 0728 20900000          lds R2,_voiceover
+ 072C 2220              tst R2
+ 072E 59F4              brne L124
+ 0730                   .dbline 775
+ 0730                   .dbline 776
+ 0730           ;                          input |=  0x40;       // turn on input 4
+ 0730 80910000          lds R24,_input
+ 0734 8064              ori R24,64
+ 0736 80930000          sts _input,R24
+ 073A                   .dbline 777
+ 073A           ;                          voiceover = YES;
+ 073A 81E0              ldi R24,1
+ 073C 80930000          sts _voiceover,R24
+ 0740                   .dbline 778
+ 0740           ;                          voiceover_tally = 0x40;
+ 0740 80E4              ldi R24,64
+ 0742 80930000          sts _voiceover_tally,R24
+ 0746                   .dbline 779
+ 0746           ;                          }
+ 0746           L124:
+ 0746           L123:
+ 0746                   .dbline 780
+ 0746           ;                }
+ 0746           L120:
+ 0746                   .dbline 817
+ 0746           ; /*             if ((data & 0x08) != 0){       // input 3
+ 0746           ;                       screen = SOURCE_SCREEN;    //next time in go to source input screen
+ 0746           ;                       screen_display = SOURCE_SCREEN;  // display the source screen
+ 0746           ;                       preset = 0;
+ 0746           ;                       input &= ~0xA9;
+ 0746           ;                       preset_tally = 0;                                // clear presets
+ 0746           ;                       if ((input & 0x10) == 0){
+ 0746           ;                          input |= 0x10;        // turn on input 3
+ 0746           ;                          input &= ~0x46;       // turn off input 1,2 and 4
+ 0746           ;                          input_number = NO3;
+ 0746           ;                          }
+ 0746           ;                 }
+ 0746           ;                if ((data & 0x20) != 0){       // input 2
+ 0746           ;                       screen = SOURCE_SCREEN;    //next time in go to source input screen
+ 0746           ;                       screen_display = SOURCE_SCREEN;  // display the source screen
+ 0746           ;                       preset = 0;
+ 0746           ;                       input &= ~0xA9;
+ 0746           ;                       preset_tally = 0;                                // clear presets
+ 0746           ;                       if ((input & 0x04) == 0){
+ 0746           ;                          input |= 0x04;        // turn on input 2
+ 0746           ;                          input &= ~0x02;       // turn off input 1
+ 0746           ;                          input_number = NO2;
+ 0746           ;                          }
+ 0746           ;                }
+ 0746           ;                if ((data & 0x40) != 0){       // input 1
+ 0746           ;                       screen = SOURCE_SCREEN;    //next time in go to source input screen
+ 0746           ;                   screen_display = SOURCE_SCREEN;      // display the source screen
+ 0746           ;                       preset = 0;
+ 0746           ;                       input &= ~0xA9;
+ 0746           ;                       preset_tally = 0;                                // clear presets
+ 0746           ;                       if ((input & 0x02) == 0){
+ 0746           ;                          input |= 0x02;        // turn on input 1
+ 0746           ;                          input &= ~ 0x04;      // turn off input 2
+ 0746           ;                          input_number = NO1;
+ 0746           ;                          }
+ 0746           ;                }*/
+ 0746           ;               SAVE_INPUT_SOURCE_INFORMATION();
+ 0746 0E940000          xcall _SAVE_INPUT_SOURCE_INFORMATION
+ 074A                   .dbline 818
+ 074A           ;               }
+ 074A           L5:
+ 074A                   .dbline 819
+ 074A 2FEF              ldi R18,255
+ 074C 00910000          lds R16,_input
+ 0750 0E940000          xcall _OUTPUT_LEDS
+ 0754 0BBB              out 0x1b,R16
+ 0756                   .dbline 820
+ 0756 2224              clr R2
+ 0758 20920000          sts _input_refresh,R2
+ 075C                   .dbline 821
+ 075C           L2:
+ 075C                   .dbline -2
+ 075C           L1:
+ 075C 0E940000          xcall pop_gset2
+ 0760                   .dbline 0 ; func end
+ 0760 0895              ret
+ 0762                   .dbsym r data 20 c
+ 0762                   .dbend
