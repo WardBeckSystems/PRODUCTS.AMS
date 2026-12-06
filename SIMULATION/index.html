@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="device_pages_home.py">
+<title>PRODUCTS.AMS simulations</title></head>
+<body><p id="wait" style="font:14px system-ui;padding:40px;text-align:center">Loading the simulator…
+<a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=aip8-2a">open it on WBSps.ca</a></p>
+<script>
+/* The archive's one simulator core (WBSps.ca/siumulation.html, same origin), run here on this repo's own plugins:
+   SIM_HERE tells it to list only PRODUCTS.AMS's simulations, load them from this folder, and link this repo's device pages.
+   Written by tools/device_pages_home.py. */
+(async () => {
+  const core = "https://wardbecksystems.github.io/WBSps.ca/", here = {"repo": "PRODUCTS.AMS", "pages": {"AMS16": "../AMS16/", "AMS16-2A": "../AMS16-2A/", "AMS16-2AE": "../AMS16-2AE/", "AMS16-2AM": "../AMS16-2AM/", "AMS2": "../AMS2/", "AMS2-N": "../AMS2-N/", "AMS222": "../AMS222/", "AMS4": "../AMS4/", "AMS4-1AA": "../AMS4-1AA/", "AMS8-1": "../AMS8-1/", "AMS8-1A": "../AMS8-1A/", "AMS8-1AA": "../AMS8-1AA/", "AMS8-1AAE": "../AMS8-1AAE/", "AMS8-1AAEM": "../AMS8-1AAEM/", "AMS8-1AAM": "../AMS8-1AAM/", "AMS8-1AE": "../AMS8-1AE/", "AMS8-1AEM": "../AMS8-1AEM/", "AMS8-1AM": "../AMS8-1AM/", "AMS8-1AN": "../AMS8-1AN/", "AMS8-1B": "../AMS8-1B/", "AMS8-1BA": "../AMS8-1BA/", "AMS8-1CA": "../AMS8-1CA/", "AMS8-1CAEM": "../AMS8-1CAEM/", "AMS8-1CAM": "../AMS8-1CAM/", "AMS8-2": "../AMS8-2/", "AMS8-2A": "../AMS8-2A/", "AMS8-2AA": "../AMS8-2AA/", "AMS8-2AAE": "../AMS8-2AAE/", "AMS8-2AAEM": "../AMS8-2AAEM/", "AMS8-2AAM": "../AMS8-2AAM/", "AMS8-2AE": "../AMS8-2AE/", "AMS8-2AEM": "../AMS8-2AEM/", "AMS8-2AM": "../AMS8-2AM/", "AMS8E-boards": "../AMS8E-boards/"}};
+  here.dir = new URL('./', location.href).href;
+  for (const k in here.pages) here.pages[k] = new URL(here.pages[k], location.href).href;
+  try {
+    const r = await fetch(core + 'siumulation.html', {cache: 'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    let t = await r.text();
+    t = t.replace(/<head>/i, '<head><base href="' + core + '"><script>window.SIM_HERE=' + JSON.stringify(here) + '<\/script>');
+    document.open(); document.write(t); document.close();
+  } catch (e) { document.getElementById('wait').insertAdjacentText('afterbegin', 'The simulator core could not load (' + e.message + '). '); }
+})();
+</script></body></html>
