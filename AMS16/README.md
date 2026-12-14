@@ -23,6 +23,12 @@ tags: ["product", "metering", "2010s"]
 | Variants | [AMS16-2A](../AMS16-2A/README.md), [AMS16-2AE](../AMS16-2AE/README.md), [AMS16-2AM](../AMS16-2AM/README.md) |
 | Folder | [Products/METERING/AMS16](../Products/METERING/AMS16/) |
 
+<!-- listings: Filtered Growth -->
+
+**For sale:** [1 listing seen for sale, pictures at full size](LISTINGS/README.md)
+
+<!-- /listings -->
+
 ## Front panel
 
 <svg class="wbs-panel solo" data-m="AMS16" data-n="" data-cat="METERING" role="img" aria-label="AMS16 front panel"></svg>
