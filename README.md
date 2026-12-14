@@ -3,6 +3,12 @@
 Ward-Beck AMS series audio monitoring (2016 data shuffler)
 
 <!-- simulations: tools/sim_home.py -->
+<!-- listings: Filtered Growth -->
+
+**For sale:** [3 listings seen for sale, pictures at full size](LISTINGS/README.md)
+
+<!-- /listings -->
+
 ## Simulations
 
 Run in the archive's device simulator (https://wardbecksystems.github.io/WBSps.ca/siumulation-index.html). Each plugin is `SIMULATION/<id>.js`, its art `SIMULATION/assets/`, its preview `SIMULATION/<id>.png`.
