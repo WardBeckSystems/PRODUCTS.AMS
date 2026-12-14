@@ -25,6 +25,12 @@ tags: ["product", "metering", "2010s"]
 | Folder | [DOCUMENTS/RECENT SCANS/WBSps.ca 20210317 - Large pile of D](../DOCUMENTS/RECENT%20SCANS/WBSps.ca%2020210317%20-%20Large%20pile%20of%20D/) |
 | Folder | [Products/METERING/AMS4](../Products/METERING/AMS4/) |
 
+<!-- listings: Filtered Growth -->
+
+**For sale:** [6 listings seen for sale, pictures at full size](LISTINGS/README.md)
+
+<!-- /listings -->
+
 ## Front panel
 
 <svg class="wbs-panel solo" data-m="AMS4" data-n="Audio Monitor System" data-cat="METERING" role="img" aria-label="AMS4 front panel"></svg>
