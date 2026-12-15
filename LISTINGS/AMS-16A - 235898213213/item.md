@@ -8,4 +8,4 @@ _Ward-Beck Systems AMS-16A HDSDI 16 channel Audio Monitor_
 - Seen on: eBay
 - Link: https://www.ebay.com/itm/235898213213
 
-![AMS-16A - HDSDI 16 channel Audio Monitor - 235898213213 - 01.jpg](<AMS-16A - HDSDI 16 channel Audio Monitor - 235898213213 - 01.jpg>)
+![AMS-16A - HDSDI 16 channel Audio Monitor - 235898213213 - 01.jpg](<235898213213 - 01.jpg>)

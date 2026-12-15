@@ -8,4 +8,4 @@ _WARD-BECK AMS-16 16 Channel Audio Meter & Monitoring System - Unit Only_
 - Seen on: eBay
 - Link: https://www.ebay.com/itm/336274122329
 
-![AMS-16 - 16 Channel Audio Meter & Monitoring System - Unit - 336274122329 - 01.jpg](<AMS-16 - 16 Channel Audio Meter & Monitoring System - Unit - 336274122329 - 01.jpg>)
+![AMS-16 - 16 Channel Audio Meter & Monitoring System - Unit - 336274122329 - 01.jpg](<336274122329 - 01.jpg>)

@@ -15,5 +15,5 @@ _Ward-Beck AMS-81 8channel  Audio Monitoring System_
 
 **Shipping negotiable based on location and actual cost
 
-![AMS-81 - 8channel Audio Monitoring System - 35050353 - 01.jpg](<AMS-81 - 8channel Audio Monitoring System - 35050353 - 01.jpg>)
-![AMS-81 - 8channel Audio Monitoring System - 35050353 - 02.jpg](<AMS-81 - 8channel Audio Monitoring System - 35050353 - 02.jpg>)
+![AMS-81 - 8channel Audio Monitoring System - 35050353 - 01.jpg](<35050353 - 01.jpg>)
+![AMS-81 - 8channel Audio Monitoring System - 35050353 - 02.jpg](<35050353 - 02.jpg>)
